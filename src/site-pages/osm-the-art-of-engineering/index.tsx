@@ -1,3 +1,4 @@
+import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 import "./styles.css";
@@ -351,7 +352,7 @@ function RenderingsMobile() {
       <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28660">
         <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26505" data-unavailable-video="67c4ad7df036675425efc8ebefdec6594431eeda"><span className="site-video-note">Video unavailable</span></div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26505"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29394">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -432,7 +433,7 @@ function VideoMobile() {
   return (
     <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-[6px] shrink-0" data-name="Video" data-node-id="I52:172357;57:536647">
       <div className="absolute bg-[#120d0d] inset-0 rounded-[6px] shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I52:172357;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-[6px] shrink-0 w-[148.99px]" data-name="Video" data-node-id="I52:172357;52:172352" data-unavailable-video="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a"><span className="site-video-note">Video unavailable</span></div>
+      <div className="h-[264.65px] opacity-88 relative rounded-[6px] shrink-0 w-[148.99px]" data-name="Video" data-node-id="I52:172357;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
     </div>
   );
 }
@@ -475,7 +476,7 @@ function WebsiteMobile() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165117">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
-            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:165117;52:165087" data-unavailable-video="7c7b92ad9cd83e1a3876a736aa1f31660709f071"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:165117;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
@@ -566,7 +567,7 @@ function MobileAppMobile() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175550">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
-            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:175550;52:165087" data-unavailable-video="b15898048839cce2c1284779402702101f34e167"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:175550;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>
@@ -1298,7 +1299,7 @@ function RenderingsTablet() {
       <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28659">
         <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26504" data-unavailable-video="67c4ad7df036675425efc8ebefdec6594431eeda"><span className="site-video-note">Video unavailable</span></div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26504"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29393">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -1371,7 +1372,7 @@ function ContainerTablet4() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172356">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:172356;52:165087" data-unavailable-video="4f301885c66cbe12e6c5f52435cce171488fa24b"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:172356;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
           </div>
         </div>
       </div>
@@ -1402,7 +1403,7 @@ function WebsiteTablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165116">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:165116;52:165087" data-unavailable-video="7c7b92ad9cd83e1a3876a736aa1f31660709f071"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:165116;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
@@ -1493,7 +1494,7 @@ function MobileAppTablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175549">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:175549;52:165087" data-unavailable-video="b15898048839cce2c1284779402702101f34e167"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:175549;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>
@@ -2235,7 +2236,7 @@ function RenderingsLaptop() {
       <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28658">
         <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26503" data-unavailable-video="67c4ad7df036675425efc8ebefdec6594431eeda"><span className="site-video-note">Video unavailable</span></div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26503"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29392">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -2315,7 +2316,7 @@ function ImgLaptop() {
 function VideoLaptop() {
   return (
     <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I52:172355;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-[6px] shrink-0 w-[252.66px]" data-name="Video" data-node-id="I52:172355;52:172352" data-unavailable-video="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a"><span className="site-video-note">Video unavailable</span></div>
+      <div className="h-[448.81px] opacity-88 relative rounded-[6px] shrink-0 w-[252.66px]" data-name="Video" data-node-id="I52:172355;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
     </div>
   );
 }
@@ -2358,7 +2359,7 @@ function WebsiteLaptop() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165115">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
-            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I52:165115;52:165087" data-unavailable-video="7c7b92ad9cd83e1a3876a736aa1f31660709f071"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I52:165115;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
@@ -2449,7 +2450,7 @@ function MobileAppLaptop() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175548">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
-            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I52:175548;52:165087" data-unavailable-video="b15898048839cce2c1284779402702101f34e167"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I52:175548;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>
@@ -3179,7 +3180,7 @@ function RenderingsDesktop() {
       <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28655">
         <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26502" data-unavailable-video="67c4ad7df036675425efc8ebefdec6594431eeda"><span className="site-video-note">Video unavailable</span></div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26502"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29389">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -3259,7 +3260,7 @@ function ImgDesktop() {
 function VideoDesktop() {
   return (
     <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I52:172354;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-[6px] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I52:172354;52:172352" data-unavailable-video="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a"><span className="site-video-note">Video unavailable</span></div>
+      <div className="h-[680.13px] opacity-88 relative rounded-[6px] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I52:172354;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
     </div>
   );
 }
@@ -3302,7 +3303,7 @@ function WebsiteDesktop() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165114">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[96px] relative size-full">
-            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I52:165114;52:165087" data-unavailable-video="7c7b92ad9cd83e1a3876a736aa1f31660709f071"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I52:165114;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
@@ -3393,7 +3394,7 @@ function MobileAppDesktop() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175547">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[96px] relative size-full">
-            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I52:175547;52:165087" data-unavailable-video="b15898048839cce2c1284779402702101f34e167"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I52:175547;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>

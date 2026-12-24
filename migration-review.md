@@ -27,9 +27,11 @@ The ten routes render the exported React pages with their source font aliases, b
 
 ## Blocked
 
-No live Make preview was available during verification, and the archive does not include an independent source-browser snapshot. Exact rendering, computed fonts, interactive behavior, and booking submission were not verified in a browser. Native design images are references, not a browser fidelity check.
+A full visual comparison against the original browser rendering has not been performed. Native design images are references, not a browser fidelity check. Booking submission has not been tested end to end.
 
-Video fills supply asset IDs but no playable files or resolved media URLs. The geometry of those layers is retained. The decorative home background is static, and unavailable case-study videos are labeled. Affected source video IDs:
+## Restored video media
+
+The live portfolio supplied the original published MP4s for the 18 video IDs used in visible page frames. The Make app serves its own copies and first-frame posters from `public/videos`, with no playback dependency on the live domain. The 76 responsive placements match the resolved archive frames. Clips loop muted and inline, pause out of view, offer playback controls, and default to still posters for visitors who prefer reduced motion.
 
 | Placement | Asset IDs |
 | --- | --- |

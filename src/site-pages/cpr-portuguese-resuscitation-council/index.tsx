@@ -1,3 +1,4 @@
+import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 import "./styles.css";
@@ -394,7 +395,7 @@ function ContainerMobile2() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770300">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
-            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I61:770300;52:165087" data-unavailable-video="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I61:770300;52:165087"><PortfolioVideo assetId="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185" /></div>
           </div>
         </div>
       </div>
@@ -419,7 +420,7 @@ function VideoMobile() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-[6px] shrink-0" data-name="Video" data-node-id="I61:770305;57:536647">
       <div className="absolute bg-[#120d0d] inset-0 rounded-[6px] shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I61:770305;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-[6px] shrink-0 w-[148.99px]" data-name="Video" data-node-id="I61:770305;52:172352" data-unavailable-video="3e097a4d86b158ab9c35c1d92a3602e0ecac4174"><span className="site-video-note">Video unavailable</span></div>
+      <div className="h-[264.65px] opacity-88 relative rounded-[6px] shrink-0 w-[148.99px]" data-name="Video" data-node-id="I61:770305;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
@@ -1132,7 +1133,7 @@ function ContainerTablet2() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770269">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I61:770269;52:165087" data-unavailable-video="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I61:770269;52:165087"><PortfolioVideo assetId="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185" /></div>
           </div>
         </div>
       </div>
@@ -1149,7 +1150,7 @@ function Frame2Tablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770274">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I61:770274;52:165087" data-unavailable-video="4f301885c66cbe12e6c5f52435cce171488fa24b"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I61:770274;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
           </div>
         </div>
       </div>
@@ -1860,7 +1861,7 @@ function MainContainerLaptop() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770238">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
-            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I61:770238;52:165087" data-unavailable-video="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I61:770238;52:165087"><PortfolioVideo assetId="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185" /></div>
           </div>
         </div>
       </div>
@@ -1884,7 +1885,7 @@ function ImgLaptop() {
 function VideoLaptop() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I61:770243;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-[6px] shrink-0 w-[252.66px]" data-name="Video" data-node-id="I61:770243;52:172352" data-unavailable-video="3e097a4d86b158ab9c35c1d92a3602e0ecac4174"><span className="site-video-note">Video unavailable</span></div>
+      <div className="h-[448.81px] opacity-88 relative rounded-[6px] shrink-0 w-[252.66px]" data-name="Video" data-node-id="I61:770243;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
@@ -2591,7 +2592,7 @@ function ContainerDesktop2() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770207">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[96px] relative size-full">
-            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I61:770207;52:165087" data-unavailable-video="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185"><span className="site-video-note">Video unavailable</span></div>
+            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I61:770207;52:165087"><PortfolioVideo assetId="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185" /></div>
           </div>
         </div>
       </div>
@@ -2615,7 +2616,7 @@ function ImgDesktop() {
 function VideoDesktop() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I61:770212;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-[6px] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I61:770212;52:172352" data-unavailable-video="3e097a4d86b158ab9c35c1d92a3602e0ecac4174"><span className="site-video-note">Video unavailable</span></div>
+      <div className="h-[680.13px] opacity-88 relative rounded-[6px] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I61:770212;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
