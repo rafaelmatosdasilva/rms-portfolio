@@ -45,6 +45,11 @@
     overflow: clip;
   }
 
+  [data-project-page] [data-name='Detail Header'] [data-name='Background Image'] > [data-name='Hero Image'] {
+    position: sticky;
+    top: 0;
+  }
+
   [data-name='Colorshift'] > [data-name='Background'] {
     animation: source-colorshift 12.4s linear infinite;
   }

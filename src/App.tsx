@@ -17,6 +17,7 @@ const routes = {
 export default function App() {
   const path = (window.location.pathname.replace(/\/+$/, '') || '/') as keyof typeof routes;
   const [Page, title] = Object.hasOwn(routes, path) ? routes[path] : [null, 'Page not found'];
+  const isProject = Boolean(Page) && path !== '/' && path !== '/book-a-session';
 
   useEffect(() => {
     document.title = title;
@@ -27,7 +28,7 @@ export default function App() {
       <a href="#site-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-black">
         Skip to content
       </a>
-      <div id="site-content" tabIndex={-1} onErrorCapture={(event) => {
+      <div id="site-content" data-project-page={isProject || undefined} tabIndex={-1} onErrorCapture={(event) => {
         if (event.target instanceof HTMLImageElement) {
           event.target.alt ||= 'Image unavailable';
           event.target.dataset.imageUnavailable = 'true';
