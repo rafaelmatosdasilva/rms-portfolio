@@ -1,3 +1,4 @@
+import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 import "./styles.css";
 const imgImage = "/assets/bafebfe0c0389078e7014f5c72a815f42f46497d.png";
@@ -831,45 +832,37 @@ function ImageCaptionMobile() {
 
 function MarqueeMobile() {
   return (
-    <div className="content-stretch flex flex-col gap-[16px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163270;87:149163">
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163270;87:148971">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[16px] items-center justify-center pl-[16px] relative size-full">
-            <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg15} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg16} />
-            </div>
-            <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg17} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg18} />
-            </div>
-          </div>
+    <ProjectMarquee className="content-stretch flex flex-col gap-[16px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163270;87:149163">
+      <MarqueeRow direction="left" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeImage" data-node-id="I172:163270;87:148971">
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg15} />
         </div>
-      </div>
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163270;87:149109">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[16px] items-center justify-center pl-[16px] relative size-full">
-            <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg19} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg20} />
-            </div>
-            <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg21} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg22} />
-            </div>
-          </div>
+        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg16} />
         </div>
-      </div>
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg17} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg18} />
+        </div>
+      </MarqueeRow>
+      <MarqueeRow direction="right" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeImage" data-node-id="I172:163270;87:149109">
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg19} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg20} />
+        </div>
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg21} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg22} />
+        </div>
+      </MarqueeRow>
       <ImageCaptionMobile />
-    </div>
+    </ProjectMarquee>
   );
 }
 
@@ -1735,45 +1728,37 @@ function ImageCaptionTablet() {
 
 function MarqueeTablet() {
   return (
-    <div className="content-stretch flex flex-col gap-[24px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163245;87:149163">
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163245;87:148971">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[24px] items-center justify-center pl-[24px] relative size-full">
-            <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
-            </div>
-            <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
-            </div>
-          </div>
+    <ProjectMarquee className="content-stretch flex flex-col gap-[24px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163245;87:149163">
+      <MarqueeRow direction="left" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeImage" data-node-id="I172:163245;87:148971">
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
         </div>
-      </div>
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163245;87:149109">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[24px] items-center justify-center pl-[24px] relative size-full">
-            <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
-            </div>
-            <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
-            </div>
-          </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
         </div>
-      </div>
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        </div>
+      </MarqueeRow>
+      <MarqueeRow direction="right" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeImage" data-node-id="I172:163245;87:149109">
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        </div>
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        </div>
+      </MarqueeRow>
       <ImageCaptionTablet />
-    </div>
+    </ProjectMarquee>
   );
 }
 
@@ -2677,45 +2662,37 @@ function ImageCaptionLaptop() {
 
 function MarqueeLaptop() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163220;87:149163">
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163220;87:148971">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[32px] items-center justify-center pl-[32px] relative size-full">
-            <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
-            </div>
-            <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
-            </div>
-          </div>
+    <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163220;87:149163">
+      <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163220;87:148971">
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
         </div>
-      </div>
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163220;87:149109">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[32px] items-center justify-center pl-[32px] relative size-full">
-            <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
-            </div>
-            <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
-            </div>
-          </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
         </div>
-      </div>
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        </div>
+      </MarqueeRow>
+      <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163220;87:149109">
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        </div>
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        </div>
+      </MarqueeRow>
       <ImageCaptionLaptop />
-    </div>
+    </ProjectMarquee>
   );
 }
 
@@ -3619,45 +3596,37 @@ function ImageCaptionDesktop() {
 
 function MarqueeDesktop() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163195;87:149163">
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163195;87:148971">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[32px] items-center justify-center pl-[32px] relative size-full">
-            <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
-            </div>
-            <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
-            </div>
-          </div>
+    <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163195;87:149163">
+      <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163195;87:148971">
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
         </div>
-      </div>
-      <div aria-hidden className="relative shrink-0 w-full" data-name="MarqueeImage" data-node-id="I172:163195;87:149109">
-        <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex gap-[32px] items-center justify-center pl-[32px] relative size-full">
-            <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148945">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148946">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
-            </div>
-            <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148947">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
-            </div>
-            <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148949">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
-            </div>
-          </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
         </div>
-      </div>
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        </div>
+      </MarqueeRow>
+      <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163195;87:149109">
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        </div>
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        </div>
+        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        </div>
+      </MarqueeRow>
       <ImageCaptionDesktop />
-    </div>
+    </ProjectMarquee>
   );
 }
 

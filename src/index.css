@@ -7,6 +7,11 @@
   75%, 75.81% { background-color: #0015fe; }
 }
 
+@keyframes project-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(0px - var(--marquee-distance))); }
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
@@ -42,6 +47,17 @@
 
   [data-name='Colorshift'] > [data-name='Background'] {
     animation: source-colorshift 12.4s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-marquee-track] {
+      animation: project-marquee-scroll var(--marquee-duration) linear infinite;
+      animation-direction: var(--marquee-direction);
+    }
+
+    [data-marquee-track][data-paused] {
+      animation-play-state: paused;
+    }
   }
 
   a[data-name='Button/Secondary'] [data-name='Icon'] {

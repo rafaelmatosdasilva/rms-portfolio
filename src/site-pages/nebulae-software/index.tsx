@@ -1,3 +1,4 @@
+import { ProjectImageMarquee } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 import "./styles.css";
 const imgHeroImage = "/assets/40901ab79f221b9b42fdaf93de11ecf7ec277950.png";
@@ -12,6 +13,11 @@ const imgImg7 = "/assets/41d0696510379460b1914fa40cd93508944ff6a9.png";
 const imgImg8 = "/assets/d7d0e6afc156c7fe9edd96661196762a4e3e4dec.png";
 const imgAuthorPicture = "/assets/23c7ccad360662e6266652e683755b7c222d4b9b.png";
 const imgHeroImage1 = "/assets/efee3d4b353eb8d08faa5db76237d1cd47f8d742.png";
+
+const galleryImages = [
+  [imgImg, imgImg1, imgImg2, imgImg3],
+  [imgImg5, imgImg6, imgImg7, imgImg8],
+] as const;
 
 function IconHashtag({ className }: { className?: string }) {
   return (
@@ -543,6 +549,7 @@ function DetailOutcomesMobile() {
               </div>
             </div>
           </div>
+          <ProjectImageMarquee rows={galleryImages} />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I118:316246;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
               <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[24px] relative size-full">
@@ -1218,6 +1225,7 @@ function DetailOutcomesTablet() {
               </div>
             </div>
           </div>
+          <ProjectImageMarquee rows={galleryImages} />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I118:316210;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
               <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[32px] py-[16px] relative size-full">
@@ -1903,6 +1911,7 @@ function DetailOutcomesLaptop() {
               </div>
             </div>
           </div>
+          <ProjectImageMarquee rows={galleryImages} />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I118:316174;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
               <div className="content-stretch flex flex-col gap-[32px] items-center justify-center px-[40px] py-[24px] relative size-full">
@@ -2576,6 +2585,7 @@ function DetailOutcomesDesktop() {
               </div>
             </div>
           </div>
+          <ProjectImageMarquee rows={galleryImages} />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I118:316138;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
               <div className="content-stretch flex flex-col gap-[32px] items-center justify-center px-[48px] py-[32px] relative size-full">
