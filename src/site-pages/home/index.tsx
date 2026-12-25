@@ -1531,7 +1531,6 @@ function VideoBackgroundMobile() {
 function MobileMobile() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-13_4462" data-height="3508" data-name="Mobile" data-node-id="13:4462" data-width="360">
-      <TimelineDefaultMobile />
       <CardAboutMobile />
       <ListMobile />
       <VideoBackgroundMobile />
@@ -3088,7 +3087,6 @@ function VideoBackgroundTablet() {
 function TabletTablet() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-14_8934" data-height="4378" data-name="Tablet" data-node-id="14:8934" data-width="720">
-      <TimelineDefaultTablet />
       <CardAboutTablet />
       <ListTablet />
       <VideoBackgroundTablet />
@@ -4574,7 +4572,6 @@ function VideoBackgroundLaptop() {
 function LaptopLaptop() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-13_7477" data-height="4188" data-name="Laptop" data-node-id="13:7477" data-width="1140">
-      <TimelineDefaultLaptop />
       <CardAboutLaptop />
       <ListLaptop />
       <VideoBackgroundLaptop />
@@ -6061,7 +6058,6 @@ function DesktopDesktop() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-0_4" data-height="4678" data-name="Desktop" data-node-id="0:4" data-width="1680">
       <CardAboutDesktop />
-      <TimelineDefaultDesktop />
       <ListDesktop />
       <VideoBackgroundDesktop />
     </div>
