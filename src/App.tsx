@@ -29,11 +29,23 @@ export default function App() {
       <a href="#site-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-black">
         Skip to content
       </a>
-      <div id="site-content" data-project-page={isProject || undefined} tabIndex={-1} onErrorCapture={(event) => {
-        if (event.target instanceof HTMLImageElement && event.target.alt) {
-          event.target.dataset.imageUnavailable = 'true';
-        }
-      }}>
+      <div
+        id="site-content"
+        data-project-page={isProject || undefined}
+        tabIndex={-1}
+        onLoadCapture={({ target }) => {
+          if (target instanceof HTMLImageElement) {
+            delete target.dataset.imageUnavailable;
+            target.dataset.imageLoaded = 'true';
+          }
+        }}
+        onErrorCapture={({ target }) => {
+          if (target instanceof HTMLImageElement) {
+            delete target.dataset.imageLoaded;
+            target.dataset.imageUnavailable = 'true';
+          }
+        }}
+      >
         <Suspense fallback={null}>
           {Page ? <Page /> : (
             <main className="mx-auto flex min-h-screen max-w-lg flex-col items-start justify-center gap-5 px-6">
