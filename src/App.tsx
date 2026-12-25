@@ -45,7 +45,7 @@ export default function App() {
           event.target.dataset.imageUnavailable = 'true';
         }
       }}>
-        <Suspense fallback={<p role="status" className="p-6">Loading page…</p>}>
+        <Suspense fallback={null}>
           {Page ? <Page /> : (
             <main className="mx-auto flex min-h-screen max-w-lg flex-col items-start justify-center gap-5 px-6">
               <h1 className="text-3xl font-bold">Page not found</h1>
