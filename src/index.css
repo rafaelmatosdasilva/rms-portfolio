@@ -85,7 +85,7 @@
     a[data-name='Case Study Card'] > div > div > [data-name='Background'],
     a[data-name='Case Study Card'] [data-name='ButtonMask'],
     a[data-name='Case Study Card'] [data-name='Image Container'] [data-name='Hero Image'] {
-      transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), scale 400ms cubic-bezier(.42, 0, .58, 1);
+      transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), margin-block-start 400ms cubic-bezier(.42, 0, .58, 1), scale 400ms cubic-bezier(.42, 0, .58, 1);
     }
 
     a[data-name='Case Study Card']:is(:hover, :focus-visible) > div > div > [data-name='Background'] {
@@ -94,11 +94,18 @@
 
     a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-name='ButtonMask'].h-px {
       height: 48px;
+      margin-block-start: var(--case-study-button-gap, 32px);
       opacity: 1;
     }
 
     a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-name='Image Container'] [data-name='Hero Image'] {
       scale: 1.031;
+    }
+  }
+
+  @media (min-width: 1680px) {
+    a[data-name='Case Study Card'] {
+      --case-study-button-gap: 40px;
     }
   }
 
