@@ -45,7 +45,7 @@
     overflow: clip;
   }
 
-  [data-project-page] [data-name='Detail Header'] [data-name='Background Image'] > [data-name='Hero Image'] {
+  [data-name='Detail Header'] [data-name='Background Image'] > [data-name='Hero Image'] {
     position: sticky;
     top: 0;
   }
