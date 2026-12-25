@@ -1,12 +1,10 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import optimizedVideoIds from './portfolio-video-variants.json';
 
-export const PortfolioVideosPaused = createContext(false);
 const optimizedVideos = new Set<string>(optimizedVideoIds);
 
 export default function PortfolioVideo({ assetId, decorative = false }: { assetId: string; decorative?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const paused = useContext(PortfolioVideosPaused);
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => (
@@ -21,7 +19,7 @@ export default function PortfolioVideo({ assetId, decorative = false }: { assetI
   const baseUrl = `/videos/${assetId}`;
   const optimized = !useOriginal && optimizedVideos.has(assetId);
   const videoSrc = optimized ? `/videos/optimized/${assetId}.mp4` : `${baseUrl}.mp4`;
-  const shouldPlay = !paused && !reducedMotion;
+  const shouldPlay = !reducedMotion;
   const autoplay = visible && tabVisible && shouldPlay && !failed;
 
   useEffect(() => {
@@ -74,6 +72,8 @@ export default function PortfolioVideo({ assetId, decorative = false }: { assetI
         muted
         loop
         playsInline
+        disablePictureInPicture
+        disableRemotePlayback
         preload={loaded ? 'metadata' : 'none'}
         src={loaded ? videoSrc : undefined}
         poster={`${baseUrl}.webp`}

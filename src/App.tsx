@@ -1,5 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { PortfolioVideosPaused } from './PortfolioVideo';
+import { lazy, Suspense, useEffect } from 'react';
 import { portfolioPageFor, portfolioPages } from '../portfolio-seo';
 
 const routes = {
@@ -20,27 +19,16 @@ export default function App() {
   const Page = path ? routes[path] : null;
   const title = path ? portfolioPages[path][0] : 'Page not found | Rafael Matos da Silva';
   const isProject = Boolean(Page) && path !== '/' && path !== '/book-a-session';
-  const [videosPaused, setVideosPaused] = useState(false);
-  const hasVideos = path === '/' || (isProject && path !== '/nebulae-software');
 
   useEffect(() => {
     document.title = title;
   }, [title]);
 
   return (
-    <PortfolioVideosPaused.Provider value={videosPaused}>
+    <>
       <a href="#site-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-black">
         Skip to content
       </a>
-      {hasVideos && (
-        <button
-          type="button"
-          onClick={() => setVideosPaused(value => !value)}
-          className="fixed right-4 bottom-4 z-40 min-h-11 cursor-pointer rounded-full border border-white/70 bg-[#141414] px-4 text-sm font-semibold text-white shadow-lg hover:bg-[#303030] motion-reduce:hidden"
-        >
-          {videosPaused ? 'Resume videos' : 'Pause videos'}
-        </button>
-      )}
       <div id="site-content" data-project-page={isProject || undefined} tabIndex={-1} onErrorCapture={(event) => {
         if (event.target instanceof HTMLImageElement && event.target.alt) {
           event.target.dataset.imageUnavailable = 'true';
@@ -55,6 +43,6 @@ export default function App() {
           )}
         </Suspense>
       </div>
-    </PortfolioVideosPaused.Provider>
+    </>
   );
 }
