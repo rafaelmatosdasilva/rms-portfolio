@@ -65,6 +65,23 @@
     }
   }
 
+  a[data-name='Button/Secondary'] {
+    transition: scale 300ms cubic-bezier(.215, .61, .355, 1), opacity 300ms cubic-bezier(.215, .61, .355, 1);
+  }
+
+  a[data-name='Button/Secondary']:active {
+    scale: .95;
+    opacity: .9;
+  }
+
+  a[data-name='Button/Secondary'] > [aria-hidden='true'] {
+    transition: border-color 300ms cubic-bezier(0, 0, .58, 1);
+  }
+
+  a[data-name='Button/Secondary']:is(:hover, :focus-visible) > [aria-hidden='true'] {
+    border-color: #ffffffe0;
+  }
+
   a[data-name='Button/Secondary'] [data-name='Icon'] {
     transition: opacity 300ms cubic-bezier(0, 0, .58, 1);
   }
