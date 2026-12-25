@@ -355,7 +355,7 @@ function AuthorPictureMobile3() {
 }
 
 function ShashankPortrait() {
-  return <img alt="" className="absolute inset-0 size-full object-cover" src={imgAuthorPicture3} />;
+  return <img alt="" className="absolute left-[-73.95%] top-[-26.63%] size-[256.78%] max-w-none" src={imgAuthorPicture3} />;
 }
 
 function MenteeDetailsMobile3() {
