@@ -71,10 +71,6 @@
       animation: project-marquee-scroll var(--marquee-duration) linear infinite;
       animation-direction: var(--marquee-direction);
     }
-
-    [data-marquee-track][data-paused] {
-      animation-play-state: paused;
-    }
   }
 
   a[data-name='Button/Secondary'] {

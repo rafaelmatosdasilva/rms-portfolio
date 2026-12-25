@@ -1,7 +1,6 @@
-import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 const pixelsPerSecond = 50;
-const Paused = createContext(false);
 
 type SourceAttributes = {
   'data-node-id'?: string;
@@ -12,24 +11,10 @@ export default function ProjectMarquee({ children, className = '', ...source }: 
   children: ReactNode;
   className?: string;
 }) {
-  const [paused, setPaused] = useState(false);
-
   return (
-    <Paused.Provider value={paused}>
-      <div data-name="Marquee" {...source} className={`relative ${className}`}>
-        {children}
-        <button
-          type="button"
-          aria-label={paused ? 'Play gallery animation' : 'Pause gallery animation'}
-          onClick={() => setPaused(value => !value)}
-          className="absolute top-2 right-2 z-10 grid size-11 cursor-pointer place-items-center rounded-full bg-[#111] text-white ring-1 ring-white/35 hover:bg-[#303030] motion-reduce:hidden"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            {paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3v14H7zm7 0h3v14h-3z" />}
-          </svg>
-        </button>
-      </div>
-    </Paused.Provider>
+    <div data-name="Marquee" {...source} className={`relative ${className}`}>
+      {children}
+    </div>
   );
 }
 
@@ -38,7 +23,6 @@ export function MarqueeRow({ children, direction, itemClassName, ...source }: So
   direction: 'left' | 'right';
   itemClassName: string;
 }) {
-  const paused = useContext(Paused);
   const viewport = useRef<HTMLDivElement>(null);
   const sequence = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState({ width: 0, copies: 1 });
@@ -83,7 +67,6 @@ export function MarqueeRow({ children, direction, itemClassName, ...source }: So
       <div
         className="flex w-max group-focus-within/marquee:[animation-play-state:paused]"
         data-marquee-track={layout.width ? direction : undefined}
-        data-paused={paused || undefined}
         style={motion}
       >
         <div ref={sequence} className={sequenceClass}>{children}</div>
