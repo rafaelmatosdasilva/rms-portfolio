@@ -82,7 +82,7 @@
     }
 
     #site-content img[data-image-loaded] {
-      animation: site-image-fade-in 240ms ease-out;
+      animation: site-image-fade-in 80ms ease-out;
     }
 
     [data-marquee-track] {
