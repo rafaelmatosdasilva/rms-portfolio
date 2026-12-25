@@ -31,7 +31,7 @@ A full visual comparison against the original browser rendering has not been per
 
 ## Restored video media
 
-The live portfolio supplied the original published MP4s for the 18 video IDs used in visible page frames. The Make app serves its own copies and first-frame posters from `public/videos`, with no playback dependency on the live domain. The 76 responsive placements match the resolved archive frames. Clips loop muted and inline, pause out of view, offer playback controls, and default to still posters for visitors who prefer reduced motion.
+The live portfolio supplied the original published MP4s for the 18 video IDs used in visible page frames. The Make app serves its own copies and first-frame posters from `public/videos`, with no playback dependency on the live domain. The 76 responsive placements match the resolved archive frames. Clips autoplay muted and inline, loop without player controls, pause out of view, and default to still posters for visitors who prefer reduced motion. A single page-wide pause action is shown on keyboard focus.
 
 | Placement | Asset IDs |
 | --- | --- |
