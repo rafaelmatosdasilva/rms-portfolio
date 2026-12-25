@@ -19,7 +19,8 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
     },
     plugins: [
-react(),
+      optimizedPortfolioImages(),
+      react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
       figmaPublicDirSync(),
@@ -51,6 +52,24 @@ react(),
     },
   }
 })
+
+/** Serve smaller copies of the exported page images without changing the source layouts. */
+function optimizedPortfolioImages(): Plugin {
+  return {
+    name: 'optimized-portfolio-images',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/\/src\/site-pages\/[^/]+\/index\.tsx$/.test(id.split('?')[0])) return
+
+      const optimized = code.replace(/\/assets\/([a-f0-9]+)\.png(?=["'`])/g, (original, hash) => {
+        const url = `/assets/optimized/${hash}.webp`
+        return fs.existsSync(path.resolve(__dirname, 'public', `.${url}`)) ? url : original
+      })
+
+      if (optimized !== code) return { code: optimized, map: null }
+    },
+  }
+}
 
 type FigmaSiteConfiguration = {
   title?: string

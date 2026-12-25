@@ -69,7 +69,7 @@ export default function PortfolioVideo({ assetId, decorative = false }: { assetI
         playsInline
         preload={loaded ? 'metadata' : 'none'}
         src={loaded ? `${baseUrl}.mp4` : undefined}
-        poster={`${baseUrl}.jpg`}
+        poster={`${baseUrl}.webp`}
         onError={() => setFailed(true)}
       />
       {failed && !decorative && <p className="site-video-note" role="status">Video couldn’t load</p>}
