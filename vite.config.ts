@@ -8,6 +8,7 @@ import siteConfiguration from './.figma/make/site.json'
 import { portfolioOrigin, portfolioPageFor, portfolioPages } from './portfolio-seo'
 import { prerenderHome } from './prerender-home'
 import responsiveImages from './responsive-images.json'
+import { homepageCardSizes, homepageLeadImage, homepagePortraits } from './homepage-images'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -57,6 +58,13 @@ export default defineConfig(({ command, mode }) => {
 })
 
 /** Serve smaller copies of the exported page images without changing the source layouts. */
+function responsiveImageSet(url: string, hash: string) {
+  const widths = (responsiveImages as Record<string, number[]>)[hash]
+  return widths?.map((width, index) =>
+    `${index === widths.length - 1 ? url : `/assets/responsive/${hash}-${width}.webp`} ${width}w`,
+  ).join(', ')
+}
+
 function optimizedPortfolioImages(): Plugin {
   return {
     name: 'optimized-portfolio-images',
@@ -73,19 +81,16 @@ function optimizedPortfolioImages(): Plugin {
         Array.from(optimized.matchAll(/const\s+(\w+)\s*=\s*"((?:\/assets\/)(?:optimized\/)?([a-f0-9]+)\.(?:png|webp))"/g),
           ([, name, url, hash]) => [name, { url, hash }]),
       )
-      const candidates = responsiveImages as Record<string, number[]>
       const home = id.includes('/site-pages/home/')
+      if (home) sources.set('imgHeroImage', { url: homepageLeadImage, hash: path.basename(homepageLeadImage, '.webp') })
       const responsive = optimized.replace(/<img\b[^>]*\/>/g, tag => {
         const name = tag.match(/\bsrc=\{(\w+)\}/)?.[1]
         const source = name && sources.get(name)
-        if (!source || !candidates[source.hash] || /\bsrcSet=/.test(tag)) return tag
-
-        const widths = candidates[source.hash]
-        const choices = widths.map((width, index) =>
-          `${index === widths.length - 1 ? source.url : `/assets/responsive/${source.hash}-${width}.webp`} ${width}w`,
-        ).join(', ')
+        if (!source || /\bsrcSet=/.test(tag)) return tag
+        const choices = responsiveImageSet(source.url, source.hash)
+        if (!choices) return tag
         const lazy = tag.includes('loading="lazy"')
-        const sizes = `${lazy ? 'auto, ' : ''}${home ? '(min-width: 1680px) 960px, (min-width: 1140px) 60vw, ' : ''}100vw`
+        const sizes = `${lazy ? 'auto, ' : ''}${home ? homepageCardSizes : '100vw'}`
         return tag.replace(/\s*\/>$/, ` srcSet="${choices}" sizes="${sizes}" />`)
       })
 
@@ -154,6 +159,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: bool
     const shareImage = image ? `${publicSite ? portfolioOrigin : ''}/site-brand/${image}` : ''
     const meta = (key: 'name' | 'property', value: string, content: string) =>
       `<meta ${key}="${value}" content="${escapeHtmlText(content)}">`
+    const leadImageSet = route === '/' && responsiveImageSet(homepageLeadImage, path.basename(homepageLeadImage, '.webp'))
     return [
       start,
       `<title>${escapeHtmlText(title)}</title>`,
@@ -171,6 +177,10 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: bool
       shareImage && meta('name', 'twitter:card', 'summary_large_image'),
       shareImage && meta('name', 'twitter:image', shareImage),
       imageAlt && meta('name', 'twitter:image:alt', imageAlt),
+      ...(route === '/' ? homepagePortraits.map(([media, href]) =>
+        `<link rel="preload" as="image" href="${href}" media="${escapeHtmlText(media)}" fetchpriority="high">`,
+      ) : []),
+      leadImageSet && `<link rel="preload" as="image" imagesrcset="${leadImageSet}" imagesizes="${homepageCardSizes}">`,
       end,
     ].filter(Boolean).join('\n    ')
   }
