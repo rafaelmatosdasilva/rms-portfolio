@@ -348,10 +348,14 @@ function AuthorPictureMobile3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
+        <ShashankPortrait />
       </div>
     </div>
   );
+}
+
+function ShashankPortrait() {
+  return <img alt="" className="absolute inset-0 size-full object-cover" src={imgAuthorPicture3} />;
 }
 
 function MenteeDetailsMobile3() {
@@ -938,7 +942,7 @@ function AuthorPictureTablet3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
+        <ShashankPortrait />
       </div>
     </div>
   );
@@ -1528,7 +1532,7 @@ function AuthorPictureLaptop3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgAuthorPicture3} />
+        <ShashankPortrait />
       </div>
     </div>
   );
@@ -2118,7 +2122,7 @@ function AuthorPictureDesktop3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
+        <ShashankPortrait />
       </div>
     </div>
   );
