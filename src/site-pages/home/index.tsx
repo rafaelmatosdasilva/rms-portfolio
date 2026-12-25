@@ -1,16 +1,16 @@
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
 import "./styles.css";
-const imgPicture = "/assets/a0105c7a22162aad1dd0ee176f0ba497911412d6.png";
-const imgHeroImage = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
-const imgHeroImage1 = "/assets/8ece1421c3d562a398ef20b018ce2533a8bd5ad6.png";
-const imgHeroImage2 = "/assets/7294dc824c53311bfe5e02c11c6814351a24f1ec.png";
-const imgHeroImage3 = "/assets/40901ab79f221b9b42fdaf93de11ecf7ec277950.png";
-const imgHeroImage4 = "/assets/77633a2f32d6ff413ec376130d38c32cfe8720e7.png";
-const imgHeroImage5 = "/assets/efee3d4b353eb8d08faa5db76237d1cd47f8d742.png";
-const imgPicture1 = "/assets/19e81e1295e7542808484973739875e89571a295.png";
-const imgPicture2 = "/assets/737dcb48a78150b479fd28b222af3da0883732bd.png";
-const imgPicture3 = "/assets/c0817919d993ccfc4c1e83cfec66c8e5a8c26c3e.png";
+const imgPicture = "/assets/optimized/a0105c7a22162aad1dd0ee176f0ba497911412d6.webp";
+const imgHeroImage = "/assets/optimized/655c71f55c406937bb0c6247cf65677753e521db.webp";
+const imgHeroImage1 = "/assets/optimized/8ece1421c3d562a398ef20b018ce2533a8bd5ad6.webp";
+const imgHeroImage2 = "/assets/optimized/7294dc824c53311bfe5e02c11c6814351a24f1ec.webp";
+const imgHeroImage3 = "/assets/optimized/40901ab79f221b9b42fdaf93de11ecf7ec277950.webp";
+const imgHeroImage4 = "/assets/optimized/77633a2f32d6ff413ec376130d38c32cfe8720e7.webp";
+const imgHeroImage5 = "/assets/optimized/efee3d4b353eb8d08faa5db76237d1cd47f8d742.webp";
+const imgPicture1 = "/assets/optimized/19e81e1295e7542808484973739875e89571a295.webp";
+const imgPicture2 = "/assets/optimized/737dcb48a78150b479fd28b222af3da0883732bd.webp";
+const imgPicture3 = "/assets/optimized/c0817919d993ccfc4c1e83cfec66c8e5a8c26c3e.webp";
 
 function IconHashtag({ className }: { className?: string }) {
   return (
@@ -989,7 +989,7 @@ function ImageContainerMobile1() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile1 />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47853;60:726019">
-            <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
           </div>
         </div>
       </div>
@@ -1102,7 +1102,7 @@ function ImageContainerMobile2() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile2 />
           <div className="absolute bg-[#0e0d0b] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I59:583287;60:726019">
-            <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+            <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I59:583287;60:726019;417:37361" />
           </div>
         </div>
@@ -1216,7 +1216,7 @@ function ImageContainerMobile3() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile3 />
           <div className="absolute bg-[#0a0b10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I120:317799;60:726019">
-            <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+            <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I120:317799;60:726019;417:37389" />
           </div>
         </div>
@@ -1330,7 +1330,7 @@ function ImageContainerMobile4() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile4 />
           <div className="absolute bg-[#120d0d] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I61:771519;60:726019">
-            <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+            <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
           </div>
         </div>
       </div>
@@ -1441,7 +1441,7 @@ function ImageContainerMobile5() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile5 />
           <div className="absolute bg-[#090c10] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I159:24187;60:726019">
-            <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+            <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I159:24187;60:726019;417:37403" />
           </div>
         </div>
@@ -2505,7 +2505,7 @@ function ImageContainerTablet1() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet1 />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47852;60:726019">
-            <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" data-node-id="I97:47852;60:726019;417:21630" />
           </div>
         </div>
@@ -2629,7 +2629,7 @@ function ImageContainerTablet2() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet2 />
           <div className="absolute bg-[#0e0d0b] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I59:583286;60:726019">
-            <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+            <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I59:583286;60:726019;417:37361" />
           </div>
         </div>
@@ -2753,7 +2753,7 @@ function ImageContainerTablet3() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet3 />
           <div className="absolute bg-[#0a0b10] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I120:317798;60:726019">
-            <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+            <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I120:317798;60:726019;417:37389" />
           </div>
         </div>
@@ -2877,7 +2877,7 @@ function ImageContainerTablet4() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet4 />
           <div className="absolute bg-[#120d0d] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I61:771520;60:726019">
-            <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+            <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
           </div>
         </div>
       </div>
@@ -2998,7 +2998,7 @@ function ImageContainerTablet5() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet5 />
           <div className="absolute bg-[#090c10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I159:24186;60:726019">
-            <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+            <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I159:24186;60:726019;417:37403" />
           </div>
         </div>
@@ -4051,7 +4051,7 @@ function ImageContainerLaptop1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47851;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47851;432:79512">
-        <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
     </div>
   );
@@ -4070,7 +4070,7 @@ function ImageContainerLaptop2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583285;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583285;161:26522">
-        <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+        <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
       </div>
     </div>
   );
@@ -4273,7 +4273,7 @@ function ImageContainerLaptop3() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317797;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317797;432:79512">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+        <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
       </div>
     </div>
   );
@@ -4292,7 +4292,7 @@ function ImageContainerLaptop4() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771521;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771521;161:26522">
-        <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+        <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
       </div>
     </div>
   );
@@ -4493,7 +4493,7 @@ function ImageContainerLaptop5() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24185;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24185;432:79512">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+        <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
       </div>
     </div>
   );
@@ -5537,7 +5537,7 @@ function ImageContainerDesktop1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47850;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47850;432:79512">
-        <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
     </div>
   );
@@ -5556,7 +5556,7 @@ function ImageContainerDesktop2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583284;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583284;161:26522">
-        <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+        <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
       </div>
     </div>
   );
@@ -5759,7 +5759,7 @@ function ImageContainerDesktop3() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317796;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317796;432:79512">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+        <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
       </div>
     </div>
   );
@@ -5778,7 +5778,7 @@ function ImageContainerDesktop4() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771518;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771518;161:26522">
-        <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+        <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
       </div>
     </div>
   );
@@ -5979,7 +5979,7 @@ function ImageContainerDesktop5() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24184;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24184;432:79512">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+        <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
       </div>
     </div>
   );

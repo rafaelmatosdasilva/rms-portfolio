@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { PortfolioVideosPaused } from './PortfolioVideo';
-import Home from './site-pages/home';
 
 const routes = {
-  '/': [Home, 'Rafael Matos da Silva'],
+  '/': [lazy(() => import('./site-pages/home')), 'Rafael Matos da Silva'],
   '/osm-the-art-of-engineering': [lazy(() => import('./site-pages/osm-the-art-of-engineering')), 'OSM · The Art of Engineering'],
   '/eco-economia-online': [lazy(() => import('./site-pages/eco-economia-online')), 'ECO · Economia Online'],
   '/smartspanner': [lazy(() => import('./site-pages/smartspanner')), 'Smartspanner'],

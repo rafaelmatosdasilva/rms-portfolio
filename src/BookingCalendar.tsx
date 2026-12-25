@@ -3,7 +3,7 @@ const calendarUrl = 'https://rafaelmatosdasilva.github.io/rms-scheduler/embed.ht
 export default function BookingCalendar(props: Record<`data-${string}`, string>) {
   return (
     <div {...props} className="relative size-full max-w-[1200px]">
-      <iframe src={calendarUrl} title="Booking Calendar" className="block size-full border-0" />
+      <iframe src={calendarUrl} title="Booking Calendar" loading="lazy" className="block size-full border-0" />
     </div>
   );
 }

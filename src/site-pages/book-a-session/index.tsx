@@ -2,15 +2,15 @@ import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import BookingCalendar from "../../BookingCalendar";
 import { useActiveBreakpoint } from "./breakpoint";
 import "./styles.css";
-const imgHeroImage = "/assets/f359db6ef7f75331929304f8fc08a3091815bed7.png";
-const imgAuthorPicture = "/assets/9e741856e1179bb26398c1dc14c4ffeac619dc47.png";
-const imgAuthorPicture1 = "/assets/6f440c7b61f7b4b671b93d9f906a6ad69b26d246.png";
-const imgAuthorPicture2 = "/assets/fe132065372054506787a64834911c379a8e82e3.png";
-const imgAuthorPicture3 = "/assets/fc06e921aa96a548671552ef8a30e9998265e10b.png";
-const imgAuthorPicture4 = "/assets/4dffe5bf0f544f9a6c2b63319e3d0d4a1a98e652.png";
-const imgAuthorPicture5 = "/assets/8744808ac9e21c4a8d62ebc7abd7129e4fbc10f1.png";
-const imgAuthorPicture6 = "/assets/b651c932fb9cd455af1093d4cf1c2b98ab996db8.png";
-const imgAuthorPicture7 = "/assets/c2f8a8a0926369d025a67a1c5efb6d55e84c09ac.png";
+const imgHeroImage = "/assets/optimized/f359db6ef7f75331929304f8fc08a3091815bed7.webp";
+const imgAuthorPicture = "/assets/optimized/9e741856e1179bb26398c1dc14c4ffeac619dc47.webp";
+const imgAuthorPicture1 = "/assets/optimized/6f440c7b61f7b4b671b93d9f906a6ad69b26d246.webp";
+const imgAuthorPicture2 = "/assets/optimized/fe132065372054506787a64834911c379a8e82e3.webp";
+const imgAuthorPicture3 = "/assets/optimized/fc06e921aa96a548671552ef8a30e9998265e10b.webp";
+const imgAuthorPicture4 = "/assets/optimized/4dffe5bf0f544f9a6c2b63319e3d0d4a1a98e652.webp";
+const imgAuthorPicture5 = "/assets/optimized/8744808ac9e21c4a8d62ebc7abd7129e4fbc10f1.webp";
+const imgAuthorPicture6 = "/assets/optimized/b651c932fb9cd455af1093d4cf1c2b98ab996db8.webp";
+const imgAuthorPicture7 = "/assets/optimized/c2f8a8a0926369d025a67a1c5efb6d55e84c09ac.webp";
 
 function IconHashtag({ className }: { className?: string }) {
   return (
