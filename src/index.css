@@ -77,11 +77,11 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    #site-content img:not([data-image-loaded], [data-image-unavailable]) {
+    #site-content:not([data-homepage]) img:not([data-image-loaded], [data-image-unavailable]) {
       opacity: 0;
     }
 
-    #site-content img[data-image-loaded] {
+    #site-content:not([data-homepage]) img[data-image-loaded] {
       animation: site-image-fade-in 80ms ease-out;
     }
 

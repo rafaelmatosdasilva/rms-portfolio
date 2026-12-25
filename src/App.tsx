@@ -31,6 +31,7 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
       </a>
       <div
         id="site-content"
+        data-homepage={path === '/' || undefined}
         data-project-page={isProject || undefined}
         tabIndex={-1}
         onLoadCapture={({ target }) => {
