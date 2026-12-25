@@ -1,5 +1,12 @@
 # Portfolio launch and media checks
 
+## Page loading
+
+- `pnpm build` uses production React even if the workspace exports `NODE_ENV=development`. The Make preview build can still emit sourcemaps with `--mode development`.
+- Manrope loads from one shared WOFF2 file with `font-display: swap`; the original TrueType file remains as a fallback. The WOFF2 retains the original glyph coverage and variable font axes.
+- `responsive-images.json` lists the available widths per image hash, ending with the original width. Smaller WebP copies are stored separately in `public/assets/responsive/`. Animated images and existing crops are unchanged.
+- The built homepage includes the responsive intro and booking link in its initial HTML. The intro remains visible while the homepage bundle loads. With JavaScript off, the intro and a list of featured project links are still available.
+
 ## Compare videos
 
 - Every original MP4 stays at `public/videos/<asset-id>.mp4`. The optimized copies are separate files in `public/videos/optimized/`. The source list in `src/portfolio-video-variants.json` enables only the copies that passed the size and quality checks.

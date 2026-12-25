@@ -14,9 +14,9 @@ const routes = {
   '/book-a-session': lazy(() => import('./site-pages/book-a-session')),
 } satisfies Record<keyof typeof portfolioPages, React.ComponentType>;
 
-export default function App() {
+export default function App({ initialHome }: { initialHome?: React.ComponentType }) {
   const path = portfolioPageFor(window.location.pathname);
-  const Page = path ? routes[path] : null;
+  const Page = path === '/' && initialHome ? initialHome : path ? routes[path] : null;
   const title = path ? portfolioPages[path][0] : 'Page not found | Rafael Matos da Silva';
   const isProject = Boolean(Page) && path !== '/' && path !== '/book-a-session';
 

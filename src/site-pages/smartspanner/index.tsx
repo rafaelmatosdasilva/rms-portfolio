@@ -1,6 +1,5 @@
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
-import "./styles.css";
 import { imgFill, imgFill1, imgFill2, imgFill3 } from "./svg-yyq0k";
 const imgHeroImage = "/assets/7294dc824c53311bfe5e02c11c6814351a24f1ec.png";
 const imgImg = "/assets/5a2eb4d86072478f70e9c3ff5c39f427c23e005f.png";

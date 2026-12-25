@@ -6,6 +6,8 @@ import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
 import { portfolioOrigin, portfolioPageFor, portfolioPages } from './portfolio-seo'
+import { prerenderHome } from './prerender-home'
+import responsiveImages from './responsive-images.json'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -67,7 +69,27 @@ function optimizedPortfolioImages(): Plugin {
         return fs.existsSync(path.resolve(__dirname, 'public', `.${url}`)) ? url : original
       })
 
-      if (optimized !== code) return { code: optimized, map: null }
+      const sources = new Map(
+        Array.from(optimized.matchAll(/const\s+(\w+)\s*=\s*"((?:\/assets\/)(?:optimized\/)?([a-f0-9]+)\.(?:png|webp))"/g),
+          ([, name, url, hash]) => [name, { url, hash }]),
+      )
+      const candidates = responsiveImages as Record<string, number[]>
+      const home = id.includes('/site-pages/home/')
+      const responsive = optimized.replace(/<img\b[^>]*\/>/g, tag => {
+        const name = tag.match(/\bsrc=\{(\w+)\}/)?.[1]
+        const source = name && sources.get(name)
+        if (!source || !candidates[source.hash] || /\bsrcSet=/.test(tag)) return tag
+
+        const widths = candidates[source.hash]
+        const choices = widths.map((width, index) =>
+          `${index === widths.length - 1 ? source.url : `/assets/responsive/${source.hash}-${width}.webp`} ${width}w`,
+        ).join(', ')
+        const lazy = tag.includes('loading="lazy"')
+        const sizes = `${lazy ? 'auto, ' : ''}${home ? '(min-width: 1680px) 960px, (min-width: 1140px) 60vw, ' : ''}100vw`
+        return tag.replace(/\s*\/>$/, ` srcSet="${choices}" sizes="${sizes}" />`)
+      })
+
+      if (responsive !== code) return { code: responsive, map: null }
     },
   }
 }
@@ -175,7 +197,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: bool
         })
       }
     },
-    writeBundle(options, bundle) {
+    async writeBundle(options, bundle) {
       const shell = bundle['index.html']
       if (!options.dir || shell?.type !== 'asset' || typeof shell.source !== 'string') return
       const root = shell.source
@@ -190,6 +212,9 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: bool
         fs.writeFileSync(path.join(folder, 'index.html'), pageHtml(portfolioPageFor(route)))
       }
       fs.writeFileSync(path.join(options.dir, '404.html'), pageHtml(null))
+      if (!root.includes('<div id="root"></div>')) this.error('The homepage mount point was not found.')
+      const homepage = await prerenderHome(__dirname)
+      fs.writeFileSync(path.join(options.dir, 'index.html'), root.replace('<div id="root"></div>', () => `<div id="root">${homepage}</div>`))
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {

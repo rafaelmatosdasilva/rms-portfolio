@@ -1,7 +1,6 @@
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import BookingCalendar from "../../BookingCalendar";
 import { useActiveBreakpoint } from "./breakpoint";
-import "./styles.css";
 const imgHeroImage = "/assets/optimized/f359db6ef7f75331929304f8fc08a3091815bed7.webp";
 const imgAuthorPicture = "/assets/optimized/9e741856e1179bb26398c1dc14c4ffeac619dc47.webp";
 const imgAuthorPicture1 = "/assets/optimized/6f440c7b61f7b4b671b93d9f906a6ad69b26d246.webp";

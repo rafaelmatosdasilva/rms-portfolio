@@ -1,5 +1,23 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Manrope:Regular';
+  src: url('/assets/fonts/Manrope.woff2') format('woff2'), url('/assets/fonts/Manrope_wght__1') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope:Bold';
+  src: url('/assets/fonts/Manrope.woff2') format('woff2'), url('/assets/fonts/Manrope_wght__1') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope:ExtraBold';
+  src: url('/assets/fonts/Manrope.woff2') format('woff2'), url('/assets/fonts/Manrope_wght__1') format('truetype');
+  font-display: swap;
+}
+
 @keyframes source-colorshift {
   0%, 0.81%, 100% { background-color: #ff4747; }
   25%, 25.81% { background-color: #18d818; }

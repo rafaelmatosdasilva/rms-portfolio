@@ -2,7 +2,6 @@ import MotionImage from "../../MotionImage";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
-import "./styles.css";
 const imgHeroImage = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
 const imgBigModules1 = "/assets/8a35f4bbe56074691c0b26284dcf5542367f139a.png";
 const imgBlockDivider = "/assets/50df3f6506a83fb9991148b9e96522211e26eb89.png";

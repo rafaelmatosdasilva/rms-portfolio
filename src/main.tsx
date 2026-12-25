@@ -3,8 +3,19 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+const root = document.getElementById('root')!
+
+function mount(initialHome?: React.ComponentType) {
+  ReactDOM.createRoot(root).render(
+    <React.StrictMode>
+      <App initialHome={initialHome} />
+    </React.StrictMode>,
+  )
+}
+
+if (root.querySelector('[data-prerendered-home]') && /^(\/|\/index\.html)$/.test(location.pathname)) {
+  // Keep the usable static homepage visible until React can render the full page.
+  void import('./site-pages/home').then(({ default: Home }) => mount(Home)).catch(console.error)
+} else {
+  mount()
+}

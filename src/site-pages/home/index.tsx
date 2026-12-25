@@ -1,6 +1,5 @@
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
-import "./styles.css";
 const imgPicture = "/assets/optimized/a0105c7a22162aad1dd0ee176f0ba497911412d6.webp";
 const imgHeroImage = "/assets/optimized/655c71f55c406937bb0c6247cf65677753e521db.webp";
 const imgHeroImage1 = "/assets/optimized/8ece1421c3d562a398ef20b018ce2533a8bd5ad6.webp";
@@ -6076,6 +6075,17 @@ function Desktop() {
     return <LaptopLaptop />;
   }
   return <DesktopDesktop />;
+}
+
+export function HomepageIntro() {
+  return (
+    <div className="relative isolate overflow-clip bg-[#050505]">
+      <div className="min-[720px]:hidden"><CardAboutMobile /></div>
+      <div className="hidden min-[720px]:block min-[1140px]:hidden"><CardAboutTablet /></div>
+      <div className="hidden min-[1140px]:block min-[1680px]:hidden"><CardAboutLaptop /></div>
+      <div className="hidden min-[1680px]:block"><CardAboutDesktop /></div>
+    </div>
+  );
 }
 
 export default Desktop;

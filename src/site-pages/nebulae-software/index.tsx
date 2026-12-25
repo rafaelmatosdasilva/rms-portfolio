@@ -1,5 +1,4 @@
 import { useActiveBreakpoint } from "./breakpoint";
-import "./styles.css";
 const imgHeroImage = "/assets/40901ab79f221b9b42fdaf93de11ecf7ec277950.png";
 const imgImg = "/assets/78d40a351e9284680a18993cee76ccd972e4b822.png";
 const imgImg1 = "/assets/20ee741fdf84506b7d7740a3acfd9292fedc46df.png";
