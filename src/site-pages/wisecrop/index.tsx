@@ -1,3 +1,4 @@
+import MotionImage from "../../MotionImage";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
@@ -461,7 +462,7 @@ function WeatherMobile() {
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
       <div className="aspect-[360/111.58999633789062] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="181:7523">
-        <img alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163254">
         <img alt="Icons depicting weather conditions: sunny, cloudy, rainy, and snowy, in a grid format." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
@@ -580,7 +581,7 @@ function MonitoringMobile() {
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="384:6097">
-        <img alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
+        <MotionImage alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15166">
         <img alt="Icons depicting monitoring actions and sensors." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
@@ -694,7 +695,7 @@ function NutritionalMobile() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="396:15238">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15239">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg12} />
@@ -1397,7 +1398,7 @@ function WeatherTablet() {
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
       <div className="aspect-[720/223.19000244140625] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="181:7522">
-        <img alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163229">
         <img alt="Icons depicting weather conditions: sunny, cloudy, rainy, and snowy, in a grid format." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
@@ -1496,7 +1497,7 @@ function MonitoringTablet() {
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="384:6096">
-        <img alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
+        <MotionImage alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15165">
         <img alt="Icons depicting monitoring actions and sensors." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
@@ -1590,7 +1591,7 @@ function NutritionalTablet() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="396:15230">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15231">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg12} />
@@ -2293,7 +2294,7 @@ function WeatherLaptop() {
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
       <div className="aspect-[1140/353.3800048828125] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="181:7521">
-        <img alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163204">
         <img alt="Icons depicting weather conditions: sunny, cloudy, rainy, and snowy, in a grid format." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
@@ -2411,7 +2412,7 @@ function MonitoringLaptop() {
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="384:6095">
-        <img alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
+        <MotionImage alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15164">
         <img alt="Icons depicting monitoring actions and sensors." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
@@ -2524,7 +2525,7 @@ function NutritionalLaptop() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="396:15222">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15223">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg12} />
@@ -3227,7 +3228,7 @@ function WeatherDesktop() {
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
       <div className="aspect-[1680/520.77001953125] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="181:7520">
-        <img alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three weather icons: sun behind cloud, single cloud, and sun partially obscured by cloud." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163179">
         <img alt="Icons depicting weather conditions: sunny, cloudy, rainy, and snowy, in a grid format." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
@@ -3345,7 +3346,7 @@ function MonitoringDesktop() {
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="384:6093">
-        <img alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
+        <MotionImage alt="Illustration showing wind, solar panels, and a water turbine generating clean energy." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif1} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15163">
         <img alt="Icons depicting monitoring actions and sensors." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
@@ -3458,7 +3459,7 @@ function NutritionalDesktop() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="396:15214">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif2} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15215">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg12} />

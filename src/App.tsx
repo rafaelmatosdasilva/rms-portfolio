@@ -1,22 +1,24 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { PortfolioVideosPaused } from './PortfolioVideo';
+import { portfolioPageFor, portfolioPages } from '../portfolio-seo';
 
 const routes = {
-  '/': [lazy(() => import('./site-pages/home')), 'Rafael Matos da Silva'],
-  '/osm-the-art-of-engineering': [lazy(() => import('./site-pages/osm-the-art-of-engineering')), 'OSM · The Art of Engineering'],
-  '/eco-economia-online': [lazy(() => import('./site-pages/eco-economia-online')), 'ECO · Economia Online'],
-  '/smartspanner': [lazy(() => import('./site-pages/smartspanner')), 'Smartspanner'],
-  '/cpr-portuguese-resuscitation-council': [lazy(() => import('./site-pages/cpr-portuguese-resuscitation-council')), 'Portuguese Resuscitation Council'],
-  '/nebulae-software': [lazy(() => import('./site-pages/nebulae-software')), 'Nebulae Software'],
-  '/slagen-and-zonen': [lazy(() => import('./site-pages/slagen-and-zonen')), 'Slägen & Zonen'],
-  '/wisecrop': [lazy(() => import('./site-pages/wisecrop')), 'Wisecrop'],
-  '/design-system-toolkit': [lazy(() => import('./site-pages/design-system-toolkit')), 'Design System Toolkit'],
-  '/book-a-session': [lazy(() => import('./site-pages/book-a-session')), 'Book a session with Rafael Matos da Silva'],
-} as const;
+  '/': lazy(() => import('./site-pages/home')),
+  '/osm-the-art-of-engineering': lazy(() => import('./site-pages/osm-the-art-of-engineering')),
+  '/eco-economia-online': lazy(() => import('./site-pages/eco-economia-online')),
+  '/smartspanner': lazy(() => import('./site-pages/smartspanner')),
+  '/cpr-portuguese-resuscitation-council': lazy(() => import('./site-pages/cpr-portuguese-resuscitation-council')),
+  '/nebulae-software': lazy(() => import('./site-pages/nebulae-software')),
+  '/slagen-and-zonen': lazy(() => import('./site-pages/slagen-and-zonen')),
+  '/wisecrop': lazy(() => import('./site-pages/wisecrop')),
+  '/design-system-toolkit': lazy(() => import('./site-pages/design-system-toolkit')),
+  '/book-a-session': lazy(() => import('./site-pages/book-a-session')),
+} satisfies Record<keyof typeof portfolioPages, React.ComponentType>;
 
 export default function App() {
-  const path = (window.location.pathname.replace(/\/+$/, '') || '/') as keyof typeof routes;
-  const [Page, title] = Object.hasOwn(routes, path) ? routes[path] : [null, 'Page not found'];
+  const path = portfolioPageFor(window.location.pathname);
+  const Page = path ? routes[path] : null;
+  const title = path ? portfolioPages[path][0] : 'Page not found | Rafael Matos da Silva';
   const isProject = Boolean(Page) && path !== '/' && path !== '/book-a-session';
   const [videosPaused, setVideosPaused] = useState(false);
   const hasVideos = path === '/' || (isProject && path !== '/nebulae-software');
@@ -34,14 +36,13 @@ export default function App() {
         <button
           type="button"
           onClick={() => setVideosPaused(value => !value)}
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:min-h-11 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-black motion-reduce:hidden"
+          className="fixed right-4 bottom-4 z-40 min-h-11 cursor-pointer rounded-full border border-white/70 bg-[#141414] px-4 text-sm font-semibold text-white shadow-lg hover:bg-[#303030] motion-reduce:hidden"
         >
           {videosPaused ? 'Resume videos' : 'Pause videos'}
         </button>
       )}
       <div id="site-content" data-project-page={isProject || undefined} tabIndex={-1} onErrorCapture={(event) => {
-        if (event.target instanceof HTMLImageElement) {
-          event.target.alt ||= 'Image unavailable';
+        if (event.target instanceof HTMLImageElement && event.target.alt) {
           event.target.dataset.imageUnavailable = 'true';
         }
       }}>

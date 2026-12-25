@@ -1,3 +1,4 @@
+import MotionImage from "../../MotionImage";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
@@ -515,7 +516,7 @@ function NutritionalMobile() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="488:6512">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6513">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
@@ -1251,7 +1252,7 @@ function NutritionalTablet() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="488:6483">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6484">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
@@ -2025,7 +2026,7 @@ function NutritionalLaptop() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="488:6454">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6455">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
@@ -2799,7 +2800,7 @@ function NutritionalDesktop() {
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
       <div className="aspect-[1401/456] opacity-88 relative shrink-0 w-full" data-name="Gif" data-node-id="488:6425">
-        <img alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
+        <MotionImage alt="Three icons: green olives, corn, and red cherries with green leaves." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgGif} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6426">
         <img alt="Icons with multiple fruits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />

@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import optimizedVideoIds from './portfolio-video-variants.json';
 
 export const PortfolioVideosPaused = createContext(false);
+const optimizedVideos = new Set<string>(optimizedVideoIds);
 
 export default function PortfolioVideo({ assetId, decorative = false }: { assetId: string; decorative?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -13,7 +15,12 @@ export default function PortfolioVideo({ assetId, decorative = false }: { assetI
   const [tabVisible, setTabVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [useOriginal, setUseOriginal] = useState(() => (
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('videos') === 'original'
+  ));
   const baseUrl = `/videos/${assetId}`;
+  const optimized = !useOriginal && optimizedVideos.has(assetId);
+  const videoSrc = optimized ? `/videos/optimized/${assetId}.mp4` : `${baseUrl}.mp4`;
   const shouldPlay = !paused && !reducedMotion;
   const autoplay = visible && tabVisible && shouldPlay && !failed;
 
@@ -53,7 +60,7 @@ export default function PortfolioVideo({ assetId, decorative = false }: { assetI
     } else {
       video.pause();
     }
-  }, [loaded, autoplay]);
+  }, [loaded, autoplay, videoSrc]);
 
   return (
     <>
@@ -68,9 +75,9 @@ export default function PortfolioVideo({ assetId, decorative = false }: { assetI
         loop
         playsInline
         preload={loaded ? 'metadata' : 'none'}
-        src={loaded ? `${baseUrl}.mp4` : undefined}
+        src={loaded ? videoSrc : undefined}
         poster={`${baseUrl}.webp`}
-        onError={() => setFailed(true)}
+        onError={() => optimized ? setUseOriginal(true) : setFailed(true)}
       />
       {failed && !decorative && <p className="site-video-note" role="status">Video couldn’t load</p>}
     </>

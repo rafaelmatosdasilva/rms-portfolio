@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Rafael Matos da Silva",
+  "description": "Portfolio of independent product and brand designer Rafael Matos da Silva.",
+  "icons": {
+    "icon": "/assets/c8f44d1c408964f477217300853027c03add0a50.png"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

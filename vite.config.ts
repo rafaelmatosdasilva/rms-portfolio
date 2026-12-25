@@ -5,10 +5,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
+import { portfolioOrigin, portfolioPageFor, portfolioPages } from './portfolio-seo'
 
 
 // Vite config — https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
 
@@ -22,7 +23,7 @@ export default defineConfig(({ mode }) => {
       optimizedPortfolioImages(),
       react(),
       tailwindcss(),
-      figmaSiteConfiguration(siteConfiguration),
+      figmaSiteConfiguration(siteConfiguration, command === 'build' && mode === 'public-site'),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),
@@ -99,7 +100,7 @@ type FigmaSiteConfiguration = {
 }
 
 /** Applies /.figma/make/site.json to the generated document shell. */
-function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
+function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: boolean): Plugin {
   function sanitizeHtmlValue(value: string | undefined): string {
     return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''
   }
@@ -110,19 +111,44 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
-  const title = config.title ?? "Figma Make App"
-  const description = config.description ?? ''
   // Imported HTML keeps its own favicon. New Makes use PNG because Google Search does not
   // support SVG favicons, even though browsers do.
   const favicon = config.icons?.icon ?? '/favicon.png'
-  const socialImage = config.openGraph?.image ?? ''
   const language = sanitizeHtmlValue(config.language) || 'en'
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
   const headStart = config.customScripts?.headStart ?? ''
   const headEnd = config.customScripts?.headEnd ?? ''
   const bodyStart = config.customScripts?.bodyStart ?? ''
   const bodyEnd = config.customScripts?.bodyEnd ?? ''
-  const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : ''
+  const robotsTxt = publicSite
+    ? `User-agent: *\nAllow: /\nSitemap: ${portfolioOrigin}/sitemap.xml\n`
+    : 'User-agent: *\nDisallow: /\n'
+  const start = '<!-- portfolio:metadata:start -->'
+  const end = '<!-- portfolio:metadata:end -->'
+
+  function metadata(route: ReturnType<typeof portfolioPageFor>) {
+    const [title, description, image] = route ? portfolioPages[route] : ['Page not found | Rafael Matos da Silva', '', '']
+    const canonical = route && publicSite ? new URL(route, portfolioOrigin).href : ''
+    const shareImage = image ? `${publicSite ? portfolioOrigin : ''}/social/${image.replace(/\.png$/, '.jpg')}` : ''
+    const meta = (key: 'name' | 'property', value: string, content: string) =>
+      `<meta ${key}="${value}" content="${escapeHtmlText(content)}">`
+    return [
+      start,
+      `<title>${escapeHtmlText(title)}</title>`,
+      description && meta('name', 'description', description),
+      !canonical && meta('name', 'robots', 'noindex, nofollow'),
+      canonical && `<link rel="canonical" href="${escapeHtmlText(canonical)}">`,
+      route && meta('property', 'og:type', 'website'),
+      route && meta('property', 'og:title', title),
+      description && meta('property', 'og:description', description),
+      canonical && meta('property', 'og:url', canonical),
+      shareImage && meta('property', 'og:image', shareImage),
+      shareImage && meta('property', 'og:image:width', '1200'),
+      shareImage && meta('property', 'og:image:height', '630'),
+      shareImage && meta('name', 'twitter:card', 'summary_large_image'),
+      end,
+    ].filter(Boolean).join('\n    ')
+  }
 
   return {
     name: 'figma-site-configuration',
@@ -135,47 +161,60 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
       })
     },
     generateBundle() {
-      if (!robotsTxt) return
-
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
         source: robotsTxt,
       })
+      if (publicSite) {
+        const urls = Object.keys(portfolioPages).map(route => `<url><loc>${new URL(route, portfolioOrigin).href}</loc></url>`).join('\n')
+        this.emitFile({
+          type: 'asset',
+          fileName: 'sitemap.xml',
+          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        })
+      }
+    },
+    writeBundle(options, bundle) {
+      const shell = bundle['index.html']
+      if (!options.dir || shell?.type !== 'asset' || typeof shell.source !== 'string') return
+      const root = shell.source
+      const from = root.indexOf(start)
+      const to = root.indexOf(end)
+      if (from < 0 || to < from) this.error('Portfolio metadata could not be found in the built HTML.')
+      const pageHtml = (route: ReturnType<typeof portfolioPageFor>) => root.slice(0, from) + metadata(route) + root.slice(to + end.length)
+      for (const route of Object.keys(portfolioPages)) {
+        if (route === '/') continue
+        const folder = path.join(options.dir, route.slice(1))
+        fs.mkdirSync(folder, { recursive: true })
+        fs.writeFileSync(path.join(folder, 'index.html'), pageHtml(portfolioPageFor(route)))
+      }
+      fs.writeFileSync(path.join(options.dir, '404.html'), pageHtml(null))
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const [pathname, query] = (req.url ?? '').split('?')
+        if (pathname !== '/' && pathname && !pathname.endsWith('/') && portfolioPageFor(pathname) && !pathname.endsWith('.html')) {
+          req.url = `${pathname}/${query ? `?${query}` : ''}`
+        }
+        next()
+      })
     },
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(html, ctx) {
         let result = html
         result = replaceHtmlCommentSlot(result, 'figma:lang', language)
-        result = replaceHtmlCommentSlot(result, 'figma:title', escapeHtmlText(title))
+        const pathname = ctx.server ? (ctx.originalUrl ?? ctx.path).split('?')[0] : '/'
+        result = replaceHtmlCommentSlot(result, 'portfolio:metadata', metadata(portfolioPageFor(pathname)))
         result = replaceHtmlCommentSlot(result, 'figma:head-start', headStart)
         result = replaceHtmlCommentSlot(result, 'figma:head-end', headEnd)
         result = replaceHtmlCommentSlot(result, 'figma:body-start', bodyStart)
         result = replaceHtmlCommentSlot(result, 'figma:body-end', bodyEnd)
 
         const tags: HtmlTagDescriptor[] = []
-        if (description) {
-          tags.push({ tag: 'meta', attrs: { name: 'description', content: description }, injectTo: 'head' })
-        }
-        if (config.robots?.index === false) {
-          tags.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' }, injectTo: 'head' })
-        }
         if (favicon) {
           tags.push({ tag: 'link', attrs: { rel: 'icon', href: favicon }, injectTo: 'head' })
-        }
-        if (title) {
-          tags.push({ tag: 'meta', attrs: { property: 'og:title', content: title }, injectTo: 'head' })
-        }
-        if (description) {
-          tags.push({ tag: 'meta', attrs: { property: 'og:description', content: description }, injectTo: 'head' })
-        }
-        if (socialImage) {
-          tags.push(
-            { tag: 'meta', attrs: { property: 'og:image', content: socialImage }, injectTo: 'head' },
-            { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
-            { tag: 'meta', attrs: { name: 'twitter:image', content: socialImage }, injectTo: 'head' },
-          )
         }
 
         if (googleAnalyticsId) {

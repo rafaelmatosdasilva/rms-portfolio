@@ -707,7 +707,7 @@ function ContentMobile() {
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42840;243:5600;236:61850;75:112914" />
           </div>
           <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42840;243:5600;2129:7832">
-            <img alt="Rafael Profile Pictyre" className="absolute block inset-0 max-w-none size-full" height="117" src={imgPicture} width="117" />
+            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="117" src={imgPicture} width="117" />
           </div>
         </div>
         <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />
@@ -2202,7 +2202,7 @@ function ContentTablet() {
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42839;243:5600;236:61850;75:112914" />
           </div>
           <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42839;243:5600;2129:7832">
-            <img alt="Rafael Profile Pictyre" className="absolute block inset-0 max-w-none size-full" height="156.696" src={imgPicture1} width="156.696" />
+            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="156.696" src={imgPicture1} width="156.696" />
           </div>
         </div>
         <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />
@@ -3758,7 +3758,7 @@ function ContentLaptop() {
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42841;243:5600;236:61850;75:112914" />
           </div>
           <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42841;243:5600;2129:7832">
-            <img alt="Rafael Profile Pictyre" className="absolute block inset-0 max-w-none size-full" height="175.5" src={imgPicture2} width="175.5" />
+            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="175.5" src={imgPicture2} width="175.5" />
           </div>
         </div>
         <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />
@@ -4609,7 +4609,7 @@ function ContentDesktop() {
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42818;243:5600;236:61850;75:112914" />
           </div>
           <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42818;243:5600;2129:7832">
-            <img alt="Rafael Profile Pictyre" className="absolute block inset-0 max-w-none size-full" height="185.946" src={imgPicture3} width="185.946" />
+            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="185.946" src={imgPicture3} width="185.946" />
           </div>
         </div>
         <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />

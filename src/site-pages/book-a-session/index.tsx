@@ -259,7 +259,7 @@ function MetricsMobile() {
 function AuthorPictureMobile() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:148971;2065:16985;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -287,7 +287,7 @@ function MenteeMobile() {
 function AuthorPictureMobile1() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:148971;2082:17038;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
     </div>
   );
 }
@@ -318,7 +318,7 @@ function AuthorPictureMobile2() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:148971;2141:8378;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
+        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
       </div>
     </div>
   );
@@ -348,7 +348,7 @@ function AuthorPictureMobile3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
+        <img alt="" className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
       </div>
     </div>
   );
@@ -380,7 +380,7 @@ function AuthorPictureMobile4() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2082:17079;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
+        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
       </div>
     </div>
   );
@@ -412,7 +412,7 @@ function AuthorPictureMobile5() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2067:16809;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
+        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
       </div>
     </div>
   );
@@ -444,7 +444,7 @@ function AuthorPictureMobile6() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2141:8333;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
+        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
       </div>
     </div>
   );
@@ -476,7 +476,7 @@ function AuthorPictureMobile7() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2141:8419;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
+        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
       </div>
     </div>
   );
@@ -849,7 +849,7 @@ function MetricsTablet() {
 function AuthorPictureTablet() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:148971;2065:16985;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -877,7 +877,7 @@ function MenteeTablet() {
 function AuthorPictureTablet1() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:148971;2082:17038;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
     </div>
   );
 }
@@ -908,7 +908,7 @@ function AuthorPictureTablet2() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:148971;2141:8378;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
+        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
       </div>
     </div>
   );
@@ -938,7 +938,7 @@ function AuthorPictureTablet3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
+        <img alt="" className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
       </div>
     </div>
   );
@@ -970,7 +970,7 @@ function AuthorPictureTablet4() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2082:17079;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
+        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
       </div>
     </div>
   );
@@ -1002,7 +1002,7 @@ function AuthorPictureTablet5() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2067:16809;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
+        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
       </div>
     </div>
   );
@@ -1034,7 +1034,7 @@ function AuthorPictureTablet6() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2141:8333;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
+        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
       </div>
     </div>
   );
@@ -1066,7 +1066,7 @@ function AuthorPictureTablet7() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2141:8419;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
+        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
       </div>
     </div>
   );
@@ -1439,7 +1439,7 @@ function MetricsLaptop() {
 function AuthorPictureLaptop() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:148971;2065:16985;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -1467,7 +1467,7 @@ function MenteeLaptop() {
 function AuthorPictureLaptop1() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:148971;2082:17038;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
     </div>
   );
 }
@@ -1498,7 +1498,7 @@ function AuthorPictureLaptop2() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:148971;2141:8378;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
+        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
       </div>
     </div>
   );
@@ -1528,7 +1528,7 @@ function AuthorPictureLaptop3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-0 max-w-none size-full top-0" src={imgAuthorPicture3} />
+        <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgAuthorPicture3} />
       </div>
     </div>
   );
@@ -1560,7 +1560,7 @@ function AuthorPictureLaptop4() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2082:17079;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
+        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
       </div>
     </div>
   );
@@ -1592,7 +1592,7 @@ function AuthorPictureLaptop5() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2067:16809;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
+        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
       </div>
     </div>
   );
@@ -1624,7 +1624,7 @@ function AuthorPictureLaptop6() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2141:8333;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
+        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
       </div>
     </div>
   );
@@ -1656,7 +1656,7 @@ function AuthorPictureLaptop7() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2141:8419;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
+        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
       </div>
     </div>
   );
@@ -2029,7 +2029,7 @@ function MetricsDesktop() {
 function AuthorPictureDesktop() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:148971;2065:16985;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -2057,7 +2057,7 @@ function MenteeDesktop() {
 function AuthorPictureDesktop1() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:148971;2082:17038;2019:17496">
-      <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture1} />
     </div>
   );
 }
@@ -2088,7 +2088,7 @@ function AuthorPictureDesktop2() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:148971;2141:8378;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
+        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
       </div>
     </div>
   );
@@ -2118,7 +2118,7 @@ function AuthorPictureDesktop3() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:148971;2065:16993;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
+        <img alt="" className="absolute left-[-73.95%] max-w-none size-[256.78%] top-[-26.63%]" src={imgAuthorPicture3} />
       </div>
     </div>
   );
@@ -2150,7 +2150,7 @@ function AuthorPictureDesktop4() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2082:17079;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
+        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
       </div>
     </div>
   );
@@ -2182,7 +2182,7 @@ function AuthorPictureDesktop5() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2067:16809;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
+        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
       </div>
     </div>
   );
@@ -2214,7 +2214,7 @@ function AuthorPictureDesktop6() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2141:8333;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
+        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
       </div>
     </div>
   );
@@ -2246,7 +2246,7 @@ function AuthorPictureDesktop7() {
   return (
     <div className="bg-[#fff876] overflow-clip relative rounded-[100px] shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2141:8419;2019:17496">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="Renato Braz profile picture." className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
+        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
       </div>
     </div>
   );
