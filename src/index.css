@@ -133,25 +133,32 @@
     scale: 1;
   }
 
-  /* Draw the ring over the artwork and inside the card's clipped edges. */
+  /* Follow the visible card frame, not the larger clickable row around it. */
   a[data-name='Case Study Card']:focus-visible {
     outline-color: transparent;
   }
 
-  a[data-name='Case Study Card']:focus-visible::after {
+  a[data-name='Case Study Card']:focus-visible [data-name='Card'] > [data-name='Stroke'] {
+    opacity: 1;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  a[data-name='Case Study Card']:focus-visible [data-name='Card'] > [data-name='Stroke']::after,
+  a[data-name='Case Study Card']:focus-visible [data-name='Image Container'].overflow-clip::after {
     content: '';
     position: absolute;
-    inset: 4px;
+    inset: 0;
     z-index: 10;
     pointer-events: none;
-    border: 3px solid #fff;
+    border: 3px solid var(--case-study-focus-color, #fff);
     border-radius: inherit;
-    box-shadow: 0 0 0 2px #050505, inset 0 0 0 2px #050505;
+    box-shadow: inset 0 0 0 2px #050505;
   }
 
   @media (forced-colors: active) {
-    a[data-name='Case Study Card']:focus-visible::after {
-      border-color: Highlight;
+    a[data-name='Case Study Card']:focus-visible {
+      --case-study-focus-color: Highlight;
     }
   }
 
