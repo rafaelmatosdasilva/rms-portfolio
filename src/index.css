@@ -35,13 +35,13 @@
 }
 
 @keyframes focus-outline-enter {
-  0%, 100% { outline-color: var(--focus-ring-color); }
-  45% { outline-color: color-mix(in srgb, var(--focus-ring-color) 75%, transparent); }
+  0%, 100% { outline-offset: var(--focus-ring-gap); }
+  40% { outline-offset: calc(var(--focus-ring-gap) + var(--focus-ring-pulse)); }
 }
 
 @keyframes focus-overlay-enter {
-  0%, 100% { border-color: var(--focus-ring-color); }
-  45% { border-color: color-mix(in srgb, var(--focus-ring-color) 75%, transparent); }
+  0%, 100% { inset: 0; }
+  40% { inset: var(--focus-ring-pulse); }
 }
 
 @layer base {
@@ -49,7 +49,8 @@
     --focus-ring-color: #fff;
     --focus-ring-width: 3px;
     --focus-ring-gap: 2px;
-    --focus-ring-duration: 280ms;
+    --focus-ring-pulse: 5px;
+    --focus-ring-duration: 460ms;
   }
 
   @media (forced-colors: active) {
