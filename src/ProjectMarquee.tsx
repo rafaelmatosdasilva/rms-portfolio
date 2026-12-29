@@ -55,26 +55,28 @@ export function MarqueeRow({ children, direction, itemClassName, ...source }: So
   const sequenceClass = `flex w-max shrink-0 items-center ${itemClassName}`;
 
   return (
-    <div
-      {...source}
-      ref={viewport}
-      className="group/marquee relative w-full shrink-0 overflow-x-clip focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white motion-reduce:overflow-x-auto"
-      data-marquee-direction={direction}
-      tabIndex={0}
-      role="group"
-      aria-label={direction === 'left' ? 'Gallery, first row' : 'Gallery, second row'}
-    >
+    <div className="relative isolate w-full shrink-0" data-marquee-frame>
       <div
-        className="flex w-max group-focus-within/marquee:[animation-play-state:paused]"
-        data-marquee-track={layout.width ? direction : undefined}
-        style={motion}
+        {...source}
+        ref={viewport}
+        className="group/marquee relative w-full overflow-x-clip focus-visible:outline-transparent motion-reduce:overflow-x-auto"
+        data-marquee-direction={direction}
+        tabIndex={0}
+        role="group"
+        aria-label={direction === 'left' ? 'Gallery, first row' : 'Gallery, second row'}
       >
-        <div ref={sequence} className={sequenceClass}>{children}</div>
-        {Array.from({ length: layout.copies - 1 }, (_, index) => (
-          <div key={index} className={`${sequenceClass} motion-reduce:hidden`} aria-hidden="true" inert>
-            {children}
-          </div>
-        ))}
+        <div
+          className="flex w-max group-focus-within/marquee:[animation-play-state:paused]"
+          data-marquee-track={layout.width ? direction : undefined}
+          style={motion}
+        >
+          <div ref={sequence} className={sequenceClass}>{children}</div>
+          {Array.from({ length: layout.copies - 1 }, (_, index) => (
+            <div key={index} className={`${sequenceClass} motion-reduce:hidden`} aria-hidden="true" inert>
+              {children}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
