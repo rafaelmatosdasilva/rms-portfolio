@@ -133,6 +133,28 @@
     scale: 1;
   }
 
+  /* Draw the ring over the artwork and inside the card's clipped edges. */
+  a[data-name='Case Study Card']:focus-visible {
+    outline-color: transparent;
+  }
+
+  a[data-name='Case Study Card']:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    z-index: 10;
+    pointer-events: none;
+    border: 3px solid #fff;
+    border-radius: inherit;
+    box-shadow: 0 0 0 2px #050505, inset 0 0 0 2px #050505;
+  }
+
+  @media (forced-colors: active) {
+    a[data-name='Case Study Card']:focus-visible::after {
+      border-color: Highlight;
+    }
+  }
+
   @media (min-width: 1140px) {
     a[data-name='Case Study Card'] > div > div > [data-name='Background'],
     a[data-name='Case Study Card'] [data-name='ButtonMask'],
