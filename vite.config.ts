@@ -225,9 +225,10 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: bool
         fs.writeFileSync(path.join(folder, 'index.html'), pageHtml(portfolioPageFor(route)))
       }
       fs.writeFileSync(path.join(options.dir, '404.html'), pageHtml(null))
-      if (!root.includes('<div id="root"></div>')) this.error('The homepage mount point was not found.')
+      const mount = '<div id="root" tabindex="-1">'
+      if (!root.includes(`${mount}</div>`)) this.error('The homepage mount point was not found.')
       const homepage = await prerenderHome(__dirname)
-      fs.writeFileSync(path.join(options.dir, 'index.html'), root.replace('<div id="root"></div>', () => `<div id="root">${homepage}</div>`))
+      fs.writeFileSync(path.join(options.dir, 'index.html'), root.replace(`${mount}</div>`, () => `${mount}${homepage}</div>`))
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
@@ -289,15 +290,20 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: bool
     left: 8px;
     z-index: 2147483647;
     transform: translateY(-150%);
+    min-height: 44px;
     border-radius: 6px;
     background: #111827;
     color: #fff;
-    padding: 8px 12px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
     font: 600 14px/1.2 system-ui, sans-serif;
     text-decoration: none;
   }
   .figma-bypass-link:focus {
     transform: translateY(0);
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
   }
 `,
               injectTo: 'head',
