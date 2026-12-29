@@ -133,19 +133,12 @@
     scale: 1;
   }
 
-  /* Follow the visible card frame, not the larger clickable row around it. */
+  /* Trace the link itself, keeping the ring inside its edges to avoid clipping. */
   a[data-name='Case Study Card']:focus-visible {
     outline-color: transparent;
   }
 
-  a[data-name='Case Study Card']:focus-visible [data-name='Card'] > [data-name='Stroke'] {
-    opacity: 1;
-    z-index: 4;
-    pointer-events: none;
-  }
-
-  a[data-name='Case Study Card']:focus-visible [data-name='Card'] > [data-name='Stroke']::after,
-  a[data-name='Case Study Card']:focus-visible [data-name='Image Container'].overflow-clip::after {
+  a[data-name='Case Study Card']:focus-visible::after {
     content: '';
     position: absolute;
     inset: 0;
