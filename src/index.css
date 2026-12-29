@@ -140,7 +140,8 @@
 
   /* The marquee frame stays in place even when its contents scroll. */
   a[data-name='Case Study Card']:focus-visible::after,
-  [data-marquee-frame]:has(> [data-marquee-direction]:focus-visible)::after {
+  [data-marquee-frame]:has(> [data-marquee-direction]:focus-visible)::after,
+  [data-booking-frame]:focus-within::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -152,7 +153,7 @@
   }
 
   @media (forced-colors: active) {
-    :is(a[data-name='Case Study Card'], [data-marquee-frame]) {
+    :is(a[data-name='Case Study Card'], [data-marquee-frame], [data-booking-frame]) {
       --overlay-focus-color: Highlight;
     }
   }
