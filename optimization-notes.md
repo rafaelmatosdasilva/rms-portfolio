@@ -4,7 +4,7 @@
 
 - `pnpm build` uses production React even if the workspace exports `NODE_ENV=development`. The Make preview build can still emit sourcemaps with `--mode development`.
 - Manrope loads from one shared WOFF2 file with `font-display: swap`; the original TrueType file remains as a fallback. The WOFF2 retains the original glyph coverage and variable font axes.
-- `responsive-images.json` lists the available widths per image hash, ending with the original width. Smaller WebP copies are stored separately in `public/assets/responsive/`. Animated images and existing crops are unchanged.
+- `responsive-images.json` lists the base widths per image hash, ending with the original width. Extra 480px and 960px WebP candidates in `public/assets/delivery/` are included where they save bytes over the next larger candidate. Below-the-fold page images use lazy loading and rendered-size hints where responsive candidates are available; homepage portrait and lead image preloads stay in place. Original media, animated images, and crops are unchanged.
 - The built homepage includes the responsive intro and booking link in its initial HTML. The intro remains visible while the homepage bundle loads. With JavaScript off, the intro and a list of featured project links are still available.
 
 ## Compare videos
@@ -15,6 +15,11 @@
 
 ## Publish with indexing
 
-- `pnpm build` keeps previews non-indexable. `pnpm build --mode public-site` opts into indexing for the final site at `https://www.rafaelmatosdasilva.com`. Do not use that build for a preview or a second copy on another domain.
+- `pnpm build` keeps previews non-indexable. `pnpm build --mode public-site` opts into indexing for the final site at `https://www.rafaelmatosdasilva.com`. Figma Make’s public deploy script uses this mode; the preview deploy script still uses development mode. Do not use the public build for a second copy on another domain.
 - Deploy the complete `dist` directory. Serve the generated route directories via their `index.html` files, and use `404.html` for missing paths where the host supports it. Check the homepage and a project URL directly after deploying; their initial HTML should contain distinct metadata and self-referencing canonicals.
 - The public build generates `/sitemap.xml` and points to it from `/robots.txt`. Verify the deployment and submit the sitemap in Search Console after launch.
+
+## Static asset caching
+
+- Hosts that support `_headers` (such as Cloudflare Pages) use the included 30-day browser cache policy for `/assets/*` and `/site-brand/*`. Do not apply that policy to HTML, `/robots.txt`, or `/sitemap.xml`. Use new asset filenames when replacing long-cached media.
+- If the host ignores `_headers` (including GitHub Pages), configure browser cache TTL at the CDN or hosting dashboard for those asset paths. For the live domain, check with `curl -I https://www.rafaelmatosdasilva.com/assets/responsive/655c71f55c406937bb0c6247cf65677753e521db-1280.webp`. The 10-second header reported by Lighthouse comes from hosting, not from the page code.

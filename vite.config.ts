@@ -58,11 +58,20 @@ export default defineConfig(({ command, mode }) => {
 })
 
 /** Serve smaller copies of the exported page images without changing the source layouts. */
+const deliveryFiles = new Set(fs.readdirSync(path.resolve(__dirname, 'public/assets/delivery')))
+
 function responsiveImageSet(url: string, hash: string) {
   const widths = (responsiveImages as Record<string, number[]>)[hash]
-  return widths?.map((width, index) =>
-    `${index === widths.length - 1 ? url : `/assets/responsive/${hash}-${width}.webp`} ${width}w`,
-  ).join(', ')
+  if (!widths) return
+  const choices = widths.map((width, index) => ({
+    width,
+    url: index === widths.length - 1 ? url : `/assets/responsive/${hash}-${width}.webp`,
+  }))
+  for (const width of [480, 960]) {
+    const name = `${hash}-${width}.webp`
+    if (deliveryFiles.has(name)) choices.push({ width, url: `/assets/delivery/${name}` })
+  }
+  return choices.sort((a, b) => a.width - b.width).map(choice => `${choice.url} ${choice.width}w`).join(', ')
 }
 
 function optimizedPortfolioImages(): Plugin {
@@ -73,25 +82,29 @@ function optimizedPortfolioImages(): Plugin {
       if (!/\/src\/site-pages\/[^/]+\/index\.tsx$/.test(id.split('?')[0])) return
 
       const optimized = code.replace(/\/assets\/([a-f0-9]+)\.png(?=["'`])/g, (original, hash) => {
+        if (deliveryFiles.has(`${hash}.webp`)) return `/assets/delivery/${hash}.webp`
         const url = `/assets/optimized/${hash}.webp`
         return fs.existsSync(path.resolve(__dirname, 'public', `.${url}`)) ? url : original
       })
 
       const sources = new Map(
-        Array.from(optimized.matchAll(/const\s+(\w+)\s*=\s*"((?:\/assets\/)(?:optimized\/)?([a-f0-9]+)\.(?:png|webp))"/g),
+        Array.from(optimized.matchAll(/const\s+(\w+)\s*=\s*"(\/assets\/(?:optimized\/|delivery\/)?([a-f0-9]+)\.(?:png|webp))"/g),
           ([, name, url, hash]) => [name, { url, hash }]),
       )
       const home = id.includes('/site-pages/home/')
       if (home) sources.set('imgHeroImage', { url: homepageLeadImage, hash: path.basename(homepageLeadImage, '.webp') })
       const responsive = optimized.replace(/<img\b[^>]*\/>/g, tag => {
         const name = tag.match(/\bsrc=\{(\w+)\}/)?.[1]
-        const source = name && sources.get(name)
-        if (!source || /\bsrcSet=/.test(tag)) return tag
-        const choices = responsiveImageSet(source.url, source.hash)
-        if (!choices) return tag
-        const lazy = tag.includes('loading="lazy"')
+        const source = name ? sources.get(name) : undefined
+        const hero = name === 'imgHeroImage'
+        const attributes: string[] = []
+        if (!/\bloading=/.test(tag) && source && !hero) attributes.push('loading="lazy"')
+        if (!home && hero && !/\bfetchPriority=/.test(tag)) attributes.push('fetchPriority="high"')
+        const lazy = tag.includes('loading="lazy"') || attributes.includes('loading="lazy"')
         const sizes = `${lazy ? 'auto, ' : ''}${home ? homepageCardSizes : '100vw'}`
-        return tag.replace(/\s*\/>$/, ` srcSet="${choices}" sizes="${sizes}" />`)
+        const choices = source && responsiveImageSet(source.url, source.hash)
+        if (choices && !/\bsrcSet=/.test(tag)) attributes.push(`srcSet="${choices}"`, `sizes="${sizes}"`)
+        return attributes.length ? tag.replace(/\s*\/>$/, ` ${attributes.join(' ')} />`) : tag
       })
 
       if (responsive !== code) return { code: responsive, map: null }
