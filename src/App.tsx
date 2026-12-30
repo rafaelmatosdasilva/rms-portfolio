@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { portfolioPageFor, portfolioPages } from '../portfolio-seo';
+import { portfolioPages } from '../portfolio-seo';
+import { currentPage } from './current-page';
 
 const routes = {
   '/': lazy(() => import('./site-pages/home')),
@@ -15,7 +16,7 @@ const routes = {
 } satisfies Record<keyof typeof portfolioPages, React.ComponentType>;
 
 export default function App({ initialHome }: { initialHome?: React.ComponentType }) {
-  const path = portfolioPageFor(window.location.pathname);
+  const path = currentPage();
   const Page = path === '/' && initialHome ? initialHome : path ? routes[path] : null;
   const title = path ? portfolioPages[path][0] : 'Page not found | Rafael Matos da Silva';
   const isProject = Boolean(Page) && path !== '/' && path !== '/book-a-session';
