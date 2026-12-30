@@ -77,6 +77,16 @@ const inPage = {
   },
 }
 
+/** Reads a value until it is as expected, for slow test phones, and returns the last one read. */
+async function settle(page, read, done, tries = 20) {
+  let value = await read()
+  for (let i = 0; i < tries && !done(value); i++) {
+    await page.wait(400)
+    value = await read()
+  }
+  return value
+}
+
 export async function checkPage(page, path, name) {
   const problems = []
   const expect = (passed, problem) => { if (!passed) problems.push(problem) }
@@ -84,7 +94,7 @@ export async function checkPage(page, path, name) {
   await page.goto(path)
   await page.wait(1500)
   const { width, height } = await page.run(inPage.size)
-  expect(await page.run(inPage.title), 'no visible title')
+  expect(await settle(page, () => page.run(inPage.title), Boolean), 'no visible title')
   const file = `${name}-${path.slice(1) || 'home'}`
   await page.screenshot(file)
 
@@ -104,11 +114,11 @@ export async function checkPage(page, path, name) {
       expect(start.left < 100 && start.top < 100, `the Home button is misplaced: ${JSON.stringify(start)}`)
       await page.run(inPage.scrollTo, 700)
       await page.wait(700)
-      const down = await page.run(inPage.homeButton)
+      const down = await settle(page, () => page.run(inPage.homeButton), button => small ? button.label < 2 : button.label > 20, 10)
       if (small) await page.screenshot(`${file}-scrolled`)
       await page.run(inPage.scrollTo, 660)
       await page.wait(700)
-      const up = await page.run(inPage.homeButton)
+      const up = await settle(page, () => page.run(inPage.homeButton), button => button.label > 20, 10)
       expect(small ? down.label < 2 : down.label > 20, `the Home label is ${down.label}px wide after scrolling down`)
       expect(up.label > 20, `the Home label is ${up.label}px wide after scrolling up`)
     }
