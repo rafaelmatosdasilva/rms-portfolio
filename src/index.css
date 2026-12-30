@@ -1648,6 +1648,10 @@ nav[data-name='Navigation'] {
     color: var(--text-muted);
   }
 
+  @media (max-width: 719px) {
+    margin-top: -4px;
+  }
+
   @media (min-width: 1140px) {
     margin-top: 12px;
     margin-left: 0;
