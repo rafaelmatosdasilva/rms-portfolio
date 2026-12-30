@@ -979,18 +979,19 @@ a:is(:hover, :focus-visible) .system-type {
   display: none;
 }
 
-/* These labels sit in the free space beside the circle. */
+/* Mirrors the notes on the left, with their text turned back. */
 .portrait-note[data-side='left'] {
   translate: -100%;
+  scale: -1 1;
 }
 
 .portrait-note[data-side='left'] > span {
-  right: calc(100% + 6px);
-  left: auto;
+  text-align: right;
+  scale: -1 1;
 }
 
-/* This line turns up once it is outside the circle, so its label stays clear of the one below. */
-.portrait-note[data-note='glasses'] {
+/* These lines turn up once they are outside the circle, so their labels stay clear of the smile and the headline. */
+.portrait-note:is([data-note='glasses'], [data-note='shirt']) {
   --rise: 24px;
   --turn: calc(var(--note-reach) * .4);
 
@@ -1073,7 +1074,7 @@ a:is(:hover, :focus-visible) .system-type {
     top: -8px;
   }
 
-  .portrait-note[data-note='glasses'] {
+  .portrait-note:is([data-note='glasses'], [data-note='shirt']) {
     --rise: 34px;
   }
 
@@ -1105,10 +1106,6 @@ a:is(:hover, :focus-visible) .system-type {
 
       animation-name: note-leave;
       animation-range: 0 calc(var(--photo) * .25);
-    }
-
-    .portrait-note[data-side='left'] {
-      --out: -100%;
     }
   }
 }
