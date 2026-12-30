@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { portfolioPages } from '../portfolio-seo';
 import { currentPage } from './current-page';
 import { usePageTransitions } from './page-transitions';
+import SystemDetails from './SystemDetails';
 
 const pages = {
   '/': () => import('./site-pages/home'),
@@ -61,7 +62,7 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
         }}
       >
         <Suspense fallback={null}>
-          {Page ? <Page /> : (
+          {Page ? <><Page />{isProject && <SystemDetails key={path} path={path!} />}</> : (
             <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-screen outline-none max-w-lg flex-col items-start justify-center gap-5 px-6">
               <h1 className="text-3xl font-bold">Page not found</h1>
               <a href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">Return home</a>

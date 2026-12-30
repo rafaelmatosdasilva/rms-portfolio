@@ -1,3 +1,4 @@
+import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import MotionImage from "../../MotionImage";
 import PortfolioVideo from "../../PortfolioVideo";
@@ -27,7 +28,7 @@ const imgImg14 = "/assets/09197db5b10466097e7dd3f4cc12a4e61cc60948.png";
 const imgImg15 = "/assets/a49cf2e904bae3a2455b8e94cbb7a2bc9c7dfdbb.png";
 const imgImg16 = "/assets/727c2d5e748dc1259df418b902c55af777f11a30.png";
 const imgAuthorPicture = "/assets/47a91fc428ad24db18a4288a2a71a1e8b06c3e10.png";
-const imgHeroImage1 = "/assets/8fe97a81355d0b6ca7073d9d8e1dfcd8d8b59413.png";
+const imgHeroImage1 = "/assets/a8dbb74a7e3cebff14b90a948a424db1e45e5594.png";
 
 function IconHashtag({ className }: { className?: string }) {
   return (
@@ -269,10 +270,10 @@ function HeaderMobile() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58465;172:65869">
       <h2 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I335:58465;50:48282">
-        Arquitecture
+        Architecture
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I335:58465;50:48283">
-        Modular Editorial Layouts
+        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
       </h3>
     </div>
   );
@@ -327,7 +328,7 @@ function HeaderMobile1() {
         Product
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:94862;50:48283">
-        Designed for modern news consumption
+        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
       </h3>
     </div>
   );
@@ -503,7 +504,7 @@ function HeaderMobile2() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I88:28172;67:1270184;50:48283">
-        Changing how Portugal reads financial news
+        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
       </h3>
     </div>
   );
@@ -831,7 +832,6 @@ function ImageContainerMobile() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6684;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6684;60:726019">
             <AnimatedGrid grid="osm">
               <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -846,8 +846,9 @@ function ImageContainerMobile() {
 function ContainerMobile5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6684;190:81801">
-      <HeaderMobile3 />
       <ImageContainerMobile />
+      <HeaderMobile3 />
+      <ButtonMaskMobile />
     </div>
   );
 }
@@ -1129,10 +1130,10 @@ function HeaderTablet() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:59091;172:65869">
       <h2 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I335:59091;50:48282">
-        Arquitecture
+        Architecture
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I335:59091;50:48283">
-        Modular Editorial Layouts
+        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
       </h3>
     </div>
   );
@@ -1187,7 +1188,7 @@ function HeaderTablet1() {
         Product
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:94836;50:48283">
-        Designed for modern news consumption
+        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
       </h3>
     </div>
   );
@@ -1343,7 +1344,7 @@ function HeaderTablet2() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I88:28171;67:1270184;50:48283">
-        Changing how Portugal reads financial news
+        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
       </h3>
     </div>
   );
@@ -1681,7 +1682,6 @@ function ImageContainerTablet() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6683;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6683;60:726019">
             <AnimatedGrid grid="osm">
               <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -1696,8 +1696,9 @@ function ImageContainerTablet() {
 function ContainerTablet5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6683;190:81801">
-      <HeaderTablet3 />
       <ImageContainerTablet />
+      <HeaderTablet3 />
+      <ButtonMaskTablet />
     </div>
   );
 }
@@ -1979,10 +1980,10 @@ function HeaderLaptop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58342;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] w-full" data-node-id="I335:58342;50:48282">
-        Arquitecture
+        Architecture
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I335:58342;50:48283">
-        Modular Editorial Layouts
+        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
       </h3>
     </div>
   );
@@ -2037,7 +2038,7 @@ function HeaderLaptop1() {
         Product
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:94810;50:48283">
-        Designed for modern news consumption
+        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
       </h3>
     </div>
   );
@@ -2212,7 +2213,7 @@ function HeaderLaptop2() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I88:28170;67:1270184;50:48283">
-        Changing how Portugal reads financial news
+        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
       </h3>
     </div>
   );
@@ -2556,7 +2557,7 @@ function ButtonMaskLaptop() {
 
 function ContentLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I486:6682;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I486:6682;1:59">
       <HeaderLaptop3 />
       <ButtonMaskLaptop />
     </div>
@@ -2576,7 +2577,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="486:6682">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop5 />
           <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6682;111:252952" />
         </div>
@@ -2838,10 +2839,10 @@ function HeaderDesktop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58588;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] w-full" data-node-id="I335:58588;50:48282">
-        Arquitecture
+        Architecture
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I335:58588;50:48283">
-        Modular Editorial Layouts
+        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
       </h3>
     </div>
   );
@@ -2896,7 +2897,7 @@ function HeaderDesktop1() {
         Product
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:94784;50:48283">
-        Designed for modern news consumption
+        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
       </h3>
     </div>
   );
@@ -3071,7 +3072,7 @@ function HeaderDesktop2() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I88:28169;67:1270184;50:48283">
-        Changing how Portugal reads financial news
+        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
       </h3>
     </div>
   );
@@ -3435,7 +3436,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="486:6681">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop5 />
           <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6681;111:252952" />
         </div>

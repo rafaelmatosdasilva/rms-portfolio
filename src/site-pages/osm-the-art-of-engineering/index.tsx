@@ -1,8 +1,9 @@
+import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
-const imgHeroImage = "/assets/8fe97a81355d0b6ca7073d9d8e1dfcd8d8b59413.png";
+const imgHeroImage = "/assets/a8dbb74a7e3cebff14b90a948a424db1e45e5594.png";
 const imgImg = "/assets/ed2faf0a7bc888aad12fbc5acf298484615b841e.png";
 const imgImg1 = "/assets/f20f18765408831fa17d6be9ab9506809b492c23.png";
 const imgImg2 = "/assets/41a17b59ee1961cce55e7cf6df0b431fd5cbacee.png";
@@ -276,7 +277,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I50:48296;50:48283">
-        Shaped by metal and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -332,7 +333,7 @@ function HeaderMobile1() {
         Renderings
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215602;50:48283">
-        Revealing precision through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -372,7 +373,7 @@ function HeaderMobile2() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215638;50:48283">
-        An experience shaped around the product
+        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
       </h3>
     </div>
   );
@@ -503,7 +504,7 @@ function HeaderMobile3() {
         Application
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215656;50:48283">
-        Wireless control for safe operation
+        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
       </h3>
     </div>
   );
@@ -590,7 +591,7 @@ function HeaderMobile4() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I111:294180;67:1270184;50:48283">
-        Engineering reliability at industrial scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
@@ -922,7 +923,6 @@ function ImageContainerMobile() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6404;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile />
           <div className="absolute bg-[#0e0d0b] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6404;60:726019">
             <AnimatedGrid grid="smartspanner">
               <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -938,8 +938,9 @@ function ImageContainerMobile() {
 function ContainerMobile7() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6404;190:81801">
-      <HeaderMobile5 />
       <ImageContainerMobile />
+      <HeaderMobile5 />
+      <ButtonMaskMobile />
     </div>
   );
 }
@@ -1228,7 +1229,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I50:48295;50:48283">
-        Shaped by metal and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -1284,7 +1285,7 @@ function HeaderTablet1() {
         Renderings
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215601;50:48283">
-        Revealing precision through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -1324,7 +1325,7 @@ function HeaderTablet2() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215637;50:48283">
-        An experience shaped around the product
+        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
       </h3>
     </div>
   );
@@ -1435,7 +1436,7 @@ function HeaderTablet3() {
         Application
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215655;50:48283">
-        Wireless control for safe operation
+        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
       </h3>
     </div>
   );
@@ -1522,7 +1523,7 @@ function HeaderTablet4() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I111:294179;67:1270184;50:48283">
-        Engineering reliability at industrial scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
@@ -1864,7 +1865,6 @@ function ImageContainerTablet() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6403;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet />
           <div className="absolute bg-[#0e0d0b] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6403;60:726019">
             <AnimatedGrid grid="smartspanner">
               <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -1880,8 +1880,9 @@ function ImageContainerTablet() {
 function ContainerTablet7() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6403;190:81801">
-      <HeaderTablet5 />
       <ImageContainerTablet />
+      <HeaderTablet5 />
+      <ButtonMaskTablet />
     </div>
   );
 }
@@ -2170,7 +2171,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I50:48294;50:48283">
-        Shaped by metal and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -2226,7 +2227,7 @@ function HeaderLaptop1() {
         Renderings
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215600;50:48283">
-        Revealing precision through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -2266,7 +2267,7 @@ function HeaderLaptop2() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215636;50:48283">
-        An experience shaped around the product
+        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
       </h3>
     </div>
   );
@@ -2396,7 +2397,7 @@ function HeaderLaptop3() {
         Application
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215654;50:48283">
-        Wireless control for safe operation
+        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
       </h3>
     </div>
   );
@@ -2483,7 +2484,7 @@ function HeaderLaptop4() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I111:294178;67:1270184;50:48283">
-        Engineering reliability at industrial scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
@@ -2831,7 +2832,7 @@ function ButtonMaskLaptop() {
 
 function ContentLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I486:6402;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I486:6402;1:59">
       <HeaderLaptop5 />
       <ButtonMaskLaptop />
     </div>
@@ -2851,7 +2852,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6402">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop7 />
           <div className="absolute bg-[#171512] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6402;111:252952" />
         </div>
@@ -3120,7 +3121,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I50:48293;50:48283">
-        Shaped by metal and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -3176,7 +3177,7 @@ function HeaderDesktop1() {
         Renderings
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215599;50:48283">
-        Revealing precision through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -3216,7 +3217,7 @@ function HeaderDesktop2() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215635;50:48283">
-        An experience shaped around the product
+        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
       </h3>
     </div>
   );
@@ -3346,7 +3347,7 @@ function HeaderDesktop3() {
         Application
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215653;50:48283">
-        Wireless control for safe operation
+        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
       </h3>
     </div>
   );
@@ -3433,7 +3434,7 @@ function HeaderDesktop4() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I111:294177;67:1270184;50:48283">
-        Engineering reliability at industrial scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
@@ -3801,7 +3802,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6401">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop7 />
           <div className="absolute bg-[#171512] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6401;111:252952" />
         </div>
