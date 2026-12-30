@@ -1411,7 +1411,7 @@ function ListMobile() {
 function VideoBackgroundMobile() {
   return (
     <div className="absolute h-[3508px] inset-0 pointer-events-none" data-node-id="484:27338">
-      <div aria-hidden className="block h-[960px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[720px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }
@@ -2857,7 +2857,7 @@ function ListTablet() {
 function VideoBackgroundTablet() {
   return (
     <div className="absolute h-[4377px] inset-[1px_0_0_0] pointer-events-none" data-node-id="484:27337">
-      <div aria-hidden className="block h-[760px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[720px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }
@@ -4232,7 +4232,7 @@ function ListLaptop() {
 function VideoBackgroundLaptop() {
   return (
     <div className="absolute h-[4187px] inset-[1px_0_0_0] pointer-events-none" data-node-id="484:27336">
-      <div aria-hidden className="block h-[900px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[720px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }
@@ -5607,7 +5607,7 @@ function ListDesktop() {
 function VideoBackgroundDesktop() {
   return (
     <div className="absolute h-[4677px] inset-[1px_0_0_0] pointer-events-none" data-node-id="484:27335">
-      <div aria-hidden className="block h-[960px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[720px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }

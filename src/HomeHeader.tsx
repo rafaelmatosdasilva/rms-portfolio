@@ -33,7 +33,7 @@ export default function HomeHeader() {
   const look = (event: PointerEvent<HTMLButtonElement>) => {
     if (event.pointerType !== 'mouse') return
     const box = event.currentTarget.getBoundingClientRect()
-    const lean = (at: number, start: number, size: number) => `${(((at - start) / size - .5) * 10).toFixed(1)}px`
+    const lean = (at: number, start: number, size: number) => `${(((at - start) / size - .5) * 6).toFixed(1)}px`
     event.currentTarget.style.setProperty('--look-x', lean(event.clientX, box.left, box.width))
     event.currentTarget.style.setProperty('--look-y', lean(event.clientY, box.top, box.height))
   }
@@ -46,21 +46,6 @@ export default function HomeHeader() {
       data-portrait-color={color}
       style={{ '--header-color': color && `var(${color})` } as CSSProperties}
     >
-      <div className="home-header-copy">
-        <h1>I design <em>brands</em> and the <em>systems</em> that keep them alive.</h1>
-        <div className="home-header-name">
-          <p>Rafael Matos da Silva</p>
-          <p>Freelance Design Systems Architect and Brand Identity Lead</p>
-        </div>
-        <div className="home-header-actions">
-          <a className="home-header-book" href="/book-a-session">
-            Book a Session
-            <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M1.5 10.5 10 2M3 2h7v7" /></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
       <div className="portrait" data-active={state === 'default' ? undefined : ''}>
         <button
           type="button"
@@ -79,6 +64,19 @@ export default function HomeHeader() {
           {color ? <><i />color={color}</> : `state=${state}`}
         </span>
       </div>
+      <div className="home-header-name">
+        <p>Rafael Matos da Silva</p>
+        <p>Freelance Design Systems Architect and Brand Identity Lead</p>
+      </div>
+      <div className="home-header-actions">
+        <a href="https://www.linkedin.com/in/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a className="home-header-book" href="/book-a-session">
+          Book a Session
+          <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M1.5 10.5 10 2M3 2h7v7" /></svg>
+        </a>
+        <a href="https://github.com/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <h1>I design <em>brands</em> and the <em>systems</em> that keep them alive.</h1>
     </header>
   )
 }

@@ -485,9 +485,10 @@ a:is(:hover, :focus-visible) .system-type {
   position: relative;
   z-index: 4;
   display: grid;
-  gap: 40px;
+  justify-items: center;
   width: 100%;
-  padding: 72px 20px 64px;
+  padding: 64px 20px 40px;
+  text-align: center;
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
   font-weight: 650;
@@ -520,17 +521,12 @@ a:is(:hover, :focus-visible) .system-type {
   z-index: 1;
 }
 
-.home-header-copy {
-  display: grid;
-  align-content: center;
-  gap: 28px;
-  min-width: 0;
-}
-
 .home-header h1 {
-  font-size: clamp(42px, 6.8vw, 108px);
+  max-width: 17em;
+  margin-top: 28px;
+  font-size: clamp(36px, 5vw, 72px);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.05;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
@@ -541,23 +537,28 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .home-header-name {
-  font-size: 15px;
-  line-height: 21px;
+  margin-top: 28px;
+  font-size: 16px;
+  line-height: 24px;
   color: #ffffffb8;
+  text-wrap: balance;
 }
 
 .home-header-name p:first-child {
-  font-size: 17px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 34px;
+  letter-spacing: -.02em;
   color: #ffffffe0;
 }
 
+/* The button stays exactly in the middle, with one link on each side. */
 .home-header-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 18px;
   align-items: center;
-  gap: 12px 24px;
+  margin-top: 20px;
 }
 
 .home-header-actions a {
@@ -568,6 +569,11 @@ a:is(:hover, :focus-visible) .system-type {
   text-decoration: underline;
   text-decoration-color: #ffffff3d;
   text-underline-offset: 5px;
+  justify-self: start;
+}
+
+.home-header-actions a:first-child {
+  justify-self: end;
 }
 
 .home-header-actions a:hover {
@@ -575,8 +581,6 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .home-header-actions .home-header-book {
-  flex: 1 0 100%;
-  justify-content: center;
   gap: 10px;
   min-height: 48px;
   padding: 0 20px;
@@ -584,6 +588,7 @@ a:is(:hover, :focus-visible) .system-type {
   background: var(--header-color);
   color: #050505;
   font-size: 18px;
+  white-space: nowrap;
   font-weight: 700;
   text-decoration: none;
 }
@@ -595,16 +600,14 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* The portrait is a button: it frames the face on hover and changes colour when pressed. */
 .portrait {
-  width: calc(100% - 24px);
-  max-width: 420px;
-  margin: 12px;
+  width: 168px;
 }
 
 .portrait button {
   display: block;
   width: 100%;
   overflow: clip;
-  border-radius: 16px;
+  border-radius: 50%;
   background: var(--header-color);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -625,7 +628,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 .portrait-label {
   position: absolute;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + 14px);
   left: 50%;
   translate: -50%;
   display: flex;
@@ -645,36 +648,35 @@ a:is(:hover, :focus-visible) .system-type {
   background: var(--header-color);
 }
 
+@media (max-width: 379px) {
+  .home-header-actions {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .home-header-actions .home-header-book {
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+}
+
 @media (min-width: 720px) {
   .home-header {
-    grid-template-columns: minmax(0, 1fr) 43%;
-    align-items: center;
-    gap: 48px;
-    padding: 96px 48px 88px;
+    padding: 64px 48px 52px;
   }
 
   .portrait {
-    max-width: none;
-    margin-right: 0;
+    width: 200px;
   }
-}
 
-/* The same side margins as the project cards below. */
-@media (min-width: 1140px) {
-  .home-header {
-    padding-inline: max(64px, calc(50% - 600px));
+  .home-header-name p:first-child {
+    font-size: 32px;
+    line-height: 40px;
   }
-}
 
-@media (min-width: 1680px) {
-  .home-header {
-    padding-inline: max(72px, calc(50% - 720px));
-  }
-}
-
-@media (min-width: 1000px) {
-  .home-header-actions .home-header-book {
-    flex: none;
+  .home-header-actions {
+    gap: 28px;
   }
 }
 
