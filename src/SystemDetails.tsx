@@ -13,7 +13,7 @@ const projects: Record<string, { token: string; colors: string[] }> = {
 
 type Box = { x: number; y: number; w: number; h: number }
 type Text = Box & { label: string }
-type Card = { host: HTMLElement; href: string; image: Box; title: Text; frame: Box; left: number }
+type Card = { host: HTMLElement; href: string; image: Box; title: Text }
 
 function boxOf(element: Element, host: HTMLElement): Box {
   const box = element.getBoundingClientRect()
@@ -44,8 +44,6 @@ function measure(): Card[] {
       href: card.getAttribute('href')!,
       image: boxOf(card.querySelector('[data-name="Image Container"]')!, host),
       title: mainText(card.querySelector('[data-name="Header"]')!, host),
-      frame: boxOf(card.querySelector('[data-name="Card"]') ?? container, host),
-      left: host.getBoundingClientRect().left,
     }
   })
 }
@@ -58,7 +56,7 @@ function CropMarks({ box }: { box: Box }) {
 }
 
 /** The project colours as small squares next to the image, each with its token name. */
-function ColorSwatches({ href, style }: { href: string; style: CSSProperties }) {
+function ColorSwatches({ href, style }: { href: string; style?: CSSProperties }) {
   const { token, colors } = projects[href]
   return (
     <div className="system-swatches" style={style}>
@@ -74,19 +72,16 @@ function ColorSwatches({ href, style }: { href: string; style: CSSProperties }) 
 
 const count = (index: number, total: number) => `${String(index + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`
 
-/** Cards on phones and tablets: lines through the gaps between them, their number and their colours. */
-function SmallCardDetails({ card, index, total, width }: { card: Card; index: number; total: number; width: number }) {
-  const { frame, image, left } = card
+/** Cards on phones and tablets: a row with the number and the colours above the image, and the same crop marks. */
+function SmallCardDetails({ card, index, total }: { card: Card; index: number; total: number }) {
+  const { image } = card
   return (
     <div aria-hidden className="system-small">
-      {[frame.y, frame.y + frame.h].map(top => (
-        <div key={top} className="system-rule" style={{ top, left: -left, width }}>
-          <i style={{ left: left + frame.x }} />
-          <i style={{ left: left + frame.x + frame.w }} />
-        </div>
-      ))}
-      <span className="system-count" style={{ left: frame.x + frame.w / 2, top: frame.y - 24 }}>{count(index, total)}</span>
-      <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, bottom: `calc(100% - ${image.y}px)` }} />
+      <CropMarks box={image} />
+      <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 32 }}>
+        <span>{count(index, total)}</span>
+        <ColorSwatches href={card.href} />
+      </div>
     </div>
   )
 }
@@ -139,7 +134,7 @@ export default function SystemDetails() {
     <>
       {cards.map((card, index) => createPortal(
         small
-          ? <SmallCardDetails card={card} index={index} total={cards.length} width={document.documentElement.clientWidth} />
+          ? <SmallCardDetails card={card} index={index} total={cards.length} />
           : <div aria-hidden className="system-layer"><CardDetails card={card} index={index} total={cards.length} /></div>, card.host, card.href))}
       <div aria-hidden className="system-edge system-edge-left">{view.width} × {view.height}</div>
       <div aria-hidden className="system-edge system-edge-right">{breakpoint}</div>

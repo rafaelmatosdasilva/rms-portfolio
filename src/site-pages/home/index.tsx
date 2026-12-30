@@ -754,7 +754,6 @@ function ImageContainerMobile() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I97:47407;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile />
           <div className="absolute bg-[#090c09] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47407;60:726019">
             <AnimatedGrid grid="eco">
               <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
@@ -770,8 +769,9 @@ function ImageContainerMobile() {
 function ContainerMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I97:47407;190:81801">
-      <HeaderMobile />
       <ImageContainerMobile />
+      <HeaderMobile />
+      <ButtonMaskMobile />
     </div>
   );
 }
@@ -869,7 +869,6 @@ function ImageContainerMobile1() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I97:47853;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile1 />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47853;60:726019">
             <AnimatedGrid grid="osm">
               <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -885,8 +884,9 @@ function ImageContainerMobile1() {
 function ContainerMobile1() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I97:47853;190:81801">
-      <HeaderMobile1 />
       <ImageContainerMobile1 />
+      <HeaderMobile1 />
+      <ButtonMaskMobile1 />
     </div>
   );
 }
@@ -984,7 +984,6 @@ function ImageContainerMobile2() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I59:583287;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile2 />
           <div className="absolute bg-[#0e0d0b] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I59:583287;60:726019">
             <AnimatedGrid grid="smartspanner">
               <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
@@ -1000,8 +999,9 @@ function ImageContainerMobile2() {
 function ContainerMobile2() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I59:583287;190:81801">
-      <HeaderMobile2 />
       <ImageContainerMobile2 />
+      <HeaderMobile2 />
+      <ButtonMaskMobile2 />
     </div>
   );
 }
@@ -1099,7 +1099,6 @@ function ImageContainerMobile3() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I120:317799;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile3 />
           <div className="absolute bg-[#0a0b10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I120:317799;60:726019">
             <AnimatedGrid grid="nebulae">
               <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
@@ -1115,8 +1114,9 @@ function ImageContainerMobile3() {
 function ContainerMobile3() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I120:317799;190:81801">
-      <HeaderMobile3 />
       <ImageContainerMobile3 />
+      <HeaderMobile3 />
+      <ButtonMaskMobile3 />
     </div>
   );
 }
@@ -1214,7 +1214,6 @@ function ImageContainerMobile4() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I61:771519;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile4 />
           <div className="absolute bg-[#120d0d] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I61:771519;60:726019">
             <AnimatedGrid grid="cpr">
               <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
@@ -1230,8 +1229,9 @@ function ImageContainerMobile4() {
 function ContainerMobile4() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I61:771519;190:81801">
-      <HeaderMobile4 />
       <ImageContainerMobile4 />
+      <HeaderMobile4 />
+      <ButtonMaskMobile4 />
     </div>
   );
 }
@@ -1327,7 +1327,6 @@ function ImageContainerMobile5() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I159:24187;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile5 />
           <div className="absolute bg-[#090c10] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I159:24187;60:726019">
             <AnimatedGrid grid="slagen">
               <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
@@ -1343,8 +1342,9 @@ function ImageContainerMobile5() {
 function ContainerMobile5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I159:24187;190:81801">
-      <HeaderMobile5 />
       <ImageContainerMobile5 />
+      <HeaderMobile5 />
+      <ButtonMaskMobile5 />
     </div>
   );
 }
@@ -2151,7 +2151,6 @@ function ImageContainerTablet() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I97:47406;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet />
           <div className="absolute bg-[#090c09] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47406;60:726019">
             <AnimatedGrid grid="eco">
               <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
@@ -2167,8 +2166,9 @@ function ImageContainerTablet() {
 function ContainerTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I97:47406;190:81801">
-      <HeaderTablet />
       <ImageContainerTablet />
+      <HeaderTablet />
+      <ButtonMaskTablet />
     </div>
   );
 }
@@ -2276,7 +2276,6 @@ function ImageContainerTablet1() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I97:47852;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet1 />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47852;60:726019">
             <AnimatedGrid grid="osm">
               <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -2292,8 +2291,9 @@ function ImageContainerTablet1() {
 function ContainerTablet1() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I97:47852;190:81801">
-      <HeaderTablet1 />
       <ImageContainerTablet1 />
+      <HeaderTablet1 />
+      <ButtonMaskTablet1 />
     </div>
   );
 }
@@ -2401,7 +2401,6 @@ function ImageContainerTablet2() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I59:583286;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet2 />
           <div className="absolute bg-[#0e0d0b] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I59:583286;60:726019">
             <AnimatedGrid grid="smartspanner">
               <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
@@ -2417,8 +2416,9 @@ function ImageContainerTablet2() {
 function ContainerTablet2() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I59:583286;190:81801">
-      <HeaderTablet2 />
       <ImageContainerTablet2 />
+      <HeaderTablet2 />
+      <ButtonMaskTablet2 />
     </div>
   );
 }
@@ -2526,7 +2526,6 @@ function ImageContainerTablet3() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I120:317798;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet3 />
           <div className="absolute bg-[#0a0b10] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I120:317798;60:726019">
             <AnimatedGrid grid="nebulae">
               <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
@@ -2542,8 +2541,9 @@ function ImageContainerTablet3() {
 function ContainerTablet3() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I120:317798;190:81801">
-      <HeaderTablet3 />
       <ImageContainerTablet3 />
+      <HeaderTablet3 />
+      <ButtonMaskTablet3 />
     </div>
   );
 }
@@ -2651,7 +2651,6 @@ function ImageContainerTablet4() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I61:771520;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet4 />
           <div className="absolute bg-[#120d0d] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I61:771520;60:726019">
             <AnimatedGrid grid="cpr">
               <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
@@ -2667,8 +2666,9 @@ function ImageContainerTablet4() {
 function ContainerTablet4() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I61:771520;190:81801">
-      <HeaderTablet4 />
       <ImageContainerTablet4 />
+      <HeaderTablet4 />
+      <ButtonMaskTablet4 />
     </div>
   );
 }
@@ -2774,7 +2774,6 @@ function ImageContainerTablet5() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I159:24186;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet5 />
           <div className="absolute bg-[#090c10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I159:24186;60:726019">
             <AnimatedGrid grid="slagen">
               <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
@@ -2790,8 +2789,9 @@ function ImageContainerTablet5() {
 function ContainerTablet5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I159:24186;190:81801">
-      <HeaderTablet5 />
       <ImageContainerTablet5 />
+      <HeaderTablet5 />
+      <ButtonMaskTablet5 />
     </div>
   );
 }

@@ -84,6 +84,8 @@ export default function HomeHeader() {
       data-portrait-color={color}
       style={{ '--header-color': color && `var(${color})` } as CSSProperties}
     >
+      <i aria-hidden className="home-header-line" />
+      <i aria-hidden className="home-header-line" />
       <div className="home-header-copy">
         <h1>Designing <Marked>brands</Marked> and the <Marked>systems</Marked> that keep them alive.</h1>
         <div className="home-header-name">
@@ -113,6 +115,7 @@ export default function HomeHeader() {
             key={name}
             aria-hidden
             className="portrait-note"
+            data-note={name}
             data-side={left ? 'left' : 'right'}
             style={{ left: `${x}%`, top: `${y}%`, width: `calc(${Math.abs(edge - x).toFixed(1)}% + var(--note-reach))` }}
           >

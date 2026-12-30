@@ -525,7 +525,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: min(49vw - 8px, 206px);
+  --photo: min(42vw - 6px, 176px);
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
   --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
@@ -584,10 +584,49 @@ a:is(:hover, :focus-visible) .system-type {
 
 .home-header h1 {
   max-width: 9.2em;
-  font-size: clamp(31px, 9.75vw, 60px);
+  font-size: clamp(28px, 8.7vw, 60px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.04;
   text-wrap: balance;
+}
+
+/* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
+.home-header-line {
+  position: absolute !important;
+  top: 0;
+  bottom: 34%;
+  left: 7%;
+  border-left: 1px dashed #ffffff1f;
+}
+
+.home-header-line + .home-header-line {
+  top: 42%;
+  bottom: 0;
+  left: 90.5%;
+}
+
+.home-header-line::after {
+  content: '+';
+  position: absolute;
+  bottom: -9px;
+  left: -4px;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--line-mark);
+}
+
+.home-header-line + .home-header-line::after {
+  top: -9px;
+  bottom: auto;
+}
+
+@media (min-width: 1140px) {
+  .home-header-line {
+    left: 14.5%;
+  }
+
+  .home-header-line + .home-header-line {
+    left: 87%;
+  }
 }
 
 /* The two words that carry the running colour have the same crop marks as the project images. */
@@ -830,6 +869,7 @@ a:is(:hover, :focus-visible) .system-type {
 
   .home-header h1 {
     max-width: none;
+    line-height: 1.1;
     font-size: clamp(48px, 4.45vw, 76px);
   }
 }
@@ -852,40 +892,72 @@ a:is(:hover, :focus-visible) .system-type {
   bottom: 24px;
 }
 
-/* Phones and tablets: the colours sit on top of the image, and lines run through the gaps between cards. */
+/* Phones and tablets: each card is the desktop strip in one column, with the image first and the text aligned left.
+   The number and the colours share a row above the image. */
 .system-small {
   position: absolute;
   z-index: 3;
   inset: 0;
 }
 
+.system-small .system-crop i {
+  translate: var(--in-x) var(--in-y);
+}
+
+.system-small .system-crop i:nth-child(1) { --in-x: 5px; --in-y: 5px; }
+.system-small .system-crop i:nth-child(2) { --in-x: -5px; --in-y: 5px; }
+.system-small .system-crop i:nth-child(3) { --in-x: -5px; --in-y: -5px; }
+.system-small .system-crop i:nth-child(4) { --in-x: 5px; --in-y: -5px; }
+
 .system-small .system-swatches {
-  justify-content: center;
-  padding-bottom: 10px;
-}
-
-.system-rule {
-  position: absolute;
-  border-top: 1px solid #ffffff1f;
-}
-
-/* A small cross where the line meets each side of the card. */
-.system-rule i {
-  position: absolute;
-  top: -5px;
-  height: 9px;
-  border-left: 1px solid #ffffff66;
-}
-
-.system-count {
-  position: absolute;
-  translate: -50%;
+  position: static;
+  container-type: normal;
 }
 
 @media (max-width: 1139px) {
-  /* Room for the colours above the image. */
-  a[data-name='Case Study Card'] [data-name='Header'] {
-    margin-bottom: 12px;
+  #main-content a[data-name='Case Study Card'] {
+    > div > div {
+      padding-bottom: 16px;
+    }
+
+    [data-name='Card'] {
+      padding: 44px 16px 16px;
+    }
+
+    [data-name='Container'] {
+      gap: 24px;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    [data-name='Image Container'] {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    [data-name='gradient'] {
+      display: none;
+    }
+
+    [data-name='Header'] {
+      max-width: none;
+
+      > div,
+      > div > div {
+        align-items: flex-start;
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    [data-name='Title'] {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    [data-name='Tags'] {
+      justify-content: flex-start;
+    }
   }
 
   .system-small,
@@ -903,6 +975,15 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 @media (max-width: 719px) {
+  .system-small .system-value {
+    display: none;
+  }
+
+  /* Keeps this label clear of the one right below it. */
+  .portrait-note[data-note='glasses'] > span {
+    top: -14px;
+  }
+
   .system-edge {
     font-size: 9px;
   }
