@@ -1,6 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import PortraitButton from './PortraitButton'
 
 /** The colour tokens of each project in index.css, such as --osm-1 to --osm-3, and their values. */
 const projects: Record<string, { token: string; colors: string[] }> = {
@@ -15,7 +14,6 @@ const projects: Record<string, { token: string; colors: string[] }> = {
 type Box = { x: number; y: number; w: number; h: number }
 type Text = Box & { label: string }
 type Card = { host: HTMLElement; href: string; image: Box; title: Text; padding: number; frame: Box; left: number }
-type Page = { cards: Card[]; intro?: { host: HTMLElement; name: Text; portrait: Box } }
 
 function boxOf(element: Element, host: HTMLElement): Box {
   const box = element.getBoundingClientRect()
@@ -36,9 +34,9 @@ function mainText(root: Element, host: HTMLElement): Text {
   return { ...boxOf(text, host), w: lines.width, x: lines.left - host.getBoundingClientRect().left, label: `Manrope ${fontWeight} ${parseFloat(fontSize)}/${parseFloat(lineHeight)}` }
 }
 
-function measure(): Page {
+function measure(): Card[] {
   const visible = (element: HTMLElement) => element.offsetParent !== null
-  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-name="Case Study Card"]')).filter(visible).map(card => {
+  return Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-name="Case Study Card"]')).filter(visible).map(card => {
     const container = card.querySelector('[data-name="Container"]') ?? card
     const host = innerWidth < 1140 ? card : container.parentElement!
     return {
@@ -51,9 +49,6 @@ function measure(): Page {
       left: host.getBoundingClientRect().left,
     }
   })
-  const host = Array.from(document.querySelectorAll<HTMLElement>('[data-name="Card About"]')).find(visible)
-  const portrait = host && Array.from(host.querySelectorAll('img')).find(image => image.offsetParent)
-  return { cards, intro: host && portrait ? { host, name: mainText(host, host), portrait: boxOf(portrait, host) } : undefined }
 }
 
 const place = ({ x, y, w, h }: Box): CSSProperties => ({ left: x, top: y, width: w, height: h })
@@ -123,12 +118,12 @@ function CardDetails({ card, index, total }: { card: Card; index: number; total:
 
 /** Reveals the design system behind the home page. Every value is a real token or a live measurement. */
 export default function SystemDetails() {
-  const [page, setPage] = useState<Page>({ cards: [] })
+  const [cards, setCards] = useState<Card[]>([])
   const [view, setView] = useState({ width: 0, height: 0 })
 
   useEffect(() => {
     const update = () => {
-      setPage(measure())
+      setCards(measure())
       setView({ width: innerWidth, height: innerHeight })
     }
     update()
@@ -137,7 +132,6 @@ export default function SystemDetails() {
     return () => removeEventListener('resize', update)
   }, [])
 
-  const { cards, intro } = page
   const small = view.width < 1140
   const breakpoint = view.width < 720 ? 'mobile (max-width: 719px)'
     : small ? 'tablet (min-width: 720px)'
@@ -150,14 +144,6 @@ export default function SystemDetails() {
         small
           ? <SmallCardDetails card={card} index={index} total={cards.length} width={document.documentElement.clientWidth} />
           : <div aria-hidden className="system-layer"><CardDetails card={card} index={index} total={cards.length} /></div>, card.host, card.href))}
-      {intro && createPortal(
-        <div aria-hidden className="system-intro">
-          <i className="system-line" style={{ top: intro.name.y }} />
-          <i className="system-line" style={{ top: intro.name.y + intro.name.h }} />
-          {view.width >= 720 && <span className="system-note" style={{ left: intro.name.x + intro.name.w + 24, top: intro.name.y + intro.name.h + 8 }}>{intro.name.label}</span>}
-          <CropMarks box={intro.portrait} />
-        </div>, intro.host)}
-      {intro && createPortal(<PortraitButton host={intro.host} style={place(intro.portrait)} />, intro.host)}
       <div aria-hidden className="system-edge system-edge-left"><span>{breakpoint}</span><span>{view.width} × {view.height}</span></div>
       <div aria-hidden className="system-edge system-edge-right"><span>font-family: Manrope</span><span>--background #050505</span></div>
     </>

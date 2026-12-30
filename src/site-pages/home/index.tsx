@@ -1,9 +1,9 @@
 import AnimatedGrid from "../../AnimatedGrid";
+import HomeHeader from "../../HomeHeader";
 import SystemDetails from "../../SystemDetails";
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
-import { homepageLeadImage as imgHeroImage, homepagePortraits } from "../../../homepage-images";
-const [[, imgPicture], [, imgPicture1], [, imgPicture2], [, imgPicture3]] = homepagePortraits;
+import { homepageLeadImage as imgHeroImage } from "../../../homepage-images";
 const imgHeroImage1 = "/assets/optimized/8fe97a81355d0b6ca7073d9d8e1dfcd8d8b59413.webp";
 const imgHeroImage2 = "/assets/optimized/679e88de2b6be1f95a58ee3b5c92f20de338d86d.webp";
 const imgHeroImage3 = "/assets/optimized/a57fa69a2914c6cd0ac3ec55350e44957fec6ca0.webp";
@@ -672,122 +672,6 @@ function TimelineDefaultMobile() {
         </div>
       </div>
     </div>
-  );
-}
-
-function Frame6Mobile() {
-  return (
-    <div className="content-stretch flex flex-col gap-[12px] items-center relative shrink-0 w-full" data-node-id="I97:42840;187:159769">
-      <h2 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[22px] max-w-[288px] opacity-88 relative shrink-0 text-[#ffffffe0] text-[16px] text-center w-full" data-node-id="I97:42840;97:42727">
-        Freelance Design Systems Architect and Brand Identity Lead
-      </h2>
-    </div>
-  );
-}
-
-function TextMobile() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-center relative shrink-0 w-full" data-name="Text" data-node-id="I97:42840;97:42725">
-      <h1 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[33px] relative shrink-0 text-[#ffffffe0] text-[28px] text-center w-full" data-node-id="I97:42840;97:42726">
-        Rafael Matos da Silva
-      </h1>
-      <Frame6Mobile />
-    </div>
-  );
-}
-
-function ContentMobile() {
-  return (
-    <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42840;97:42721">
-      <div className="relative rounded-[100px] shrink-0 size-[112px]" data-name="profilepicture" data-node-id="I97:42840;243:5600">
-        <div className="overflow-hidden relative rounded-[inherit] size-full">
-          <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42840;243:5600;236:61850">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42840;243:5600;236:61850;75:112914" />
-          </div>
-          <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42840;243:5600;2129:7832">
-            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="117" src={imgPicture} width="117" />
-          </div>
-        </div>
-        <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />
-      </div>
-      <TextMobile />
-    </div>
-  );
-}
-
-function ActionsMobile() {
-  return (
-    <div className="content-start cursor-pointer flex flex-wrap gap-[12px] items-start justify-center relative shrink-0 w-full" data-name="Actions" data-node-id="I97:42840;97:42728">
-      <a aria-label="Book a Session" className="backdrop-blur-[12px] bg-[#242424cc] h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/book-a-session" target="_self" data-name="Button/Secondary" data-node-id="I97:42840;97:42729">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I97:42840;97:42729;29:284185">
-              <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42840;97:42729;29:284185;2025:9745">
-                <svg className="absolute block inset-0 size-full" fill="none" height="12" preserveAspectRatio="none" viewBox="0 0 12.0007 12" width="12.0007">
-                  <g>
-                    <path clipRule="evenodd" d="M12.0007 10.5C12.0007 11.3284 11.3292 12 10.5007 12H1.5C0.671573 12 0 11.3284 0 10.5V3.94702H12.0007V10.5ZM7.927 7.927V10.3469H10.3469V7.927H7.927Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-                    <path d="M10.5007 0C11.3292 0 12.0007 0.671573 12.0007 1.5V1.90137H0V1.5C0 0.671573 0.671573 0 1.5 0H10.5007Z" fill="white" fillOpacity="0.88" />
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] min-w-px relative text-[#ffffffe0] text-[15px] text-center" data-node-id="I97:42840;97:42729;4:255">
-              Book a Session
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on Linkedin" className="backdrop-blur-[12px] bg-[#242424cc] h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="https://www.linkedin.com/in/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42840;97:42730">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I97:42840;97:42730;29:284185">
-              <svg className="absolute block inset-0 size-full" fill="none" height="12" preserveAspectRatio="none" viewBox="0 0 12 12" width="12">
-                <path clipRule="evenodd" d="M1.5 0C0.671573 0 0 0.671575 0 1.5V10.5C0 11.3285 0.671573 12 1.5 12H10.5C11.3284 12 12 11.3285 12 10.5V1.5C12 0.671575 11.3284 0 10.5 0H1.5ZM3.12143 3.83954C3.66479 3.83954 4.00307 3.48628 4.00307 3.04484C3.99286 2.59338 3.66479 2.25001 3.13178 2.25001C2.59835 2.25001 2.25 2.59338 2.25 3.04484C2.25 3.48628 2.58814 3.83954 3.11121 3.83954H3.12143ZM3.90045 9.06753V4.46739H2.34198V9.06753H3.90045ZM4.76328 9.06747H6.32161V6.49885C6.32161 6.3615 6.33182 6.22389 6.37295 6.12582C6.48557 5.85099 6.742 5.56653 7.17261 5.56653C7.7364 5.56653 7.96206 5.98834 7.96206 6.60681V9.06747H9.52039V6.42991C9.52039 5.017 8.75164 4.35952 7.72633 4.35952C6.89963 4.35952 6.52887 4.80529 6.32174 5.11869V4.46747H4.76342C4.78364 4.89761 4.76341 9.04034 4.76328 9.06747Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-              </svg>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] min-w-px relative text-[#ffffffe0] text-[15px] text-center" data-node-id="I97:42840;97:42730;4:255">
-              Linkedin
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on GitHub" className="backdrop-blur-[12px] bg-[#242424cc] h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="https://github.com/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42840;2173:8372">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I97:42840;2173:8372;29:284185">
-              <div aria-hidden className="-translate-y-1/2 absolute h-[13.649px] left-[-8.71%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42840;2173:8372;29:284185;2173:8405">
-                <svg className="absolute block inset-0 size-full" fill="none" height="13.6492" preserveAspectRatio="none" viewBox="0 0 14.0908 13.6492" width="14.0908">
-                  <path d="M7.03125 0C10.9262 0.000152336 14.0908 3.17919 14.0908 7.07422C14.0907 10.1553 12.1367 12.6467 9.64648 13.5957C9.23382 13.7611 8.88965 13.5269 8.88965 13.1143V11.6836C8.88964 10.9274 8.57262 10.2673 8.10547 9.96387C9.94846 9.72937 11.2284 8.44989 11.2285 6.75781C11.2285 6.04333 10.9935 5.3417 10.5537 4.81836C10.732 4.34962 10.7044 3.38561 10.5117 3.01465C9.96115 2.94578 9.20533 3.23495 8.77832 3.62012C8.28378 3.46773 7.7328 3.38577 7.05859 3.38574C6.38437 3.38574 5.83481 3.46752 5.31152 3.63281C4.87154 3.23311 4.12783 2.94466 3.57715 3.01367C3.37171 3.41202 3.34435 4.37471 3.52246 4.8291C3.10985 5.3251 2.86237 6.06721 2.8623 6.75586C2.8623 8.4481 4.14218 9.75548 5.95801 9.97559H5.95996C5.79461 10.1136 5.6162 10.3193 5.38184 10.5537C5.0656 10.8699 4.84692 10.9931 4.50195 10.9932C4.15687 10.9932 3.8674 10.8148 3.59277 10.415C3.23485 9.90632 2.89082 9.65918 2.49121 9.65918C2.21531 9.65932 1.94141 9.78299 1.94141 9.94824C1.94145 10.0316 1.99585 10.0989 2.16113 10.1133C2.47739 10.1536 2.64299 10.3752 2.79395 10.7461C3.17929 11.6677 3.71533 12.1641 4.62402 12.1641C4.84401 12.1641 5.09151 12.1073 5.28418 12.0254V13.127C5.28418 13.4979 4.92565 13.7464 4.55469 13.6084C1.93947 12.6593 0 10.1275 0 7.07227C9.58119e-05 3.17867 3.13763 0 7.03125 0Z" fill="white" fillOpacity="0.88" />
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] min-w-px relative text-[#ffffffe0] text-[15px] text-center" data-node-id="I97:42840;2173:8372;4:255">
-              Github
-            </p>
-          </div>
-        </div>
-      </a>
-    </div>
-  );
-}
-
-function CardAboutMobile() {
-  return (
-    <header className="relative shrink-0 w-full z-[3]" data-name="Card About" data-node-id="97:42840">
-      <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col gap-[16px] items-center justify-center pb-[64px] pt-[72px] px-[16px] relative size-full">
-          <div className="absolute h-[664px] left-0 mix-blend-lighten opacity-16 right-0 top-0" data-name="Colorshift" data-node-id="I97:42840;468:35801">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42840;468:35801;75:112914" />
-          </div>
-          <div className="absolute bg-gradient-to-t bottom-0 from-[#050505] h-[664px] left-0 right-0 to-[#05050500]" data-name="Gradient Bottom" data-node-id="I97:42840;468:31604" />
-          <ContentMobile />
-          <ActionsMobile />
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -1527,7 +1411,7 @@ function ListMobile() {
 function VideoBackgroundMobile() {
   return (
     <div className="absolute h-[3508px] inset-0 pointer-events-none" data-node-id="484:27338">
-      <div aria-hidden className="block h-[456px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[960px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }
@@ -1535,7 +1419,7 @@ function VideoBackgroundMobile() {
 function MobileMobile() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-13_4462" data-height="3508" data-name="Mobile" data-node-id="13:4462" data-width="360">
-      <CardAboutMobile />
+      <HomeHeader />
       <ListMobile />
       <VideoBackgroundMobile />
     </div>
@@ -2173,122 +2057,6 @@ function TimelineDefaultTablet() {
         </div>
       </div>
     </div>
-  );
-}
-
-function Frame6Tablet() {
-  return (
-    <div className="content-stretch flex flex-col gap-[12px] items-center relative shrink-0 w-full" data-node-id="I97:42839;187:159769">
-      <h2 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[28px] max-w-[360px] opacity-88 relative shrink-0 text-[#ffffffe0] text-[19px] text-center w-full" data-node-id="I97:42839;97:42727">
-        Freelance Design Systems Architect and Brand Identity Lead
-      </h2>
-    </div>
-  );
-}
-
-function TextTablet() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-center relative shrink-0 w-full" data-name="Text" data-node-id="I97:42839;97:42725">
-      <h1 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[52px] relative shrink-0 text-[#ffffffe0] text-[48px] text-center w-full" data-node-id="I97:42839;97:42726">
-        Rafael Matos da Silva
-      </h1>
-      <Frame6Tablet />
-    </div>
-  );
-}
-
-function ContentTablet() {
-  return (
-    <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42839;97:42721">
-      <div className="relative rounded-[100px] shrink-0 size-[150px]" data-name="profilepicture" data-node-id="I97:42839;243:5600">
-        <div className="overflow-hidden relative rounded-[inherit] size-full">
-          <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42839;243:5600;236:61850">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42839;243:5600;236:61850;75:112914" />
-          </div>
-          <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42839;243:5600;2129:7832">
-            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="156.696" src={imgPicture1} width="156.696" />
-          </div>
-        </div>
-        <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />
-      </div>
-      <TextTablet />
-    </div>
-  );
-}
-
-function ActionsTablet() {
-  return (
-    <div className="content-start cursor-pointer flex flex-wrap gap-[16px] items-start justify-center relative shrink-0 w-full" data-name="Actions" data-node-id="I97:42839;97:42728">
-      <a aria-label="Book a Session" className="backdrop-blur-[12px] bg-[#242424cc] h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/book-a-session" target="_self" data-name="Button/Secondary" data-node-id="I97:42839;97:42729">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I97:42839;97:42729;29:284185">
-              <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42839;97:42729;29:284185;2025:9745">
-                <svg className="absolute block inset-0 size-full" fill="none" height="14" preserveAspectRatio="none" viewBox="0 0 14.0009 14" width="14.0009">
-                  <g>
-                    <path clipRule="evenodd" d="M14.0009 12.25C14.0009 13.2165 13.2174 14 12.2509 14H1.75C0.783502 14 0 13.2165 0 12.25V4.60486H14.0009V12.25ZM9.24817 9.24817V12.0714H12.0714V9.24817H9.24817Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-                    <path d="M12.2509 0C13.2174 0 14.0009 0.783502 14.0009 1.75V2.21826H0V1.75C0 0.783502 0.783502 0 1.75 0H12.2509Z" fill="white" fillOpacity="0.88" />
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] min-w-px relative text-[#ffffffe0] text-[17px] text-center" data-node-id="I97:42839;97:42729;4:255">
-              Book a Session
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on Linkedin" className="backdrop-blur-[12px] bg-[#242424cc] h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="https://www.linkedin.com/in/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42839;97:42730">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I97:42839;97:42730;29:284185">
-              <svg className="absolute block inset-0 size-full" fill="none" height="14" preserveAspectRatio="none" viewBox="0 0 14 14" width="14">
-                <path clipRule="evenodd" d="M1.75 0C0.783502 0 0 0.783504 0 1.75001V12.25C0 13.2165 0.783502 14 1.75 14H12.25C13.2165 14 14 13.2165 14 12.25V1.75001C14 0.783504 13.2165 0 12.25 0H1.75ZM3.64167 4.47947C4.27559 4.47947 4.67025 4.06733 4.67025 3.55232C4.65833 3.02561 4.27559 2.62501 3.65374 2.62501C3.03141 2.62501 2.625 3.02561 2.625 3.55232C2.625 4.06733 3.0195 4.47947 3.62975 4.47947H3.64167ZM4.55052 10.5788V5.21196H2.73231V10.5788H4.55052ZM5.55716 10.5787H7.37521V7.582C7.37521 7.42175 7.38713 7.2612 7.43511 7.14679C7.5665 6.82615 7.86567 6.49429 8.36805 6.49429C9.0258 6.49429 9.28907 6.98639 9.28907 7.70794V10.5787H11.1071V7.50156C11.1071 5.85317 10.2102 5.0861 9.01405 5.0861C8.04957 5.0861 7.61702 5.60617 7.37537 5.97181V5.21205H5.55732C5.58091 5.71388 5.55731 10.5471 5.55716 10.5787Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-              </svg>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] min-w-px relative text-[#ffffffe0] text-[17px] text-center" data-node-id="I97:42839;97:42730;4:255">
-              Linkedin
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on GitHub" className="backdrop-blur-[12px] bg-[#242424cc] h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="https://github.com/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42839;2173:8372">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I97:42839;2173:8372;29:284185">
-              <div aria-hidden className="-translate-y-1/2 absolute h-[15.925px] left-[-8.72%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42839;2173:8372;29:284185;2173:8405">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.9246" preserveAspectRatio="none" viewBox="0 0 16.4395 15.9246" width="16.4395">
-                  <path d="M8.20312 0C12.7474 0 16.4393 3.70872 16.4395 8.25293C16.4395 11.8477 14.1602 14.7551 11.2549 15.8623C10.7734 16.0552 10.3721 15.7812 10.3721 15.2998V13.6309C10.372 12.7486 10.0012 11.9789 9.45605 11.625C11.6066 11.3516 13.0996 9.85819 13.0996 7.88379C13.0995 7.05022 12.8267 6.23162 12.3135 5.62109C12.5214 5.07419 12.4894 3.95034 12.2646 3.51758C11.6222 3.43706 10.7394 3.77407 10.2412 4.22363C9.66427 4.04589 9.02189 3.9502 8.23535 3.9502C7.44863 3.9502 6.80786 4.04636 6.19727 4.23926C5.68396 3.77292 4.8163 3.43511 4.17383 3.51562C3.93395 3.98029 3.90234 5.10468 4.11035 5.63477C3.62896 6.2135 3.34082 7.07934 3.34082 7.88281C3.34102 9.85702 4.83363 11.382 6.95215 11.6387H6.9541C6.76121 11.7997 6.55269 12.0391 6.2793 12.3125C5.91033 12.6815 5.65538 12.8261 5.25293 12.8262C4.85033 12.8262 4.51278 12.6177 4.19238 12.1514C3.77475 11.5577 3.37351 11.2695 2.90723 11.2695C2.58526 11.2696 2.26465 11.4136 2.26465 11.6064C2.26466 11.7037 2.32875 11.783 2.52148 11.7998C2.89045 11.8468 3.08366 12.1045 3.25977 12.5371C3.70933 13.6124 4.33534 14.1914 5.39551 14.1914C5.65206 14.1914 5.94034 14.1258 6.16504 14.0303V15.3154C6.16498 15.7482 5.74722 16.038 5.31445 15.877C2.2633 14.7697 0 11.8155 0 8.25098C0.000257918 3.70865 3.66078 0.000138815 8.20312 0Z" fill="white" fillOpacity="0.88" />
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] min-w-px relative text-[#ffffffe0] text-[17px] text-center" data-node-id="I97:42839;2173:8372;4:255">
-              Github
-            </p>
-          </div>
-        </div>
-      </a>
-    </div>
-  );
-}
-
-function CardAboutTablet() {
-  return (
-    <header className="relative shrink-0 w-full z-[3]" data-name="Card About" data-node-id="97:42839">
-      <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col gap-[20px] items-center justify-center px-[32px] py-[80px] relative size-full">
-          <div className="absolute h-[664px] left-0 mix-blend-lighten opacity-16 right-0 top-0" data-name="Colorshift" data-node-id="I97:42839;468:35801">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42839;468:35801;75:112914" />
-          </div>
-          <div className="absolute bg-gradient-to-t bottom-0 from-[#050505] h-[664px] left-0 right-0 to-[#05050500]" data-name="Gradient Bottom" data-node-id="I97:42839;468:31604" />
-          <ContentTablet />
-          <ActionsTablet />
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -3089,7 +2857,7 @@ function ListTablet() {
 function VideoBackgroundTablet() {
   return (
     <div className="absolute h-[4377px] inset-[1px_0_0_0] pointer-events-none" data-node-id="484:27337">
-      <div aria-hidden className="block h-[536px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[760px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }
@@ -3097,7 +2865,7 @@ function VideoBackgroundTablet() {
 function TabletTablet() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-14_8934" data-height="4378" data-name="Tablet" data-node-id="14:8934" data-width="720">
-      <CardAboutTablet />
+      <HomeHeader />
       <ListTablet />
       <VideoBackgroundTablet />
     </div>
@@ -3735,122 +3503,6 @@ function TimelineDefaultLaptop() {
         </div>
       </div>
     </div>
-  );
-}
-
-function Frame6Laptop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[12px] items-center relative shrink-0 w-full" data-node-id="I97:42841;187:159769">
-      <h2 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[31px] max-w-[422px] opacity-88 relative shrink-0 text-[#ffffffe0] text-[23px] text-center w-full" data-node-id="I97:42841;97:42727">
-        Freelance Design Systems Architect and Brand Identity Lead
-      </h2>
-    </div>
-  );
-}
-
-function TextLaptop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-center relative shrink-0 w-full" data-name="Text" data-node-id="I97:42841;97:42725">
-      <h1 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[64px] relative shrink-0 text-[#ffffffe0] text-[55px] text-center w-full" data-node-id="I97:42841;97:42726">
-        Rafael Matos da Silva
-      </h1>
-      <Frame6Laptop />
-    </div>
-  );
-}
-
-function ContentLaptop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42841;97:42721">
-      <div className="relative rounded-[100px] shrink-0 size-[168px]" data-name="profilepicture" data-node-id="I97:42841;243:5600">
-        <div className="overflow-hidden relative rounded-[inherit] size-full">
-          <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42841;243:5600;236:61850">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42841;243:5600;236:61850;75:112914" />
-          </div>
-          <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42841;243:5600;2129:7832">
-            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="175.5" src={imgPicture2} width="175.5" />
-          </div>
-        </div>
-        <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />
-      </div>
-      <TextLaptop />
-    </div>
-  );
-}
-
-function ActionsLaptop() {
-  return (
-    <div className="content-start cursor-pointer flex flex-wrap gap-[16px] items-start justify-center relative shrink-0 w-full" data-name="Actions" data-node-id="I97:42841;97:42728">
-      <a aria-label="Book a Session" className="backdrop-blur-[12px] bg-[#242424cc] h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/book-a-session" target="_self" data-name="Button/Secondary" data-node-id="I97:42841;97:42729">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42841;97:42729;29:284185">
-              <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42841;97:42729;29:284185;2025:9745">
-                <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16.001 16" width="16.001">
-                  <g>
-                    <path clipRule="evenodd" d="M16.001 14C16.001 15.1046 15.1055 16 14.001 16H2C0.895431 16 0 15.1046 0 14V5.2627H16.001V14ZM10.5693 10.5693V13.7959H13.7959V10.5693H10.5693Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-                    <path d="M14.001 0C15.1055 0 16.001 0.895431 16.001 2V2.53516H0V2C0 0.895431 0.895431 0 2 0H14.001Z" fill="white" fillOpacity="0.88" />
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42841;97:42729;4:255">
-              Book a Session
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on Linkedin" className="backdrop-blur-[12px] bg-[#242424cc] h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="https://www.linkedin.com/in/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42841;97:42730">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42841;97:42730;29:284185">
-              <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16 16" width="16">
-                <path clipRule="evenodd" d="M2 0C0.895431 0 0 0.895433 0 2.00001V14C0 15.1046 0.895431 16 2 16H14C15.1046 16 16 15.1046 16 14V2.00001C16 0.895433 15.1046 0 14 0H2ZM4.1619 5.11939C4.88639 5.11939 5.33743 4.64838 5.33743 4.05979C5.32381 3.45784 4.88639 3.00001 4.1757 3.00001C3.46447 3.00001 3 3.45784 3 4.05979C3 4.64838 3.45085 5.11939 4.14829 5.11939H4.1619ZM5.2006 12.09V5.95653H3.12264V12.09H5.2006ZM6.35104 12.09H8.42881V8.66514C8.42881 8.48201 8.44243 8.29852 8.49727 8.16776C8.64743 7.80132 8.98934 7.42205 9.56348 7.42205C10.3152 7.42205 10.6161 7.98445 10.6161 8.80908V12.09H12.6938V8.57321C12.6938 6.68934 11.6689 5.81269 10.3018 5.81269C9.1995 5.81269 8.70516 6.40706 8.42899 6.82492V5.95663H6.35122C6.37819 6.53015 6.35122 12.0538 6.35104 12.09Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-              </svg>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42841;97:42730;4:255">
-              Linkedin
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on GitHub" className="backdrop-blur-[12px] bg-[#242424cc] h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="https://github.com/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42841;2173:8372">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42841;2173:8372;29:284185">
-              <div aria-hidden className="-translate-y-1/2 absolute h-[18.2px] left-[-8.71%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42841;2173:8372;29:284185;2173:8405">
-                <svg className="absolute block inset-0 size-full" fill="none" height="18.2001" preserveAspectRatio="none" viewBox="0 0 18.7881 18.2001" width="18.7881">
-                  <path d="M9.375 0C14.5684 0.000101488 18.7881 4.23919 18.7881 9.43262C18.788 13.5409 16.1827 16.8636 12.8623 18.1289C12.3121 18.3494 11.8536 18.0365 11.8535 17.4863V15.5791C11.8535 14.5707 11.4297 13.6906 10.8066 13.2861C13.2643 12.9736 14.9706 11.2671 14.9707 9.01074C14.9707 8.05793 14.6579 7.12264 14.0713 6.4248C14.309 5.79995 14.2734 4.51535 14.0166 4.02051C13.2824 3.92849 12.2735 4.31342 11.7041 4.82715C11.0446 4.62395 10.3102 4.51465 9.41113 4.51465C8.51209 4.51466 7.77981 4.62428 7.08203 4.84473C6.49539 4.31177 5.50379 3.92653 4.76953 4.01855C4.49552 4.54969 4.45966 5.83366 4.69727 6.43945C4.14705 7.10086 3.81738 8.09049 3.81738 9.00879C3.81743 11.2651 5.52322 13.0073 7.94434 13.3008H7.94629C7.72582 13.4848 7.48827 13.7598 7.17578 14.0723C6.75426 14.4937 6.46275 14.6581 6.00293 14.6582C5.54282 14.6582 5.15719 14.4207 4.79102 13.8877C4.31366 13.2091 3.85522 12.8789 3.32227 12.8789C2.95428 12.879 2.58797 13.0443 2.58789 13.2646C2.58789 13.3758 2.66137 13.4662 2.88184 13.4854C3.30338 13.5391 3.52337 13.8346 3.72461 14.3291C4.23839 15.5579 4.95445 16.2188 6.16602 16.2188C6.45922 16.2187 6.78914 16.1444 7.0459 16.0352V17.5039C7.04563 17.9983 6.56772 18.3295 6.07324 18.1455C2.58621 16.8801 8.25799e-05 13.5043 0 9.43066C0 4.23909 4.18343 0 9.375 0Z" fill="white" fillOpacity="0.88" />
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42841;2173:8372;4:255">
-              Github
-            </p>
-          </div>
-        </div>
-      </a>
-    </div>
-  );
-}
-
-function CardAboutLaptop() {
-  return (
-    <header className="relative shrink-0 w-full z-[3]" data-name="Card About" data-node-id="97:42841">
-      <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col gap-[20px] items-center justify-center pb-[48px] pt-[80px] px-[40px] relative size-full">
-          <div className="absolute h-[664px] left-0 mix-blend-lighten opacity-16 right-0 top-0" data-name="Colorshift" data-node-id="I97:42841;468:35801">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42841;468:35801;75:112914" />
-          </div>
-          <div className="absolute bg-gradient-to-t bottom-0 from-[#050505] h-[664px] left-0 right-0 to-[#05050500]" data-name="Gradient Bottom" data-node-id="I97:42841;468:31604" />
-          <ContentLaptop />
-          <ActionsLaptop />
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -4580,7 +4232,7 @@ function ListLaptop() {
 function VideoBackgroundLaptop() {
   return (
     <div className="absolute h-[4187px] inset-[1px_0_0_0] pointer-events-none" data-node-id="484:27336">
-      <div aria-hidden className="block h-[560px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[900px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }
@@ -4588,126 +4240,10 @@ function VideoBackgroundLaptop() {
 function LaptopLaptop() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-13_7477" data-height="4188" data-name="Laptop" data-node-id="13:7477" data-width="1140">
-      <CardAboutLaptop />
+      <HomeHeader />
       <ListLaptop />
       <VideoBackgroundLaptop />
     </div>
-  );
-}
-
-function Frame6Desktop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[12px] items-center relative shrink-0 w-full" data-node-id="I97:42818;187:159769">
-      <h2 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[34px] max-w-[432px] opacity-88 relative shrink-0 text-[#ffffffe0] text-[23px] text-center w-full" data-node-id="I97:42818;97:42727">
-        Freelance Design Systems Architect and Brand Identity Lead
-      </h2>
-    </div>
-  );
-}
-
-function TextDesktop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-center relative shrink-0 w-full" data-name="Text" data-node-id="I97:42818;97:42725">
-      <h1 className="[word-break:break-word] block font-['Manrope:Bold',sans-serif] font-bold leading-[70px] relative shrink-0 text-[#ffffffe0] text-[61px] text-center w-full" data-node-id="I97:42818;97:42726">
-        Rafael Matos da Silva
-      </h1>
-      <Frame6Desktop />
-    </div>
-  );
-}
-
-function ContentDesktop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42818;97:42721">
-      <div className="relative rounded-[100px] shrink-0 size-[178px]" data-name="profilepicture" data-node-id="I97:42818;243:5600">
-        <div className="overflow-hidden relative rounded-[inherit] size-full">
-          <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42818;243:5600;236:61850">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42818;243:5600;236:61850;75:112914" />
-          </div>
-          <div className="absolute inset-[-2.23%]" data-name="Picture" data-node-id="I97:42818;243:5600;2129:7832">
-            <img alt="Rafael Matos da Silva" className="absolute block inset-0 max-w-none size-full" height="185.946" src={imgPicture3} width="185.946" />
-          </div>
-        </div>
-        <div aria-hidden className="absolute border-[0.5px] border-black border-solid inset-0 pointer-events-none rounded-[100px]" />
-      </div>
-      <TextDesktop />
-    </div>
-  );
-}
-
-function ActionsDesktop() {
-  return (
-    <div className="content-start cursor-pointer flex flex-wrap gap-[24px] items-start justify-center relative shrink-0 w-full" data-name="Actions" data-node-id="I97:42818;97:42728">
-      <a aria-label="Book a Session" className="backdrop-blur-[12px] bg-[#242424cc] h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/book-a-session" target="_self" data-name="Button/Secondary" data-node-id="I97:42818;97:42729">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42818;97:42729;29:284185">
-              <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42818;97:42729;29:284185;2025:9745">
-                <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16.001 16" width="16.001">
-                  <g>
-                    <path clipRule="evenodd" d="M16.001 14C16.001 15.1046 15.1055 16 14.001 16H2C0.895431 16 0 15.1046 0 14V5.2627H16.001V14ZM10.5693 10.5693V13.7959H13.7959V10.5693H10.5693Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-                    <path d="M14.001 0C15.1055 0 16.001 0.895431 16.001 2V2.53516H0V2C0 0.895431 0.895431 0 2 0H14.001Z" fill="white" fillOpacity="0.88" />
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42818;97:42729;4:255">
-              Book a Session
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on Linkedin" className="backdrop-blur-[12px] bg-[#242424cc] h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="https://www.linkedin.com/in/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42818;97:42730">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42818;97:42730;29:284185">
-              <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16 16" width="16">
-                <path clipRule="evenodd" d="M2 0C0.895431 0 0 0.895433 0 2.00001V14C0 15.1046 0.895431 16 2 16H14C15.1046 16 16 15.1046 16 14V2.00001C16 0.895433 15.1046 0 14 0H2ZM4.1619 5.11939C4.88639 5.11939 5.33743 4.64838 5.33743 4.05979C5.32381 3.45784 4.88639 3.00001 4.1757 3.00001C3.46447 3.00001 3 3.45784 3 4.05979C3 4.64838 3.45085 5.11939 4.14829 5.11939H4.1619ZM5.2006 12.09V5.95653H3.12264V12.09H5.2006ZM6.35104 12.09H8.42881V8.66514C8.42881 8.48201 8.44243 8.29852 8.49727 8.16776C8.64743 7.80132 8.98934 7.42205 9.56348 7.42205C10.3152 7.42205 10.6161 7.98445 10.6161 8.80908V12.09H12.6938V8.57321C12.6938 6.68934 11.6689 5.81269 10.3018 5.81269C9.1995 5.81269 8.70516 6.40706 8.42899 6.82492V5.95663H6.35122C6.37819 6.53015 6.35122 12.0538 6.35104 12.09Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
-              </svg>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42818;97:42730;4:255">
-              Linkedin
-            </p>
-          </div>
-        </div>
-      </a>
-      <a aria-label="Connect on GitHub" className="backdrop-blur-[12px] bg-[#242424cc] h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="https://github.com/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer" data-name="Button/Secondary" data-node-id="I97:42818;2173:8372">
-        <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
-        <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
-            <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42818;2173:8372;29:284185">
-              <div aria-hidden className="-translate-y-1/2 absolute h-[18.2px] left-[-8.71%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42818;2173:8372;29:284185;2173:8405">
-                <svg className="absolute block inset-0 size-full" fill="none" height="18.2001" preserveAspectRatio="none" viewBox="0 0 18.7881 18.2001" width="18.7881">
-                  <path d="M9.375 0C14.5684 0.000101488 18.7881 4.23919 18.7881 9.43262C18.788 13.5409 16.1827 16.8636 12.8623 18.1289C12.3121 18.3494 11.8536 18.0365 11.8535 17.4863V15.5791C11.8535 14.5707 11.4297 13.6906 10.8066 13.2861C13.2643 12.9736 14.9706 11.2671 14.9707 9.01074C14.9707 8.05793 14.6579 7.12264 14.0713 6.4248C14.309 5.79995 14.2734 4.51535 14.0166 4.02051C13.2824 3.92849 12.2735 4.31342 11.7041 4.82715C11.0446 4.62395 10.3102 4.51465 9.41113 4.51465C8.51209 4.51466 7.77981 4.62428 7.08203 4.84473C6.49539 4.31177 5.50379 3.92653 4.76953 4.01855C4.49552 4.54969 4.45966 5.83366 4.69727 6.43945C4.14705 7.10086 3.81738 8.09049 3.81738 9.00879C3.81743 11.2651 5.52322 13.0073 7.94434 13.3008H7.94629C7.72582 13.4848 7.48827 13.7598 7.17578 14.0723C6.75426 14.4937 6.46275 14.6581 6.00293 14.6582C5.54282 14.6582 5.15719 14.4207 4.79102 13.8877C4.31366 13.2091 3.85522 12.8789 3.32227 12.8789C2.95428 12.879 2.58797 13.0443 2.58789 13.2646C2.58789 13.3758 2.66137 13.4662 2.88184 13.4854C3.30338 13.5391 3.52337 13.8346 3.72461 14.3291C4.23839 15.5579 4.95445 16.2188 6.16602 16.2188C6.45922 16.2187 6.78914 16.1444 7.0459 16.0352V17.5039C7.04563 17.9983 6.56772 18.3295 6.07324 18.1455C2.58621 16.8801 8.25799e-05 13.5043 0 9.43066C0 4.23909 4.18343 0 9.375 0Z" fill="white" fillOpacity="0.88" />
-                </svg>
-              </div>
-            </div>
-            <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42818;2173:8372;4:255">
-              Github
-            </p>
-          </div>
-        </div>
-      </a>
-    </div>
-  );
-}
-
-function CardAboutDesktop() {
-  return (
-    <header className="relative shrink-0 w-full z-[4]" data-name="Card About" data-node-id="97:42818">
-      <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col gap-[24px] items-center justify-center pb-[48px] pt-[104px] px-[48px] relative size-full">
-          <div className="absolute h-[664px] left-0 mix-blend-lighten opacity-16 right-0 top-0" data-name="Colorshift" data-node-id="I97:42818;468:35801">
-            <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42818;468:35801;75:112914" />
-          </div>
-          <div className="absolute bg-gradient-to-t bottom-0 from-[#050505] h-[664px] left-0 right-0 to-[#05050500]" data-name="Gradient Bottom" data-node-id="I97:42818;468:31604" />
-          <ContentDesktop />
-          <ActionsDesktop />
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -6071,7 +5607,7 @@ function ListDesktop() {
 function VideoBackgroundDesktop() {
   return (
     <div className="absolute h-[4677px] inset-[1px_0_0_0] pointer-events-none" data-node-id="484:27335">
-      <div aria-hidden className="block h-[576px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
+      <div aria-hidden className="block h-[960px] pointer-events-none sticky top-0 z-[1]" role="presentation" tabIndex={-1} data-name="Video Background"><PortfolioVideo assetId="d819a86ac372e3cbc4ac9cbf0a3d5dab8bb0d75e" decorative /></div>
     </div>
   );
 }
@@ -6079,7 +5615,7 @@ function VideoBackgroundDesktop() {
 function DesktopDesktop() {
   return (
     <div className="bg-[#050505] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-0_4" data-height="4678" data-name="Desktop" data-node-id="0:4" data-width="1680">
-      <CardAboutDesktop />
+      <HomeHeader />
       <ListDesktop />
       <VideoBackgroundDesktop />
     </div>
@@ -6110,14 +5646,7 @@ function Desktop() {
 }
 
 export function HomepageIntro() {
-  return (
-    <div className="relative isolate overflow-clip bg-[#050505]">
-      <div className="min-[720px]:hidden"><CardAboutMobile /></div>
-      <div className="hidden min-[720px]:block min-[1140px]:hidden"><CardAboutTablet /></div>
-      <div className="hidden min-[1140px]:block min-[1680px]:hidden"><CardAboutLaptop /></div>
-      <div className="hidden min-[1680px]:block"><CardAboutDesktop /></div>
-    </div>
-  );
+  return <div className="relative isolate overflow-clip bg-[#050505]"><HomeHeader /></div>;
 }
 
 export default Desktop;

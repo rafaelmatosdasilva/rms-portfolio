@@ -13,9 +13,7 @@ const featuredProjects = [
 
 export function renderHomepage() {
   const intro = renderToStaticMarkup(<HomepageIntro />)
-    .replace(/<link\b[^>]*\brel="preload"[^>]*>/g, '')
-    // CSS shows only one intro; lazy loading prevents the three hidden portraits from downloading.
-    .replace(/<img\b/g, '<img loading="lazy"');
+    .replace(/<link\b[^>]*\brel="preload"[^>]*>/g, '');
   const projects = renderToStaticMarkup(
     <noscript>
       <main className="mx-auto max-w-3xl px-4 pb-12">

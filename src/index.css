@@ -31,6 +31,20 @@
   font-display: swap;
 }
 
+@property --header-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff4747;
+}
+
+/* A lighter blue than the page backgrounds use, so that the highlighted words stay readable. */
+@keyframes header-color {
+  0%, 0.81%, 100% { --header-color: #ff4747; }
+  25%, 25.81% { --header-color: #18d818; }
+  50%, 50.81% { --header-color: #ffb92e; }
+  75%, 75.81% { --header-color: #5295ff; }
+}
+
 @keyframes source-colorshift {
   0%, 0.81%, 100% { background-color: #ff4747; }
   25%, 25.81% { background-color: #18d818; }
@@ -337,14 +351,12 @@
 
 /* System details: the tokens and guides behind the home page.
    Neutral, so that project colours stay on the images and buttons. Only the title outline takes one. */
-.system-layer,
-.system-intro {
+.system-layer {
   display: contents;
 }
 
 .system-back,
 .system-front,
-.system-intro,
 .system-edge,
 .system-small {
   pointer-events: none;
@@ -467,32 +479,158 @@ a:is(:hover, :focus-visible) .system-type {
   opacity: 1;
 }
 
-.system-line {
-  position: absolute;
-  inset-inline: 0;
-  border-top: 1px dashed #ffffff1f;
+/* Home header: the video shows through from behind, tinted by the running colour. */
+.home-header {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  gap: 40px;
+  width: 100%;
+  padding: 72px 20px 64px;
+  overflow: clip;
+  font-family: 'Manrope:Bold', sans-serif;
+  animation: header-color 12.4s linear infinite;
 }
 
-.system-note {
+.home-header[data-portrait-color] {
+  animation: none;
+}
+
+.home-header::before,
+.home-header::after {
+  content: '';
   position: absolute;
-  white-space: nowrap;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-header::before {
+  background: var(--header-color);
+  opacity: .16;
+  mix-blend-mode: lighten;
+}
+
+.home-header::after {
+  background: linear-gradient(#05050500, #050505);
+}
+
+.home-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-header-copy {
+  display: grid;
+  align-content: center;
+  gap: 28px;
+  min-width: 0;
+}
+
+.home-header h1 {
+  font-size: clamp(42px, 6.8vw, 108px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.home-header em {
+  font-style: normal;
+  color: var(--header-color);
+}
+
+.home-header-name {
+  font-size: 15px;
+  line-height: 21px;
+  color: #ffffffb8;
+}
+
+.home-header-name p:first-child {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #ffffffe0;
+}
+
+.home-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.home-header-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: #ffffffb8;
+  text-decoration: underline;
+  text-decoration-color: #ffffff3d;
+  text-underline-offset: 5px;
+}
+
+.home-header-actions a:hover {
+  color: #fff;
+}
+
+.home-header-actions .home-header-book {
+  flex: 1 0 100%;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 32px;
+  background: var(--header-color);
+  color: #050505;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-header-actions .home-header-book:hover {
+  color: #050505;
+  filter: brightness(1.1);
 }
 
 /* The portrait is a button: it frames the face on hover and changes colour when pressed. */
-.portrait-button {
-  position: absolute;
-  z-index: 4;
-  border-radius: 50%;
+.portrait {
+  width: calc(100% - 24px);
+  max-width: 420px;
+  margin: 12px;
+}
+
+.portrait button {
+  display: block;
+  width: 100%;
+  overflow: clip;
+  border-radius: 16px;
+  background: var(--header-color);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  scale: 1.02;
+  transform-origin: bottom;
+}
+
+.portrait .system-crop {
+  inset: 0;
+  pointer-events: none;
+}
+
 .portrait-label {
   position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50%;
   display: flex;
   align-items: center;
   gap: 6px;
-  translate: -50%;
   pointer-events: none;
   white-space: nowrap;
   font: 400 11px / 16px 'JetBrains Mono', monospace;
@@ -504,32 +642,61 @@ a:is(:hover, :focus-visible) .system-type {
   width: 8px;
   height: 8px;
   border-radius: 2px;
+  background: var(--header-color);
 }
 
-[data-portrait-color] [data-name='Colorshift'] > [data-name='Background'] {
-  animation: none;
-  background-color: var(--portrait-color);
+@media (min-width: 720px) {
+  .home-header {
+    grid-template-columns: minmax(0, 1fr) 43%;
+    align-items: center;
+    gap: 48px;
+    padding: 96px 48px 88px;
+  }
+
+  .portrait {
+    max-width: none;
+    margin-right: 0;
+  }
+}
+
+/* The same side margins as the project cards below. */
+@media (min-width: 1140px) {
+  .home-header {
+    padding-inline: max(64px, calc(50% - 600px));
+  }
+}
+
+@media (min-width: 1680px) {
+  .home-header {
+    padding-inline: max(72px, calc(50% - 720px));
+  }
+}
+
+@media (min-width: 1000px) {
+  .home-header-actions .home-header-book {
+    flex: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-name='Card About'] [data-name='Picture'],
-  .system-crop i {
+  .portrait img,
+  .portrait .system-crop i {
     transition: scale 300ms ease-out, translate 300ms ease-out;
   }
 
-  [data-portrait-active] [data-name='Picture'] {
-    scale: 1.06;
+  .portrait[data-active] img {
+    scale: 1.05;
     translate: var(--look-x, 0) var(--look-y, 0);
   }
 
-  [data-portrait-active] .system-crop i {
+  .portrait[data-active] .system-crop i {
     --close: 5px;
     translate: var(--close) var(--close);
   }
 
-  [data-portrait-active] .system-crop i:nth-child(2) { translate: calc(-1 * var(--close)) var(--close); }
-  [data-portrait-active] .system-crop i:nth-child(3) { translate: calc(-1 * var(--close)) calc(-1 * var(--close)); }
-  [data-portrait-active] .system-crop i:nth-child(4) { translate: var(--close) calc(-1 * var(--close)); }
+  .portrait[data-active] .system-crop i:nth-child(2) { translate: calc(-1 * var(--close)) var(--close); }
+  .portrait[data-active] .system-crop i:nth-child(3) { translate: calc(-1 * var(--close)) calc(-1 * var(--close)); }
+  .portrait[data-active] .system-crop i:nth-child(4) { translate: var(--close) calc(-1 * var(--close)); }
 }
 
 /* Vertical notes in the page margins, clear of the content. */
