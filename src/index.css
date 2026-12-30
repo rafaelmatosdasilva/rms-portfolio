@@ -526,8 +526,8 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: calc(min(42vw - 6px, 176px) * .9 + 16px);
-  --header-space: calc(var(--section-space) + 20px);
+  --photo: calc(min(42vw - 6px, 176px) * .9);
+  --header-space: calc(var(--section-space) + 28px);
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
   --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
@@ -557,11 +557,11 @@ a:is(:hover, :focus-visible) .system-type {
   animation: none;
 }
 
-/* On phones the header takes 80% of the screen, with the first project showing below. */
+/* On phones the header takes 85% of the screen, with the first project showing below. */
 @media (max-width: 719px) {
   .home-header {
     align-content: center;
-    min-height: max(80svh, 520px);
+    min-height: max(85svh, 520px);
   }
 }
 
@@ -603,20 +603,25 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
-/* Videos in project pages also have a small cross halfway along each side. */
+/* Videos in project pages have smaller marks, with a small cross halfway along each side. */
+.system-frame .system-crop i {
+  width: 6px;
+  height: 6px;
+}
+
 .system-frame .system-crop span {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   background:
     linear-gradient(var(--line-mark) 0 0) center / 100% 1px no-repeat,
     linear-gradient(var(--line-mark) 0 0) center / 1px 100% no-repeat;
 }
 
-.system-frame .system-crop span:nth-of-type(1) { top: -15px; left: calc(50% - 3.5px); }
-.system-frame .system-crop span:nth-of-type(2) { right: -15px; top: calc(50% - 3.5px); }
-.system-frame .system-crop span:nth-of-type(3) { bottom: -15px; left: calc(50% - 3.5px); }
-.system-frame .system-crop span:nth-of-type(4) { left: -15px; top: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(1) { top: -9px; left: calc(50% - 2.5px); }
+.system-frame .system-crop span:nth-of-type(2) { right: -9px; top: calc(50% - 2.5px); }
+.system-frame .system-crop span:nth-of-type(3) { bottom: -9px; left: calc(50% - 2.5px); }
+.system-frame .system-crop span:nth-of-type(4) { left: -9px; top: calc(50% - 2.5px); }
 
 /* A dimension line along each gallery row, above the first and below the second, with the real size,
    corner radius and spacing of its images. It travels with them. */
@@ -1256,19 +1261,9 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* Phones and tablets: the Home button sits within reach of the thumb. Scrolling down leaves only its icon. */
+/* Phones and tablets: scrolling down leaves only the icon of the Home button. */
 @media (max-width: 1139px) {
   nav[data-name='Navigation'] {
-    top: auto;
-    right: 0;
-    bottom: env(safe-area-inset-bottom);
-    left: auto;
-    pointer-events: none;
-
-    a {
-      pointer-events: auto;
-    }
-
     p {
       max-width: 64px;
       overflow: hidden;
