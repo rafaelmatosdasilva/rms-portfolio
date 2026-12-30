@@ -1332,6 +1332,12 @@ nav[data-name='Navigation'] {
   clip-path: inset(0 0 0 var(--split));
 }
 
+/* The logos never take more than 80% of the height of the screen. */
+.compare:has(.logo-grid) {
+  min-height: 0;
+  max-height: 80svh;
+}
+
 /* The construction lines of every logo have one thickness on the page, whatever the size of the drawing. */
 .logo-grid * {
   fill: none;

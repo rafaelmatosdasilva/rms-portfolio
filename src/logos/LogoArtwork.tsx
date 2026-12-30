@@ -1,9 +1,10 @@
 import { useId, type ReactNode } from 'react'
 
-/** The frame that the brand artwork is drawn on. It fills its box as a photo would.
+/** The frame that the brand artwork is drawn on. All of it stays in view, and on a wide and low frame the lines run on to the sides.
+    `width` is the part of the drawing to show, around its centre.
     Construction drawings keep the light grey, and only the finished logo takes the brand colour. */
-export function LogoFrame({ color = '#c8c8c8', children }: { color?: string; children: ReactNode }) {
-  return <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{ color }}>{children}</svg>
+export function LogoFrame({ color = '#c8c8c8', width = 1920, children }: { color?: string; width?: number; children: ReactNode }) {
+  return <svg aria-hidden className="absolute inset-0 size-full overflow-visible" viewBox={`${960 - width / 2} 0 ${width} 1080`} style={{ color }}>{children}</svg>
 }
 
 const round = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -39,8 +40,8 @@ export function OutlinedShape({ d, edge }: { d: string; edge: number }) {
 }
 
 /** How thick an outline is on the drawing, so that every logo ends up with the same outline on the page.
-    `zoom` is the one given to Compare, and `width` is how much of the drawing its frame shows. */
-export const edgeAt = (zoom: number, width = 1920) => .0018 * width / zoom
+    `zoom` is the one given to Compare. */
+export const edgeAt = (zoom: number) => 3.456 / zoom
 
 /** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css).
     The vertical lines fade out at the top and bottom of the part that shows, which depends on the `zoom` given to Compare. */
@@ -53,7 +54,7 @@ export function Grid({ x = [], y = [], zoom, diagonals, circles }: { x?: number[
         {[[0, 0], [.35, 1], [.65, 1], [1, 0]].map(([offset, opacity]) => <stop key={offset} offset={offset} stopColor="#fff" stopOpacity={opacity * .22} />)}
       </linearGradient>
       {x.map(value => <path key={`x${value}`} d={`M${value} 0V1200`} style={{ stroke: `url(#${id})` }} />)}
-      {y.map(value => <path key={`y${value}`} d={`M0 ${value}H1920`} />)}
+      {y.map(value => <path key={`y${value}`} d={`M-1920 ${value}H3840`} />)}
       {diagonals}
       {circles && <g strokeDasharray="8 8">{circles}</g>}
     </g>
