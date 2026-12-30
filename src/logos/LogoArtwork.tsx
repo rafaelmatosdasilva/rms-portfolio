@@ -1,10 +1,9 @@
 import { useId, type ReactNode } from 'react'
 
 /** The frame that the brand artwork is drawn on. It fills its box as a photo would.
-    Construction drawings keep the light grey, and only the finished logo takes the brand colour.
-    `raise` moves a tall logo up, clear of the handle of Compare. */
-export function LogoFrame({ color = '#c8c8c8', raise = 0, children }: { color?: string; raise?: number; children: ReactNode }) {
-  return <svg aria-hidden className="absolute inset-0 size-full" viewBox={`0 ${raise} 1920 1080`} preserveAspectRatio="xMidYMid slice" style={{ color }}>{children}</svg>
+    Construction drawings keep the light grey, and only the finished logo takes the brand colour. */
+export function LogoFrame({ color = '#c8c8c8', children }: { color?: string; children: ReactNode }) {
+  return <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{ color }}>{children}</svg>
 }
 
 const round = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -45,13 +44,12 @@ export const edgeAt = (zoom: number, width = 1920) => .0018 * width / zoom
 
 /** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css).
     The vertical lines fade out at the top and bottom of the part that shows, which depends on the `zoom` given to Compare. */
-export function Grid({ x = [], y = [], zoom, raise = 0, diagonals, circles }: { x?: number[]; y?: number[]; zoom: number; raise?: number; diagonals?: ReactNode; circles?: ReactNode }) {
+export function Grid({ x = [], y = [], zoom, diagonals, circles }: { x?: number[]; y?: number[]; zoom: number; diagonals?: ReactNode; circles?: ReactNode }) {
   const id = useId()
-  const middle = 540 + raise
   const reach = 540 / zoom
   return (
     <g className="logo-grid">
-      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={middle - reach} y2={middle + reach}>
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={540 - reach} y2={540 + reach}>
         {[[0, 0], [.35, 1], [.65, 1], [1, 0]].map(([offset, opacity]) => <stop key={offset} offset={offset} stopColor="#fff" stopOpacity={opacity * .22} />)}
       </linearGradient>
       {x.map(value => <path key={`x${value}`} d={`M${value} 0V1200`} style={{ stroke: `url(#${id})` }} />)}

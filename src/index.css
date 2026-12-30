@@ -1406,25 +1406,24 @@ nav[data-name='Navigation'] {
 
 @media (prefers-reduced-motion: no-preference) {
   .compare {
-    transition: --split 600ms cubic-bezier(.215, .61, .355, 1);
+    transition: --split 300ms cubic-bezier(.215, .61, .355, 1);
   }
 
-
   .compare-line [role='slider'] {
-    transition: top 350ms cubic-bezier(.215, .61, .355, 1), scale 300ms cubic-bezier(.215, .61, .355, 1);
+    transition: top 150ms cubic-bezier(.215, .61, .355, 1), scale 300ms cubic-bezier(.215, .61, .355, 1);
   }
 
   .compare:active [role='slider'] {
     scale: .95;
   }
 
-  /* While dragging, the line and its handle stay right under the pointer. */
+  /* The handle stays right on the pointer, and while dragging so does the line. */
   .compare[data-dragging] {
     transition: none;
+  }
 
-    [role='slider'] {
-      transition-property: scale;
-    }
+  .compare:is([data-dragging], [data-following]) [role='slider'] {
+    transition-property: scale;
   }
 
   /* The first time the frame is in view, the line goes to each side once and stops in the middle. */
