@@ -603,20 +603,25 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
-/* Videos in project pages also have a small cross halfway along each side. */
+/* Videos in project pages have smaller marks, with a small cross halfway along each side. */
+.system-frame .system-crop i {
+  width: 6px;
+  height: 6px;
+}
+
 .system-frame .system-crop span {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   background:
     linear-gradient(var(--line-mark) 0 0) center / 100% 1px no-repeat,
     linear-gradient(var(--line-mark) 0 0) center / 1px 100% no-repeat;
 }
 
-.system-frame .system-crop span:nth-of-type(1) { top: -15px; left: calc(50% - 3.5px); }
-.system-frame .system-crop span:nth-of-type(2) { right: -15px; top: calc(50% - 3.5px); }
-.system-frame .system-crop span:nth-of-type(3) { bottom: -15px; left: calc(50% - 3.5px); }
-.system-frame .system-crop span:nth-of-type(4) { left: -15px; top: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(1) { top: -9px; left: calc(50% - 2.5px); }
+.system-frame .system-crop span:nth-of-type(2) { right: -9px; top: calc(50% - 2.5px); }
+.system-frame .system-crop span:nth-of-type(3) { bottom: -9px; left: calc(50% - 2.5px); }
+.system-frame .system-crop span:nth-of-type(4) { left: -9px; top: calc(50% - 2.5px); }
 
 /* A dimension line along each gallery row, above the first and below the second, with the real size,
    corner radius and spacing of its images. It travels with them. */
