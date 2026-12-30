@@ -8,15 +8,14 @@ const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900]
 
 /**
  * Notes that describe the photo as if it were a component, at a point given in % of its size.
- * The lines on the right end at the same place. Phones use the short value.
+ * edge is where the line leaves the circle or the hair, so every line reaches equally far out. Phones use the short value.
  */
-const notes: { name: string; value: string; x: number; y: number; left?: boolean; short?: string }[] = [
-  { name: 'hair', value: 'z-index: 999', x: 36, y: 15, left: true },
-  { name: 'glasses', value: 'required', x: 67.7, y: 37.2 },
-  { name: 'smile', value: 'aria-expanded: true', short: 'expanded', x: 59.5, y: 54 },
-  { name: 'shirt', value: 'dark mode', x: 29, y: 85, left: true },
+const notes: { name: string; value: string; x: number; y: number; edge: number; left?: boolean; short?: string }[] = [
+  { name: 'hair', value: 'z-index: 999', x: 36, y: 15, edge: 32, left: true },
+  { name: 'glasses', value: 'required', x: 67.7, y: 37.2, edge: 89 },
+  { name: 'smile', value: 'aria-expanded: true', short: 'expanded', x: 59.5, y: 54, edge: 93.4 },
+  { name: 'shirt', value: 'dark mode', x: 29, y: 85, edge: 17.1, left: true },
 ]
-const rightEnd = 94
 
 /**
  * The home page header. One colour, --header-color, runs through the background, the tonal scale
@@ -74,13 +73,13 @@ export default function HomeHeader() {
         <span className="portrait-photo">
           <img alt="" data-name="Picture" src={homepagePortrait} width="720" height="720" />
         </span>
-        {notes.map(({ name, value, short, x, y, left }) => (
+        {notes.map(({ name, value, short, x, y, edge, left }) => (
           <span
             key={name}
             aria-hidden
             className="portrait-note"
             data-side={left ? 'left' : 'right'}
-            style={{ left: `${x}%`, top: `${y}%`, width: left ? undefined : `${rightEnd - x}%` }}
+            style={{ left: `${x}%`, top: `${y}%`, width: `calc(${Math.abs(edge - x).toFixed(1)}% + var(--note-reach))` }}
           >
             <span>
               <b>{name}</b>

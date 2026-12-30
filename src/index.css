@@ -680,9 +680,11 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Colours sampled from the photo: a dot, a hairline and a small grey label outside the circle. */
 .portrait-note {
+  --note-reach: 24px;
+
   position: absolute;
   height: 1px;
-  background: #ffffff57;
+  background: #ffffffa6;
   font: 600 10px / 14px 'JetBrains Mono', monospace;
   color: #ffffff94;
 }
@@ -718,7 +720,6 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* These labels sit in the free space beside the circle. */
 .portrait-note[data-side='left'] {
-  width: calc(var(--photo) * .145);
   translate: -100%;
 }
 
@@ -768,6 +769,8 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .portrait-note {
+    --note-reach: 40px;
+
     font-size: 11px;
     line-height: 16px;
   }
