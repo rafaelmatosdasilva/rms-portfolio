@@ -1292,7 +1292,8 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* The two versions of a logo, with a line to drag between them. Dragging up or down still scrolls the page. */
+/* The two versions of a logo, with a line to drag between them. Dragging up or down still scrolls the page.
+   A click sends the line there, and the handle follows the pointer up and down. */
 @property --split {
   syntax: '<percentage>';
   inherits: true;
@@ -1305,6 +1306,7 @@ a:is(:hover, :focus-visible) .system-type {
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .logo-compare-before,
@@ -1331,21 +1333,16 @@ a:is(:hover, :focus-visible) .system-type {
 
 .logo-compare-line [role='slider'] {
   position: absolute;
-  bottom: 9%;
+  top: var(--handle, 91%);
   left: 50%;
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  translate: -50% 50%;
+  translate: -50% -50%;
   color: #ffffffe0;
   background: #242424;
   border-radius: 50%;
-  transition: scale 300ms cubic-bezier(.215, .61, .355, 1);
-}
-
-.logo-compare:active [role='slider'] {
-  scale: .92;
 }
 
 @media (min-width: 1140px) {
@@ -1356,12 +1353,50 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .logo-compare {
+    transition: --split 600ms cubic-bezier(.215, .61, .355, 1);
+  }
+
+  .logo-compare[data-dragging] {
+    transition-duration: 80ms;
+  }
+
+  .logo-compare-line [role='slider'] {
+    transition: top 350ms cubic-bezier(.215, .61, .355, 1), scale 300ms cubic-bezier(.215, .61, .355, 1);
+  }
+
+  .logo-compare:active [role='slider'] {
+    scale: .92;
+  }
+
+  /* Until someone moves it, the line sweeps across each time the logo scrolls into view, and the arrows spread apart. */
   .logo-compare[data-hint] {
-    animation: compare-hint 1800ms cubic-bezier(.45, 0, .2, 1) 300ms;
+    transition: none;
+  }
+
+  .logo-compare[data-hint='waiting'] {
+    --split: 72%;
+  }
+
+  .logo-compare[data-hint='playing'] {
+    animation: compare-sweep 2200ms cubic-bezier(.45, 0, .2, 1) 200ms backwards;
+
+    path {
+      animation: compare-arrows 700ms cubic-bezier(.45, 0, .2, 1) 2300ms 2;
+    }
+
+    path:last-child {
+      --spread: 3px;
+    }
   }
 }
 
-@keyframes compare-hint {
-  30% { --split: 44%; }
-  70% { --split: 56%; }
+@keyframes compare-sweep {
+  from { --split: 72%; }
+  55% { --split: 36%; }
+  to { --split: 50%; }
+}
+
+@keyframes compare-arrows {
+  50% { transform: translateX(var(--spread, -3px)); }
 }
