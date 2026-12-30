@@ -2,7 +2,7 @@ import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
 import { imgFill, imgFill1, imgFill2, imgFill3 } from "./svg-yyq0k";
-const imgHeroImage = "/assets/7294dc824c53311bfe5e02c11c6814351a24f1ec.png";
+const imgHeroImage = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 const imgImg = "/assets/5a2eb4d86072478f70e9c3ff5c39f427c23e005f.png";
 const imgImg1 = "/assets/34ca2c8a27238b84760fe2b7b6a1b8ec322622a5.png";
 const imgImg2 = "/assets/a1431d947d4e40d50d122806c50dca5369b4397d.png";
