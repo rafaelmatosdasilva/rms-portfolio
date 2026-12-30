@@ -38,18 +38,12 @@ export default function ProjectFacts({ project }: { project: Project }) {
   )
 }
 
-const Hashtag = () => (
-  <svg aria-hidden width="16" height="16" viewBox="-1.84 -2.57 16 16" fill="#ffffff3d">
-    <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" />
-  </svg>
-)
-
-/** The same table with the scope alone, as hashtags and small enough for the strips of the home page. */
+/** The same table with the scope alone, small enough for the strips of the home page. */
 export function ProjectScope({ project }: { project: Project }) {
   return (
     <div className="project-facts project-scope">
       <dl>
-        <div><dt className="sr-only">Scope</dt>{projects[project].scope.split(' and ').map(part => <dd key={part}><Hashtag />{part}</dd>)}</div>
+        <div><dt className="sr-only">Scope</dt><dd>{projects[project].scope}</dd></div>
       </dl>
     </div>
   )
