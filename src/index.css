@@ -1193,7 +1193,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
-    > div > div {
+    > div:not(.system-small) > div {
       padding-bottom: 24px;
 
       @media (min-width: 720px) {
@@ -1540,7 +1540,6 @@ nav[data-name='Navigation'] {
 .project-ruler {
   position: relative;
   height: 3px;
-  margin-top: -2px;
   background: linear-gradient(var(--project) 0 0) 0 / calc(var(--filled) * 100%) 100% no-repeat, var(--track);
   box-shadow: 0 0 0 1px #ffffff1f;
 }
@@ -1553,7 +1552,45 @@ nav[data-name='Navigation'] {
   background: repeating-linear-gradient(90deg, var(--line-mark) 0 1px, #0000 1px calc((100% - 1px) / var(--months)));
 }
 
+.project-facts .project-ruler {
+  margin-top: -2px;
+}
+
+/* Cards on phones and tablets have no room for the ticks between the image and the title. */
+.system-small .project-ruler::after {
+  display: none;
+}
+
+.project-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  justify-content: center;
+  font-family: 'Manrope:Regular', sans-serif;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+  color: #ffffffb8;
+}
+
+.project-line span + span {
+  position: relative;
+}
+
+.project-line span + span::before {
+  content: '';
+  position: absolute;
+  inset-block: 1px;
+  left: -10px;
+  border-left: 1px dashed #ffffff52;
+}
+
 @media (min-width: 720px) {
+  .project-line {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
   .project-facts dl {
     grid-template-columns: 184px 154px 1fr;
   }
@@ -1602,7 +1639,7 @@ nav[data-name='Navigation'] {
     animation: facts-appear .5s .6s ease-out backwards;
   }
 
-  .project-ruler {
+  .project-facts .project-ruler {
     animation:
       facts-line .7s .2s cubic-bezier(.2, .7, .2, 1) backwards,
       facts-fill 1.1s .8s cubic-bezier(.3, .7, .1, 1) backwards;
@@ -1625,4 +1662,10 @@ nav[data-name='Navigation'] {
 
 @keyframes facts-fill {
   from { background-size: 0 100%, auto; }
+}
+
+@media (min-width: 1140px) {
+  .project-line {
+    justify-content: flex-start;
+  }
 }

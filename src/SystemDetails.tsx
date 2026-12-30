@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
+import { ProjectRuler } from './ProjectFacts'
 
 /** The colour tokens of each project in index.css, such as --osm-1 and --osm-2, and their values, in the order of the home page. */
 const projects: Record<string, { token: string; colors: string[] }> = {
@@ -88,6 +89,9 @@ const count = (href: string) => {
   return [paths.indexOf(href) + 1, paths.length].map(number => String(number).padStart(2, '0')).join('/')
 }
 
+/** Shown on one strip first, before the others follow. */
+const hasRuler = (href: string) => href === '/osm-the-art-of-engineering'
+
 /** Cards on phones and tablets: a row with the number and the colours above the image, and the same crop marks. */
 function SmallCardDetails({ card }: { card: Card }) {
   const { image } = card
@@ -96,8 +100,9 @@ function SmallCardDetails({ card }: { card: Card }) {
       <CropMarks box={image} />
       <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 32 }}>
         <span>{count(card.href)}</span>
-        <ColorSwatches href={card.href} />
+        {!hasRuler(card.href) && <ColorSwatches href={card.href} />}
       </div>
+      {hasRuler(card.href) && <ProjectRuler project="osm" style={{ position: 'absolute', left: image.x, width: image.w, top: image.y + image.h + 14 }} />}
     </div>
   )
 }
@@ -117,7 +122,9 @@ function CardDetails({ card }: { card: Card }) {
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{count(card.href)}</span>
         </div>
-        <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
+        {hasRuler(card.href)
+          ? <ProjectRuler project="osm" style={{ position: 'absolute', left: image.x, width: image.w, top: image.y + image.h + 22 }} />
+          : <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />}
         <div className="system-type" style={{ ...place(title), '--project': `var(${token}-1)` } as CSSProperties} />
       </div>
     </>
