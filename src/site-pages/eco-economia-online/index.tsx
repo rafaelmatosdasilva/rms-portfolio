@@ -49,7 +49,7 @@ function NavigationMobile() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48821">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48821;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:48821;51:175550;29:284185">
@@ -190,7 +190,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94860;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94860;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -198,7 +198,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94860;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94860;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -676,7 +676,7 @@ function AuthorMobile() {
 function FinalMarkerMobile() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I88:28172;201:22803">
-      <div className="bg-[#18d818] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28172;201:22774" />
+      <div className="bg-[#18d818] h-px relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28172;201:22774" />
     </div>
   );
 }
@@ -833,7 +833,7 @@ function CardMobile() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6684;231:27304">
       <ContainerMobile5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6684;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6684;111:255026" />
     </div>
@@ -872,7 +872,7 @@ function NavigationTablet() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48820">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48820;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:48820;51:175550;29:284185">
@@ -1013,7 +1013,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94834;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94834;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -1021,7 +1021,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94834;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94834;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -1479,7 +1479,7 @@ function AuthorTablet() {
 function FinalMarkerTablet() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I88:28171;201:22803">
-      <div className="bg-[#18d818] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28171;201:22774" />
+      <div className="bg-[#18d818] h-px relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28171;201:22774" />
     </div>
   );
 }
@@ -1646,7 +1646,7 @@ function CardTablet() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6683;231:27304">
       <ContainerTablet5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6683;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6683;111:255026" />
     </div>
@@ -1685,7 +1685,7 @@ function NavigationLaptop() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48819">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48819;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:48819;51:175550;29:284185">
@@ -1826,7 +1826,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94808;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94808;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -1834,7 +1834,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94808;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94808;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -2311,7 +2311,7 @@ function AuthorLaptop() {
 function FinalMarkerLaptop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[720px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I88:28170;201:22803">
-      <div className="bg-[#18d818] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28170;201:22774" />
+      <div className="bg-[#18d818] h-px relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28170;201:22774" />
     </div>
   );
 }
@@ -2507,7 +2507,7 @@ function NavigationDesktop() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48818">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48818;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:48818;51:175550;29:284185">
@@ -2648,7 +2648,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94782;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94782;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -2656,7 +2656,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94782;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-px opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I51:94782;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -3133,7 +3133,7 @@ function AuthorDesktop() {
 function FinalMarkerDesktop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[764px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I88:28169;201:22803">
-      <div className="bg-[#18d818] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28169;201:22774" />
+      <div className="bg-[#18d818] h-px relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I88:28169;201:22774" />
     </div>
   );
 }
