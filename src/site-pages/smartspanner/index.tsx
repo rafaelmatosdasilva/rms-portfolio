@@ -1,4 +1,4 @@
-import LogoCompare from "../../LogoCompare";
+import Compare from "../../Compare";
 import CountUp from "../../CountUp";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
@@ -656,7 +656,8 @@ function BrandMobile() {
         </div>
       </div>
       <ContextMobile />
-      <LogoCompare
+      <Compare
+        action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[288px] min-w-[512px] relative shrink-0 w-full"
         before={
@@ -1882,7 +1883,8 @@ function BrandTablet() {
         </div>
       </div>
       <ContextTablet />
-      <LogoCompare
+      <Compare
+        action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[456.75px] min-w-[812px] relative shrink-0 w-full"
         before={
@@ -3094,7 +3096,8 @@ function BrandLaptop() {
         </div>
       </div>
       <ContextLaptop />
-      <LogoCompare
+      <Compare
+        action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[715.5px] min-w-[1272px] relative shrink-0 w-full"
         before={
@@ -4318,7 +4321,8 @@ function BrandDesktop() {
         </div>
       </div>
       <ContextDesktop />
-      <LogoCompare
+      <Compare
+        action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[945px] min-w-[1680px] relative shrink-0 w-full"
         before={

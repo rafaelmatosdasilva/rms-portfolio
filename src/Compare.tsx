@@ -1,11 +1,24 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 
-/** How the logo is built on the left and the finished logo on the right, with a line between them to drag. */
-export default function LogoCompare({ label, className, before, after }: { label: string; className: string; before: ReactNode; after: ReactNode }) {
+type CompareProps = {
+  /** What is on the left of the line: an image, a video or any other content that fills the frame. */
+  before: ReactNode
+  /** What is on the right of the line. */
+  after: ReactNode
+  /** What the line does, read out by screen readers. */
+  action: string
+  /** One description for both sides together. Leave it out when the content has its own, such as an image with alt text. */
+  label?: string
+  /** The size and look of the frame, for example `aspect-video w-full`. */
+  className?: string
+}
+
+/** Two versions of the same thing in one frame, with a line between them to drag. */
+export default function Compare({ before, after, action, label, className = '' }: CompareProps) {
   const stage = useRef<HTMLDivElement>(null)
   const start = useRef<number | null>(null)
   const dragged = useRef(false)
-  /** Empty until the visitor moves the line. Until then index.css sweeps it into place whenever the logo scrolls into view. */
+  /** Empty until the visitor moves the line. Until then index.css sweeps it into place whenever the frame scrolls into view. */
   const [split, setSplit] = useState<number>()
   const touched = split !== undefined
 
@@ -25,7 +38,7 @@ export default function LogoCompare({ label, className, before, after }: { label
   }, [touched])
 
   const move = (value: number) => {
-    // On phones the artwork is wider than the screen, and the line has to stay in view.
+    // The frame can be wider than the screen on phones, and the line has to stay in view.
     const { left, width } = stage.current!.getBoundingClientRect()
     const edge = 28
     const min = (Math.max(left, 0) + edge - left) / width * 100
@@ -77,13 +90,13 @@ export default function LogoCompare({ label, className, before, after }: { label
   }
 
   return (
-    <div ref={stage} className={`logo-compare ${className}`} style={(touched ? { '--split': `${split}%` } : {}) as CSSProperties} onPointerDown={down} onPointerMove={follow} onPointerUp={release} onPointerCancel={leave} onPointerLeave={leave} onClick={event => { if (!dragged.current) moveTo(event.clientX) }} data-name="Smartspanner/BrandGrid">
-      <div role="img" aria-label={label}>
-        <div className="logo-compare-before">{before}</div>
-        <div className="logo-compare-after">{after}</div>
+    <div ref={stage} className={`compare ${className}`} style={(touched ? { '--split': `${split}%` } : {}) as CSSProperties} onPointerDown={down} onPointerMove={follow} onPointerUp={release} onPointerCancel={leave} onPointerLeave={leave} onClick={event => { if (!dragged.current) moveTo(event.clientX) }} data-name="Compare">
+      <div role={label && 'img'} aria-label={label}>
+        <div className="compare-before">{before}</div>
+        <div className="compare-after">{after}</div>
       </div>
-      <div className="logo-compare-line">
-        <div role="slider" tabIndex={0} aria-label="Compare how the logo is built with the finished logo" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(split ?? 50)} aria-valuetext={`${Math.round(split ?? 50)}% construction`} onKeyDown={press}>
+      <div className="compare-line">
+        <div role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(split ?? 50)} aria-valuetext={`${Math.round(split ?? 50)}%`} onKeyDown={press}>
           <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5.6 2.6V13.4L.2 8Z" /><path d="M10.4 2.6V13.4L15.8 8Z" /></svg>
         </div>
       </div>

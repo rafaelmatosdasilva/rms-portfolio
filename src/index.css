@@ -1292,7 +1292,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* The two versions of a logo, with a line to drag between them. Dragging up or down still scrolls the page.
+/* Compare.tsx: two versions of the same thing, with a line to drag between them. Dragging up or down still scrolls the page.
    A click sends the line there, and the handle follows the pointer up and down. */
 @property --split {
   syntax: '<percentage>';
@@ -1300,7 +1300,7 @@ a:is(:hover, :focus-visible) .system-type {
   initial-value: 50%;
 }
 
-.logo-compare {
+.compare {
   overflow: clip;
   cursor: ew-resize;
   touch-action: pan-y;
@@ -1309,21 +1309,30 @@ a:is(:hover, :focus-visible) .system-type {
   -webkit-tap-highlight-color: transparent;
 }
 
-.logo-compare-before,
-.logo-compare-after {
+.compare-before,
+.compare-after {
   position: absolute;
   inset: 0;
 }
 
-.logo-compare-before {
+.compare-before > :is(img, picture, video),
+.compare-after > :is(img, picture, video),
+.compare picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.compare-before {
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
 
-.logo-compare-after {
+.compare-after {
   clip-path: inset(0 0 0 var(--split));
 }
 
-.logo-compare-line {
+.compare-line {
   position: absolute;
   inset: 0 auto 0 var(--split);
   width: 1px;
@@ -1331,7 +1340,7 @@ a:is(:hover, :focus-visible) .system-type {
   background: var(--line-mark);
 }
 
-.logo-compare-line [role='slider'] {
+.compare-line [role='slider'] {
   position: absolute;
   top: var(--handle, 91%);
   left: 50%;
@@ -1346,39 +1355,39 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 @media (min-width: 1140px) {
-  .logo-compare-line [role='slider'] {
+  .compare-line [role='slider'] {
     width: 48px;
     height: 48px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .logo-compare {
+  .compare {
     transition: --split 600ms cubic-bezier(.215, .61, .355, 1);
   }
 
-  .logo-compare[data-dragging] {
+  .compare[data-dragging] {
     transition-duration: 80ms;
   }
 
-  .logo-compare-line [role='slider'] {
+  .compare-line [role='slider'] {
     transition: top 350ms cubic-bezier(.215, .61, .355, 1), scale 300ms cubic-bezier(.215, .61, .355, 1);
   }
 
-  .logo-compare:active [role='slider'] {
+  .compare:active [role='slider'] {
     scale: .92;
   }
 
-  /* Until someone moves it, the line sweeps across each time the logo scrolls into view, and the arrows spread apart. */
-  .logo-compare[data-hint] {
+  /* Until someone moves it, the line sweeps across each time the frame scrolls into view, and the arrows spread apart. */
+  .compare[data-hint] {
     transition: none;
   }
 
-  .logo-compare[data-hint='waiting'] {
+  .compare[data-hint='waiting'] {
     --split: 72%;
   }
 
-  .logo-compare[data-hint='playing'] {
+  .compare[data-hint='playing'] {
     animation: compare-sweep 2200ms cubic-bezier(.45, 0, .2, 1) 200ms backwards;
 
     path {
