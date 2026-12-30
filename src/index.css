@@ -687,17 +687,6 @@ a:is(:hover, :focus-visible) .system-type {
   color: #ffffff94;
 }
 
-.portrait-note::before {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ffffffd9;
-}
-
 .portrait-note > span {
   position: absolute;
   top: -7px;
@@ -719,11 +708,6 @@ a:is(:hover, :focus-visible) .system-type {
 /* These labels sit in the free space beside the circle. */
 .portrait-note[data-side='left'] {
   translate: -100%;
-}
-
-.portrait-note[data-side='left']::before {
-  right: -2px;
-  left: auto;
 }
 
 .portrait-note[data-side='left'] > span {
