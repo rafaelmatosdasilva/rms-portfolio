@@ -55,8 +55,8 @@ function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54066">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54066;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-lg shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54066;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-lg" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:54066;51:175550;29:284185">
@@ -269,7 +269,7 @@ function TopMobile() {
 
 function NumberMobile() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163250;67:1284753;68:6578">
         1
       </p>
@@ -290,7 +290,7 @@ function ContentMobile() {
 
 function NumberMobile1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163250;67:1284822;68:6578">
         2
       </p>
@@ -311,7 +311,7 @@ function ContentMobile1() {
 
 function NumberMobile2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163250;67:1284870;68:6578">
         3
       </p>
@@ -983,8 +983,8 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54065">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54065;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-lg shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54065;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-lg" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:54065;51:175550;29:284185">
@@ -1207,7 +1207,7 @@ function TopTablet() {
 
 function NumberTablet() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163225;67:1284753;68:6578">
         1
       </p>
@@ -1228,7 +1228,7 @@ function ContentTablet() {
 
 function NumberTablet1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163225;67:1284822;68:6578">
         2
       </p>
@@ -1249,7 +1249,7 @@ function ContentTablet1() {
 
 function NumberTablet2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163225;67:1284870;68:6578">
         3
       </p>
@@ -1881,8 +1881,8 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54064">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54064;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-lg shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54064;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-lg" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54064;51:175550;29:284185">
@@ -2105,7 +2105,7 @@ function TopLaptop() {
 
 function NumberLaptop() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163200;67:1284753;68:6578">
         1
       </p>
@@ -2126,7 +2126,7 @@ function ContentLaptop() {
 
 function NumberLaptop1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163200;67:1284822;68:6578">
         2
       </p>
@@ -2147,7 +2147,7 @@ function ContentLaptop1() {
 
 function NumberLaptop2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163200;67:1284870;68:6578">
         3
       </p>
@@ -2817,8 +2817,8 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54063">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54063;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-lg shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54063;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-lg" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54063;51:175550;29:284185">
@@ -3041,7 +3041,7 @@ function TopDesktop() {
 
 function NumberDesktop() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163175;67:1284753;68:6578">
         1
       </p>
@@ -3062,7 +3062,7 @@ function ContentDesktop() {
 
 function NumberDesktop1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163175;67:1284822;68:6578">
         2
       </p>
@@ -3083,7 +3083,7 @@ function ContentDesktop1() {
 
 function NumberDesktop2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-lg shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163175;67:1284870;68:6578">
         3
       </p>

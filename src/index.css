@@ -1,13 +1,12 @@
 @import 'tailwindcss';
 
-/* The five corners of the site. Marks and dividers, crop marks and small videos, phone galleries and videos,
-   larger images and testimonials, cards and buttons. Only true circles are rounder. */
+/* The four corners of the site. Marks and dividers, crop marks and small videos, phone galleries and videos,
+   larger images, cards and buttons. Only true circles are rounder. */
 @theme static {
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-xl: 24px;
 }
 
 @font-face {
@@ -947,7 +946,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 .portrait-scale > span {
   flex: 1;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
 }
 
 .portrait-photo {
