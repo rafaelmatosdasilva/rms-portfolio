@@ -1,9 +1,10 @@
 import { useId, type ReactNode } from 'react'
 
 /** The frame that the brand artwork is drawn on. It fills its box as a photo would.
-    Construction drawings keep the light grey, and only the finished logo takes the brand colour. */
-export function LogoFrame({ color = '#c8c8c8', children }: { color?: string; children: ReactNode }) {
-  return <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{ color }}>{children}</svg>
+    Construction drawings keep the light grey, and only the finished logo takes the brand colour.
+    `raise` moves a tall logo up, clear of the handle of Compare. */
+export function LogoFrame({ color = '#c8c8c8', raise = 0, children }: { color?: string; raise?: number; children: ReactNode }) {
+  return <svg aria-hidden className="absolute inset-0 size-full" viewBox={`0 ${raise} 1920 1080`} preserveAspectRatio="xMidYMid slice" style={{ color }}>{children}</svg>
 }
 
 const round = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
