@@ -317,8 +317,31 @@
   to { transform: translateY(-10cqh); }
 }
 
-/* System details: the variables, guides and measurements behind the home page.
-   Always neutral, so that project colours stay on the images and buttons. */
+/* Project colours, matching the Figma variables of the same name (OSM/1 is --osm-1). */
+:root {
+  --background: #050505;
+  --eco-1: #18d818;
+  --eco-2: #0f150f;
+  --eco-3: #090c09;
+  --osm-1: #ff4747;
+  --osm-2: #1d1616;
+  --osm-3: #120d0d;
+  --smartspanner-1: #ffb92e;
+  --smartspanner-2: #171512;
+  --smartspanner-3: #0e0d0b;
+  --nebulae-1: #f02da1;
+  --nebulae-2: #131320;
+  --nebulae-3: #0a0b10;
+  --cpr-1: var(--osm-1);
+  --cpr-2: var(--osm-2);
+  --cpr-3: var(--osm-3);
+  --slagen-zonen-1: #5295ff;
+  --slagen-zonen-2: #131820;
+  --slagen-zonen-3: #090c10;
+}
+
+/* System details: the tokens and guides behind the home page.
+   Neutral, so that project colours stay on the images and buttons. Only the title outline takes one. */
 .system-layer,
 .system-intro {
   display: contents;
@@ -331,6 +354,7 @@
 .system-compact {
   pointer-events: none;
   font: 400 11px / 16px 'JetBrains Mono', monospace;
+  font-variant-ligatures: none;
   color: #ffffff7a;
 }
 
@@ -415,84 +439,18 @@
   box-shadow: 0 0 0 1px #ffffff3d;
 }
 
-/* Measurements drawn over the card on hover, like in a design file. */
-.system-spec {
-  opacity: 0;
-  transition: opacity 300ms ease-out;
-}
-
-a:is(:hover, :focus-visible) .system-spec {
-  opacity: 1;
-}
-
-.system-type,
-.system-height,
-.system-pad {
-  position: absolute;
-}
-
+/* Outlines the title on hover, and moves up with it as the card button opens below. */
 .system-type {
-  transition: translate 400ms cubic-bezier(.42, 0, .58, 1);
-  outline: 1px dashed #ffffff33;
+  position: absolute;
+  outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
   outline-offset: 4px;
+  opacity: 0;
+  transition: opacity 300ms ease-out, translate 400ms cubic-bezier(.42, 0, .58, 1);
 }
 
-/* The title moves up as the card button opens below it. */
 a:is(:hover, :focus-visible) .system-type {
   translate: 0 calc((47px + var(--case-study-button-gap, 32px)) / -2);
-}
-
-.system-type span {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: #34363a;
-  color: #ffffffb8;
-  white-space: nowrap;
-}
-
-.system-height {
-  border-left: 1px solid #ffffff52;
-}
-
-.system-pad {
-  top: 0;
-  height: 0;
-  border-left: 1px solid #ffffff52;
-}
-
-.system-height::before,
-.system-height::after,
-.system-pad::before,
-.system-pad::after {
-  content: '';
-  position: absolute;
-  left: -4px;
-  width: 7px;
-  border-top: 1px solid #ffffff52;
-}
-
-.system-height::after,
-.system-pad::after {
-  bottom: 0;
-}
-
-.system-height span,
-.system-pad span {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  translate: -50% -50%;
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: #34363a;
-  color: #ffffffb8;
-}
-
-.system-pad span {
-  top: 30%;
+  opacity: 1;
 }
 
 .system-line {

@@ -1,14 +1,14 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 
-/** Colour variables of each project, named as in the Figma file. */
-const projects: Record<string, { name: string; colors: string[] }> = {
-  '/eco-economia-online': { name: 'ECO', colors: ['#18d818', '#0f150f', '#090c09'] },
-  '/osm-the-art-of-engineering': { name: 'OSM', colors: ['#ff4747', '#1d1616', '#120d0d'] },
-  '/smartspanner': { name: 'Smartspanner', colors: ['#ffb92e', '#171512', '#0e0d0b'] },
-  '/nebulae-software': { name: 'Nebulae', colors: ['#f02da1', '#131320', '#0a0b10'] },
-  '/cpr-portuguese-resuscitation-council': { name: 'CPR', colors: ['#ff4747', '#1d1616', '#120d0d'] },
-  '/slagen-and-zonen': { name: 'Slagen Zonen', colors: ['#5295ff', '#131820', '#090c10'] },
+/** The colour tokens of each project in index.css, such as --osm-1, and their main colour. */
+const projects: Record<string, { token: string; hex: string }> = {
+  '/eco-economia-online': { token: '--eco', hex: '#18d818' },
+  '/osm-the-art-of-engineering': { token: '--osm', hex: '#ff4747' },
+  '/smartspanner': { token: '--smartspanner', hex: '#ffb92e' },
+  '/nebulae-software': { token: '--nebulae', hex: '#f02da1' },
+  '/cpr-portuguese-resuscitation-council': { token: '--cpr', hex: '#ff4747' },
+  '/slagen-and-zonen': { token: '--slagen-zonen', hex: '#5295ff' },
 }
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -61,13 +61,13 @@ function CropMarks({ box }: { box: Box }) {
 }
 
 function CardDetails({ card, index, total }: { card: Card; index: number; total: number }) {
-  const { name, colors } = projects[card.href]
+  const { token, hex } = projects[card.href]
   const { image, title, padding } = card
   const room = image.x < title.x ? card.host.offsetWidth - title.x - padding : image.x - title.x - 40
   return (
     <>
       <div className="system-back">
-        <b className="system-hex" style={{ left: title.x, fontSize: Math.min(220, room / 3.4) }}>{colors[0].slice(1).toUpperCase()}</b>
+        <b className="system-hex" style={{ left: title.x, fontSize: Math.min(220, room / 3.4) }}>{hex.slice(1).toUpperCase()}</b>
         <i className="system-guide" style={{ left: image.x }} />
         <i className="system-guide" style={{ left: image.x + image.w }} />
         <i className="system-guide" style={{ left: title.x }} />
@@ -76,24 +76,19 @@ function CardDetails({ card, index, total }: { card: Card; index: number; total:
         <CropMarks box={image} />
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}</span>
-          <span>Grid 4 × 462, gap 24, Radius 16</span>
         </div>
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }}>
-          {colors.map((color, i) => (
-            <span key={i}><i className="system-swatch" style={{ background: color }} />{i === 0 ? `${name}/1 ${color.toUpperCase()}` : `/${i + 1}`}</span>
+          {[1, 2, 3].map(step => (
+            <span key={step}><i className="system-swatch" style={{ background: `var(${token}-${step})` }} />{step === 1 ? `${token}-1 ${hex}` : `-${step}`}</span>
           ))}
         </div>
-        <div className="system-spec">
-          <div className="system-type" style={place(title)}><span>{title.label}</span></div>
-          <div className="system-height" style={{ left: image.x < title.x ? image.x - 28 : image.x + image.w + 28, top: image.y, height: image.h }}><span>{px(image.h)}</span></div>
-          <div className="system-pad" style={{ left: image.x + image.w / 2, height: padding }}><span>{padding}</span></div>
-        </div>
+        <div className="system-type" style={{ ...place(title), '--project': `var(${token}-1)` } as CSSProperties} />
       </div>
     </>
   )
 }
 
-/** Reveals the design system behind the home page. Every value is a real variable or a live measurement. */
+/** Reveals the design system behind the home page. Every value is a real token or a live measurement. */
 export default function SystemDetails() {
   const [page, setPage] = useState<Page>({ cards: [] })
   const [view, setView] = useState({ width: 0, height: 0 })
@@ -110,14 +105,14 @@ export default function SystemDetails() {
   }, [])
 
   const { cards, intro } = page
-  const breakpoint = view.width < 720 ? 'Phone' : view.width < 1140 ? 'Tablet' : view.width < 1680 ? 'Laptop' : 'Desktop'
+  const breakpoint = view.width < 1680 ? 1140 : 1680
   if (!cards.length) return null
 
   if (view.width < 1140) {
     return cards.map((card, index) => createPortal(
       <div aria-hidden className="system-compact">
         <span>{String(index + 1).padStart(2, '0')}</span>
-        <span>{projects[card.href].colors[0].toUpperCase()}</span>
+        <span>{projects[card.href].hex}</span>
       </div>, card.host, card.href))
   }
 
@@ -131,10 +126,10 @@ export default function SystemDetails() {
           <i className="system-line" style={{ top: intro.name.y + intro.name.h }} />
           <span className="system-note" style={{ left: intro.name.x + intro.name.w + 24, top: intro.name.y + intro.name.h + 8 }}>{intro.name.label}</span>
           <CropMarks box={intro.portrait} />
-          <span className="system-note" style={{ left: intro.portrait.x + intro.portrait.w + 24, top: intro.portrait.y - 12 }}>Picture Size {px(intro.portrait.w)}</span>
+          <span className="system-note" style={{ left: intro.portrait.x + intro.portrait.w + 24, top: intro.portrait.y - 12 }}>{px(intro.portrait.w)} × {px(intro.portrait.h)}</span>
         </div>, intro.host)}
-      <div aria-hidden className="system-edge system-edge-left"><span>Breakpoint/{breakpoint}</span><span>{view.width} × {view.height}</span></div>
-      <div aria-hidden className="system-edge system-edge-right"><span>Mode/Dark</span><span>Semantic/Background #050505</span></div>
+      <div aria-hidden className="system-edge system-edge-left"><span>@media (min-width: {breakpoint}px)</span><span>{view.width} × {view.height}</span></div>
+      <div aria-hidden className="system-edge system-edge-right"><span>font-family: Manrope</span><span>--background #050505</span></div>
     </>
   )
 }
