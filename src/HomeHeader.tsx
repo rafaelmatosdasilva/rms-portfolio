@@ -35,7 +35,7 @@ function ButtonArrow() {
 /** The compact Home button (Button/Secondary with only its icon), for the profiles beside the primary button. */
 function IconButton({ href, label, path }: { href: string; label: string; path: string }) {
   return (
-    <a className="backdrop-blur-[12px] bg-[#242424cc] flex h-[40px] items-center justify-center relative rounded-[24px] text-[#ffffffe0] w-[48px] min-[1140px]:h-[48px] min-[1140px]:rounded-[32px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
+    <a className="backdrop-blur-[12px] bg-[#242424cc] flex items-center justify-center relative rounded-full size-[40px] text-[#ffffffe0] min-[1140px]:size-[48px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
       <span aria-hidden="true" className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[inherit]" />
       <svg aria-hidden className="relative size-[16px] min-[1140px]:size-[18px]" fill="currentColor" viewBox="0 0 16 16" data-name="Icon">
         <path d={path} />
