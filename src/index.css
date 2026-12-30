@@ -526,7 +526,8 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: min(42vw - 6px, 176px);
+  --photo: calc(min(42vw - 6px, 176px) * .9);
+  --header-space: calc(var(--section-space) + 16px);
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
   --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
@@ -544,7 +545,7 @@ a:is(:hover, :focus-visible) .system-type {
   justify-items: center;
   width: 100%;
   /* The top margin counts from the circle, which starts 13% down the photo, so the hair rises into it. */
-  padding: calc(var(--section-space) - var(--photo) * .13) 16px var(--section-space);
+  padding: calc(var(--header-space) - var(--photo) * .13) 16px var(--header-space);
   text-align: center;
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
@@ -584,8 +585,10 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .home-header h1 {
+  width: calc(100% + 24px);
   max-width: 11.8em;
-  font-size: calc(8.7vw - 8px);
+  margin-inline: -12px;
+  font-size: 8.7vw;
   font-weight: 700;
   line-height: 1.04;
   text-wrap: balance;
@@ -1007,11 +1010,14 @@ a:is(:hover, :focus-visible) .system-type {
 @media (min-width: 720px) {
   .home-header {
     --photo: 282px;
+    --header-space: var(--section-space);
 
     gap: 16px;
   }
 
   .home-header h1 {
+    width: auto;
+    margin-inline: 0;
     font-size: clamp(28px, 8.7vw, 60px);
   }
 
@@ -1150,7 +1156,11 @@ a:is(:hover, :focus-visible) .system-type {
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
     > div > div {
-      padding-bottom: 16px;
+      padding-bottom: 24px;
+
+      @media (min-width: 720px) {
+        padding-bottom: 16px;
+      }
     }
 
     [data-name='Card'] {
