@@ -702,7 +702,7 @@ a:is(:hover, :focus-visible) .system-type {
 .system-quote > div:first-child i:nth-child(1) { top: 0; }
 .system-quote > div:first-child i:nth-child(2) { bottom: 0; }
 
-/* Three circles around the photo, fainter the further out they are. */
+/* Three evenly spaced circles around the photo, fainter the further out they are. */
 .system-arcs i {
   inset: calc(var(--size) * var(--grow) * -1);
   border: 1px solid var(--ring);
@@ -711,8 +711,8 @@ a:is(:hover, :focus-visible) .system-type {
   mask: linear-gradient(#000 60%, transparent 88%);
 }
 
-.system-arcs i:nth-child(1) { --grow: .16; --ring: #ffffff4d; }
-.system-arcs i:nth-child(2) { --grow: .36; --ring: #ffffff29; }
+.system-arcs i:nth-child(1) { --grow: .2; --ring: #ffffff4d; }
+.system-arcs i:nth-child(2) { --grow: .4; --ring: #ffffff29; }
 .system-arcs i:nth-child(3) { --grow: .6; --ring: #ffffff12; }
 
 .system-arcs i:nth-child(4) {
