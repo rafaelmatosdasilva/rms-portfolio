@@ -764,6 +764,19 @@ a:is(:hover, :focus-visible) .system-type {
   animation: cursor-blink 1s steps(1) 850ms 5;
 }
 
+/* With two words in a title, the second is selected after the first and keeps the cursor. */
+.selected-text:has(~ .selected-text)::after {
+  content: none;
+}
+
+.selected-text ~ .selected-text {
+  transition-delay: 750ms;
+}
+
+.selected-text ~ .selected-text[data-selected]::after {
+  animation-delay: 1450ms;
+}
+
 @keyframes cursor-blink {
   0% { opacity: 1; }
   50% { opacity: 0; }

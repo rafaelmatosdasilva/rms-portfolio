@@ -277,7 +277,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I50:48296;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -333,7 +333,7 @@ function HeaderMobile1() {
         Renderings
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215602;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -591,7 +591,7 @@ function HeaderMobile4() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I111:294180;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial</SelectedText> scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
@@ -1229,7 +1229,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I50:48295;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -1285,7 +1285,7 @@ function HeaderTablet1() {
         Renderings
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215601;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -1523,7 +1523,7 @@ function HeaderTablet4() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I111:294179;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial</SelectedText> scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
@@ -2171,7 +2171,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I50:48294;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -2227,7 +2227,7 @@ function HeaderLaptop1() {
         Renderings
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215600;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -2484,7 +2484,7 @@ function HeaderLaptop4() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I111:294178;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial</SelectedText> scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
@@ -3121,7 +3121,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I50:48293;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and motion
+        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
       </h3>
     </div>
   );
@@ -3177,7 +3177,7 @@ function HeaderDesktop1() {
         Renderings
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215599;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through stillness
+        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
       </h3>
     </div>
   );
@@ -3434,7 +3434,7 @@ function HeaderDesktop4() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I111:294177;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial</SelectedText> scale
+        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
       </h3>
     </div>
   );
