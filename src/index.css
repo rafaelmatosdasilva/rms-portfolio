@@ -731,11 +731,9 @@ a:is(:hover, :focus-visible) .system-type {
   left: auto;
 }
 
-/* Phones and tablets show the portrait first, then the headline. */
-@media (max-width: 1139px) {
-  .home-header .portrait {
-    order: -1;
-  }
+/* The portrait comes first, then the headline. */
+.home-header .portrait {
+  order: -1;
 }
 
 @media (max-width: 379px) {
@@ -821,42 +819,17 @@ a:is(:hover, :focus-visible) .system-type {
   to { opacity: 0; transform: translateY(var(--fold)); }
 }
 
-/* From here on the headline and the portrait form one centred group, off the margins of the project cards. */
 @media (min-width: 1140px) {
   .home-header {
-    --photo: clamp(412px, 36.5vw, 590px);
-    --space: 120px;
+    --photo: clamp(300px, 23.5vw, 380px);
+    --space: 72px;
 
-    grid-template-columns: auto auto;
-    gap: 12px;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space) 48px var(--space) 0;
-    text-align: left;
-  }
-
-  .home-header-copy {
-    justify-items: start;
-  }
-
-  /* Centres the circle with the text. The hair rises above it. */
-  .home-header .portrait {
-    margin-top: calc(var(--photo) * -.13);
+    gap: 32px;
   }
 
   .home-header h1 {
-    width: 9.4em;
     max-width: none;
-    font-size: clamp(54px, 4.85vw, 84px);
-  }
-
-  .home-header-actions {
-    display: flex;
-    gap: 24px;
-  }
-
-  .home-header-actions .home-header-book {
-    order: -1;
+    font-size: clamp(46px, 4.2vw, 72px);
   }
 }
 
