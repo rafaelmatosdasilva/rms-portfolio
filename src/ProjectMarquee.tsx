@@ -122,7 +122,7 @@ export function ProjectImageMarquee({ rows }: { rows: readonly [readonly string[
               src={src}
               alt=""
               loading="lazy"
-              className={`h-[140px] shrink-0 rounded-lg object-cover opacity-88 min-[720px]:h-[156px] min-[720px]:rounded-2xl min-[1140px]:h-[252px] min-[1680px]:h-[284px] ${index % 2 === 0 ? 'aspect-video' : 'aspect-square'}`}
+              className={`h-[140px] shrink-0 rounded-md object-cover opacity-88 min-[720px]:h-[156px] min-[720px]:rounded-lg min-[1140px]:h-[252px] min-[1680px]:h-[284px] ${index % 2 === 0 ? 'aspect-video' : 'aspect-square'}`}
             />
           ))}
         </MarqueeRow>

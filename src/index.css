@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+/* The five corners of the site. Marks and dividers, crop marks and small videos, phone galleries and videos,
+   larger images and testimonials, cards and buttons. Only true circles are rounder. A shape inside another has a
+   smaller corner, so a card of 32px with 16px of space holds an image of 16px, and grid tiles scale with it. */
+@theme static {
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 32px;
+}
+
 @font-face {
   font-family: 'Manrope:Regular';
   src: url('/assets/fonts/Manrope.woff2') format('woff2'), url('/assets/fonts/Manrope_wght__1') format('truetype');
@@ -456,10 +467,10 @@
   border: 0 solid var(--line-mark);
 }
 
-.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
-.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
-.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
-.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
+.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: var(--radius-sm); }
+.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: var(--radius-sm); }
+.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: var(--radius-sm); }
+.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: var(--radius-sm); }
 
 .system-row {
   position: absolute;
@@ -486,7 +497,7 @@
 .marquee-notes b {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   box-shadow: inset 0 0 0 1px #ffffff3d;
 }
 
@@ -507,7 +518,7 @@
   position: absolute;
   outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
   outline-offset: 4px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   opacity: 0;
   transition: opacity 300ms ease-out, translate 400ms cubic-bezier(.42, 0, .58, 1);
 }
@@ -836,10 +847,10 @@ a:is(:hover, :focus-visible) .system-type {
   border: 0 solid var(--line-mark);
 }
 
-.home-header em i:nth-child(1) { top: 13%; left: -5px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
-.home-header em i:nth-child(2) { top: 13%; right: -5px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
-.home-header em i:nth-child(3) { bottom: 0; right: -5px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
-.home-header em i:nth-child(4) { bottom: 0; left: -5px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
+.home-header em i:nth-child(1) { top: 13%; left: -5px; border-width: 1px 0 0 1px; border-top-left-radius: var(--radius-sm); }
+.home-header em i:nth-child(2) { top: 13%; right: -5px; border-width: 1px 1px 0 0; border-top-right-radius: var(--radius-sm); }
+.home-header em i:nth-child(3) { bottom: 0; right: -5px; border-width: 0 1px 1px 0; border-bottom-right-radius: var(--radius-sm); }
+.home-header em i:nth-child(4) { bottom: 0; left: -5px; border-width: 0 0 1px 1px; border-bottom-left-radius: var(--radius-sm); }
 
 .home-header-name {
   margin-top: 12px;
@@ -862,9 +873,20 @@ a:is(:hover, :focus-visible) .system-type {
 /* On small screens the button stays exactly in the middle, with one link on each side. */
 .home-header-actions {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 8px;
   align-items: center;
   margin-top: 30px;
+}
+
+.home-header-actions [data-name='Button/Primary'] {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: center;
+}
+
+.home-header-actions a:first-child,
+.home-header-actions a:last-child {
+  grid-row: 2;
 }
 
 .home-header-actions a:first-child {
@@ -873,24 +895,6 @@ a:is(:hover, :focus-visible) .system-type {
 
 .home-header-actions a:last-child {
   justify-self: start;
-}
-
-/* Phones: the button on its own row, with the two links side by side below. */
-@media (max-width: 719px) {
-  .home-header-actions {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 8px;
-  }
-
-  .home-header-actions [data-name='Button/Primary'] {
-    grid-area: 1 / 1 / 2 / 3;
-    justify-self: center;
-  }
-
-  .home-header-actions a:first-child,
-  .home-header-actions a:last-child {
-    grid-row: 2;
-  }
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
@@ -912,7 +916,7 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .portrait button:focus-visible {
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
 }
 
 .portrait-scale,
@@ -937,7 +941,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 .portrait-scale > span {
   flex: 1;
-  border-radius: 99px;
+  border-radius: var(--radius-xl);
 }
 
 .portrait-photo {
@@ -993,6 +997,11 @@ a:is(:hover, :focus-visible) .system-type {
   scale: -1 1;
 }
 
+/* The shirt line leaves the circle where the bars are widest, so it reaches further out. */
+.portrait-note[data-note='shirt'] {
+  --note-reach: 40px;
+}
+
 /* These lines turn up once they are outside the circle, so their labels stay clear of the smile and the headline. */
 .portrait-note:is([data-note='glasses'], [data-note='shirt']) {
   --rise: 24px;
@@ -1014,7 +1023,7 @@ a:is(:hover, :focus-visible) .system-type {
     bottom: -1px;
     left: 0;
     border-width: 0 1px 1px 0;
-    border-bottom-right-radius: 4px;
+    border-bottom-right-radius: var(--radius-sm);
   }
 
   &::after {
@@ -1023,7 +1032,7 @@ a:is(:hover, :focus-visible) .system-type {
     width: calc(var(--turn) + 1px);
     height: calc(var(--rise) / 2);
     border-width: 1px 0 0 1px;
-    border-top-left-radius: 4px;
+    border-top-left-radius: var(--radius-sm);
   }
 
   > span {
@@ -1071,6 +1080,10 @@ a:is(:hover, :focus-visible) .system-type {
 
     font-size: 11px;
     line-height: 16px;
+  }
+
+  .portrait-note[data-note='shirt'] {
+    --note-reach: 68px;
   }
 
   .portrait-note > span {
@@ -1134,7 +1147,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .home-header h1 {
-    line-height: 1.1;
+    line-height: calc(1.1em - 2px);
     font-size: clamp(48px, 4.45vw, 76px);
   }
 }
@@ -1211,7 +1224,7 @@ a:is(:hover, :focus-visible) .system-type {
     }
 
     [data-name='Image Container'] {
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
     }
 
