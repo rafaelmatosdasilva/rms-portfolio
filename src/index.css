@@ -991,7 +991,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* This line turns up once it is outside the circle, so its label stays clear of the one below. */
 .portrait-note[data-note='glasses'] {
-  --rise: 16px;
+  --rise: 24px;
   --turn: calc(var(--note-reach) * .4);
 
   border-top: 0;
@@ -1074,7 +1074,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .portrait-note[data-note='glasses'] {
-    --rise: 24px;
+    --rise: 34px;
   }
 
   .portrait-note-long {
