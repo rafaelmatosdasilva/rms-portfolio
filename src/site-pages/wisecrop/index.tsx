@@ -55,8 +55,8 @@ function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54066">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54066;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54066;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:54066;51:175550;29:284185">
@@ -83,7 +83,7 @@ function NavigationMobile() {
 
 function MaskGroupMobile() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[9.6px] rounded-br-[9.6px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27517">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-md rounded-br-md row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27517">
       <div aria-hidden className="absolute inset-[-0.95%_-89.35%_-25.53%_-13.17%]" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27518">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
       </div>
@@ -93,7 +93,7 @@ function MaskGroupMobile() {
 
 function MaskGroupMobile1() {
   return (
-    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[9.6px] rounded-br-[9.6px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27519">
+    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-md rounded-br-md row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27519">
       <div aria-hidden className="absolute inset-[-41.02%_-11.69%_-0.77%_-66.34%] opacity-60" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27520">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} />
       </div>
@@ -103,7 +103,7 @@ function MaskGroupMobile1() {
 
 function MaskGroupMobile2() {
   return (
-    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-[9.6px] rounded-tr-[9.6px] row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27521">
+    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-md rounded-tr-md row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27521">
       <div aria-hidden className="absolute inset-[-38.39px_-35px_-71.33px_-42.01px]" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27522">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage2} />
       </div>
@@ -113,7 +113,7 @@ function MaskGroupMobile2() {
 
 function MaskGroupMobile3() {
   return (
-    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] rounded-tr-[9.6px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27523">
+    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md rounded-tr-md row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27523">
       <div aria-hidden className="absolute inset-[0_-168.4%_-446.03%_-87.01%]" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27524">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -123,7 +123,7 @@ function MaskGroupMobile3() {
 
 function MaskGroupMobile4() {
   return (
-    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27525">
+    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27525">
       <div aria-hidden className="absolute inset-[-111.82%_-177.98%_-63.59%_-11.15%]" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27526">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -133,7 +133,7 @@ function MaskGroupMobile4() {
 
 function MaskGroupMobile5() {
   return (
-    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-[9.6px] row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27527">
+    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-md row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27527">
       <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-[425.6px] items-center justify-center left-[calc(50%+61.8px)] top-[calc(50%-32.02px)] w-[881.195px]" data-node-id="I172:163250;59:592321;409:27528">
         <div className="-scale-y-100 flex-none rotate-180">
           <div aria-hidden className="h-[425.6px] relative w-[881.195px]" role="presentation" data-name="Image">
@@ -147,7 +147,7 @@ function MaskGroupMobile5() {
 
 function MaskGroupMobile6() {
   return (
-    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-[9.6px] row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27529">
+    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-md row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27529">
       <div aria-hidden className="absolute inset-[5.95%_-18.21%_4.83%_-15.69%]" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27530">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
       </div>
@@ -157,7 +157,7 @@ function MaskGroupMobile6() {
 
 function MaskGroupMobile7() {
   return (
-    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27531">
+    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27531">
       <div aria-hidden className="absolute inset-[-62.4px_-262.19px_-62.05px_-815.45px]" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27532">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage6} />
       </div>
@@ -167,7 +167,7 @@ function MaskGroupMobile7() {
 
 function MaskGroupMobile8() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] rounded-tr-[9.6px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27533">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md rounded-tr-md row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163250;59:592321;409:27533">
       <div aria-hidden className="absolute inset-[-46.58%_-50.32%_-31.07%_-14.94%]" role="presentation" data-name="Image" data-node-id="I172:163250;59:592321;409:27534">
         <img alt="" className="absolute inset-0 max-w-none object-cover opacity-94 pointer-events-none size-full" src={imgImage7} />
       </div>
@@ -269,7 +269,7 @@ function TopMobile() {
 
 function NumberMobile() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163250;67:1284753;68:6578">
         1
       </p>
@@ -290,7 +290,7 @@ function ContentMobile() {
 
 function NumberMobile1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163250;67:1284822;68:6578">
         2
       </p>
@@ -311,7 +311,7 @@ function ContentMobile1() {
 
 function NumberMobile2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I172:163250;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163250;67:1284870;68:6578">
         3
       </p>
@@ -454,7 +454,7 @@ function WeatherMobile() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="181:7467">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
-            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I181:7467;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
+            <div className="h-[231px] opacity-88 relative rounded-sm shrink-0 w-[308px]" data-name="Video" data-node-id="I181:7467;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
           </div>
         </div>
       </div>
@@ -548,9 +548,9 @@ function ImgMobile() {
 
 function VideoMobile() {
   return (
-    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-[6px] shrink-0" data-name="Video" data-node-id="I172:163266;57:536647">
-      <div className="absolute bg-[#09100c] inset-0 rounded-[6px] shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I172:163266;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-[6px] shrink-0 w-[148.99px]" data-name="Video" data-node-id="I172:163266;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
+    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I172:163266;57:536647">
+      <div className="absolute bg-[#09100c] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I172:163266;69:33922" />
+      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I172:163266;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
     </div>
   );
 }
@@ -664,9 +664,9 @@ function ImgMobile1() {
 
 function VideoMobile1() {
   return (
-    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-[6px] shrink-0" data-name="Video" data-node-id="I396:15236;57:536647">
-      <div className="absolute bg-[#09100c] inset-0 rounded-[6px] shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I396:15236;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-[6px] shrink-0 w-[148.99px]" data-name="Video" data-node-id="I396:15236;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
+    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I396:15236;57:536647">
+      <div className="absolute bg-[#09100c] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I396:15236;69:33922" />
+      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I396:15236;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
     </div>
   );
 }
@@ -836,31 +836,31 @@ function MarqueeMobile() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[16px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163270;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeImage" data-node-id="I172:163270;87:148971">
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg15} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg15} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg16} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg16} />
         </div>
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg18} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeImage" data-node-id="I172:163270;87:149109">
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg20} />
         </div>
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I172:163270;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg22} />
         </div>
       </MarqueeRow>
       <ImageCaptionMobile />
@@ -885,7 +885,7 @@ function TextMobile1() {
 
 function AuthorPictureMobile() {
   return (
-    <div className="bg-[#2db96c] overflow-clip relative rounded-[200px] shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I172:163270;67:1270106;48:43384">
+    <div className="bg-[#2db96c] overflow-clip relative rounded-full shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I172:163270;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -916,7 +916,7 @@ function AuthorMobile() {
 function FinalMarkerMobile() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I172:163270;201:22803">
-      <div className="bg-[#2db96c] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163270;201:22774" />
+      <div className="bg-[#2db96c] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163270;201:22774" />
     </div>
   );
 }
@@ -983,8 +983,8 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54065">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54065;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54065;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:54065;51:175550;29:284185">
@@ -1011,7 +1011,7 @@ function NavigationTablet() {
 
 function MaskGroupTablet() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[9.6px] rounded-br-[9.6px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27517">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-md rounded-br-md row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27517">
       <div aria-hidden className="absolute inset-[-0.95%_-89.35%_-25.53%_-13.17%]" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27518">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
       </div>
@@ -1021,7 +1021,7 @@ function MaskGroupTablet() {
 
 function MaskGroupTablet1() {
   return (
-    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[9.6px] rounded-br-[9.6px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27519">
+    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-md rounded-br-md row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27519">
       <div aria-hidden className="absolute inset-[-41.02%_-11.69%_-0.77%_-66.34%] opacity-60" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27520">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} />
       </div>
@@ -1031,7 +1031,7 @@ function MaskGroupTablet1() {
 
 function MaskGroupTablet2() {
   return (
-    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-[9.6px] rounded-tr-[9.6px] row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27521">
+    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-md rounded-tr-md row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27521">
       <div aria-hidden className="absolute inset-[-38.39px_-35px_-71.33px_-42.01px]" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27522">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage2} />
       </div>
@@ -1041,7 +1041,7 @@ function MaskGroupTablet2() {
 
 function MaskGroupTablet3() {
   return (
-    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] rounded-tr-[9.6px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27523">
+    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md rounded-tr-md row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27523">
       <div aria-hidden className="absolute inset-[0_-168.4%_-446.03%_-87.01%]" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27524">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -1051,7 +1051,7 @@ function MaskGroupTablet3() {
 
 function MaskGroupTablet4() {
   return (
-    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27525">
+    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27525">
       <div aria-hidden className="absolute inset-[-111.82%_-177.98%_-63.59%_-11.15%]" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27526">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -1061,7 +1061,7 @@ function MaskGroupTablet4() {
 
 function MaskGroupTablet5() {
   return (
-    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-[9.6px] row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27527">
+    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-md row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27527">
       <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-[425.6px] items-center justify-center left-[calc(50%+61.8px)] top-[calc(50%-32.02px)] w-[881.195px]" data-node-id="I172:163225;59:592321;409:27528">
         <div className="-scale-y-100 flex-none rotate-180">
           <div aria-hidden className="h-[425.6px] relative w-[881.195px]" role="presentation" data-name="Image">
@@ -1075,7 +1075,7 @@ function MaskGroupTablet5() {
 
 function MaskGroupTablet6() {
   return (
-    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-[9.6px] row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27529">
+    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-md row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27529">
       <div aria-hidden className="absolute inset-[5.95%_-18.21%_4.83%_-15.69%]" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27530">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
       </div>
@@ -1085,7 +1085,7 @@ function MaskGroupTablet6() {
 
 function MaskGroupTablet7() {
   return (
-    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27531">
+    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27531">
       <div aria-hidden className="absolute inset-[-62.4px_-262.19px_-62.05px_-815.45px]" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27532">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage6} />
       </div>
@@ -1095,7 +1095,7 @@ function MaskGroupTablet7() {
 
 function MaskGroupTablet8() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[9.6px] rounded-tr-[9.6px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27533">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-md rounded-tr-md row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163225;59:592321;409:27533">
       <div aria-hidden className="absolute inset-[-46.58%_-50.32%_-31.07%_-14.94%]" role="presentation" data-name="Image" data-node-id="I172:163225;59:592321;409:27534">
         <img alt="" className="absolute inset-0 max-w-none object-cover opacity-94 pointer-events-none size-full" src={imgImage7} />
       </div>
@@ -1207,7 +1207,7 @@ function TopTablet() {
 
 function NumberTablet() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163225;67:1284753;68:6578">
         1
       </p>
@@ -1228,7 +1228,7 @@ function ContentTablet() {
 
 function NumberTablet1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163225;67:1284822;68:6578">
         2
       </p>
@@ -1249,7 +1249,7 @@ function ContentTablet1() {
 
 function NumberTablet2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I172:163225;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#09100c] text-[14px] whitespace-nowrap" data-node-id="I172:163225;67:1284870;68:6578">
         3
       </p>
@@ -1392,7 +1392,7 @@ function WeatherTablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="181:7466">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I181:7466;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I181:7466;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
           </div>
         </div>
       </div>
@@ -1491,7 +1491,7 @@ function MonitoringTablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="172:163241">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I172:163241;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I172:163241;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
           </div>
         </div>
       </div>
@@ -1585,7 +1585,7 @@ function NutritionalTablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="396:15228">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I396:15228;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I396:15228;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
           </div>
         </div>
       </div>
@@ -1734,31 +1734,31 @@ function MarqueeTablet() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[24px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163245;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeImage" data-node-id="I172:163245;87:148971">
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg15} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg16} />
         </div>
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg18} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeImage" data-node-id="I172:163245;87:149109">
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg20} />
         </div>
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I172:163245;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg22} />
         </div>
       </MarqueeRow>
       <ImageCaptionTablet />
@@ -1783,7 +1783,7 @@ function TextTablet1() {
 
 function AuthorPictureTablet() {
   return (
-    <div className="bg-[#2db96c] overflow-clip relative rounded-[200px] shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I172:163245;67:1270106;48:43384">
+    <div className="bg-[#2db96c] overflow-clip relative rounded-full shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I172:163245;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -1814,7 +1814,7 @@ function AuthorTablet() {
 function FinalMarkerTablet() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I172:163245;201:22803">
-      <div className="bg-[#2db96c] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163245;201:22774" />
+      <div className="bg-[#2db96c] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163245;201:22774" />
     </div>
   );
 }
@@ -1881,8 +1881,8 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54064">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54064;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54064;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54064;51:175550;29:284185">
@@ -1909,7 +1909,7 @@ function NavigationLaptop() {
 
 function MaskGroupLaptop() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[12.8px] rounded-br-[12.8px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27517">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-lg rounded-br-lg row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27517">
       <div aria-hidden className="absolute inset-[-0.95%_-89.35%_-25.53%_-13.17%]" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27518">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
       </div>
@@ -1919,7 +1919,7 @@ function MaskGroupLaptop() {
 
 function MaskGroupLaptop1() {
   return (
-    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[12.8px] rounded-br-[12.8px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27519">
+    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-lg rounded-br-lg row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27519">
       <div aria-hidden className="absolute inset-[-41.02%_-11.69%_-0.77%_-66.34%] opacity-60" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27520">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} />
       </div>
@@ -1929,7 +1929,7 @@ function MaskGroupLaptop1() {
 
 function MaskGroupLaptop2() {
   return (
-    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-[12.8px] rounded-tr-[12.8px] row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27521">
+    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-lg rounded-tr-lg row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27521">
       <div aria-hidden className="absolute inset-[-38.39px_-35.6px_-71.33px_-42.01px]" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27522">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage2} />
       </div>
@@ -1939,7 +1939,7 @@ function MaskGroupLaptop2() {
 
 function MaskGroupLaptop3() {
   return (
-    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] rounded-tr-[12.8px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27523">
+    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg rounded-tr-lg row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27523">
       <div aria-hidden className="absolute inset-[0_-168.4%_-446.03%_-87.01%]" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27524">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -1949,7 +1949,7 @@ function MaskGroupLaptop3() {
 
 function MaskGroupLaptop4() {
   return (
-    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27525">
+    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27525">
       <div aria-hidden className="absolute inset-[-111.82%_-177.98%_-63.59%_-11.15%]" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27526">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -1959,7 +1959,7 @@ function MaskGroupLaptop4() {
 
 function MaskGroupLaptop5() {
   return (
-    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-[12.8px] row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27527">
+    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-lg row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27527">
       <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-[425.6px] items-center justify-center left-[calc(50%+61.6px)] top-[calc(50%-31.82px)] w-[881.195px]" data-node-id="I172:163200;59:592321;409:27528">
         <div className="-scale-y-100 flex-none rotate-180">
           <div aria-hidden className="h-[425.6px] relative w-[881.195px]" role="presentation" data-name="Image">
@@ -1973,7 +1973,7 @@ function MaskGroupLaptop5() {
 
 function MaskGroupLaptop6() {
   return (
-    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-[12.8px] row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27529">
+    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-lg row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27529">
       <div aria-hidden className="absolute inset-[5.95%_-18.21%_4.83%_-15.69%]" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27530">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
       </div>
@@ -1983,7 +1983,7 @@ function MaskGroupLaptop6() {
 
 function MaskGroupLaptop7() {
   return (
-    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27531">
+    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27531">
       <div aria-hidden className="absolute inset-[-62.4px_-261.59px_-62.85px_-815.45px]" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27532">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage6} />
       </div>
@@ -1993,7 +1993,7 @@ function MaskGroupLaptop7() {
 
 function MaskGroupLaptop8() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] rounded-tr-[12.8px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27533">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg rounded-tr-lg row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163200;59:592321;409:27533">
       <div aria-hidden className="absolute inset-[-46.58%_-50.32%_-31.07%_-14.94%]" role="presentation" data-name="Image" data-node-id="I172:163200;59:592321;409:27534">
         <img alt="" className="absolute inset-0 max-w-none object-cover opacity-94 pointer-events-none size-full" src={imgImage7} />
       </div>
@@ -2105,7 +2105,7 @@ function TopLaptop() {
 
 function NumberLaptop() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163200;67:1284753;68:6578">
         1
       </p>
@@ -2126,7 +2126,7 @@ function ContentLaptop() {
 
 function NumberLaptop1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163200;67:1284822;68:6578">
         2
       </p>
@@ -2147,7 +2147,7 @@ function ContentLaptop1() {
 
 function NumberLaptop2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163200;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163200;67:1284870;68:6578">
         3
       </p>
@@ -2290,7 +2290,7 @@ function WeatherLaptop() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="181:7465">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
-            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I181:7465;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
+            <div className="h-[540px] opacity-88 relative rounded-lg shrink-0 w-[720px]" data-name="Video" data-node-id="I181:7465;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
           </div>
         </div>
       </div>
@@ -2384,8 +2384,8 @@ function ImgLaptop() {
 
 function VideoLaptop() {
   return (
-    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I172:163216;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-[6px] shrink-0 w-[252.66px]" data-name="Video" data-node-id="I172:163216;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
+    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I172:163216;57:536647">
+      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I172:163216;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
     </div>
   );
 }
@@ -2499,8 +2499,8 @@ function ImgLaptop1() {
 
 function VideoLaptop1() {
   return (
-    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I396:15220;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-[6px] shrink-0 w-[252.66px]" data-name="Video" data-node-id="I396:15220;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
+    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I396:15220;57:536647">
+      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I396:15220;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
     </div>
   );
 }
@@ -2670,31 +2670,31 @@ function MarqueeLaptop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163220;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163220;87:148971">
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg15} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg16} />
         </div>
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg18} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163220;87:149109">
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg20} />
         </div>
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I172:163220;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg22} />
         </div>
       </MarqueeRow>
       <ImageCaptionLaptop />
@@ -2719,7 +2719,7 @@ function TextLaptop1() {
 
 function AuthorPictureLaptop() {
   return (
-    <div className="bg-[#2db96c] overflow-clip relative rounded-[200px] shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I172:163220;67:1270106;48:43384">
+    <div className="bg-[#2db96c] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I172:163220;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -2750,7 +2750,7 @@ function AuthorLaptop() {
 function FinalMarkerLaptop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[720px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I172:163220;201:22803">
-      <div className="bg-[#2db96c] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163220;201:22774" />
+      <div className="bg-[#2db96c] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163220;201:22774" />
     </div>
   );
 }
@@ -2817,8 +2817,8 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54063">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54063;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54063;51:175550">
+          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54063;51:175550;29:284185">
@@ -2845,7 +2845,7 @@ function NavigationDesktop() {
 
 function MaskGroupDesktop() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[12.8px] rounded-br-[12.8px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27517">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-bl-lg rounded-br-lg row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27517">
       <div aria-hidden className="absolute inset-[-0.95%_-89.35%_-25.53%_-13.17%]" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27518">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage} />
       </div>
@@ -2855,7 +2855,7 @@ function MaskGroupDesktop() {
 
 function MaskGroupDesktop1() {
   return (
-    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-[12.8px] rounded-br-[12.8px] row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27519">
+    <div className="col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-bl-lg rounded-br-lg row-[1/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27519">
       <div aria-hidden className="absolute inset-[-41.02%_-11.69%_-0.77%_-66.34%] opacity-60" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27520">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} />
       </div>
@@ -2865,7 +2865,7 @@ function MaskGroupDesktop1() {
 
 function MaskGroupDesktop2() {
   return (
-    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-[12.8px] rounded-tr-[12.8px] row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27521">
+    <div className="col-[1/span_8] justify-self-stretch overflow-hidden relative rounded-br-lg rounded-tr-lg row-[4/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27521">
       <div aria-hidden className="absolute inset-[-38.39px_-34.8px_-71.33px_-42.01px]" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27522">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage2} />
       </div>
@@ -2875,7 +2875,7 @@ function MaskGroupDesktop2() {
 
 function MaskGroupDesktop3() {
   return (
-    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] rounded-tr-[12.8px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27523">
+    <div className="bg-white col-[5/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg rounded-tr-lg row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27523">
       <div aria-hidden className="absolute inset-[0_-168.4%_-446.03%_-87.01%]" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27524">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -2885,7 +2885,7 @@ function MaskGroupDesktop3() {
 
 function MaskGroupDesktop4() {
   return (
-    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27525">
+    <div className="bg-[#9b9b9b] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg row-[6/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27525">
       <div aria-hidden className="absolute inset-[-111.82%_-177.98%_-63.59%_-11.15%]" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27526">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
       </div>
@@ -2895,7 +2895,7 @@ function MaskGroupDesktop4() {
 
 function MaskGroupDesktop5() {
   return (
-    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-[12.8px] row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27527">
+    <div className="col-[9/span_8] justify-self-stretch overflow-hidden relative rounded-bl-lg row-[1/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27527">
       <div className="-translate-x-1/2 -translate-y-1/2 absolute flex h-[425.6px] items-center justify-center left-[calc(50%+61.2px)] top-[calc(50%-32.42px)] w-[881.195px]" data-node-id="I172:163175;59:592321;409:27528">
         <div className="-scale-y-100 flex-none rotate-180">
           <div aria-hidden className="h-[425.6px] relative w-[881.195px]" role="presentation" data-name="Image">
@@ -2909,7 +2909,7 @@ function MaskGroupDesktop5() {
 
 function MaskGroupDesktop6() {
   return (
-    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-[12.8px] row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27529">
+    <div className="bg-[#282828] col-[9/span_4] justify-self-stretch overflow-hidden relative rounded-lg row-[3/span_3] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27529">
       <div aria-hidden className="absolute inset-[5.95%_-18.21%_4.83%_-15.69%]" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27530">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
       </div>
@@ -2919,7 +2919,7 @@ function MaskGroupDesktop6() {
 
 function MaskGroupDesktop7() {
   return (
-    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27531">
+    <div className="col-[13/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg row-[3/span_6] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27531">
       <div aria-hidden className="absolute inset-[-62.4px_-262.39px_-62.45px_-815.45px]" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27532">
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage6} />
       </div>
@@ -2929,7 +2929,7 @@ function MaskGroupDesktop7() {
 
 function MaskGroupDesktop8() {
   return (
-    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-[12.8px] rounded-tr-[12.8px] row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27533">
+    <div className="bg-white col-[1/span_4] justify-self-stretch overflow-hidden relative rounded-tl-lg rounded-tr-lg row-[7/span_2] self-stretch shrink-0" data-name="Mask group" data-node-id="I172:163175;59:592321;409:27533">
       <div aria-hidden className="absolute inset-[-46.58%_-50.32%_-31.07%_-14.94%]" role="presentation" data-name="Image" data-node-id="I172:163175;59:592321;409:27534">
         <img alt="" className="absolute inset-0 max-w-none object-cover opacity-94 pointer-events-none size-full" src={imgImage7} />
       </div>
@@ -3041,7 +3041,7 @@ function TopDesktop() {
 
 function NumberDesktop() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284753;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163175;67:1284753;68:6578">
         1
       </p>
@@ -3062,7 +3062,7 @@ function ContentDesktop() {
 
 function NumberDesktop1() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284822;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163175;67:1284822;68:6578">
         2
       </p>
@@ -3083,7 +3083,7 @@ function ContentDesktop1() {
 
 function NumberDesktop2() {
   return (
-    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284870;68:6632">
+    <div className="bg-[#2db96c] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I172:163175;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#09100c] text-[16px] whitespace-nowrap" data-node-id="I172:163175;67:1284870;68:6578">
         3
       </p>
@@ -3226,7 +3226,7 @@ function WeatherDesktop() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="181:7464">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[96px] relative size-full">
-            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I181:7464;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
+            <div className="h-[738.75px] opacity-88 relative rounded-lg shrink-0 w-[985px]" data-name="Video" data-node-id="I181:7464;52:165087"><PortfolioVideo assetId="433cc10b6691ffcb0a7642c0227e8946cf94d4fc" /></div>
           </div>
         </div>
       </div>
@@ -3320,8 +3320,8 @@ function ImgDesktop() {
 
 function VideoDesktop() {
   return (
-    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I172:163191;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-[6px] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I172:163191;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
+    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I172:163191;57:536647">
+      <div className="h-[680.13px] opacity-88 relative rounded-md shrink-0 w-[382.89px]" data-name="Video" data-node-id="I172:163191;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
     </div>
   );
 }
@@ -3435,8 +3435,8 @@ function ImgDesktop1() {
 
 function VideoDesktop1() {
   return (
-    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I396:15212;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-[6px] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I396:15212;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
+    <div className="bg-[#0f1a14] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I396:15212;57:536647">
+      <div className="h-[680.13px] opacity-88 relative rounded-md shrink-0 w-[382.89px]" data-name="Video" data-node-id="I396:15212;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
     </div>
   );
 }
@@ -3606,31 +3606,31 @@ function MarqueeDesktop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I172:163195;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163195;87:148971">
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg15} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg15} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg16} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg16} />
         </div>
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg18} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I172:163195;87:149109">
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg20} />
         </div>
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I172:163195;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg22} />
         </div>
       </MarqueeRow>
       <ImageCaptionDesktop />
@@ -3655,7 +3655,7 @@ function TextDesktop1() {
 
 function AuthorPictureDesktop() {
   return (
-    <div className="bg-[#2db96c] overflow-clip relative rounded-[200px] shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I172:163195;67:1270106;48:43384">
+    <div className="bg-[#2db96c] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I172:163195;67:1270106;48:43384">
       <img alt="Renato Braz profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -3686,7 +3686,7 @@ function AuthorDesktop() {
 function FinalMarkerDesktop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[764px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I172:163195;201:22803">
-      <div className="bg-[#2db96c] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163195;201:22774" />
+      <div className="bg-[#2db96c] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I172:163195;201:22774" />
     </div>
   );
 }

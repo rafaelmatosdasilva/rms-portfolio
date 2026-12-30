@@ -42,7 +42,7 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[24px] focus:bg-white focus:px-4 focus:py-2.5 focus:font-['Manrope:Bold',sans-serif] focus:text-[15px] focus:font-bold focus:leading-5 focus:text-[#050505]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2.5 focus:font-['Manrope:Bold',sans-serif] focus:text-[15px] focus:font-bold focus:leading-5 focus:text-[#050505]"
       >
         Skip to main content
       </a>
