@@ -110,7 +110,7 @@ function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I488:6490;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
@@ -225,7 +225,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I488:6490;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6490;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
@@ -303,7 +303,7 @@ function TokensToInkMobile() {
     <section className="bg-[#0f1a14] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Tokens to Ink" data-node-id="488:6491">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="488:6492">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6492;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
@@ -396,7 +396,7 @@ function TypeScalingLabMobile() {
     <div className="bg-[#09100c] content-stretch flex flex-col items-start relative shrink-0 w-full z-[3]" data-name="Type Scaling Lab" data-node-id="488:6500">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="488:6501">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6501;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
@@ -407,7 +407,7 @@ function TypeScalingLabMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="488:6502">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -497,7 +497,7 @@ function NutritionalMobile() {
     <div className="bg-[#0f1a14] content-stretch flex flex-col items-start relative shrink-0 w-full z-[2]" data-name="Nutritional" data-node-id="488:6508">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="488:6509">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6509;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
             <LinksMobile2 />
@@ -506,7 +506,7 @@ function NutritionalMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="488:6510">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
             <ImgMobile1 />
             <VideoMobile1 />
           </div>
@@ -587,7 +587,7 @@ function MetricsMobile() {
   return (
     <div className="relative shrink-0 w-full z-[4]" data-name="Metrics" data-node-id="I488:6516;67:1270100">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[16px] relative size-full">
+        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[var(--page-margin)] relative size-full">
           <div className="flex-[1_0_0] max-w-[200px] min-w-px relative" data-name="Metric" data-node-id="I488:6516;67:1270101">
             <div className="flex flex-col items-center justify-center max-w-[inherit] size-full">
               <div className="content-stretch flex flex-col gap-[7px] items-center justify-center max-w-[inherit] py-[24px] relative size-full">
@@ -640,7 +640,7 @@ function ImageCaptionMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I488:6516;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[16px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[var(--page-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I488:6516;130:10390">
             Built close to the farmer
           </p>
@@ -746,7 +746,7 @@ function EndMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I488:6516;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6516;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerMobile />
         </div>
@@ -762,7 +762,7 @@ function DetailOutcomesMobile() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[88px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I488:6516;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[16px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile3 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6516;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
@@ -772,7 +772,7 @@ function DetailOutcomesMobile() {
           <MarqueeMobile />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I488:6516;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[24px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--page-margin)] py-[24px] relative size-full">
                 <TextMobile1 />
                 <AuthorMobile />
               </div>

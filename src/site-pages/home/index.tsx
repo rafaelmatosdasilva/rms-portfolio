@@ -1366,42 +1366,42 @@ function ListMobile() {
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47369">
       <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47407">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile />
           </div>
         </div>
       </a>
       <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47853">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile1 />
           </div>
         </div>
       </a>
       <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583287">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile2 />
           </div>
         </div>
       </a>
       <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317799">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile3 />
           </div>
         </div>
       </a>
       <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771519">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile4 />
           </div>
         </div>
       </a>
       <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24187">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile5 />
           </div>
         </div>

@@ -128,7 +128,7 @@ function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I51:94860;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
@@ -243,7 +243,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I51:94860;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[8px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94860;51:86342">
             Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data-heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
           </p>
@@ -309,7 +309,7 @@ function ArquitectureMobile() {
     <section className="bg-[#0f150f] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Arquitecture" data-node-id="335:58464">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="335:58465">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[16px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I335:58465;172:65781">
               Journalists needed flexibility without sacrificing consistency when composing at publication speed. This framework defines content hierarchies and layout typologies for that balance. Content blocks, text, advertising, topics, opinions, and imagery combine within a modular system supporting diverse storytelling while maintaining coherence.
@@ -444,7 +444,7 @@ function Frame12Mobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="54:411976">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
             <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I54:411976;52:165087"><PortfolioVideo assetId="91b05e0501b913080a2f3814573bdeb8d2048d7f" /></div>
           </div>
         </div>
@@ -461,7 +461,7 @@ function InterfacesMobile() {
     <section className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[3]" data-name="Interfaces" data-node-id="51:94861">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:94862">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94862;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
@@ -472,7 +472,7 @@ function InterfacesMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="57:544206">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -554,7 +554,7 @@ function MetricsMobile() {
   return (
     <div className="relative shrink-0 w-full z-[4]" data-name="Metrics" data-node-id="I88:28172;67:1270100">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[16px] relative size-full">
+        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[var(--page-margin)] relative size-full">
           <div className="flex-[1_0_0] max-w-[200px] min-w-px relative" data-name="Metric" data-node-id="I88:28172;67:1270101">
             <div className="flex flex-col items-center justify-center max-w-[inherit] size-full">
               <div className="content-stretch flex flex-col gap-[7px] items-center justify-center max-w-[inherit] py-[24px] relative size-full">
@@ -607,7 +607,7 @@ function ImageCaptionMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I88:28172;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[16px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[var(--page-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I88:28172;130:10390">
             Journalism in public view
           </p>
@@ -711,7 +711,7 @@ function EndMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I88:28172;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I88:28172;70:83132">{`By combining real-time updates with in-depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
           <FinalMarkerMobile />
         </div>
@@ -727,7 +727,7 @@ function DetailOutcomesMobile() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[88px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I88:28172;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[16px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile2 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I88:28172;67:1270184;172:65781">
                   ECO reshaped how readers access financial news through a platform built for daily publishing and accessible design. The modular system enabled journalists to maintain voice and speed while making complex financial topics understandable, building reader trust across the nation.
@@ -739,7 +739,7 @@ function DetailOutcomesMobile() {
           <MarqueeMobile />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I88:28172;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[24px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--page-margin)] py-[24px] relative size-full">
                 <TextMobile1 />
                 <AuthorMobile />
               </div>
@@ -870,7 +870,7 @@ function CaseStudyCardMobile() {
   return (
     <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="486:6684">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
         </div>
       </div>
