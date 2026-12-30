@@ -88,9 +88,6 @@ const count = (href: string) => {
   return [paths.indexOf(href) + 1, paths.length].map(number => String(number).padStart(2, '0')).join('/')
 }
 
-/** The table under the title shows the colours. On one strip first, before the others follow. */
-const hasTable = (href: string) => href === '/osm-the-art-of-engineering'
-
 /** Cards on phones and tablets: a row with the number and the colours above the image, and the same crop marks. */
 function SmallCardDetails({ card }: { card: Card }) {
   const { image } = card
@@ -99,7 +96,7 @@ function SmallCardDetails({ card }: { card: Card }) {
       <CropMarks box={image} />
       <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 32 }}>
         <span>{count(card.href)}</span>
-        {!hasTable(card.href) && <ColorSwatches href={card.href} />}
+        <ColorSwatches href={card.href} />
       </div>
     </div>
   )
@@ -120,7 +117,7 @@ function CardDetails({ card }: { card: Card }) {
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{count(card.href)}</span>
         </div>
-        {!hasTable(card.href) && <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />}
+        <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
         <div className="system-type" style={{ ...place(title), '--project': `var(${token}-1)` } as CSSProperties} />
       </div>
     </>

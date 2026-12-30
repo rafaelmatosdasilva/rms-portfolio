@@ -1641,19 +1641,3 @@ nav[data-name='Navigation'] {
 @keyframes facts-fill {
   from { background-size: 0 100%, auto; }
 }
-
-/* On the strips of the home page the table follows the title, which is on the left on computers. */
-[data-name='Case Study Card'] .project-facts {
-  margin-block: 16px 8px;
-  text-align: left;
-
-  dl::before {
-    inset-inline: -12px;
-    mask: linear-gradient(90deg, #0000, #000 12px calc(100% - 12px), #0000);
-  }
-
-  @media (min-width: 1140px) {
-    width: fit-content;
-    margin-left: 0;
-  }
-}
