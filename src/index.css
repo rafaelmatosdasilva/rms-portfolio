@@ -825,18 +825,23 @@ a:is(:hover, :focus-visible) .system-type {
 @media (min-width: 1140px) {
   .home-header {
     --photo: clamp(412px, 36.5vw, 590px);
-    --space: 108px;
+    --space: 120px;
 
     grid-template-columns: auto auto;
     gap: 12px;
     align-items: center;
     justify-content: center;
-    padding-inline: 0;
+    padding: var(--space) 0;
     text-align: left;
   }
 
   .home-header-copy {
     justify-items: start;
+  }
+
+  /* Centres the circle with the text. The hair rises above it. */
+  .home-header .portrait {
+    margin-top: calc(var(--photo) * -.13);
   }
 
   .home-header h1 {
