@@ -557,6 +557,14 @@ a:is(:hover, :focus-visible) .system-type {
   animation: none;
 }
 
+/* On phones the header takes 80% of the screen, with the first project showing below. */
+@media (max-width: 719px) {
+  .home-header {
+    align-content: center;
+    min-height: max(80svh, 520px);
+  }
+}
+
 .home-header::before,
 .home-header::after {
   content: '';
@@ -588,7 +596,7 @@ a:is(:hover, :focus-visible) .system-type {
   width: calc(100% + 24px);
   max-width: 11.8em;
   margin-inline: -12px;
-  font-size: 8.7vw;
+  font-size: calc(8.7vw - 2px);
   font-weight: 700;
   line-height: 1.04;
   text-wrap: balance;
