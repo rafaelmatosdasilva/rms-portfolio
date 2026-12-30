@@ -8,7 +8,7 @@ const imgHeroImage1 = "/assets/optimized/8fe97a81355d0b6ca7073d9d8e1dfcd8d8b5941
 const imgHeroImage2 = "/assets/optimized/679e88de2b6be1f95a58ee3b5c92f20de338d86d.webp";
 const imgHeroImage3 = "/assets/optimized/40901ab79f221b9b42fdaf93de11ecf7ec277950.webp";
 const imgHeroImage4 = "/assets/optimized/dd86fd4a84476903cc2bbd746f5172637a001661.webp";
-const imgHeroImage5 = "/assets/optimized/efee3d4b353eb8d08faa5db76237d1cd47f8d742.webp";
+const imgHeroImage5 = "/assets/optimized/16f26df0308041e2bb2414b4f8f6a16c117bf1bf.webp";
 
 function IconHashtag({ className }: { className?: string }) {
   return (

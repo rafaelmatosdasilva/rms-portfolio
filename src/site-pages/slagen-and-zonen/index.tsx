@@ -2,7 +2,7 @@ import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
-const imgHeroImage = "/assets/efee3d4b353eb8d08faa5db76237d1cd47f8d742.png";
+const imgHeroImage = "/assets/16f26df0308041e2bb2414b4f8f6a16c117bf1bf.png";
 const imgImg = "/assets/0516df08ae326782092723fa6923d4e8dfdb6207.png";
 const imgImg1 = "/assets/a9132624bd4ec17122321922114b90d53e3f056a.png";
 const imgImg2 = "/assets/81a03ccc452346a1c793d13ca6018db7176f8b94.png";
