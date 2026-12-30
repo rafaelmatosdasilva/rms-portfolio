@@ -1,0 +1,106 @@
+/**
+ * What every browser has to get right. `page` is a small adapter, so the same checks run in
+ * Playwright, in Safari on a Mac or an iPhone simulator, and in Chrome on an Android emulator:
+ * { goto(path), run(function, ...args), wait(ms), screenshot(name) }
+ */
+
+export const paths = [
+  '/', '/osm-the-art-of-engineering', '/eco-economia-online', '/smartspanner', '/cpr-portuguese-resuscitation-council',
+  '/nebulae-software', '/slagen-and-zonen', '/wisecrop', '/book-a-session',
+]
+
+/** These functions run inside the page, so they can only use what is in it. */
+const inPage = {
+  size: () => ({ width: innerWidth, height: innerHeight, scroll: document.documentElement.scrollHeight }),
+  scrollTo: y => { scrollTo({ top: y, behavior: 'instant' }) },
+  overflow: () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  title: () => {
+    const heading = Array.from(document.querySelectorAll('h1')).find(element => element.offsetParent)
+    return heading ? heading.textContent.trim() : ''
+  },
+  header: () => {
+    const header = document.querySelector('.home-header')
+    const next = Array.from(document.querySelectorAll('[data-name="Case Study Card"]')).find(element => element.offsetParent)
+    const icons = Array.from(header.querySelectorAll('.home-header-actions a[aria-label]'), icon => icon.getBoundingClientRect())
+    const photo = Array.from(header.querySelectorAll('.portrait img')).every(image => image.complete && image.naturalWidth > 0)
+    return { height: header.offsetHeight, next: next ? next.getBoundingClientRect().top + scrollY : null, icons: icons.map(({ width, height }) => [width, height]), photo }
+  },
+  homeButton: () => {
+    const button = Array.from(document.querySelectorAll('nav[data-name="Navigation"] a')).find(element => element.offsetParent || element.getClientRects().length)
+    if (!button) return null
+    const { left, right, top, bottom } = button.getBoundingClientRect()
+    return { left, right, top, bottom, label: button.querySelector('p').getBoundingClientRect().width }
+  },
+  media: () => {
+    const shown = selector => Array.from(document.querySelectorAll(selector)).filter(element => element.getClientRects().length)
+    return {
+      images: shown('img').filter(image => image.complete && !image.naturalWidth).map(image => image.currentSrc || image.src),
+      videos: shown('video').filter(video => video.error).map(video => video.currentSrc + ' ' + video.error.message),
+      ready: shown('video').filter(video => video.readyState > 1).length,
+      count: shown('video').length,
+    }
+  },
+  selection: () => {
+    const words = Array.from(document.querySelectorAll('.selected-text')).filter(element => element.offsetParent)
+    return [words.length, words.filter(word => word.dataset.selected).length]
+  },
+}
+
+export async function checkPage(page, path, name) {
+  const problems = []
+  const expect = (passed, problem) => { if (!passed) problems.push(problem) }
+
+  await page.goto(path)
+  await page.wait(1500)
+  const { width, height } = await page.run(inPage.size)
+  expect(await page.run(inPage.title), 'no visible title')
+  const file = `${name}-${path.slice(1) || 'home'}`
+  await page.screenshot(file)
+
+  if (path === '/') {
+    const header = await page.run(inPage.header)
+    expect(header.photo, 'the portrait did not load')
+    expect(header.icons.length === 2 && header.icons.every(([w, h]) => w >= 40 && Math.abs(w - h) < 1), `the profile buttons are not round: ${header.icons.join(' / ')}`)
+    if (width < 720) {
+      expect(header.height >= 519, `the header is only ${header.height}px tall`)
+      expect(header.next !== null && header.next < height, `the first project starts at ${header.next}px, below the ${height}px screen`)
+    }
+  } else {
+    const small = width < 1140
+    const start = await page.run(inPage.homeButton)
+    expect(start, 'no Home button')
+    if (start) {
+      expect(small ? start.left > width / 2 && start.top > height / 2 && start.bottom <= height : start.left < 100 && start.top < 100, `the Home button is misplaced: ${JSON.stringify(start)}`)
+      await page.run(inPage.scrollTo, 700)
+      await page.wait(700)
+      const down = await page.run(inPage.homeButton)
+      if (small) await page.screenshot(`${file}-scrolled`)
+      await page.run(inPage.scrollTo, 660)
+      await page.wait(700)
+      const up = await page.run(inPage.homeButton)
+      expect(small ? down.label < 2 : down.label > 20, `the Home label is ${down.label}px wide after scrolling down`)
+      expect(up.label > 20, `the Home label is ${up.label}px wide after scrolling up`)
+    }
+  }
+
+  // Walk down the page so that everything that loads or appears on scroll has its turn.
+  let videos = 0
+  let { scroll } = await page.run(inPage.size)
+  for (let y = 0; y < scroll; y += Math.round(height * .6)) {
+    await page.run(inPage.scrollTo, y)
+    await page.wait(250)
+    const media = await page.run(inPage.media)
+    videos = Math.max(videos, media.ready)
+    ;({ scroll } = await page.run(inPage.size))
+  }
+  await page.wait(1000)
+  const media = await page.run(inPage.media)
+  expect(!media.images.length, `images that did not load: ${media.images.join(', ')}`)
+  expect(!media.videos.length, `videos with errors: ${media.videos.join(', ')}`)
+  expect(!media.count || Math.max(videos, media.ready), `none of the ${media.count} videos can play`)
+  const [words, selected] = await page.run(inPage.selection)
+  expect(words === selected, `${words - selected} of ${words} highlighted words were not selected`)
+  const overflow = await page.run(inPage.overflow)
+  expect(overflow <= 0, `the page is ${overflow}px too wide`)
+  return problems
+}
