@@ -478,6 +478,60 @@ a:is(:hover, :focus-visible) .system-type {
   white-space: nowrap;
 }
 
+/* The portrait is a button: it frames the face on hover and changes colour when pressed. */
+.portrait-button {
+  position: absolute;
+  z-index: 4;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portrait-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  translate: -50%;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 400 11px / 16px 'JetBrains Mono', monospace;
+  font-variant-ligatures: none;
+  color: #ffffff7a;
+}
+
+.portrait-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+[data-portrait-color] [data-name='Colorshift'] > [data-name='Background'] {
+  animation: none;
+  background-color: var(--portrait-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-name='Card About'] [data-name='Picture'],
+  .system-crop i {
+    transition: scale 300ms ease-out, translate 300ms ease-out;
+  }
+
+  [data-portrait-active] [data-name='Picture'] {
+    scale: 1.06;
+    translate: var(--look-x, 0) var(--look-y, 0);
+  }
+
+  [data-portrait-active] .system-crop i {
+    --close: 5px;
+    translate: var(--close) var(--close);
+  }
+
+  [data-portrait-active] .system-crop i:nth-child(2) { translate: calc(-1 * var(--close)) var(--close); }
+  [data-portrait-active] .system-crop i:nth-child(3) { translate: calc(-1 * var(--close)) calc(-1 * var(--close)); }
+  [data-portrait-active] .system-crop i:nth-child(4) { translate: var(--close) calc(-1 * var(--close)); }
+}
+
 /* Vertical notes in the page margins, clear of the content. */
 .system-edge {
   position: fixed;

@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
+import PortraitButton from './PortraitButton'
 
 /** The colour tokens of each project in index.css, such as --osm-1 to --osm-3, and their values. */
 const projects: Record<string, { token: string; colors: string[] }> = {
@@ -155,8 +156,8 @@ export default function SystemDetails() {
           <i className="system-line" style={{ top: intro.name.y + intro.name.h }} />
           {view.width >= 720 && <span className="system-note" style={{ left: intro.name.x + intro.name.w + 24, top: intro.name.y + intro.name.h + 8 }}>{intro.name.label}</span>}
           <CropMarks box={intro.portrait} />
-          <span className="system-note" style={{ left: intro.portrait.x + intro.portrait.w + 24, top: intro.portrait.y - 12 }}>{px(intro.portrait.w)} × {px(intro.portrait.h)}</span>
         </div>, intro.host)}
+      {intro && createPortal(<PortraitButton host={intro.host} style={place(intro.portrait)} />, intro.host)}
       <div aria-hidden className="system-edge system-edge-left"><span>{breakpoint}</span><span>{view.width} × {view.height}</span></div>
       <div aria-hidden className="system-edge system-edge-right"><span>font-family: Manrope</span><span>--background #050505</span></div>
     </>
