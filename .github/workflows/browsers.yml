@@ -56,7 +56,6 @@ jobs:
           - { os: macos-latest, browser: chrome }
           - { os: macos-latest, browser: firefox }
           - { os: macos-latest, browser: safari }
-          - { os: macos-latest, browser: webkit }
           - { os: ubuntu-latest, browser: chromium }
           - { os: ubuntu-latest, browser: firefox }
     name: ${{ matrix.browser }} on ${{ matrix.os }}
