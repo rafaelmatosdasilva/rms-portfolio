@@ -1628,9 +1628,16 @@ nav[data-name='Navigation'] {
     mask: linear-gradient(#0000, #000 10px);
   }
 
+  dl::before,
+  dl::after,
+  dl > div:last-child::before {
+    opacity: .6;
+  }
+
   dd {
     margin-top: 0;
     text-align: left;
+    color: var(--text-body);
   }
 
   @media (min-width: 1140px) {
