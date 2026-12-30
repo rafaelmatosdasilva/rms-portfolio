@@ -57,11 +57,17 @@ export function Grid({ x = [], y = [], diagonals, circles }: { x?: number[]; y?:
   )
 }
 
+/** The registered mark, thinner than the logo so that it stays in the background. */
 export function Registered({ x, y }: { x: number; y: number }) {
   return (
-    <g {...round} transform={`translate(${x} ${y})`}>
-      <circle r="25.2" strokeWidth="9.4" />
-      <path d="M-5.1 8.3V-8H.6A4.9 4.9 0 0 1 .6 1.8H-5.1M1.1 1.8L5.8 8.3" strokeWidth="5.6" />
+    <g {...round} strokeWidth="4" transform={`translate(${x} ${y})`}>
+      <circle r="27.8" />
+      <path d="M-6.6 11V-10.6H1.2A6.4 6.4 0 0 1 1.2 2.2H-6.6M1.6 2.2L7.6 11" />
     </g>
   )
+}
+
+/** The same mark for the logos that have their own letters in it. */
+export function Mark({ d, width }: { d: string; width: number }) {
+  return <path {...round} strokeWidth={width} d={d} />
 }
