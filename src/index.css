@@ -67,6 +67,15 @@
 }
 
 @layer base {
+  /* Tidier line breaks: even lines in titles, no single word left alone at the end of a paragraph. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+  }
+
+  :is(p, li, blockquote, figcaption) {
+    text-wrap: pretty;
+  }
+
   :root {
     --focus-ring-color: #fff;
     --focus-ring-width: 3px;
@@ -339,6 +348,13 @@
 /* Space above and below the content of the home header and, on desktop, of every project strip. */
 :root {
   --section-space: 48px;
+
+  /* The four whites used for text, and the shared colour of the crop marks. */
+  --text-title: #ffffffe0;
+  --text-body: #ffffffb8;
+  --text-muted: #ffffff8f;
+  --text-note: #ffffff7a;
+  --line-mark: #ffffff66;
 }
 
 @media (min-width: 720px) {
@@ -395,7 +411,7 @@
   pointer-events: none;
   font: 600 11px / 16px 'JetBrains Mono', monospace;
   font-variant-ligatures: none;
-  color: #ffffff7a;
+  color: var(--text-note);
 }
 
 .system-back,
@@ -444,7 +460,7 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  border: 0 solid #ffffff52;
+  border: 0 solid var(--line-mark);
 }
 
 .system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
@@ -570,44 +586,45 @@ a:is(:hover, :focus-visible) .system-type {
   max-width: 9.2em;
   font-size: clamp(31px, 9.75vw, 60px);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -.035em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
-/* The two words that carry the running colour have fine crop marks, like the project images. */
+/* The two words that carry the running colour have the same crop marks as the project images. */
 .home-header em {
   position: relative;
   font-style: normal;
   color: var(--brand-500);
 }
 
-.home-header em::before {
-  --mark: linear-gradient(#ffffff80 0 0) no-repeat;
-
-  content: '';
+.home-header em i {
   position: absolute;
-  inset: 15% -4px -1%;
-  background:
-    var(--mark) 0 0 / 7px 1px, var(--mark) 0 0 / 1px 7px,
-    var(--mark) 100% 0 / 7px 1px, var(--mark) 100% 0 / 1px 7px,
-    var(--mark) 0 100% / 7px 1px, var(--mark) 0 100% / 1px 7px,
-    var(--mark) 100% 100% / 7px 1px, var(--mark) 100% 100% / 1px 7px;
+  width: 8px;
+  height: 8px;
+  border: 0 solid var(--line-mark);
 }
+
+.home-header em i:nth-child(1) { top: 13%; left: -5px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
+.home-header em i:nth-child(2) { top: 13%; right: -5px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
+.home-header em i:nth-child(3) { bottom: 0; right: -5px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
+.home-header em i:nth-child(4) { bottom: 0; left: -5px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
 
 .home-header-name {
   margin-top: 16px;
-  font-size: 16px;
-  line-height: 24px;
-  color: #ffffff85;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.home-header-name p {
   text-wrap: balance;
 }
 
 .home-header-name p:first-child {
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 700;
-  line-height: 32px;
-  color: #ffffffcc;
+  line-height: 28px;
+  color: var(--text-title);
 }
 
 /* On small screens the button stays exactly in the middle, with one link on each side. */
@@ -682,9 +699,9 @@ a:is(:hover, :focus-visible) .system-type {
 
   position: absolute;
   height: 1px;
-  background: #ffffffa6;
+  background: #ffffff80;
   font: 600 10px / 14px 'JetBrains Mono', monospace;
-  color: #ffffff94;
+  color: var(--text-muted);
 }
 
 .portrait-note > span {
@@ -698,7 +715,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 .portrait-note b {
   font-weight: inherit;
-  color: #ffffffd1;
+  color: var(--text-body);
 }
 
 .portrait-note-long {
@@ -735,6 +752,13 @@ a:is(:hover, :focus-visible) .system-type {
 
   .home-header-name {
     margin-top: 18px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .home-header-name p:first-child {
+    font-size: 25px;
+    line-height: 32px;
   }
 
   .home-header-actions {
@@ -806,7 +830,7 @@ a:is(:hover, :focus-visible) .system-type {
 
   .home-header h1 {
     max-width: none;
-    font-size: clamp(46px, 4.2vw, 72px);
+    font-size: clamp(48px, 4.45vw, 76px);
   }
 }
 

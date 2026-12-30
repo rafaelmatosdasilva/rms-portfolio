@@ -874,6 +874,7 @@ function ImageContainerMobile1() {
             <AnimatedGrid grid="osm">
               <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
             </AnimatedGrid>
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" />
           </div>
         </div>
       </div>
@@ -1218,6 +1219,7 @@ function ImageContainerMobile4() {
             <AnimatedGrid grid="cpr">
               <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
             </AnimatedGrid>
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" />
           </div>
         </div>
       </div>
@@ -2654,6 +2656,7 @@ function ImageContainerTablet4() {
             <AnimatedGrid grid="cpr">
               <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
             </AnimatedGrid>
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" />
           </div>
         </div>
       </div>

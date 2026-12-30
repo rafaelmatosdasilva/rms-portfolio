@@ -35,7 +35,7 @@ function ButtonArrow() {
 /** Without its icon the button is also quieter, for secondary links beside a primary button. */
 function LineButton({ href, icon = true, children }: { href: string; icon?: boolean; children: string }) {
   return (
-    <a className={`flex min-h-[40px] items-center min-[1140px]:min-h-[48px] ${icon ? 'text-[#ffffffe0]' : 'text-[#ffffffa6] transition-colors duration-300 hover:text-[#ffffffe0]'}`} href={href} target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary">
+    <a className={`flex min-h-[40px] items-center min-[1140px]:min-h-[48px] ${icon ? 'text-[#ffffffe0]' : 'text-[var(--text-muted)] transition-colors duration-300 hover:text-[#ffffffe0]'}`} href={href} target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary">
       <span className="flex flex-col gap-[4px] mt-[7px]">
         <span className="flex gap-[8px] items-center min-[1140px]:gap-[12px]">
           <ButtonLabel>{children}</ButtonLabel>
@@ -45,6 +45,11 @@ function LineButton({ href, icon = true, children }: { href: string; icon?: bool
       </span>
     </a>
   )
+}
+
+/** A word in the running colour, with the same crop marks as the project images. */
+function Marked({ children }: { children: string }) {
+  return <em>{children}<i aria-hidden /><i aria-hidden /><i aria-hidden /><i aria-hidden /></em>
 }
 
 /**
@@ -80,7 +85,7 @@ export default function HomeHeader() {
       style={{ '--header-color': color && `var(${color})` } as CSSProperties}
     >
       <div className="home-header-copy">
-        <h1>Designing <em>brands</em> and the <em>systems</em> that keep them alive.</h1>
+        <h1>Designing <Marked>brands</Marked> and the <Marked>systems</Marked> that keep them alive.</h1>
         <div className="home-header-name">
           <p>Rafael Matos da Silva</p>
           <p>Freelance Design Systems Architect and Brand Identity Lead</p>
