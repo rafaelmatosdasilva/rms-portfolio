@@ -148,6 +148,8 @@ function liftGrid(hero: HTMLElement) {
       const landing = layer.animate({ transform: path.map(([transform]) => transform) }, flight)
 
       target.style.visibility = 'hidden'
+      // The travelling copy already shows the images, so they must not fade in again below it.
+      target.querySelectorAll('img').forEach(image => { image.style.animation = 'none' })
       try {
         const images = Array.from(target.querySelectorAll('img'), image => image.decode().catch(() => {}))
         await landing.finished

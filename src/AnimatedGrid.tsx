@@ -48,7 +48,7 @@ export default function AnimatedGrid({ grid, children }: { grid: keyof typeof gr
     <div role="img" aria-label={children.props.alt} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ containerType: 'size' }}>
       <div className="absolute left-1/2 top-1/2" style={{ width: 'max(100cqw, 177.7778cqh)', aspectRatio: '16 / 9', translate: '-50% -50%' }}>
         {withOverflow(tiles).map(({ x, y, w, h, top }) => (
-          <div key={`${x}-${top}`} data-grid-tile={hover[Math.round((x + w - 462) / 486)]} className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(top, height), width: percent(w, width), height: percent(h, height), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` }}>
+          <div key={`${x}-${top}`} data-grid-tile={hover[Math.round((x + w - 462) / 486)]} className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(top, height), width: percent(w, width), height: percent(h, height), '--column': Math.round(x / 486), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` } as CSSProperties}>
             {cloneElement(children, {
               alt: '',
               className: 'absolute max-w-none',

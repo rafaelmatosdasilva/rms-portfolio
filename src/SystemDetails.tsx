@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 
-/** The colour tokens of each project in index.css, such as --osm-1 and --osm-2, and their values. */
+/** The colour tokens of each project in index.css, such as --osm-1 and --osm-2, and their values, in the order of the home page. */
 const projects: Record<string, { token: string; colors: string[] }> = {
   '/eco-economia-online': { token: '--eco', colors: ['#18d818', '#0f150f'] },
   '/osm-the-art-of-engineering': { token: '--osm', colors: ['#ff4747', '#1d1616'] },
@@ -70,23 +70,27 @@ function ColorSwatches({ href, style }: { href: string; style?: CSSProperties })
   )
 }
 
-const count = (index: number, total: number) => `${String(index + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`
+/** The place of a project on the home page, such as 02/06. */
+const count = (href: string) => {
+  const paths = Object.keys(projects)
+  return [paths.indexOf(href) + 1, paths.length].map(number => String(number).padStart(2, '0')).join('/')
+}
 
 /** Cards on phones and tablets: a row with the number and the colours above the image, and the same crop marks. */
-function SmallCardDetails({ card, index, total }: { card: Card; index: number; total: number }) {
+function SmallCardDetails({ card }: { card: Card }) {
   const { image } = card
   return (
     <div aria-hidden className="system-small">
       <CropMarks box={image} />
       <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 32 }}>
-        <span>{count(index, total)}</span>
+        <span>{count(card.href)}</span>
         <ColorSwatches href={card.href} />
       </div>
     </div>
   )
 }
 
-function CardDetails({ card, index, total }: { card: Card; index: number; total: number }) {
+function CardDetails({ card }: { card: Card }) {
   const { token } = projects[card.href]
   const { image, title } = card
   return (
@@ -99,7 +103,7 @@ function CardDetails({ card, index, total }: { card: Card; index: number; total:
       <div className="system-front">
         <CropMarks box={image} />
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
-          <span>{count(index, total)}</span>
+          <span>{count(card.href)}</span>
         </div>
         <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
         <div className="system-type" style={{ ...place(title), '--project': `var(${token}-1)` } as CSSProperties} />
@@ -108,34 +112,72 @@ function CardDetails({ card, index, total }: { card: Card; index: number; total:
   )
 }
 
-/** Reveals the design system behind the home page. Every value is a real token or a live measurement. */
-export default function SystemDetails() {
+type Page = { header?: HTMLElement; intro?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[] }
+
+/** The parts of a project page that carry details. Only media with its own rounded frame gets crop marks. */
+function measurePage(): Page {
+  const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(element => element.offsetParent !== null)
+  const sections = all('#main-content section, #main-content [data-name="Detail Outcomes"]')
+  const frames = sections.flatMap(host => Array.from(host.querySelectorAll<HTMLElement>('video')).flatMap(video => {
+    const frame = video.parentElement!
+    const box = boxOf(frame, host)
+    const framed = parseFloat(getComputedStyle(frame).borderRadius) > 0 && box.w > 120 && box.x > 14 && box.x + box.w < host.clientWidth - 14
+    return framed && !frame.closest('[data-name="Marquee"]') ? [{ host, box }] : []
+  }))
+  const header = all('[data-name="Detail Header"]')[0]
+  const column = header?.querySelector('[data-name="List"]')?.getBoundingClientRect().width ?? 640
+  // On phones the text fills the page, so the loose lines stay next to the title.
+  const lines = innerWidth < 720 ? header?.querySelector<HTMLElement>('[data-name="Top"]') ?? undefined : header
+  return { header: lines, column, intro: header?.querySelector<HTMLElement>(':scope [data-name="Top"] ~ [data-name="Container"]') ?? undefined, sections, frames }
+}
+
+function PageDetails({ page, path }: { page: Page; path: string }) {
+  const { header, intro, column, sections, frames } = page
+  const width = { '--column-width': `${column}px` } as CSSProperties
+  return (
+    <>
+      {header && createPortal(<><i aria-hidden className="home-header-line" /><i aria-hidden className="home-header-line" /></>, header)}
+      {intro && path in projects && createPortal(
+        <div aria-hidden className="system-small">
+          <div className="system-row system-project" style={width}><span>{count(path)}</span><ColorSwatches href={path} /></div>
+        </div>, intro)}
+      {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
+      {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small"><CropMarks box={box} /></div>, host, String(index)))}
+    </>
+  )
+}
+
+/** Reveals the design system behind the home page and, given its path, a project page. Every value is a real token or a live measurement. */
+export default function SystemDetails({ path }: { path?: string }) {
+  const [page, setPage] = useState<Page>()
   const [cards, setCards] = useState<Card[]>([])
   const [view, setView] = useState({ width: 0, height: 0 })
 
   useEffect(() => {
     const update = () => {
       setCards(measure())
+      if (path) setPage(measurePage())
       setView({ width: innerWidth, height: innerHeight })
     }
     update()
     void document.fonts.ready.then(update)
     addEventListener('resize', update)
     return () => removeEventListener('resize', update)
-  }, [])
+  }, [path])
 
   const small = view.width < 1140
-  const breakpoint = view.width < 720 ? 'mobile (max-width: 719px)'
-    : small ? 'tablet (min-width: 720px)'
-      : view.width < 1680 ? 'laptop (min-width: 1140px)' : 'desktop (min-width: 1680px)'
-  if (!cards.length) return null
+  const breakpoint = view.width < 720 ? 'mobile'
+    : small ? 'tablet'
+      : view.width < 1680 ? 'laptop' : 'desktop'
+  if (!view.width) return null
 
   return (
     <>
-      {cards.map((card, index) => createPortal(
+      {cards.map(card => createPortal(
         small
-          ? <SmallCardDetails card={card} index={index} total={cards.length} />
-          : <div aria-hidden className="system-layer"><CardDetails card={card} index={index} total={cards.length} /></div>, card.host, card.href))}
+          ? <SmallCardDetails card={card} />
+          : <div aria-hidden className="system-layer"><CardDetails card={card} /></div>, card.host, card.href))}
+      {page && path && <PageDetails page={page} path={path} />}
       <div aria-hidden className="system-edge system-edge-left">{view.width} × {view.height}</div>
       <div aria-hidden className="system-edge system-edge-right">{breakpoint}</div>
     </>

@@ -148,12 +148,18 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    #site-content:not([data-homepage]) img:not([data-image-loaded], [data-image-unavailable]) {
+    /* Images fade in once they load, and the columns of a project grid follow each other. */
+    :is(#site-content:not([data-homepage]) img, #site-content [data-grid-tile] img):not([data-image-loaded], [data-image-unavailable]) {
       opacity: 0;
     }
 
-    #site-content:not([data-homepage]) img[data-image-loaded] {
-      animation: site-image-fade-in 80ms ease-out;
+    :is(#site-content:not([data-homepage]) img, #site-content [data-grid-tile] img)[data-image-loaded] {
+      animation: site-image-fade-in 500ms ease-out backwards;
+      animation-delay: calc(var(--column, 0) * 70ms);
+    }
+
+    [data-grid-tile] {
+      background: #ffffff08;
     }
 
     [data-marquee-track] {
@@ -591,6 +597,36 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
+/* Project pages: a row with the number and colours of the project, and lines where each section starts. */
+.system-row.system-project {
+  top: -40px;
+  left: 50%;
+  width: var(--column-width);
+  translate: -50% 0;
+}
+
+.system-section {
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid #ffffff12;
+  pointer-events: none;
+}
+
+.system-section i {
+  position: absolute;
+  top: -9px;
+  left: calc(50% - var(--column-width) / 2);
+  translate: -50% 0;
+  font: normal 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--line-mark);
+}
+
+.system-section i + i {
+  right: calc(50% - var(--column-width) / 2);
+  left: auto;
+  translate: 50% 0;
+}
+
 .home-header-line {
   position: absolute !important;
   top: 0;
@@ -787,7 +823,7 @@ a:is(:hover, :focus-visible) .system-type {
   .home-header {
     --photo: 282px;
 
-    gap: 32px;
+    gap: 16px;
   }
 
   .home-header h1 {
