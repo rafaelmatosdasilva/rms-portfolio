@@ -18,6 +18,12 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
+  font-display: swap;
+}
+
 @keyframes source-colorshift {
   0%, 0.81%, 100% { background-color: #ff4747; }
   25%, 25.81% { background-color: #18d818; }
@@ -275,4 +281,224 @@
 @keyframes grid-drift {
   from { transform: translateY(10cqh); }
   to { transform: translateY(-10cqh); }
+}
+
+/* System details: the variables, guides and measurements behind the home page. */
+.system-layer,
+.system-intro {
+  display: contents;
+}
+
+.system-back,
+.system-front,
+.system-intro,
+.system-edge,
+.system-compact {
+  pointer-events: none;
+  font: 400 11px / 16px 'JetBrains Mono', monospace;
+  color: #ffffff7a;
+}
+
+.system-back,
+.system-front {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.system-back {
+  z-index: 1;
+}
+
+.system-front {
+  z-index: 3;
+}
+
+.system-back::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid #ffffff12;
+}
+
+.system-guide {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px dashed #ffffff14;
+}
+
+/* A small cross where each guide meets the top of the card. */
+.system-guide::before {
+  content: '+';
+  position: absolute;
+  top: -9px;
+  left: -4px;
+  color: #ffffff66;
+  font: 400 11px / 16px 'JetBrains Mono', monospace;
+}
+
+.system-hex {
+  position: absolute;
+  bottom: -.14em;
+  color: transparent;
+  font: 800 220px / 1 'Manrope:ExtraBold', sans-serif;
+  letter-spacing: -.05em;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--project) 22%, transparent);
+  transition: -webkit-text-stroke-color 400ms ease-out;
+}
+
+a:hover .system-hex {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--project) 48%, transparent);
+}
+
+.system-crop {
+  position: absolute;
+}
+
+.system-crop i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 0 solid var(--project, #ffffff7a);
+}
+
+.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; }
+.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; }
+.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; }
+.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; }
+
+.system-row {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.system-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 6px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #ffffff3d;
+}
+
+/* Measurements drawn over the card on hover, like in a design file. */
+.system-spec {
+  color: var(--project);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+a:is(:hover, :focus-visible) .system-spec {
+  opacity: 1;
+}
+
+.system-type,
+.system-height,
+.system-pad {
+  position: absolute;
+}
+
+.system-type {
+  outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
+  outline-offset: 4px;
+}
+
+.system-type span {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--project);
+  color: #050505;
+  white-space: nowrap;
+}
+
+.system-height {
+  border-left: 1px solid var(--project);
+}
+
+.system-pad {
+  top: 0;
+  height: 0;
+  border-left: 1px solid var(--project);
+}
+
+.system-height::before,
+.system-height::after,
+.system-pad::before,
+.system-pad::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  width: 7px;
+  border-top: 1px solid var(--project);
+}
+
+.system-height::after,
+.system-pad::after {
+  bottom: 0;
+}
+
+.system-height span,
+.system-pad span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--project);
+  color: #050505;
+}
+
+.system-pad span {
+  top: 30%;
+}
+
+.system-line {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px dashed #ffffff1f;
+}
+
+.system-note {
+  position: absolute;
+  white-space: nowrap;
+}
+
+/* Vertical notes in the page margins, clear of the content. */
+.system-edge {
+  position: fixed;
+  z-index: 5;
+  top: 24px;
+  bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  writing-mode: vertical-rl;
+}
+
+.system-edge-left {
+  left: 16px;
+  rotate: 180deg;
+}
+
+.system-edge-right {
+  right: 16px;
+}
+
+.system-compact {
+  position: absolute;
+  z-index: 3;
+  top: 28px;
+  inset-inline: 32px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.system-compact span:last-child {
+  color: var(--project);
 }

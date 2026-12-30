@@ -1,4 +1,5 @@
 import AnimatedGrid from "../../AnimatedGrid";
+import SystemDetails from "../../SystemDetails";
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
 import { homepageLeadImage as imgHeroImage, homepagePortraits } from "../../../homepage-images";
@@ -6085,7 +6086,7 @@ function DesktopDesktop() {
   );
 }
 
-function Desktop() {
+function Layout() {
   const { width } = useActiveBreakpoint();
   if (width < 720) {
     return <MobileMobile />;
@@ -6097,6 +6098,15 @@ function Desktop() {
     return <LaptopLaptop />;
   }
   return <DesktopDesktop />;
+}
+
+function Desktop() {
+  return (
+    <>
+      <Layout />
+      <SystemDetails />
+    </>
+  );
 }
 
 export function HomepageIntro() {
