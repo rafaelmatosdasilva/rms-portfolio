@@ -27,7 +27,7 @@ export function CprLogoConstruction() {
       />
       <OutlinedStrokes lines={[heart]} width={38} edge={3.4} />
       {lungs.map(line => <OutlinedStrokes key={line} lines={[line]} width={38} edge={3.4} />)}
-      <Registered x={1131.5} y={831.4} />
+      <Registered x={1131.5} y={831.4} thin />
     </LogoFrame>
   )
 }

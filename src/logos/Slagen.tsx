@@ -20,11 +20,11 @@ export function SlagenLogoConstruction() {
       <OutlinedShape d={needle} edge={2.9} />
       <OutlinedShape d={name} edge={3.6} />
       <OutlinedShape d={tailors} edge={.9} />
-      <Mark d={mark} width={2} />
+      <Mark d={mark} thin />
     </LogoFrame>
   )
 }
 
 export function SlagenLogoFinished() {
-  return <LogoFrame color="var(--slagen-zonen-1)"><path d={needle + name + tailors} fill="currentColor" /><Mark d={mark} width={2} /></LogoFrame>
+  return <LogoFrame color="var(--slagen-zonen-1)"><path d={needle + name + tailors} fill="currentColor" /><Mark d={mark} /></LogoFrame>
 }
