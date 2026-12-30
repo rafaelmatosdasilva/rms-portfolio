@@ -5,18 +5,30 @@ type Tile = readonly [x: number, y: number, width: number, height: number]
 const width = 1920
 const height = 1080
 const radius = 16
+const gutter = 24
 
 // Tile positions follow the Hero Image component in the Portfolio design file. The wide
-// tile at the top of Smartspanner is split in two, so that the two middle columns can
+// tiles at the top and bottom of Smartspanner are split in two, so that the columns can
 // slide past each other.
 const grids = {
   eco: { hover: ['up', 'down', 'up', 'down'], gap: '#021803', tiles: [[0, 0, 462, 114], [0, 138, 462, 528], [0, 690, 462, 390], [486, 0, 462, 528], [486, 552, 462, 528], [972, 0, 462, 390], [972, 414, 462, 390], [972, 828, 462, 252], [1458, 0, 462, 252], [1458, 276, 462, 390], [1458, 690, 462, 390]] },
   osm: { hover: ['up', 'down', 'up', 'down'], gap: '#0e0404', tiles: [[0, 0, 462, 528], [0, 552, 462, 528], [486, 0, 462, 252], [486, 276, 462, 390], [486, 690, 462, 390], [972, 0, 462, 252], [972, 276, 462, 528], [972, 828, 462, 252], [1458, 0, 462, 528], [1458, 552, 462, 528]] },
-  smartspanner: { hover: ['up', 'down', 'up', 'up'], gap: '#2b1e09', tiles: [[0, 0, 462, 390], [0, 414, 462, 528], [0, 966, 948, 114], [486, 0, 462, 114], [972, 0, 462, 114], [486, 138, 462, 390], [486, 552, 462, 390], [972, 138, 948, 528], [972, 690, 462, 390], [1458, 0, 462, 114], [1458, 690, 462, 390]] },
+  smartspanner: { hover: ['up', 'down', 'up', 'up'], gap: '#2b1e09', tiles: [[0, 0, 462, 390], [0, 414, 462, 528], [0, 966, 462, 114], [486, 966, 462, 114], [486, 0, 462, 114], [972, 0, 462, 114], [486, 138, 462, 390], [486, 552, 462, 390], [972, 138, 948, 528], [972, 690, 462, 390], [1458, 0, 462, 114], [1458, 690, 462, 390]] },
   nebulae: { hover: ['up', 'down', 'up', 'up'], gap: '#17030f', tiles: [[0, 0, 462, 252], [0, 276, 462, 804], [486, 0, 462, 390], [486, 414, 462, 390], [486, 828, 462, 252], [972, 0, 462, 252], [972, 276, 462, 390], [972, 690, 948, 390], [1458, 0, 462, 666]] },
   cpr: { hover: ['down', 'down', 'up', 'down'], gap: '#290b0c', tiles: [[0, 0, 462, 390], [0, 414, 462, 390], [0, 828, 948, 252], [486, 0, 462, 114], [486, 138, 462, 666], [972, 0, 462, 252], [972, 276, 462, 390], [972, 690, 462, 390], [1458, 0, 462, 804], [1458, 828, 462, 252]] },
   slagen: { hover: ['up', 'up', 'down', 'down'], gap: '#070d12', tiles: [[0, 0, 462, 390], [0, 414, 948, 390], [0, 828, 462, 252], [486, 0, 462, 390], [486, 828, 462, 252], [972, 0, 948, 252], [972, 276, 462, 390], [972, 690, 462, 390], [1458, 276, 462, 804]] },
 } satisfies Record<string, { hover: readonly ('up' | 'down')[]; gap: string; tiles: readonly Tile[] }>
+
+/** Repeats the outer tiles above and below the grid, to fill the edges while columns slide. */
+function withOverflow(tiles: readonly Tile[]) {
+  const period = height + gutter
+  return tiles.flatMap(([x, y, w, h]) => {
+    const places = [y]
+    if (y === 0) places.push(period)
+    if (y + h === height) places.push(y - period)
+    return places.map(top => ({ x, y, w, h, top }))
+  })
+}
 
 const percent = (part: number, whole: number) => `${(part / whole) * 100}%`
 
@@ -24,18 +36,17 @@ type ImageElement = ReactElement<{ alt?: string; className?: string; style?: CSS
 
 /**
  * Shows a project image as its separate tiles. In project cards, the columns slide
- * up or down on hover and while scrolling (see index.css). The grid is 22% taller
- * than its frame, so sliding never uncovers an edge. Columns that share a wide tile move the same way, so the
- * gaps between tiles never get shorter.
+ * up or down on hover and while scrolling (see index.css). Columns that share a wide
+ * tile move the same way, so the gaps between tiles never get shorter.
  */
 export default function AnimatedGrid({ grid, children }: { grid: keyof typeof grids; children: ImageElement }) {
   const { gap, hover, tiles } = grids[grid]
 
   return (
     <div role="img" aria-label={children.props.alt} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ background: gap, containerType: 'size' }}>
-      <div className="absolute left-1/2 top-1/2" style={{ width: 'max(100cqw, 216.8889cqh)', aspectRatio: '16 / 9', translate: '-50% -50%' }}>
-        {tiles.map(([x, y, w, h]) => (
-          <div key={`${x}-${y}`} data-grid-tile={hover[Math.round((x + w - 462) / 486)]} className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(y, height), width: percent(w, width), height: percent(h, height), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` }}>
+      <div className="absolute left-1/2 top-1/2" style={{ width: 'max(100cqw, 177.7778cqh)', aspectRatio: '16 / 9', translate: '-50% -50%' }}>
+        {withOverflow(tiles).map(({ x, y, w, h, top }) => (
+          <div key={`${x}-${top}`} data-grid-tile={hover[Math.round((x + w - 462) / 486)]} className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(top, height), width: percent(w, width), height: percent(h, height), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` }}>
             {cloneElement(children, {
               alt: '',
               className: 'absolute max-w-none',
