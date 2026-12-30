@@ -368,7 +368,9 @@
   position: absolute;
   bottom: -.14em;
   color: transparent;
-  font: 800 220px / 1 'Manrope:ExtraBold', sans-serif;
+  font-family: 'Manrope:ExtraBold', sans-serif;
+  font-weight: 800;
+  line-height: 1;
   letter-spacing: -.05em;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--project) 22%, transparent);
   transition: -webkit-text-stroke-color 400ms ease-out;
@@ -428,8 +430,14 @@ a:is(:hover, :focus-visible) .system-spec {
 }
 
 .system-type {
+  transition: translate 400ms cubic-bezier(.42, 0, .58, 1);
   outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
   outline-offset: 4px;
+}
+
+/* The title moves up as the card button opens below it. */
+a:is(:hover, :focus-visible) .system-type {
+  translate: 0 calc((47px + var(--case-study-button-gap, 32px)) / -2);
 }
 
 .system-type span {

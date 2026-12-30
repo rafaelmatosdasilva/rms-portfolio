@@ -63,10 +63,11 @@ function CropMarks({ box }: { box: Box }) {
 function CardDetails({ card, index, total }: { card: Card; index: number; total: number }) {
   const { name, colors } = projects[card.href]
   const { image, title, padding } = card
+  const room = image.x < title.x ? card.host.offsetWidth - title.x - padding : image.x - title.x - 40
   return (
     <>
       <div className="system-back" style={{ '--project': colors[0] } as CSSProperties}>
-        <b className="system-hex" style={{ left: title.x }}>{colors[0].slice(1).toUpperCase()}</b>
+        <b className="system-hex" style={{ left: title.x, fontSize: Math.min(220, room / 3.4) }}>{colors[0].slice(1).toUpperCase()}</b>
         <i className="system-guide" style={{ left: image.x }} />
         <i className="system-guide" style={{ left: image.x + image.w }} />
         <i className="system-guide" style={{ left: title.x }} />
