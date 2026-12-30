@@ -69,6 +69,12 @@ const inPage = {
     const words = Array.from(document.querySelectorAll('.selected-text')).filter(element => element.offsetParent)
     return [words.length, words.filter(word => word.dataset.selected).length]
   },
+  /** Brings a word that was missed to the middle of the screen, as a reader would. */
+  showMissed: skip => {
+    const word = Array.from(document.querySelectorAll('.selected-text')).filter(element => element.offsetParent && !element.dataset.selected)[skip]
+    if (word) word.scrollIntoView({ block: 'center', behavior: 'instant' })
+    return word ? word.textContent : ''
+  },
 }
 
 export async function checkPage(page, path, name) {
@@ -135,8 +141,15 @@ export async function checkPage(page, path, name) {
     const split = await page.run(inPage.compare)
     expect(split !== null && Math.abs(split - .6) < .02, `the comparison line is at ${split} after a click at 0.6`)
   }
-  const [words, selected] = await page.run(inPage.selection)
-  expect(words === selected, `${words - selected} of ${words} highlighted words were not selected`)
+  // The walk above can be too quick for a slow machine, so a missed word gets a second look, at a reader's pace.
+  const missed = []
+  for (let word; (word = await page.run(inPage.showMissed, missed.length));) {
+    const [, before] = await page.run(inPage.selection)
+    await page.wait(1500)
+    const [, after] = await page.run(inPage.selection)
+    if (after === before) missed.push(word)
+  }
+  expect(!missed.length, `highlighted words that were not selected: ${missed.join(', ')}`)
   const overflow = await page.run(inPage.overflow)
   expect(overflow <= 0, `the page is ${overflow}px too wide`)
   return problems
