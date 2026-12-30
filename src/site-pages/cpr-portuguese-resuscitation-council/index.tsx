@@ -1,10 +1,11 @@
+import Compare from "../../Compare";
+import { CprLogoConstruction, CprLogoFinished } from "../../logos/Cpr";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/dd86fd4a84476903cc2bbd746f5172637a001661.png";
-const imgImg = "/assets/899fef5d3d62b0de746011fabcf3e24ed4dcb14e.png";
 const imgImg1 = "/assets/b6c9b2ac0e8d0eefa23dc6344a9e32ec762a1d97.png";
 const imgImg2 = "/assets/2a0bec3811ee6d57fe42eb6d970fcbc99dcc2b32.png";
 const imgImg3 = "/assets/6229c83654330ea25551e0dd4edacd16939d6b75.png";
@@ -308,9 +309,14 @@ function IdentityMobile() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:234838">
-        <img alt="Stylized CPR logo with construction lines visible in the design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.22}
+        action="Compare how the logo is built with the finished logo"
+        label="CPR logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<CprLogoConstruction />}
+        after={<CprLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770289">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1051,9 +1057,14 @@ function IdentityTablet() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:234837">
-        <img alt="Stylized CPR logo with construction lines visible in the design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.22}
+        action="Compare how the logo is built with the finished logo"
+        label="CPR logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<CprLogoConstruction />}
+        after={<CprLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770258">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1784,9 +1795,14 @@ function IdentityLaptop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:234836">
-        <img alt="Stylized CPR logo with construction lines visible in the design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.22}
+        action="Compare how the logo is built with the finished logo"
+        label="CPR logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<CprLogoConstruction />}
+        after={<CprLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770227">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2521,9 +2537,14 @@ function IdentityDesktop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:234832">
-        <img alt="Stylized CPR logo with construction lines visible in the design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.22}
+        action="Compare how the logo is built with the finished logo"
+        label="CPR logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<CprLogoConstruction />}
+        after={<CprLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770196">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>

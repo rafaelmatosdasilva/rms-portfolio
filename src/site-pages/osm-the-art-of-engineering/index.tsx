@@ -1,10 +1,12 @@
+import Compare from "../../Compare";
+import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
+import CountUp from "../../CountUp";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/a8dbb74a7e3cebff14b90a948a424db1e45e5594.png";
-const imgImg = "/assets/ed2faf0a7bc888aad12fbc5acf298484615b841e.png";
 const imgImg1 = "/assets/f20f18765408831fa17d6be9ab9506809b492c23.png";
 const imgImg2 = "/assets/41a17b59ee1961cce55e7cf6df0b431fd5cbacee.png";
 const imgImg3 = "/assets/20e704974814db247ea60822be67f7299697099e.png";
@@ -315,9 +317,14 @@ function BrandMobile() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:294161">
-        <img alt="OSM logo centered with grid horizontal lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.35}
+        action="Compare how the logo is built with the finished logo"
+        label="OSM logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<OsmLogoConstruction />}
+        after={<OsmLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34105">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -601,7 +608,7 @@ function TextContainerMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294180;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I111:294180;67:1270101;17:9093">
-        40+
+        <CountUp>40+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294180;67:1270101;17:9101">
         globally aligned markets
@@ -614,7 +621,7 @@ function TextContainerMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294180;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I111:294180;67:1270102;17:9093">
-        100+
+        <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294180;67:1270102;17:9101">
         systemised solutions
@@ -627,7 +634,7 @@ function TextContainerMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294180;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I111:294180;67:1270103;17:9093">
-        30+
+        <CountUp>30+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294180;67:1270103;17:9101">
         unified brand rollouts
@@ -1267,9 +1274,14 @@ function BrandTablet() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:294160">
-        <img alt="OSM logo centered with grid horizontal lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.35}
+        action="Compare how the logo is built with the finished logo"
+        label="OSM logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<OsmLogoConstruction />}
+        after={<OsmLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34101">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1533,7 +1545,7 @@ function TextContainerTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294179;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I111:294179;67:1270101;17:9093">
-        40+
+        <CountUp>40+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294179;67:1270101;17:9101">
         globally aligned markets
@@ -1546,7 +1558,7 @@ function TextContainerTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294179;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I111:294179;67:1270102;17:9093">
-        100+
+        <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294179;67:1270102;17:9101">
         systemised solutions
@@ -1559,7 +1571,7 @@ function TextContainerTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294179;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I111:294179;67:1270103;17:9093">
-        30+
+        <CountUp>30+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294179;67:1270103;17:9101">
         unified brand rollouts
@@ -2209,9 +2221,14 @@ function BrandLaptop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:294159">
-        <img alt="OSM logo centered with grid horizontal lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.35}
+        action="Compare how the logo is built with the finished logo"
+        label="OSM logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<OsmLogoConstruction />}
+        after={<OsmLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34103">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2494,7 +2511,7 @@ function TextContainerLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294178;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I111:294178;67:1270101;17:9093">
-        40+
+        <CountUp>40+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294178;67:1270101;17:9101">
         globally aligned markets
@@ -2507,7 +2524,7 @@ function TextContainerLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294178;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I111:294178;67:1270102;17:9093">
-        100+
+        <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294178;67:1270102;17:9101">
         systemised solutions
@@ -2520,7 +2537,7 @@ function TextContainerLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294178;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I111:294178;67:1270103;17:9093">
-        30+
+        <CountUp>30+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294178;67:1270103;17:9101">
         unified brand rollouts
@@ -3159,9 +3176,14 @@ function BrandDesktop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="111:294155">
-        <img alt="OSM logo centered with grid horizontal lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        zoom={1.35}
+        action="Compare how the logo is built with the finished logo"
+        label="OSM logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<OsmLogoConstruction />}
+        after={<OsmLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34107">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -3444,7 +3466,7 @@ function TextContainerDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294177;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I111:294177;67:1270101;17:9093">
-        40+
+        <CountUp>40+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294177;67:1270101;17:9101">
         globally aligned markets
@@ -3457,7 +3479,7 @@ function TextContainerDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294177;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I111:294177;67:1270102;17:9093">
-        100+
+        <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294177;67:1270102;17:9101">
         systemised solutions
@@ -3470,7 +3492,7 @@ function TextContainerDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I111:294177;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I111:294177;67:1270103;17:9093">
-        30+
+        <CountUp>30+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294177;67:1270103;17:9101">
         unified brand rollouts

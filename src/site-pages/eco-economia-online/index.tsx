@@ -1,3 +1,4 @@
+import CountUp from "../../CountUp";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import MotionImage from "../../MotionImage";
@@ -514,7 +515,7 @@ function TextContainerMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28172;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I88:28172;67:1270101;17:9093">
-        8M+
+        <CountUp>8M+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I88:28172;67:1270101;17:9101">
         platform reach
@@ -527,7 +528,7 @@ function TextContainerMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28172;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I88:28172;67:1270102;17:9093">
-        65K+
+        <CountUp>65K+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I88:28172;67:1270102;17:9101">
         daily active users
@@ -540,7 +541,7 @@ function TextContainerMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28172;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I88:28172;67:1270103;17:9093">
-        2
+        <CountUp>2</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I88:28172;67:1270103;17:9101">
         industry awards
@@ -1354,7 +1355,7 @@ function TextContainerTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28171;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I88:28171;67:1270101;17:9093">
-        8M+
+        <CountUp>8M+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I88:28171;67:1270101;17:9101">
         platform reach
@@ -1367,7 +1368,7 @@ function TextContainerTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28171;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I88:28171;67:1270102;17:9093">
-        65K+
+        <CountUp>65K+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I88:28171;67:1270102;17:9101">
         daily active users
@@ -1380,7 +1381,7 @@ function TextContainerTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28171;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I88:28171;67:1270103;17:9093">
-        2
+        <CountUp>2</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I88:28171;67:1270103;17:9101">
         industry awards
@@ -2223,7 +2224,7 @@ function TextContainerLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28170;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I88:28170;67:1270101;17:9093">
-        8M+
+        <CountUp>8M+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I88:28170;67:1270101;17:9101">
         platform reach
@@ -2236,7 +2237,7 @@ function TextContainerLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28170;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I88:28170;67:1270102;17:9093">
-        65K+
+        <CountUp>65K+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I88:28170;67:1270102;17:9101">
         daily active users
@@ -2249,7 +2250,7 @@ function TextContainerLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28170;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I88:28170;67:1270103;17:9093">
-        2
+        <CountUp>2</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I88:28170;67:1270103;17:9101">
         industry awards
@@ -3082,7 +3083,7 @@ function TextContainerDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28169;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I88:28169;67:1270101;17:9093">
-        8M+
+        <CountUp>8M+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I88:28169;67:1270101;17:9101">
         platform reach
@@ -3095,7 +3096,7 @@ function TextContainerDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28169;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I88:28169;67:1270102;17:9093">
-        65K+
+        <CountUp>65K+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I88:28169;67:1270102;17:9101">
         daily active users
@@ -3108,7 +3109,7 @@ function TextContainerDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I88:28169;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I88:28169;67:1270103;17:9093">
-        2
+        <CountUp>2</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I88:28169;67:1270103;17:9101">
         industry awards
