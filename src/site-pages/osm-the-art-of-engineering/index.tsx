@@ -142,7 +142,7 @@ function HeadlinesMobile() {
 
 function TopMobile() {
   return (
-    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[88px] pt-[200px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I27:162436;58:565118">
+    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[112px] pt-[200px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I27:162436;58:565118">
       <BackgroundImageMobile />
       <HeadlinesMobile />
     </div>
