@@ -72,7 +72,7 @@ export default function HomeHeader() {
           ))}
         </span>
         <span className="portrait-photo">
-          <img alt="" data-name="Picture" src={homepagePortrait} width="372" height="372" />
+          <img alt="" data-name="Picture" src={homepagePortrait} width="720" height="720" />
         </span>
         {notes.map(({ name, value, short, x, y, left }) => (
           <span
