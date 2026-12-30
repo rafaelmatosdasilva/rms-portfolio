@@ -56,7 +56,11 @@ async function android() {
   const { _android } = await import('playwright')
   const [device] = await _android.devices()
   const context = await device.launchBrowser()
-  const tab = await context.newPage()
+  // Chrome on Android opens with a tab of its own, and asking it for a second one can fail.
+  const tab = context.pages()[0] ?? await Promise.all([
+    context.waitForEvent('page'),
+    device.shell(`am start -a android.intent.action.VIEW -d ${site}/ com.android.chrome`),
+  ]).then(([page]) => page)
   console.log('android', await tab.evaluate(() => navigator.userAgent))
   await checkAll(playwrightPage(tab), 'android-phone')
   await context.close()
