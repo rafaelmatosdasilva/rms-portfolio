@@ -4,7 +4,7 @@ import { useActiveBreakpoint } from "./breakpoint";
 import { homepageLeadImage as imgHeroImage, homepagePortraits } from "../../../homepage-images";
 const [[, imgPicture], [, imgPicture1], [, imgPicture2], [, imgPicture3]] = homepagePortraits;
 const imgHeroImage1 = "/assets/optimized/8fe97a81355d0b6ca7073d9d8e1dfcd8d8b59413.webp";
-const imgHeroImage2 = "/assets/optimized/7294dc824c53311bfe5e02c11c6814351a24f1ec.webp";
+const imgHeroImage2 = "/assets/optimized/679e88de2b6be1f95a58ee3b5c92f20de338d86d.webp";
 const imgHeroImage3 = "/assets/optimized/40901ab79f221b9b42fdaf93de11ecf7ec277950.webp";
 const imgHeroImage4 = "/assets/optimized/77633a2f32d6ff413ec376130d38c32cfe8720e7.webp";
 const imgHeroImage5 = "/assets/optimized/efee3d4b353eb8d08faa5db76237d1cd47f8d742.webp";

@@ -29,7 +29,7 @@ const imgImg22 = "/assets/e9d7ca61088bbd6b5558060cf8043127104d5245.png";
 const imgImg23 = "/assets/ef307c46c29481dccb80aba732545cca81ac01f7.png";
 const imgImg24 = "/assets/eb4b310bfebaae7e4157e7b110cba1fd4c40cd73.png";
 const imgAuthorPicture = "/assets/83bd98d8dbaba4ae5c0b2034b19605f137a72d13.png";
-const imgHeroImage1 = "/assets/7294dc824c53311bfe5e02c11c6814351a24f1ec.png";
+const imgHeroImage1 = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 
 function IconHashtag({ className }: { className?: string }) {
   return (
