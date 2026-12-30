@@ -70,7 +70,7 @@ export async function checkPage(page, path, name) {
     const start = await page.run(inPage.homeButton)
     expect(start, 'no Home button')
     if (start) {
-      expect(small ? start.left > width / 2 && start.top > height / 2 && start.bottom <= height : start.left < 100 && start.top < 100, `the Home button is misplaced: ${JSON.stringify(start)}`)
+      expect(start.left < 100 && start.top < 100, `the Home button is misplaced: ${JSON.stringify(start)}`)
       await page.run(inPage.scrollTo, 700)
       await page.wait(700)
       const down = await page.run(inPage.homeButton)
