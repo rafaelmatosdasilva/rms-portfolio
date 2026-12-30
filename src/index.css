@@ -526,8 +526,8 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: calc(min(42vw - 6px, 176px) * .9);
-  --header-space: calc(var(--section-space) + 28px);
+  --photo: calc(min(42vw - 6px, 176px) * .9 + 16px);
+  --header-space: calc(var(--section-space) + 20px);
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
   --brand-200: color-mix(in oklab, var(--brand-500), white 54%);

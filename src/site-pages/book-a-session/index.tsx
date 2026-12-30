@@ -1,3 +1,4 @@
+import SelectedText from "../../SelectedText";
 import AnimatedGrid from "../../AnimatedGrid";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import BookingCalendar from "../../BookingCalendar";
@@ -160,7 +161,7 @@ function HeaderMobile() {
         Giving back
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I2024:16388;67:1270184;50:48283">
-        Helping others with the support I once needed
+        Helping others with the <SelectedText color="#fff876">support</SelectedText> I once needed
       </h3>
     </div>
   );
@@ -758,7 +759,7 @@ function HeaderTablet() {
         Giving back
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I2024:16377;67:1270184;50:48283">
-        Helping others with the support I once needed
+        Helping others with the <SelectedText color="#fff876">support</SelectedText> I once needed
       </h3>
     </div>
   );
@@ -1352,7 +1353,7 @@ function HeaderLaptop() {
         Giving back
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I2024:16366;67:1270184;50:48283">
-        Helping others with the support I once needed
+        Helping others with the <SelectedText color="#fff876">support</SelectedText> I once needed
       </h3>
     </div>
   );
@@ -1946,7 +1947,7 @@ function HeaderDesktop() {
         Giving back
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I2024:16355;67:1270184;50:48283">
-        Helping others with the support I once needed
+        Helping others with the <SelectedText color="#fff876">support</SelectedText> I once needed
       </h3>
     </div>
   );
