@@ -891,7 +891,8 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
-   The tonal scale fills the circle behind it, and the same circle cuts the photo at the sides and the bottom. */
+   The tonal scale behind it is a stack of rounded bars, as wide as a circle is at their height. The same
+   circle cuts the photo at the sides and the bottom. */
 .portrait {
   --scale-width: calc(var(--photo) * .87);
 
@@ -916,6 +917,9 @@ a:is(:hover, :focus-visible) .system-type {
   bottom: 0;
   left: calc(50% - var(--scale-width) / 2);
   width: var(--scale-width);
+}
+
+.portrait-photo {
   overflow: hidden;
   border-radius: 0 0 calc(var(--scale-width) / 2) calc(var(--scale-width) / 2);
 }
@@ -923,12 +927,14 @@ a:is(:hover, :focus-visible) .system-type {
 .portrait-scale {
   display: flex;
   flex-direction: column;
+  gap: calc(var(--scale-width) * .018);
+  align-items: center;
   height: var(--scale-width);
-  border-radius: 50%;
 }
 
 .portrait-scale > span {
   flex: 1;
+  border-radius: 99px;
 }
 
 .portrait-photo {
