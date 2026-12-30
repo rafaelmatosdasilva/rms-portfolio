@@ -402,22 +402,21 @@
   -webkit-text-stroke: 1px #ffffff17;
 }
 
-/* The marks share the centre of the image corners: their 16px radius plus the 12px distance. */
 .system-crop {
   position: absolute;
 }
 
 .system-crop i {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 10px;
+  height: 10px;
   border: 0 solid #ffffff52;
 }
 
-.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 28px; }
-.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: 28px; }
-.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 28px; }
-.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 28px; }
+.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 6px; }
+.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: 6px; }
+.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 6px; }
+.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 6px; }
 
 .system-row {
   position: absolute;
