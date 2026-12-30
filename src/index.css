@@ -614,41 +614,12 @@ a:is(:hover, :focus-visible) .system-type {
   margin-top: 38px;
 }
 
-.home-header-actions a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #ffffffb8;
-  text-decoration: underline;
-  text-decoration-color: #ffffff3d;
-  text-underline-offset: 5px;
-  justify-self: start;
-}
-
 .home-header-actions a:first-child {
   justify-self: end;
 }
 
-.home-header-actions a:hover {
-  color: #fff;
-}
-
-.home-header-actions .home-header-book {
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: 32px;
-  background: var(--header-color);
-  color: #050505;
-  font-size: 18px;
-  white-space: nowrap;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.home-header-actions .home-header-book:hover {
-  color: #050505;
-  filter: brightness(1.1);
+.home-header-actions a:last-child {
+  justify-self: start;
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
@@ -760,16 +731,14 @@ a:is(:hover, :focus-visible) .system-type {
   order: -1;
 }
 
-@media (max-width: 379px) {
+/* The smallest phones have no room for the arrows of the two links. */
+@media (max-width: 389px) {
   .home-header-actions {
-    gap: 10px;
-    font-size: 14px;
+    gap: 6px;
   }
 
-  .home-header-actions .home-header-book {
-    gap: 8px;
-    padding: 0 14px;
-    font-size: 16px;
+  .home-header-actions [data-name='Button/Tertiary'] [data-name='Icon'] {
+    display: none;
   }
 }
 

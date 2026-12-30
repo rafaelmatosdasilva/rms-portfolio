@@ -17,6 +17,35 @@ const notes: { name: string; value: string; x: number; y: number; edge: number; 
   { name: 'shirt', value: 'dark mode', x: 29, y: 85, edge: 17.1, left: true },
 ]
 
+/* The label, arrow and sizes of Button/Primary and Button/Tertiary, as used on the project cards and pages. */
+function ButtonLabel({ children }: { children: string }) {
+  return <span className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] text-[15px] whitespace-nowrap min-[1140px]:leading-[26px] min-[1140px]:text-[18px]">{children}</span>
+}
+
+function ButtonArrow() {
+  return (
+    <span aria-hidden className="relative shrink-0 size-[12px]" data-name="Icon">
+      <svg className="absolute block size-full" fill="none" viewBox="0 0 15.7797 15.7807">
+        <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="currentColor" />
+      </svg>
+    </span>
+  )
+}
+
+function LineButton({ href, children }: { href: string; children: string }) {
+  return (
+    <a className="flex min-h-[40px] items-center text-[#ffffffe0] min-[1140px]:min-h-[48px]" href={href} target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary">
+      <span className="flex flex-col gap-[4px] mt-[7px]">
+        <span className="flex gap-[8px] items-center min-[1140px]:gap-[12px]">
+          <ButtonLabel>{children}</ButtonLabel>
+          <ButtonArrow />
+        </span>
+        <span aria-hidden className="bg-[#ffffffe0] h-[3px] opacity-0" data-name="Line" />
+      </span>
+    </a>
+  )
+}
+
 /**
  * The home page header. One colour, --header-color, runs through the background, the tonal scale
  * behind the portrait, the button and the highlighted words. Pressing the portrait switches it
@@ -56,12 +85,12 @@ export default function HomeHeader() {
           <p>Freelance Design Systems Architect and Brand Identity Lead</p>
         </div>
         <div className="home-header-actions">
-          <a href="https://www.linkedin.com/in/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a className="home-header-book" href="/book-a-session">
-            Book a Session
-            <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M1.5 10.5 10 2M3 2h7v7" /></svg>
+          <LineButton href="https://www.linkedin.com/in/rafaelmatosdasilva">LinkedIn</LineButton>
+          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[16px] rounded-[24px] text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px] min-[1140px]:rounded-[32px]" href="/book-a-session" data-name="Button/Primary">
+            <ButtonLabel>Book a Session</ButtonLabel>
+            <ButtonArrow />
           </a>
-          <a href="https://github.com/rafaelmatosdasilva" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <LineButton href="https://github.com/rafaelmatosdasilva">GitHub</LineButton>
         </div>
       </div>
       <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
