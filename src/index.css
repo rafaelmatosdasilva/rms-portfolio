@@ -1256,3 +1256,44 @@ a:is(:hover, :focus-visible) .system-type {
     right: 0;
   }
 }
+
+/* Phones and tablets: the Home button sits within reach of the thumb. Scrolling down leaves only its icon. */
+@media (max-width: 1139px) {
+  nav[data-name='Navigation'] {
+    top: auto;
+    right: 0;
+    bottom: env(safe-area-inset-bottom);
+    left: auto;
+    pointer-events: none;
+
+    a {
+      pointer-events: auto;
+    }
+
+    p {
+      max-width: 64px;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 300ms cubic-bezier(.215, .61, .355, 1), opacity 200ms;
+    }
+
+    a > div > div {
+      transition: gap 300ms cubic-bezier(.215, .61, .355, 1);
+    }
+  }
+
+  [data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) p {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  [data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) > div > div {
+    gap: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav[data-name='Navigation'] :is(p, a > div > div) {
+      transition: none;
+    }
+  }
+}

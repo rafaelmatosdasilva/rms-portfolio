@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { portfolioPages } from '../portfolio-seo';
+import { useCompactNavigation } from './compact-navigation';
 import { currentPage } from './current-page';
 import { usePageTransitions } from './page-transitions';
 import SystemDetails from './SystemDetails';
@@ -30,6 +31,8 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
   });
   const title = path ? portfolioPages[path][0] : 'Page not found | Rafael Matos da Silva';
   const isProject = Boolean(Page) && path !== '/' && path !== '/book-a-session';
+
+  useCompactNavigation();
 
   useEffect(() => {
     document.title = title;
