@@ -200,6 +200,11 @@
     outline-color: transparent;
   }
 
+  /* Lets the card background show through the gaps of the image grid. */
+  a[data-name='Case Study Card'] [data-name='Hero Image'] {
+    background-color: transparent;
+  }
+
   /* The marquee frame stays in place even when its contents scroll. */
   a[data-name='Case Study Card']:focus-visible::after,
   [data-marquee-frame]:has(> [data-marquee-direction]:focus-visible)::after,
