@@ -734,6 +734,41 @@ a:is(:hover, :focus-visible) .system-type {
   border-radius: 0;
 }
 
+/* The selected word in the title of each project section, followed by a cursor that blinks a few times. */
+.selected-text {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  margin-inline: -.08em;
+  padding-inline: .08em;
+  background: linear-gradient(color-mix(in srgb, var(--selection) 34%, transparent) 0 0) 0 50% / 0 92% no-repeat;
+  transition: background-size 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
+}
+
+.selected-text::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: 4%;
+  width: 2px;
+  height: 92%;
+  background: var(--selection);
+  opacity: 0;
+}
+
+.selected-text[data-selected] {
+  background-size: 100% 92%;
+}
+
+.selected-text[data-selected]::after {
+  animation: cursor-blink 1s steps(1) 850ms 5;
+}
+
+@keyframes cursor-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 /* Project pages: a row with the number and colours of the project, and lines where each section starts. */
 .system-row.system-project {
   top: -40px;

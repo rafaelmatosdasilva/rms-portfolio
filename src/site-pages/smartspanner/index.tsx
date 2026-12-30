@@ -1,3 +1,4 @@
+import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
@@ -263,7 +264,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I59:589418;50:48283">
-        Driven by safety and urgency at work
+        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
       </h3>
     </div>
   );
@@ -678,7 +679,7 @@ function HeaderMobile1() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I59:589434;50:48283">
-        A gateway to product understanding
+        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
       </h3>
     </div>
   );
@@ -768,7 +769,7 @@ function HeaderMobile2() {
         Product
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I60:709952;50:48283">
-        Turning operational data into action
+        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
       </h3>
     </div>
   );
@@ -902,7 +903,7 @@ function HeaderMobile3() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I83:87136;67:1270184;50:48283">
-        Trusted by teams that keep operations running
+        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
       </h3>
     </div>
   );
@@ -1483,7 +1484,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I59:589395;50:48283">
-        Driven by safety and urgency at work
+        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
       </h3>
     </div>
   );
@@ -1898,7 +1899,7 @@ function HeaderTablet1() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I59:589411;50:48283">
-        A gateway to product understanding
+        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
       </h3>
     </div>
   );
@@ -1988,7 +1989,7 @@ function HeaderTablet2() {
         Product
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I60:709937;50:48283">
-        Turning operational data into action
+        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
       </h3>
     </div>
   );
@@ -2102,7 +2103,7 @@ function HeaderTablet3() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I83:87135;67:1270184;50:48283">
-        Trusted by teams that keep operations running
+        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
       </h3>
     </div>
   );
@@ -2689,7 +2690,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I59:589372;50:48283">
-        Driven by safety and urgency at work
+        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
       </h3>
     </div>
   );
@@ -3104,7 +3105,7 @@ function HeaderLaptop1() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I59:589388;50:48283">
-        A gateway to product understanding
+        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
       </h3>
     </div>
   );
@@ -3194,7 +3195,7 @@ function HeaderLaptop2() {
         Product
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I60:709922;50:48283">
-        Turning operational data into action
+        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
       </h3>
     </div>
   );
@@ -3327,7 +3328,7 @@ function HeaderLaptop3() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I83:87134;67:1270184;50:48283">
-        Trusted by teams that keep operations running
+        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
       </h3>
     </div>
   );
@@ -3907,7 +3908,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I59:589349;50:48283">
-        Driven by safety and urgency at work
+        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
       </h3>
     </div>
   );
@@ -4322,7 +4323,7 @@ function HeaderDesktop1() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I59:589365;50:48283">
-        A gateway to product understanding
+        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
       </h3>
     </div>
   );
@@ -4412,7 +4413,7 @@ function HeaderDesktop2() {
         Product
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I60:709967;50:48283">
-        Turning operational data into action
+        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
       </h3>
     </div>
   );
@@ -4545,7 +4546,7 @@ function HeaderDesktop3() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I83:87133;67:1270184;50:48283">
-        Trusted by teams that keep operations running
+        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
       </h3>
     </div>
   );
