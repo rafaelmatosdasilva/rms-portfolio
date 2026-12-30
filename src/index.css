@@ -1070,7 +1070,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* On scroll the head grows slightly and the notes leave together, upwards, before it. */
+/* On scroll the head grows slightly and the notes slide out of the face, to their own side. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .portrait-photo img,
@@ -1085,8 +1085,14 @@ a:is(:hover, :focus-visible) .system-type {
     }
 
     .portrait-note {
+      --out: 100%;
+
       animation-name: note-leave;
-      animation-range: 0 calc(var(--photo) * .2);
+      animation-range: 0 calc(var(--photo) * .25);
+    }
+
+    .portrait-note[data-side='left'] {
+      --out: -100%;
     }
   }
 }
@@ -1096,7 +1102,8 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 @keyframes note-leave {
-  to { opacity: 0; transform: translateY(-32px); }
+  40% { opacity: 1; }
+  to { opacity: 0; transform: translateX(var(--out)); }
 }
 
 @media (min-width: 1140px) {
