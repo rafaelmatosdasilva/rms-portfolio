@@ -276,3 +276,109 @@
   from { transform: translateY(10cqh); }
   to { transform: translateY(-10cqh); }
 }
+
+/* The colour of the project on screen, used by booking buttons, selected text and focus rings. */
+@property --project-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+:root {
+  transition: --project-accent 500ms ease-out;
+}
+
+#site-content[data-homepage] {
+  --focus-ring-color: var(--project-accent);
+}
+
+#site-content[data-homepage] ::selection {
+  background: var(--project-accent);
+  color: #050505;
+}
+
+.accent-button {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding-inline: 24px;
+  border-radius: 32px;
+  background: var(--project-accent);
+  color: #050505;
+  font: 700 18px / 26px 'Manrope:Bold', sans-serif;
+  white-space: nowrap;
+  transition: scale 300ms cubic-bezier(.215, .61, .355, 1), opacity 300ms ease-out, translate 300ms ease-out;
+}
+
+.accent-button:active {
+  scale: .95;
+}
+
+.floating-booking {
+  position: fixed;
+  z-index: 30;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  box-shadow: 0 8px 32px #000000a3;
+}
+
+.floating-booking[data-visible='false'] {
+  opacity: 0;
+  translate: -50% 16px;
+  pointer-events: none;
+}
+
+.home-ending {
+  position: relative;
+  z-index: 2;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  padding-block: 160px 32px;
+  background: #050505;
+  text-align: center;
+}
+
+.home-ending-role {
+  color: #ffffffb8;
+  font: 600 24px / 32px 'Manrope:Bold', sans-serif;
+}
+
+.home-ending-name {
+  margin-block-start: 96px;
+  color: var(--project-accent);
+  font: 700 9.2cqw / 1 'Manrope:Bold', sans-serif;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 1139px) {
+  .floating-booking {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .home-ending {
+    padding-block: 96px 24px;
+  }
+
+  .home-ending-role {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .home-ending-name {
+    margin-block-start: 64px;
+    font-size: 23cqw;
+    line-height: .95;
+  }
+
+  .home-ending-name span {
+    display: block;
+  }
+}
