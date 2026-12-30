@@ -891,11 +891,10 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
-   The tonal scale behind it is a stack of rounded bars, as wide as a circle is at their height. The same
-   circle cuts the photo and the bars at the bottom. */
+   Behind it are the tiles of the project grids, in tones of the colour. The same circle cuts the photo
+   and the tiles at the bottom. */
 .portrait {
-  --scale-width: calc(var(--photo) * .87);
-  --scale-gap: calc(var(--scale-width) * .018 + 1px);
+  --circle: calc(var(--photo) * .87);
 
   width: var(--photo);
   height: var(--photo);
@@ -912,29 +911,23 @@ a:is(:hover, :focus-visible) .system-type {
   border-radius: 16px;
 }
 
-.portrait-scale,
+.portrait-grid,
 .portrait-photo {
   position: absolute;
   bottom: 0;
-  left: calc(50% - var(--scale-width) / 2);
-  width: var(--scale-width);
+  left: calc(50% - var(--circle) / 2);
+  width: var(--circle);
   overflow: hidden;
-  border-radius: 0 0 calc(var(--scale-width) / 2) calc(var(--scale-width) / 2);
+  border-radius: 0 0 calc(var(--circle) / 2) calc(var(--circle) / 2);
 }
 
-.portrait-scale {
-  display: flex;
-  flex-direction: column;
-  gap: var(--scale-gap);
-  align-items: center;
-  height: var(--scale-width);
-  /* Leaves out the first of eight bars, which would only show as two stubs beside the hair. */
-  padding-top: calc((var(--scale-width) + var(--scale-gap)) / 8);
+.portrait-grid {
+  height: var(--circle);
 }
 
-.portrait-scale > span {
-  flex: 1;
-  border-radius: 99px;
+.portrait-grid > span {
+  position: absolute;
+  border-radius: calc(var(--circle) * .024);
 }
 
 .portrait-photo {

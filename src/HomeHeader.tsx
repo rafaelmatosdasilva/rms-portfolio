@@ -4,10 +4,28 @@ import { homepagePortrait } from '../homepage-images'
 /** Colour tokens from index.css. The first variant keeps the colours changing by themselves. */
 const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebulae-1', '--slagen-zonen-1'] as const
 
-const tones = [200, 300, 400, 500, 600, 700, 800]
-
-/** How wide a bar has to be, in % of the circle, for the bars together to draw its outline. The head stands in for the first bar. */
-const chord = (index: number) => Math.round(1000 * Math.sqrt(1 - ((2 * index + 3) / (tones.length + 1) - 1) ** 2)) / 10
+/**
+ * The grid of the project pictures, in tones of the colour, behind the photo. Each column has its top and the
+ * height and tone of its tiles, from top to bottom, in % of the circle. The column tops follow the circle.
+ */
+const gridGap = 2.2
+const gridColumns: { top: number; tiles: [height: number, tone: number][] }[] = [
+  { top: 24, tiles: [[19, 300], [26, 500], [30, 700]] },
+  { top: 12, tiles: [[26, 200], [17, 400], [22, 600], [30, 800]] },
+  { top: 10, tiles: [[90, 500]] },
+  { top: 10, tiles: [[90, 500]] },
+  { top: 8, tiles: [[17, 200], [28, 300], [20, 500], [30, 700]] },
+  { top: 26, tiles: [[25, 400], [16, 600], [32, 800]] },
+]
+const gridColumnWidth = (100 - gridGap * (gridColumns.length - 1)) / gridColumns.length
+const gridTiles = gridColumns.flatMap(({ top, tiles }, column) =>
+  tiles.map(([height, tone], index) => ({
+    tone,
+    left: column * (gridColumnWidth + gridGap),
+    top: top + tiles.slice(0, index).reduce((sum, [previous]) => sum + previous + gridGap, 0),
+    height,
+  })),
+)
 
 /**
  * Notes that describe the photo as if it were a component, at a point given in % of its size.
@@ -107,9 +125,9 @@ export default function HomeHeader() {
       </div>
       <div className="portrait">
         <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
-        <span aria-hidden className="portrait-scale">
-          {tones.map((tone, index) => (
-            <span key={tone} style={{ background: `var(--brand-${tone})`, width: `${chord(index)}%` }} />
+        <span aria-hidden className="portrait-grid">
+          {gridTiles.map(({ tone, left, top, height }) => (
+            <span key={`${left}-${top}`} style={{ background: `var(--brand-${tone})`, left: `${left}%`, top: `${top}%`, width: `${gridColumnWidth}%`, height: `${height}%` }} />
           ))}
         </span>
         <span className="portrait-photo">
