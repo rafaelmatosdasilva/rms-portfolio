@@ -1365,34 +1365,13 @@ a:is(:hover, :focus-visible) .system-type {
     scale: .95;
   }
 
-  /* Until someone moves it, the line sweeps across each time the frame scrolls into view, and the arrows spread apart. */
+  /* The first time the frame is in view, the line goes to each side once and stops in the middle. */
   .compare[data-hint] {
-    transition: none;
-  }
-
-  .compare[data-hint='waiting'] {
-    --split: 72%;
-  }
-
-  .compare[data-hint='playing'] {
-    animation: compare-sweep 2200ms cubic-bezier(.45, 0, .2, 1) 200ms backwards;
-
-    path {
-      animation: compare-arrows 700ms cubic-bezier(.45, 0, .2, 1) 2300ms 2;
-    }
-
-    path:last-child {
-      --spread: 3px;
-    }
+    animation: compare-sides 2200ms ease-in-out;
   }
 }
 
-@keyframes compare-sweep {
-  from { --split: 72%; }
-  55% { --split: 36%; }
-  to { --split: 50%; }
-}
-
-@keyframes compare-arrows {
-  50% { transform: translateX(var(--spread, -3px)); }
+@keyframes compare-sides {
+  30% { --split: 36%; }
+  70% { --split: 64%; }
 }
