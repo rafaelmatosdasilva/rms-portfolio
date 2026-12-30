@@ -100,11 +100,13 @@ export default function Compare({ before, after, action, label, zoom, raise, cla
     move((split ?? 50) + step)
   }
 
+  const enlarged = { '--zoom': zoom, scale: zoom, translate: raise && `0 -${raise}` } as CSSProperties
+
   return (
     <div ref={stage} className={`compare ${className}`} style={(touched ? { '--split': `${split}%` } : {}) as CSSProperties} onPointerDown={down} onPointerMove={follow} onPointerUp={release} onPointerCancel={leave} onPointerLeave={leave} onClick={event => { if (!dragged.current) moveTo(event.clientX) }} data-name="Compare">
       <div role={label && 'img'} aria-label={label}>
-        <div className="compare-before"><div style={{ scale: zoom, translate: raise && `0 -${raise}` }}>{before}</div></div>
-        <div className="compare-after"><div style={{ scale: zoom, translate: raise && `0 -${raise}` }}>{after}</div></div>
+        <div className="compare-before"><div style={enlarged}>{before}</div></div>
+        <div className="compare-after"><div style={enlarged}>{after}</div></div>
       </div>
       <div className="compare-line">
         <div role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(split ?? 50)} aria-valuetext={`${Math.round(split ?? 50)}%`} onKeyDown={press}>

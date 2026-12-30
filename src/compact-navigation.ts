@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-/** On phones and tablets the Home button shrinks to its icon when scrolling down, and opens again on a slight scroll up (see index.css). */
+/** The Home button shrinks to its icon when scrolling down, and opens again on a slight scroll up (see index.css). */
 export function useCompactNavigation() {
   useEffect(() => {
     let last = scrollY

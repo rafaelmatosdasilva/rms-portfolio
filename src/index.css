@@ -1275,34 +1275,32 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* Phones and tablets: scrolling down leaves only the icon of the Home button. */
-@media (max-width: 1139px) {
-  nav[data-name='Navigation'] {
-    p {
-      max-width: 64px;
-      overflow: hidden;
-      white-space: nowrap;
-      transition: max-width 300ms cubic-bezier(.215, .61, .355, 1), opacity 200ms;
-    }
-
-    a > div > div {
-      transition: gap 300ms cubic-bezier(.215, .61, .355, 1);
-    }
+/* Scrolling down leaves only the icon of the Home button. */
+nav[data-name='Navigation'] {
+  p {
+    max-width: 64px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 300ms cubic-bezier(.215, .61, .355, 1), opacity 200ms;
   }
 
-  [data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) p {
-    max-width: 0;
-    opacity: 0;
+  a > div > div {
+    transition: gap 300ms cubic-bezier(.215, .61, .355, 1);
   }
+}
 
-  [data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) > div > div {
-    gap: 0;
-  }
+[data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) p {
+  max-width: 0;
+  opacity: 0;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    nav[data-name='Navigation'] :is(p, a > div > div) {
-      transition: none;
-    }
+[data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) > div > div {
+  gap: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav[data-name='Navigation'] :is(p, a > div > div) {
+    transition: none;
   }
 }
 
@@ -1344,6 +1342,20 @@ a:is(:hover, :focus-visible) .system-type {
 
 .compare-after {
   clip-path: inset(0 0 0 var(--split));
+}
+
+/* The construction lines of every logo have one thickness on the page, whatever the size of the drawing. */
+.logo-grid * {
+  fill: none;
+  stroke: #ffffff38;
+  stroke-width: calc(1px / var(--zoom, 1));
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 719px) {
+  .logo-grid * {
+    stroke-width: calc(.5px / var(--zoom, 1));
+  }
 }
 
 .compare-line {
@@ -1409,9 +1421,6 @@ a:is(:hover, :focus-visible) .system-type {
     transition: --split 600ms cubic-bezier(.215, .61, .355, 1);
   }
 
-  .compare[data-dragging] {
-    transition-duration: 80ms;
-  }
 
   .compare-line [role='slider'] {
     transition: top 350ms cubic-bezier(.215, .61, .355, 1), scale 300ms cubic-bezier(.215, .61, .355, 1);
@@ -1419,6 +1428,15 @@ a:is(:hover, :focus-visible) .system-type {
 
   .compare:active [role='slider'] {
     scale: .95;
+  }
+
+  /* While dragging, the line and its handle stay right under the pointer. */
+  .compare[data-dragging] {
+    transition: none;
+
+    [role='slider'] {
+      transition-property: scale;
+    }
   }
 
   /* The first time the frame is in view, the line goes to each side once and stops in the middle. */

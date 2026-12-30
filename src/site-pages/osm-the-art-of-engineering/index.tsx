@@ -12,7 +12,8 @@ const imgImg2 = "/assets/41a17b59ee1961cce55e7cf6df0b431fd5cbacee.png";
 const imgImg3 = "/assets/20e704974814db247ea60822be67f7299697099e.png";
 const imgImg4 = "/assets/2d3b9f11226d9996c3b1594e5fe22a560e12f1dc.png";
 const imgImg5 = "/assets/d3f666fe062dd6ada432952652201dc96f94bb78.png";
-const imgImg6 = "/assets/abb38624855e9ba7e09dd7bb9906179e04849ccf.png";
+const imgRenderModel = "/assets/ae982e5fe3ce276d9eea58675fc89d1d5f2c1803.png";
+const imgRenderFinal = "/assets/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.png";
 const imgImg7 = "/assets/f1b91ecaaa445f8c17e4a5456d52260255c82226.png";
 const imgImg8 = "/assets/b42161640fe0160934f24b921ceef7d3d14bcaf4.png";
 const imgImg9 = "/assets/279cee97439bcb266cae2cf0e7932d805229d4d7.png";
@@ -359,9 +360,13 @@ function RenderingsMobile() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28660">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        action="Compare the 3D model with the finished render"
+        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26505"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29394">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
@@ -1316,9 +1321,13 @@ function RenderingsTablet() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28659">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        action="Compare the 3D model with the finished render"
+        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26504"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29393">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
@@ -2263,9 +2272,13 @@ function RenderingsLaptop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28658">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        action="Compare the 3D model with the finished render"
+        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26503"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29392">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
@@ -3218,9 +3231,13 @@ function RenderingsDesktop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28655">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        action="Compare the 3D model with the finished render"
+        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26502"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29389">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
