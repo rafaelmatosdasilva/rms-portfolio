@@ -4,7 +4,10 @@ import { homepagePortrait } from '../homepage-images'
 /** Colour tokens from index.css. The first variant keeps the colours changing by themselves. */
 const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebulae-1', '--slagen-zonen-1'] as const
 
-const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900]
+const tones = [200, 300, 400, 500, 600, 700, 800]
+
+/** How wide a bar has to be, in % of the circle, for the bars together to draw its outline. The head stands in for the first bar. */
+const chord = (index: number) => Math.round(1000 * Math.sqrt(1 - ((2 * index + 3) / (tones.length + 1) - 1) ** 2)) / 10
 
 /**
  * Notes that describe the photo as if it were a component, at a point given in % of its size.
@@ -104,8 +107,8 @@ export default function HomeHeader() {
       <div className="portrait">
         <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <span aria-hidden className="portrait-scale">
-          {tones.map(tone => (
-            <span key={tone} style={{ background: `var(--brand-${tone})` }} />
+          {tones.map((tone, index) => (
+            <span key={tone} style={{ background: `var(--brand-${tone})`, width: `${chord(index)}%` }} />
           ))}
         </span>
         <span className="portrait-photo">

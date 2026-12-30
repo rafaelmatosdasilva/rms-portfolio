@@ -6,6 +6,7 @@ import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
 import { portfolioOrigin, portfolioPageFor, portfolioPages } from './portfolio-seo'
+import { fastStartVideos } from './fast-start-videos'
 import { prerenderHome } from './prerender-home'
 import responsiveImages from './responsive-images.json'
 import { homepageCardSizes, homepageLeadImage, homepagePortrait } from './homepage-images'
@@ -24,6 +25,7 @@ export default defineConfig(({ command, mode }) => {
     },
     plugins: [
       optimizedPortfolioImages(),
+      fastStartVideos(),
       react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration, command === 'build' && mode === 'public-site'),
