@@ -140,10 +140,10 @@ function DetailHeaderMobile() {
 
 function CustomCalMobile() {
   return (
-    <div className="h-[672px] relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17582">
+    <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17582">
       <div className="flex flex-col items-center justify-center size-full">
         <div className="content-stretch flex flex-col items-center justify-center px-[16px] relative size-full">
-          <BookingCalendar data-node-id="2027:17551" data-node-name="Embed" data-node-type="WIDGET" />
+          <BookingCalendar initialHeight={406} data-node-id="2027:17551" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
     </div>
@@ -734,10 +734,10 @@ function DetailHeaderTablet() {
 
 function CustomCalTablet() {
   return (
-    <div className="h-[608px] relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17583">
+    <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17583">
       <div className="flex flex-col items-center justify-center size-full">
         <div className="content-stretch flex flex-col items-center justify-center px-[32px] relative size-full">
-          <BookingCalendar data-node-id="2027:17546" data-node-name="Embed" data-node-type="WIDGET" />
+          <BookingCalendar initialHeight={543} data-node-id="2027:17546" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
     </div>
@@ -1324,10 +1324,10 @@ function DetailHeaderLaptop() {
 
 function CustomCalLaptop() {
   return (
-    <div className="h-[564px] relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17584">
+    <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17584">
       <div className="flex flex-col items-center justify-center size-full">
         <div className="content-stretch flex flex-col items-center justify-center px-[40px] relative size-full">
-          <BookingCalendar data-node-id="2027:17541" data-node-name="Embed" data-node-type="WIDGET" />
+          <BookingCalendar initialHeight={423} data-node-id="2027:17541" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
     </div>
@@ -1914,10 +1914,10 @@ function DetailHeaderDesktop() {
 
 function CustomCalDesktop() {
   return (
-    <div className="h-[496px] relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17585">
+    <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17585">
       <div className="flex flex-col items-center justify-center size-full">
         <div className="content-stretch flex flex-col items-center justify-center px-[48px] relative size-full">
-          <BookingCalendar data-node-id="2027:17556" data-node-name="Embed" data-node-type="WIDGET" />
+          <BookingCalendar initialHeight={423} data-node-id="2027:17556" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
     </div>
