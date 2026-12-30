@@ -1643,7 +1643,7 @@ nav[data-name='Navigation'] {
   dd {
     margin-top: 0;
     text-align: left;
-    color: var(--text-body);
+    color: var(--text-muted);
   }
 
   @media (min-width: 1140px) {
