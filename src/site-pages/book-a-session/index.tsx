@@ -1,7 +1,8 @@
+import AnimatedGrid from "../../AnimatedGrid";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import BookingCalendar from "../../BookingCalendar";
 import { useActiveBreakpoint } from "./breakpoint";
-const imgHeroImage = "/assets/optimized/f359db6ef7f75331929304f8fc08a3091815bed7.webp";
+const imgHeroImage = "/assets/optimized/e215b61a372084c6395856c9181ee716e039be6e.webp";
 const imgAuthorPicture = "/assets/optimized/9e741856e1179bb26398c1dc14c4ffeac619dc47.webp";
 const imgAuthorPicture1 = "/assets/optimized/6f440c7b61f7b4b671b93d9f906a6ad69b26d246.webp";
 const imgAuthorPicture2 = "/assets/optimized/fe132065372054506787a64834911c379a8e82e3.webp";
@@ -57,7 +58,9 @@ function BackgroundImageMobile() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16381;429:19880">
       <div className="bg-[#11110e] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16381;59:592321">
-        <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="session">
+          <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I2024:16381;59:592321;2054:18686" />
       </div>
     </div>
@@ -653,7 +656,9 @@ function BackgroundImageTablet() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16370;429:19880">
       <div className="bg-[#11110e] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16370;59:592321">
-        <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="session">
+          <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I2024:16370;59:592321;2054:18686" />
       </div>
     </div>
@@ -1245,7 +1250,9 @@ function BackgroundImageLaptop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16359;429:19880">
       <div className="bg-[#11110e] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16359;59:592321">
-        <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="session">
+          <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I2024:16359;59:592321;2054:18686" />
       </div>
     </div>
@@ -1837,7 +1844,9 @@ function BackgroundImageDesktop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16348;429:19880">
       <div className="bg-[#11110e] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16348;59:592321">
-        <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="session">
+          <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I2024:16348;59:592321;2054:18686" />
       </div>
     </div>
