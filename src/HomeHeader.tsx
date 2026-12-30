@@ -90,7 +90,7 @@ export default function HomeHeader() {
         <h1>Designing <Marked>systems</Marked> that keep <Marked>brands</Marked> alive.</h1>
         <div className="home-header-name">
           <p>Rafael Matos da Silva</p>
-          <p>Freelance Design Systems Architect and Brand Identity Lead</p>
+          <p>Freelance Brand and Design Systems Lead</p>
         </div>
         <div className="home-header-actions">
           <LineButton icon={false} href="https://www.linkedin.com/in/rafaelmatosdasilva">LinkedIn</LineButton>
