@@ -11,6 +11,18 @@ const projects: Record<string, { token: string; colors: string[] }> = {
   '/slagen-and-zonen': { token: '--slagen-zonen', colors: ['#5295ff', '#131820'] },
 }
 
+/** The name shown in the corner of each project page. */
+const pageNames: Record<string, string> = {
+  '/eco-economia-online': 'ECO',
+  '/osm-the-art-of-engineering': 'OSM',
+  '/smartspanner': 'Smartspanner',
+  '/nebulae-software': 'Nebulae',
+  '/cpr-portuguese-resuscitation-council': 'CPR',
+  '/slagen-and-zonen': 'Slägen & Zonen',
+  '/wisecrop': 'Wisecrop',
+  '/design-system-toolkit': 'Design System Toolkit',
+}
+
 type Box = { x: number; y: number; w: number; h: number }
 type Text = Box & { label: string }
 type Card = { host: HTMLElement; href: string; image: Box; title: Text }
@@ -166,9 +178,6 @@ export default function SystemDetails({ path }: { path?: string }) {
   }, [path])
 
   const small = view.width < 1140
-  const breakpoint = view.width < 720 ? 'mobile'
-    : small ? 'tablet'
-      : view.width < 1680 ? 'laptop' : 'desktop'
   if (!view.width) return null
 
   return (
@@ -179,7 +188,7 @@ export default function SystemDetails({ path }: { path?: string }) {
           : <div aria-hidden className="system-layer"><CardDetails card={card} /></div>, card.host, card.href))}
       {page && path && <PageDetails page={page} path={path} />}
       <div aria-hidden className="system-edge system-edge-left">{view.width} × {view.height}</div>
-      <div aria-hidden className="system-edge system-edge-right">{breakpoint}</div>
+      <div aria-hidden className="system-edge system-edge-right">{path ? pageNames[path] : 'Homepage'}</div>
     </>
   )
 }

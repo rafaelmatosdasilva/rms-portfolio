@@ -604,6 +604,53 @@ a:is(:hover, :focus-visible) .system-type {
   border-color: #ffffffb8;
 }
 
+/* Construction lines behind the image galleries. Vertical lines travel with the edges of each image
+   and overshoot by different lengths, away from the other row. Horizontal ones trace each row. */
+[data-marquee-frame] {
+  --reach: 40px;
+}
+
+[data-marquee-frame]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px 0;
+  border-block: 1px solid #ffffff26;
+  pointer-events: none;
+}
+
+[data-marquee-track] [data-name='Img']::before {
+  --up: 1;
+  --down: 1;
+
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--reach) * var(--up) * -1) -1px calc(var(--reach) * var(--down) * -1);
+  border-inline: 1px solid #ffffff3d;
+  pointer-events: none;
+}
+
+/* The two sides of an image reach different heights. */
+[data-marquee-track] [data-name='Img']:nth-child(4n + 1)::before { --up: 1.75; --down: .3; }
+[data-marquee-track] [data-name='Img']:nth-child(4n + 2)::before { --up: .55; --down: .3; }
+[data-marquee-track] [data-name='Img']:nth-child(4n + 3)::before { --up: 1.2; --down: .3; }
+[data-marquee-track] [data-name='Img']:nth-child(4n)::before { --up: .25; --down: .3; }
+[data-marquee-direction='right'] [data-name='Img']:nth-child(4n + 1)::before { --up: .3; --down: .5; }
+[data-marquee-direction='right'] [data-name='Img']:nth-child(4n + 2)::before { --up: .3; --down: 1.5; }
+[data-marquee-direction='right'] [data-name='Img']:nth-child(4n + 3)::before { --up: .3; --down: .25; }
+[data-marquee-direction='right'] [data-name='Img']:nth-child(4n)::before { --up: .3; --down: 1; }
+
+[data-name='Marquee'] [data-name='Image Caption'] {
+  margin-top: calc(var(--section-space) / 2);
+}
+
+@media (max-width: 1139px) {
+  [data-marquee-frame] {
+    --reach: 24px;
+  }
+}
+
 /* Project pages: a row with the number and colours of the project, and lines where each section starts. */
 .system-row.system-project {
   top: -40px;
