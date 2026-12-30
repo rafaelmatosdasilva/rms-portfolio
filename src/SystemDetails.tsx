@@ -157,6 +157,9 @@ function QuoteDetails({ text, photo }: { text: Box; photo: Box }) {
   )
 }
 
+/** The colour of a project, taken from the label above the title of a section. */
+const accentOf = (section: HTMLElement) => getComputedStyle(section.querySelector('h2') ?? section).color
+
 function PageDetails({ page, path }: { page: Page; path: string }) {
   const { header, intro, column, sections, frames, quotes } = page
   const width = { '--column-width': `${column}px` } as CSSProperties
@@ -167,7 +170,7 @@ function PageDetails({ page, path }: { page: Page; path: string }) {
         <div aria-hidden className="system-small">
           <div className="system-row system-project" style={width}><span>{count(path)}</span><ColorSwatches href={path} /></div>
         </div>, intro)}
-      {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
+      {sections.map((section, index) => createPortal(<div aria-hidden className="system-tones" style={{ '--tone': accentOf(section) } as CSSProperties}>{Array.from({ length: 9 }, (_, tone) => <i key={tone} />)}</div>, section, String(index)))}
       {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} /></div>, host, String(index)))}
       {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}
     </>

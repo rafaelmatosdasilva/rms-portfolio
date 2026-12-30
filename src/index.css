@@ -711,7 +711,7 @@ a:is(:hover, :focus-visible) .system-type {
   background-image: linear-gradient(#ffffff99 0 11.1%, #ffffff73 0 22.2%, #ffffff40 0 33.3%, #0000 0 44.4%, #0003 0 55.5%, #00000057 0 66.6%, #0000007a 0 77.7%, #00000099 0 88.8%, #000000b3 0);
 }
 
-/* Project pages: a row with the number and colours of the project, and lines where each section starts. */
+/* Project pages: a row with the number and colours of the project. */
 .system-row.system-project {
   top: -40px;
   left: 50%;
@@ -719,26 +719,61 @@ a:is(:hover, :focus-visible) .system-type {
   translate: -50% 0;
 }
 
-.system-section {
+/* Each section opens with the nine tones of the project, from light to dark. They grow as the section comes in. */
+.system-tones {
   position: absolute;
   inset: 0 0 auto;
-  border-top: 1px solid #ffffff12;
+  display: flex;
+  height: 24px;
+  opacity: .88;
   pointer-events: none;
 }
 
-.system-section i {
-  position: absolute;
-  top: -9px;
-  left: calc(50% - var(--column-width) / 2);
-  translate: -50% 0;
-  font: normal 600 11px / 16px 'JetBrains Mono', monospace;
-  color: var(--line-mark);
+.system-tones i {
+  flex: 1;
+  background: color-mix(in oklab, var(--tone), var(--mix));
+  transform-origin: top;
 }
 
-.system-section i + i {
-  right: calc(50% - var(--column-width) / 2);
-  left: auto;
-  translate: 50% 0;
+.system-tones i:nth-child(1) { --mix: white 60%; }
+.system-tones i:nth-child(2) { --mix: white 40%; }
+.system-tones i:nth-child(3) { --mix: white 20%; }
+.system-tones i:nth-child(4) { --mix: black 0%; }
+.system-tones i:nth-child(5) { --mix: black 18%; }
+.system-tones i:nth-child(6) { --mix: black 34%; }
+.system-tones i:nth-child(7) { --mix: black 48%; }
+.system-tones i:nth-child(8) { --mix: black 60%; }
+.system-tones i:nth-child(9) { --mix: black 70%; }
+.system-tones i:nth-child(even) { --from: .15; }
+
+@keyframes tones-grow {
+  from { transform: scaleY(var(--from, .4)); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .system-tones {
+      view-timeline: --tones block;
+    }
+
+    .system-tones i {
+      animation: tones-grow linear both;
+      animation-timeline: --tones;
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@media (min-width: 720px) {
+  .system-tones {
+    height: 40px;
+  }
+}
+
+@media (min-width: 1140px) {
+  .system-tones {
+    height: 56px;
+  }
 }
 
 .home-header-line {
