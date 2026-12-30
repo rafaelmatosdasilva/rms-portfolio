@@ -542,8 +542,8 @@ a:is(:hover, :focus-visible) .system-type {
   gap: 6px;
   justify-items: center;
   width: 100%;
-  /* The photo starts with 6% of empty space above the hair, so both margins look the same. */
-  padding: calc(var(--section-space) - var(--photo) * .06) 16px var(--section-space);
+  /* The top margin counts from the circle, which starts 13% down the photo, so the hair rises into it. */
+  padding: calc(var(--section-space) - var(--photo) * .13) 16px var(--section-space);
   text-align: center;
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
