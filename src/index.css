@@ -1513,8 +1513,8 @@ nav[data-name='Navigation'] {
   mask: none;
 }
 
-/* The small cross where the lines meet. */
-.project-facts dl > div::after {
+/* The small crosses at the two top corners. */
+.project-facts dl > div:first-child::after {
   content: '';
   position: absolute;
   top: -2px;
@@ -1548,7 +1548,7 @@ nav[data-name='Navigation'] {
   position: absolute;
   inset: 8px -1px auto 0;
   height: 6px;
-  background: repeating-linear-gradient(90deg, var(--line-mark) 0 1px, #0000 1px calc((100% - 1px) / var(--months)));
+  background: repeating-linear-gradient(90deg, var(--line-mark) 0 1px, #0000 1px calc((100% - 1px) / 28));
 }
 
 .project-facts .project-ruler {

@@ -27,11 +27,11 @@ function factsOf(project: Project) {
   return {
     scope,
     duration: durationOf(months),
-    style: { '--project': `var(${token}-1)`, '--track': `var(${token}-2)`, '--months': scale, '--filled': months / scale } as CSSProperties,
+    style: { '--project': `var(${token}-1)`, '--track': `var(${token}-2)`, '--filled': months / scale } as CSSProperties,
   }
 }
 
-/** The colours of a project as a ruler with one tick per month, filled up to the duration. */
+/** The colours of a project as a ruler, filled up to the duration. */
 export function ProjectRuler({ project, style }: { project: Project; style?: CSSProperties }) {
   const facts = factsOf(project)
   return <div aria-hidden className="project-ruler" style={{ ...facts.style, ...style }} />
