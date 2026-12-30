@@ -13,7 +13,7 @@ const projects: Record<string, { token: string; colors: string[] }> = {
 
 type Box = { x: number; y: number; w: number; h: number }
 type Text = Box & { label: string }
-type Card = { host: HTMLElement; href: string; image: Box; title: Text; padding: number; frame: Box; left: number }
+type Card = { host: HTMLElement; href: string; image: Box; title: Text; frame: Box; left: number }
 
 function boxOf(element: Element, host: HTMLElement): Box {
   const box = element.getBoundingClientRect()
@@ -44,7 +44,6 @@ function measure(): Card[] {
       href: card.getAttribute('href')!,
       image: boxOf(card.querySelector('[data-name="Image Container"]')!, host),
       title: mainText(card.querySelector('[data-name="Header"]')!, host),
-      padding: parseFloat(getComputedStyle(host).paddingRight),
       frame: boxOf(card.querySelector('[data-name="Card"]') ?? container, host),
       left: host.getBoundingClientRect().left,
     }
@@ -93,13 +92,11 @@ function SmallCardDetails({ card, index, total, width }: { card: Card; index: nu
 }
 
 function CardDetails({ card, index, total }: { card: Card; index: number; total: number }) {
-  const { token, colors: [hex] } = projects[card.href]
-  const { image, title, padding } = card
-  const room = image.x < title.x ? card.host.offsetWidth - title.x - padding : image.x - title.x - 40
+  const { token } = projects[card.href]
+  const { image, title } = card
   return (
     <>
       <div className="system-back">
-        <b className="system-hex" style={{ left: title.x, fontSize: Math.min(220, room / 3.4) }}>{hex.slice(1).toUpperCase()}</b>
         <i className="system-guide" style={{ left: image.x }} />
         <i className="system-guide" style={{ left: image.x + image.w }} />
         <i className="system-guide" style={{ left: title.x }} />

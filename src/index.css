@@ -20,12 +20,6 @@
 
 /* Manrope ExtraBold hex digits with merged contours, so outlined text has no inner lines. */
 @font-face {
-  font-family: 'Manrope Outline';
-  src: url('/assets/fonts/ManropeOutline.woff2') format('woff2');
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'JetBrains Mono';
   src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
   font-weight: 600;
@@ -404,17 +398,6 @@
   font: 600 11px / 16px 'JetBrains Mono', monospace;
 }
 
-.system-hex {
-  position: absolute;
-  bottom: -.14em;
-  color: transparent;
-  font-family: 'Manrope Outline', sans-serif;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.05em;
-  -webkit-text-stroke: 1px #ffffff17;
-}
-
 .system-crop {
   position: absolute;
 }
@@ -570,17 +553,6 @@ a:is(:hover, :focus-visible) .system-type {
   border-radius: 8px;
 }
 
-.home-header em:first-of-type::after {
-  content: 'var(--brand-500)' / '';
-  width: max-content;
-  position: absolute;
-  bottom: calc(84% + 4px);
-  left: 0;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
-  letter-spacing: 0;
-  color: #ffffff94;
-}
-
 .home-header-name {
   margin-top: 8px;
   font-size: 16px;
@@ -673,7 +645,7 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .portrait-scale > span {
-  flex: 1;
+  flex: 0 0 calc(100% / 9);
 }
 
 .portrait-photo {
@@ -720,24 +692,8 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .portrait-note b {
-  display: flex;
-  gap: 6px;
-  align-items: center;
   font-weight: inherit;
   color: #ffffffd1;
-}
-
-.portrait-note small {
-  display: none;
-  font-size: inherit;
-  color: #ffffff94;
-}
-
-.portrait-note i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px #ffffff3d;
 }
 
 /* These labels sit in the free space beside the circle. */
@@ -801,16 +757,47 @@ a:is(:hover, :focus-visible) .system-type {
   .portrait-note > span {
     top: -8px;
   }
+}
 
-  .portrait-note small {
-    display: inline;
+/* On scroll the tones slide through the circle, the head grows out of it and the notes fold back into the photo. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait-scale > span,
+    .portrait-photo img,
+    .portrait-note {
+      animation: tones-slide linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 calc(var(--photo) + var(--space));
+    }
+
+    .portrait-photo img {
+      transform-origin: 50% 100%;
+      animation-name: head-grow;
+    }
+
+    .portrait-note {
+      --fold: -32px;
+
+      animation-name: note-fold;
+      animation-range: 0 calc(var(--photo) * .4);
+    }
+
+    .portrait-note[data-side='left'] {
+      --fold: 32px;
+    }
   }
 }
 
-@media (max-width: 719px) {
-  .portrait-note[data-wide] {
-    display: none;
-  }
+@keyframes tones-slide {
+  to { transform: translateX(-400%); }
+}
+
+@keyframes head-grow {
+  to { transform: scale(1.1); }
+}
+
+@keyframes note-fold {
+  to { opacity: 0; transform: translateX(var(--fold)); }
 }
 
 /* From here on the headline and the portrait form one centred group, off the margins of the project cards. */

@@ -4,19 +4,18 @@ import { homepagePortrait } from '../homepage-images'
 /** Colour tokens from index.css. The first variant keeps the colours changing by themselves. */
 const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebulae-1', '--slagen-zonen-1'] as const
 
-const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900]
+/** Nine tones fill the circle. The others wait on the right and slide in on scroll. */
+const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900, 800, 700, 600, 500]
 
 /**
  * Notes that describe the photo as if it were a component, at a point given in % of its size.
- * The lines on the right end at the same place. Colours are sampled from the photo. Phones leave out the wide ones.
+ * The lines on the right end at the same place.
  */
-const notes: { name: string; value: string; x: number; y: number; left?: boolean; color?: string; wide?: boolean }[] = [
+const notes: { name: string; value: string; x: number; y: number; left?: boolean }[] = [
   { name: 'hair', value: 'z-index: 999', x: 36, y: 15, left: true },
-  { name: 'skin', value: 'on-brand', color: '#d9b3a0', x: 61, y: 23, wide: true },
   { name: 'glasses', value: 'required', x: 67.7, y: 37.2 },
-  { name: 'state', value: '"happy"', x: 59.5, y: 54 },
-  { name: 'beard', value: 'v4.2 stable', x: 63, y: 67, wide: true },
-  { name: 'shirt', value: 'dark mode', color: '#151515', x: 29, y: 85, left: true },
+  { name: 'state', value: 'happy', x: 59.5, y: 54 },
+  { name: 'shirt', value: 'dark mode', x: 29, y: 85, left: true },
 ]
 const rightEnd = 97
 
@@ -69,24 +68,23 @@ export default function HomeHeader() {
       </div>
       <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <span aria-hidden className="portrait-scale">
-          {tones.map(tone => (
-            <span key={tone} style={{ background: `var(--brand-${tone})` }} />
+          {tones.map((tone, index) => (
+            <span key={index} style={{ background: `var(--brand-${tone})` }} />
           ))}
         </span>
         <span className="portrait-photo">
           <img alt="" data-name="Picture" src={homepagePortrait} width="372" height="372" />
         </span>
-        {notes.map(({ name, value, x, y, left, color, wide }) => (
+        {notes.map(({ name, value, x, y, left }) => (
           <span
             key={name}
             aria-hidden
             className="portrait-note"
             data-side={left ? 'left' : 'right'}
-            data-wide={wide}
             style={{ left: `${x}%`, top: `${y}%`, width: left ? undefined : `${rightEnd - x}%` }}
           >
             <span>
-              <b>{color && <i style={{ background: color }} />}{name}{color && <small>{color}</small>}</b>
+              <b>{name}</b>
               {value}
             </span>
           </span>
