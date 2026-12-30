@@ -481,7 +481,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: min(72vw - 10px, 310px);
+  --photo: min(67vw - 10px, 285px);
   --space: 64px;
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
@@ -632,7 +632,7 @@ a:is(:hover, :focus-visible) .system-type {
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
    The tonal scale fills the circle behind it, and the same circle cuts the photo at the sides and the bottom. */
 .portrait {
-  --scale-width: calc(var(--photo) * .8);
+  --scale-width: calc(var(--photo) * .87);
 
   width: var(--photo);
   height: var(--photo);
@@ -659,16 +659,8 @@ a:is(:hover, :focus-visible) .system-type {
   border-radius: 50%;
 }
 
-/* Each column is twice as tall as the circle. The half out of view holds the tone that slides in on scroll. */
 .portrait-scale > span {
   flex: 1;
-  height: 200%;
-  background: linear-gradient(var(--tone) 50%, var(--next-tone) 50%);
-}
-
-.portrait-scale > span:nth-child(even) {
-  background: linear-gradient(var(--next-tone) 50%, var(--tone) 50%);
-  transform: translateY(-50%);
 }
 
 .portrait-photo {
@@ -761,7 +753,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 @media (min-width: 720px) {
   .home-header {
-    --photo: 420px;
+    --photo: 390px;
 
     gap: 56px;
     --space: 80px;
@@ -794,24 +786,18 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* On scroll the columns slide up and down in turn, like the project grids, the head grows out of it and the notes fold back into the photo. */
+/* On scroll the head grows slightly and the notes fold back into the photo. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .portrait-scale > span,
     .portrait-photo img,
     .portrait-note {
-      animation: tone-up linear both;
+      animation: head-grow linear both;
       animation-timeline: scroll(root);
       animation-range: 0 calc(var(--photo) + var(--space));
     }
 
-    .portrait-scale > span:nth-child(even) {
-      animation-name: tone-down;
-    }
-
     .portrait-photo img {
       transform-origin: 50% 100%;
-      animation-name: head-grow;
     }
 
     .portrait-note {
@@ -827,17 +813,8 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-@keyframes tone-up {
-  to { transform: translateY(-50%); }
-}
-
-@keyframes tone-down {
-  from { transform: translateY(-50%); }
-  to { transform: none; }
-}
-
 @keyframes head-grow {
-  to { transform: scale(1.14); }
+  to { transform: scale(1.05); }
 }
 
 @keyframes note-fold {
@@ -847,7 +824,7 @@ a:is(:hover, :focus-visible) .system-type {
 /* From here on the headline and the portrait form one centred group, off the margins of the project cards. */
 @media (min-width: 1140px) {
   .home-header {
-    --photo: clamp(430px, 38vw, 610px);
+    --photo: clamp(412px, 36.5vw, 590px);
     --space: 108px;
 
     grid-template-columns: auto auto;

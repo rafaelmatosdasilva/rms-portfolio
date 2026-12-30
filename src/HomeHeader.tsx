@@ -16,7 +16,7 @@ const notes: { name: string; value: string; x: number; y: number; left?: boolean
   { name: 'smile', value: 'aria-expanded: true', short: 'expanded', x: 59.5, y: 54 },
   { name: 'shirt', value: 'dark mode', x: 29, y: 85, left: true },
 ]
-const rightEnd = 94
+const rightEnd = 96
 
 /**
  * The home page header. One colour, --header-color, runs through the background, the tonal scale
@@ -67,11 +67,8 @@ export default function HomeHeader() {
       </div>
       <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <span aria-hidden className="portrait-scale">
-          {tones.map((tone, index) => (
-            <span
-              key={tone}
-              style={{ '--tone': `var(--brand-${tone})`, '--next-tone': `var(--brand-${tones[(index + 4) % 9]})` } as CSSProperties}
-            />
+          {tones.map(tone => (
+            <span key={tone} style={{ background: `var(--brand-${tone})` }} />
           ))}
         </span>
         <span className="portrait-photo">
