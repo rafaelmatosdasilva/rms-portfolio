@@ -87,7 +87,7 @@ export default function HomeHeader() {
       <i aria-hidden className="home-header-line" />
       <i aria-hidden className="home-header-line" />
       <div className="home-header-copy">
-        <h1>Designing <Marked>brands</Marked> and the <Marked>systems</Marked> that keep them alive.</h1>
+        <h1>Designing <Marked>systems</Marked> that keep <Marked>brands</Marked> alive.</h1>
         <div className="home-header-name">
           <p>Rafael Matos da Silva</p>
           <p>Freelance Design Systems Architect and Brand Identity Lead</p>

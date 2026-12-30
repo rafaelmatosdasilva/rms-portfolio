@@ -583,7 +583,7 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .home-header h1 {
-  max-width: 9.2em;
+  max-width: 11.8em;
   font-size: calc(8.7vw - 8px);
   font-weight: 700;
   line-height: 1.04;
@@ -876,7 +876,6 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .home-header h1 {
-    max-width: none;
     line-height: 1.1;
     font-size: clamp(48px, 4.45vw, 76px);
   }
