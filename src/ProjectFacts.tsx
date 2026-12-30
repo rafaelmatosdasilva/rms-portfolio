@@ -37,3 +37,14 @@ export default function ProjectFacts({ project }: { project: Project }) {
     </div>
   )
 }
+
+/** The same table with the scope alone, small enough for the strips of the home page. */
+export function ProjectScope({ project }: { project: Project }) {
+  return (
+    <div className="project-facts project-scope">
+      <dl>
+        <div><dt>Scope</dt><dd>{projects[project].scope}</dd></div>
+      </dl>
+    </div>
+  )
+}
