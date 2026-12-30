@@ -516,23 +516,23 @@
   }
 }
 
-/* Outlines each line of the title on hover. */
-.system-type {
+/* Outlines each line of the title on hover. The next line starts while the one before is still being drawn. */
+.system-type svg {
   position: absolute;
   pointer-events: none;
-  overflow: visible;
   fill: none;
   stroke: color-mix(in srgb, var(--project) 56%, transparent);
   stroke-width: var(--line);
   stroke-dasharray: 6 4;
-  clip-path: inset(-2px 100% -2px -2px);
+  clip-path: inset(0 100% 0 0);
   opacity: 0;
-  transition: opacity 200ms ease-out, clip-path 600ms cubic-bezier(.5, 0, .1, 1);
+  transition: opacity 200ms ease-out, clip-path 0ms 200ms;
 }
 
-a:is(:hover, :focus-visible) .system-type {
-  clip-path: inset(-2px);
+a:is(:hover, :focus-visible) .system-type svg {
+  clip-path: inset(0);
   opacity: 1;
+  transition: clip-path 700ms cubic-bezier(.5, 0, .1, 1) calc(var(--line-index) * 180ms);
 }
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
