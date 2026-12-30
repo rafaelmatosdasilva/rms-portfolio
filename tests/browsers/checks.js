@@ -129,7 +129,7 @@ export async function checkPage(page, path, name) {
     const tried = await page.run(inPage.triedVideo)
     expect(still && tried.ready > 1, `none of the ${media.count} videos play (${still || 'nothing holds them back'}), and one tried directly gives ${JSON.stringify(tried)}`)
   }
-  if (path === '/smartspanner') {
+  if (['/smartspanner', '/osm-the-art-of-engineering'].includes(path)) {
     await page.run(inPage.compare, .6)
     await page.wait(1000)
     const split = await page.run(inPage.compare)
