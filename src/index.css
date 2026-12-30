@@ -845,7 +845,8 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .home-header h1 {
-    width: 8.7em;
+    width: 10em;
+    max-width: none;
     font-size: clamp(54px, 4.85vw, 84px);
   }
 

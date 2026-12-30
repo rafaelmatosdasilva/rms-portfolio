@@ -51,7 +51,7 @@ export default function HomeHeader() {
       style={{ '--header-color': color && `var(${color})` } as CSSProperties}
     >
       <div className="home-header-copy">
-        <h1>I design <em>brands</em> and the <em>systems</em> that keep them alive.</h1>
+        <h1>Designing <em>brands</em> and the <em>systems</em> that keep them alive.</h1>
         <div className="home-header-name">
           <p>Rafael Matos da Silva</p>
           <p>Freelance Design Systems Architect and Brand Identity Lead</p>
