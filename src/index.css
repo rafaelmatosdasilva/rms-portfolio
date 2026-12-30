@@ -986,6 +986,44 @@ a:is(:hover, :focus-visible) .system-type {
   left: auto;
 }
 
+/* This line turns up once it is outside the circle, so its label stays clear of the one below. */
+.portrait-note[data-note='glasses'] {
+  --rise: 16px;
+  --turn: calc(var(--note-reach) * .4);
+
+  border-top: 0;
+
+  &::before,
+  &::after {
+    position: absolute;
+    box-sizing: border-box;
+    height: calc(var(--rise) / 2 + 1px);
+    border: 0 solid #ffffff80;
+    content: '';
+  }
+
+  &::before {
+    right: var(--turn);
+    bottom: -1px;
+    left: 0;
+    border-width: 0 1px 1px 0;
+    border-bottom-right-radius: 4px;
+  }
+
+  &::after {
+    top: calc(var(--rise) * -1);
+    right: 0;
+    width: calc(var(--turn) + 1px);
+    height: calc(var(--rise) / 2);
+    border-width: 1px 0 0 1px;
+    border-top-left-radius: 4px;
+  }
+
+  > span {
+    margin-top: calc(var(--rise) * -1);
+  }
+}
+
 /* The portrait comes first, then the headline. */
 .home-header .portrait {
   order: -1;
@@ -1030,6 +1068,10 @@ a:is(:hover, :focus-visible) .system-type {
 
   .portrait-note > span {
     top: -8px;
+  }
+
+  .portrait-note[data-note='glasses'] {
+    --rise: 24px;
   }
 
   .portrait-note-long {
@@ -1202,11 +1244,6 @@ a:is(:hover, :focus-visible) .system-type {
 @media (max-width: 719px) {
   .system-small .system-value {
     display: none;
-  }
-
-  /* Keeps this label clear of the one right below it. */
-  .portrait-note[data-note='glasses'] > span {
-    top: -14px;
   }
 
   .system-edge {
