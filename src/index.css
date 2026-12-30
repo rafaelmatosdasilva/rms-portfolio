@@ -413,10 +413,10 @@
   border: 0 solid #ffffff52;
 }
 
-.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 6px; }
-.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: 6px; }
-.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 6px; }
-.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 6px; }
+.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
+.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
+.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
+.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
 
 .system-row {
   position: absolute;
@@ -457,7 +457,7 @@
   position: absolute;
   outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
   outline-offset: 4px;
-  border-radius: 8px;
+  border-radius: 2px;
   opacity: 0;
   transition: opacity 300ms ease-out, translate 400ms cubic-bezier(.42, 0, .58, 1);
 }
