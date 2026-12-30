@@ -44,18 +44,21 @@ export function OutlinedShape({ d, edge }: { d: string; edge: number }) {
 export const edgeAt = (zoom: number) => 3.456 / zoom
 
 /** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css).
-    The vertical lines fade out at the top and bottom of the part that shows, which depends on the `zoom` given to Compare. */
-export function Grid({ x = [], y = [], zoom, diagonals, circles }: { x?: number[]; y?: number[]; zoom: number; diagonals?: ReactNode; circles?: ReactNode }) {
+    The vertical and diagonal lines fade out at the top and bottom of the part that shows, which depends on the `zoom` given to Compare.
+    Diagonals that stay inside the frame fade at their own ends instead: `across` is where they start and stop. */
+export function Grid({ x = [], y = [], zoom, diagonals, dashedDiagonals, across, circles }: { x?: number[]; y?: number[]; zoom: number; diagonals?: string; dashedDiagonals?: string; across?: [number, number]; circles?: ReactNode }) {
   const id = useId()
   const reach = 540 / zoom
+  const fade = { stroke: `url(#${id})` }
+  const stops = [[0, 0], [.35, 1], [.65, 1], [1, 0]].map(([offset, opacity]) => <stop key={offset} offset={offset} stopColor="#fff" stopOpacity={opacity * .22} />)
   return (
     <g className="logo-grid">
-      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={540 - reach} y2={540 + reach}>
-        {[[0, 0], [.35, 1], [.65, 1], [1, 0]].map(([offset, opacity]) => <stop key={offset} offset={offset} stopColor="#fff" stopOpacity={opacity * .22} />)}
-      </linearGradient>
-      {x.map(value => <path key={`x${value}`} d={`M${value} 0V1200`} style={{ stroke: `url(#${id})` }} />)}
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={540 - reach} y2={540 + reach}>{stops}</linearGradient>
+      {across && <linearGradient id={`${id}across`} gradientUnits="userSpaceOnUse" x1={across[0]} x2={across[1]} y1="0" y2="0">{stops}</linearGradient>}
+      {x.map(value => <path key={`x${value}`} d={`M${value} 0V1200`} style={fade} />)}
       {y.map(value => <path key={`y${value}`} d={`M-1920 ${value}H3840`} />)}
-      {diagonals}
+      {diagonals && <path d={diagonals} style={across ? { stroke: `url(#${id}across)` } : fade} />}
+      {dashedDiagonals && <path d={dashedDiagonals} style={fade} strokeDasharray="8 8" />}
       {circles && <g strokeDasharray="8 8">{circles}</g>}
     </g>
   )

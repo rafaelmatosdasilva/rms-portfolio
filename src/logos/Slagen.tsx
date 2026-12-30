@@ -14,7 +14,7 @@ export function SlagenLogoConstruction() {
         zoom={1.12}
         x={[450.6, 613.7, 1480.8, 1499.3, 1517.2]}
         y={[311.2, 483.2, 517.1, 544, 552.9, 609.9, 689.8, 776.1]}
-        diagonals={<path d="M1130.8 0L52.6 1080" />}
+        diagonals="M1130.8 0L52.6 1080"
         circles={<>
           {[[70.3, 73], [60.1, 63.5], [46, 47], [37, 38]].map(([rx, ry]) => <ellipse key={rx} cx="521.2" cy="616.9" rx={rx} ry={ry} />)}
         </>}

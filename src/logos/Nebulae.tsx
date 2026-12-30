@@ -14,11 +14,12 @@ export function NebulaeLogoConstruction() {
         zoom={1.07}
         x={[333.4, 658.4, 1118, 1445.6, 1586.3]}
         y={[378.7, 440.4, 485.9, 594.5, 638.7, 661.5, 701]}
+        dashedDiagonals="M180.4 0L803.9 1080M803.9 0L180.4 1080"
         circles={<>
           <circle cx="492.2" cy="540" r="166.8" />
           <circle cx="492.2" cy="540" r="147.4" />
           {[42, 78, 162, 198, 282, 318].map(angle => <circle key={angle} cx="620.2" cy="540" r="26.1" transform={`rotate(${angle} 492.2 540)`} />)}
-          <path d="M-1920 540H3840M180.4 0L803.9 1080M803.9 0L180.4 1080" />
+          <path d="M-1920 540H3840" />
         </>}
       />
       <OutlinedShape d={symbol} edge={edge} />
