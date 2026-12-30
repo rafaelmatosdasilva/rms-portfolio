@@ -784,9 +784,9 @@ a:is(:hover, :focus-visible) .system-type {
 
 @media (min-width: 720px) {
   .home-header {
-    --photo: 332px;
+    --photo: 282px;
 
-    gap: 56px;
+    gap: 32px;
   }
 
   .home-header h1 {
@@ -806,7 +806,7 @@ a:is(:hover, :focus-visible) .system-type {
 
   .home-header-actions {
     gap: 28px;
-    margin-top: 44px;
+    margin-top: 28px;
   }
 
   .portrait-note {
@@ -869,6 +869,10 @@ a:is(:hover, :focus-visible) .system-type {
     --photo: clamp(255px, 20vw, 323px);
 
     gap: 16px;
+  }
+
+  .home-header-actions {
+    margin-top: 44px;
   }
 
   .home-header h1 {
