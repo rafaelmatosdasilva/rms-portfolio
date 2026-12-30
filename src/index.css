@@ -1070,7 +1070,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* On scroll the head grows slightly and the notes fold back into the photo. */
+/* On scroll the head grows slightly and the notes leave together, upwards, before it. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .portrait-photo img,
@@ -1085,14 +1085,8 @@ a:is(:hover, :focus-visible) .system-type {
     }
 
     .portrait-note {
-      --fold: -32px;
-
-      animation-name: note-fold;
-      animation-range: 0 calc(var(--photo) * .4);
-    }
-
-    .portrait-note[data-side='left'] {
-      --fold: 32px;
+      animation-name: note-leave;
+      animation-range: 0 calc(var(--photo) * .2);
     }
   }
 }
@@ -1101,8 +1095,8 @@ a:is(:hover, :focus-visible) .system-type {
   to { transform: scale(1.05); }
 }
 
-@keyframes note-fold {
-  to { opacity: 0; transform: translateY(var(--fold)); }
+@keyframes note-leave {
+  to { opacity: 0; transform: translateY(-32px); }
 }
 
 @media (min-width: 1140px) {
