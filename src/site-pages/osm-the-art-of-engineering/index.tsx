@@ -1,6 +1,7 @@
 import Compare from "../../Compare";
 import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
 import CountUp from "../../CountUp";
+import ProjectFacts from "../../ProjectFacts";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
@@ -103,40 +104,13 @@ function TextMobile() {
   );
 }
 
-function TagsMobile() {
-  return (
-    <div className="content-center flex flex-wrap gap-[2px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162436;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162436;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162436;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162436;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162436;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162436;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
-          <TagsMobile />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>
@@ -1054,50 +1028,13 @@ function TextTablet() {
   );
 }
 
-function TagsTablet() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162375;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162375;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162375;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162375;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162375;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162375;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162375;65:865520;26:121536">
-              Industrial
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162375;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
           <TextTablet />
-          <TagsTablet />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>
@@ -2005,50 +1942,13 @@ function TextLaptop() {
   );
 }
 
-function TagsLaptop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162314;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162314;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162314;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162314;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162314;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162314;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162314;65:865520;26:121536">
-              Industrial
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesLaptop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162314;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[40px] relative size-full">
           <TextLaptop />
-          <TagsLaptop />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>
@@ -2964,50 +2864,13 @@ function TextDesktop() {
   );
 }
 
-function TagsDesktop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162253;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162253;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162253;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162253;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162253;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162253;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162253;65:865520;26:121536">
-              Industrial
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesDesktop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162253;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
           <TextDesktop />
-          <TagsDesktop />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>

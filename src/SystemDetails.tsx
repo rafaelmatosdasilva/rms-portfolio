@@ -124,7 +124,7 @@ function CardDetails({ card }: { card: Card }) {
   )
 }
 
-type Page = { header?: HTMLElement; intro?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
+type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
 
 /** The parts of a project page that carry details. Only media with its own rounded frame gets crop marks. */
 function measurePage(): Page {
@@ -144,7 +144,7 @@ function measurePage(): Page {
   })
   // On phones the text fills the page, so the loose lines stay next to the title.
   const lines = innerWidth < 720 ? header?.querySelector<HTMLElement>('[data-name="Top"]') ?? undefined : header
-  return { header: lines, column, intro: header?.querySelector<HTMLElement>(':scope [data-name="Top"] ~ [data-name="Container"]') ?? undefined, sections, frames, quotes }
+  return { header: lines, column, sections, frames, quotes }
 }
 
 /** Construction lines behind a quote: above and below its text, and circles around the photo. */
@@ -158,15 +158,11 @@ function QuoteDetails({ text, photo }: { text: Box; photo: Box }) {
 }
 
 function PageDetails({ page, path }: { page: Page; path: string }) {
-  const { header, intro, column, sections, frames, quotes } = page
+  const { header, column, sections, frames, quotes } = page
   const width = { '--column-width': `${column}px` } as CSSProperties
   return (
     <>
       {header && createPortal(<><i aria-hidden className="home-header-line" /><i aria-hidden className="home-header-line" /></>, header)}
-      {intro && path in projects && createPortal(
-        <div aria-hidden className="system-small">
-          <div className="system-row system-project" style={width}><span>{count(path)}</span><ColorSwatches href={path} /></div>
-        </div>, intro)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
       {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} middle /></div>, host, String(index)))}
       {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}

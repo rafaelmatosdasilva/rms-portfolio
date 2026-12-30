@@ -759,19 +759,7 @@ a:is(:hover, :focus-visible) .system-type {
   transition-delay: 750ms;
 }
 
-/* Project pages: a row with the number and colours of the project, and lines where each section starts. */
-/* The start of a project shows its colours only, as small squares. */
-.system-project .system-swatches > span > span {
-  display: none;
-}
-
-.system-row.system-project {
-  top: -40px;
-  left: 50%;
-  width: var(--column-width);
-  translate: -50% 0;
-}
-
+/* Project pages: lines where each section starts. */
 .system-section {
   position: absolute;
   inset: 0 0 auto;
@@ -1143,7 +1131,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .home-header-actions {
-    margin-top: 44px;
+    margin-top: 28px;
   }
 
   .home-header h1 {
@@ -1448,4 +1436,193 @@ nav[data-name='Navigation'] {
 @keyframes compare-sides {
   30% { --split: 36%; }
   70% { --split: 64%; }
+}
+
+/* The table under the title has its own guides, and on narrow screens these would run through it. */
+@media (max-width: 1139px) {
+  [data-project-page] .home-header-line {
+    display: none;
+  }
+}
+
+/* Role, duration and scope under the title of a project, drawn like the guides of the home page. */
+.project-facts {
+  --cross:
+    linear-gradient(var(--line-mark) 0 0) 0 2px / 5px 1px,
+    linear-gradient(var(--line-mark) 0 0) 2px 0 / 1px 5px;
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 32px;
+  font-family: 'Manrope:Regular', sans-serif;
+  font-weight: 650;
+}
+
+.project-facts dl {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.project-facts dl > div {
+  position: relative;
+  padding: 16px 0 16px 14px;
+}
+
+.project-facts dl > div:last-child {
+  grid-column: 1 / -1;
+  border-top: 1px solid #ffffff2e;
+}
+
+.project-facts dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: #ffffffb8;
+}
+
+.project-facts dd {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* The horizontal lines, which run past the table and fade out. */
+.project-facts dl::before {
+  content: '';
+  position: absolute;
+  inset: 0 -20px;
+  border-block: 1px solid #ffffff2e;
+  mask: linear-gradient(90deg, #0000, #000 20px calc(100% - 20px), #0000);
+}
+
+/* The dashed guides, one before each fact and one at the end. */
+.project-facts dl::after,
+.project-facts dl > div::before {
+  content: '';
+  position: absolute;
+  inset: -32px auto 0 0;
+  border-left: 1px dashed #ffffff1f;
+  mask: linear-gradient(#0000, #000 32px);
+}
+
+.project-facts dl::after {
+  inset-inline: auto 0;
+}
+
+.project-facts dl > div:last-child::before {
+  top: 0;
+  mask: none;
+}
+
+/* The small cross where the lines meet. */
+.project-facts dl > div::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--cross);
+  background-repeat: no-repeat;
+}
+
+.project-facts::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--cross);
+  background-repeat: no-repeat;
+}
+
+.project-ruler {
+  position: relative;
+  height: 3px;
+  margin-top: -2px;
+  background: linear-gradient(var(--project) 0 0) 0 / calc(var(--filled) * 100%) 100% no-repeat, var(--track);
+  box-shadow: 0 0 0 1px #ffffff1f;
+}
+
+.project-ruler[data-ticks]::after {
+  content: '';
+  position: absolute;
+  inset: 8px -1px auto 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--line-mark) 0 1px, #0000 1px calc((100% - 1px) / var(--months)));
+}
+
+@media (min-width: 720px) {
+  .project-facts dl {
+    grid-template-columns: 184px 154px 1fr;
+  }
+
+  .project-facts[data-facts='2'] dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-facts dl > div,
+  .project-facts dl > div:last-child {
+    grid-column: auto;
+    border: 0;
+    padding: 20px 0 20px 20px;
+  }
+
+  .project-facts dl > div:last-child::before {
+    top: -32px;
+    mask: linear-gradient(#0000, #000 32px);
+  }
+
+  .project-facts dl::before {
+    inset-inline: -96px;
+    mask: linear-gradient(90deg, #0000, #000 96px calc(100% - 96px), #0000);
+  }
+
+  .project-facts dd {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+/* The table draws itself once when the page opens. First the lines, then the facts, and last the time. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-facts dl::before {
+    animation: facts-line .7s .2s cubic-bezier(.2, .7, .2, 1) backwards;
+  }
+
+  .project-facts dl::after,
+  .project-facts dl > div::before {
+    animation: facts-guide .7s .2s cubic-bezier(.2, .7, .2, 1) backwards;
+  }
+
+  .project-facts::before,
+  .project-facts dl > div::after,
+  .project-facts :is(dt, dd) {
+    animation: facts-appear .5s .6s ease-out backwards;
+  }
+
+  .project-ruler {
+    animation:
+      facts-line .7s .2s cubic-bezier(.2, .7, .2, 1) backwards,
+      facts-fill 1.1s .8s cubic-bezier(.3, .7, .1, 1) backwards;
+  }
+}
+
+@keyframes facts-line {
+  from { clip-path: inset(-20px 100% -20px 0); }
+  to { clip-path: inset(-20px -2px); }
+}
+
+@keyframes facts-guide {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes facts-appear {
+  from { opacity: 0; translate: 0 4px; }
+}
+
+@keyframes facts-fill {
+  from { background-size: 0 100%, auto; }
 }
