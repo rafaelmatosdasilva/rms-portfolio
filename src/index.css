@@ -1544,7 +1544,7 @@ nav[data-name='Navigation'] {
   box-shadow: 0 0 0 1px #ffffff1f;
 }
 
-.project-ruler[data-ticks]::after {
+.project-ruler::after {
   content: '';
   position: absolute;
   inset: 8px -1px auto 0;
@@ -1592,11 +1592,7 @@ nav[data-name='Navigation'] {
   }
 
   .project-facts dl {
-    grid-template-columns: 184px 154px 1fr;
-  }
-
-  .project-facts[data-facts='2'] dl {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 176px 194px 1fr;
   }
 
   .project-facts dl > div,
