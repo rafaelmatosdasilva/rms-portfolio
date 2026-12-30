@@ -924,7 +924,7 @@ a:is(:hover, :focus-visible) .system-type {
 .portrait-scale {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--scale-width) * .018);
+  gap: calc(var(--scale-width) * .018 + 1px);
   align-items: center;
   height: var(--scale-width);
 }
