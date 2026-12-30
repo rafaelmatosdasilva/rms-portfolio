@@ -602,7 +602,7 @@ a:is(:hover, :focus-visible) .system-type {
   font-size: 25px;
   font-weight: 700;
   line-height: 32px;
-  color: #ffffffb8;
+  color: #ffffffcc;
 }
 
 /* On small screens the button stays exactly in the middle, with one link on each side. */
