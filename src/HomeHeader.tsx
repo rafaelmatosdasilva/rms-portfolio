@@ -6,17 +6,22 @@ const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebula
 
 const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900]
 
-/** Space above each column, in % of the tallest one. */
-const insets = [27, 12.5, 5, 1.5, 0, 1.5, 5, 12.5, 27]
+/** Where the number of each outer tone sits inside the circle, in % of its height. The hair covers the ones in between. */
+const numbers: Record<number, number> = { 100: 35, 200: 19, 800: 19, 900: 35 }
 
-/** Bars on each side of the portrait, from the inside out: height in % of the photo, and opacity. */
-const echoes = [[25, .5], [12, .36], [19, .26], [8, .18], [13, .13], [6, .1], [9, .07], [4, .05], [6, .04], [3, .03]]
-
-/** Colours sampled from the photo, at a point given in % of its size. */
-const samples = [
-  { name: 'hair', color: '#5c3b39', x: 31.7, y: 28.2, left: true },
-  { name: 'glasses', color: '#1d0d0a', x: 67.7, y: 37.2, left: false },
+/**
+ * Notes that describe the photo as if it were a component, at a point given in % of its size.
+ * The lines on the right end at the same place. Colours are sampled from the photo. Phones leave out the wide ones.
+ */
+const notes: { name: string; value: string; x: number; y: number; left?: boolean; color?: string; wide?: boolean }[] = [
+  { name: 'hair', value: 'z-index: 999', x: 36, y: 15, left: true },
+  { name: 'skin', value: 'on-brand', color: '#d9b3a0', x: 61, y: 23, wide: true },
+  { name: 'glasses', value: 'required', x: 67.7, y: 37.2 },
+  { name: 'state', value: '"happy"', x: 59.5, y: 54 },
+  { name: 'beard', value: 'v4.2 stable', x: 63, y: 67, wide: true },
+  { name: 'shirt', value: 'dark mode', color: '#151515', x: 29, y: 85, left: true },
 ]
+const rightEnd = 97
 
 /**
  * The home page header. One colour, --header-color, runs through the background, the tonal scale
@@ -67,32 +72,34 @@ export default function HomeHeader() {
       </div>
       <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <span aria-hidden className="portrait-scale">
-          {tones.map((tone, index) => (
+          {tones.map(tone => (
             <span
               key={tone}
               style={{
                 background: `var(--brand-${tone})`,
-                '--top': `calc(var(--scale-height) * ${insets[index] / 100})`,
+                '--top': `calc(var(--scale-width) * ${(numbers[tone] ?? 0) / 100})`,
               } as CSSProperties}
             >
-              {/* The hair covers the numbers in between. */}
-              {tone < 300 || tone > 700 ? tone : null}
+              {tone in numbers ? tone : null}
             </span>
           ))}
         </span>
-        {['left', 'right'].map(side => (
-          <span key={side} aria-hidden className="portrait-echo" data-side={side}>
-            {echoes.map(([size, opacity], index) => (
-              <i key={index} style={{ '--size': size / 100, opacity } as CSSProperties} />
-            ))}
-          </span>
-        ))}
         <span className="portrait-photo">
           <img alt="" data-name="Picture" src={homepagePortrait} width="372" height="372" />
         </span>
-        {samples.map(({ name, color, x, y, left }) => (
-          <span key={name} aria-hidden className="portrait-sample" data-side={left ? 'left' : 'right'} style={{ left: `${x}%`, top: `${y}%` }}>
-            <span><i style={{ background: color }} />{name}<span>{color}</span></span>
+        {notes.map(({ name, value, x, y, left, color, wide }) => (
+          <span
+            key={name}
+            aria-hidden
+            className="portrait-note"
+            data-side={left ? 'left' : 'right'}
+            data-wide={wide}
+            style={{ left: `${x}%`, top: `${y}%`, width: left ? undefined : `${rightEnd - x}%` }}
+          >
+            <span>
+              <b>{color && <i style={{ background: color }} />}{name}{color && <small>{color}</small>}</b>
+              {value}
+            </span>
           </span>
         ))}
       </button>
