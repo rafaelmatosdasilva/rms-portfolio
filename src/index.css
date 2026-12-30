@@ -481,7 +481,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: min(57vw - 9px, 242px);
+  --photo: min(49vw - 8px, 206px);
   --space: 64px;
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
@@ -496,7 +496,7 @@ a:is(:hover, :focus-visible) .system-type {
   position: relative;
   z-index: 4;
   display: grid;
-  gap: 44px;
+  gap: 22px;
   justify-items: center;
   width: 100%;
   /* The photo starts with 6% of empty space above the hair, so both margins look the same. */
