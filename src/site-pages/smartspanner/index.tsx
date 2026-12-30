@@ -24,7 +24,7 @@ function IconHashtag({ className }: { className?: string }) {
     <div className={className || "relative size-[16px]"} data-name="Icon/Hashtag" data-node-id="2138:17024">
       <div className="absolute inset-[2.57px_1.84px]" data-name="Union" data-node-id="2138:17025">
         <svg className="absolute block inset-0 size-full" fill="none" height="10.8672" preserveAspectRatio="none" viewBox="0 0 12.3184 10.8672" width="12.3184">
-          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" id="Union" />
+          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" />
         </svg>
       </div>
     </div>
@@ -44,7 +44,7 @@ function NavigationMobile() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="9.1875" preserveAspectRatio="none" viewBox="0 0 11.1689 9.1875" width="11.1689">
-                        <path d="M2.375 5.47168C2.92728 5.47168 3.375 5.91939 3.375 6.47168V8.1875C3.375 8.73979 2.92728 9.1875 2.375 9.1875H1C0.447782 9.18742 -4.38441e-08 8.73974 0 8.1875V6.47168C4.38441e-08 5.91944 0.447782 5.47176 1 5.47168H2.375ZM10.1689 5.47168C10.721 5.47193 11.1689 5.91955 11.1689 6.47168V8.1875C11.1689 8.73963 10.721 9.18725 10.1689 9.1875H5.64355C5.09127 9.1875 4.64355 8.73979 4.64355 8.1875V6.47168C4.64355 5.91939 5.09127 5.47168 5.64355 5.47168H10.1689ZM5.52539 0C6.07753 0.000170657 6.52539 0.447824 6.52539 1V2.7168C6.52513 3.26876 6.07737 3.71663 5.52539 3.7168H1C0.447909 3.71676 0.000257331 3.26884 0 2.7168V1C4.92495e-06 0.447745 0.447753 4.09852e-05 1 0H5.52539ZM10.168 0C10.7203 0 11.168 0.447719 11.168 1V2.7168C11.1677 3.26886 10.7201 3.7168 10.168 3.7168H8.79297C8.24105 3.71656 7.79323 3.26872 7.79297 2.7168V1C7.79297 0.447867 8.24089 0.000239072 8.79297 0H10.168Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M2.375 5.47168C2.92728 5.47168 3.375 5.91939 3.375 6.47168V8.1875C3.375 8.73979 2.92728 9.1875 2.375 9.1875H1C0.447782 9.18742 -4.38441e-08 8.73974 0 8.1875V6.47168C4.38441e-08 5.91944 0.447782 5.47176 1 5.47168H2.375ZM10.1689 5.47168C10.721 5.47193 11.1689 5.91955 11.1689 6.47168V8.1875C11.1689 8.73963 10.721 9.18725 10.1689 9.1875H5.64355C5.09127 9.1875 4.64355 8.73979 4.64355 8.1875V6.47168C4.64355 5.91939 5.09127 5.47168 5.64355 5.47168H10.1689ZM5.52539 0C6.07753 0.000170657 6.52539 0.447824 6.52539 1V2.7168C6.52513 3.26876 6.07737 3.71663 5.52539 3.7168H1C0.447909 3.71676 0.000257331 3.26884 0 2.7168V1C4.92495e-06 0.447745 0.447753 4.09852e-05 1 0H5.52539ZM10.168 0C10.7203 0 11.168 0.447719 11.168 1V2.7168C11.1677 3.26886 10.7201 3.7168 10.168 3.7168H8.79297C8.24105 3.71656 7.79323 3.26872 7.79297 2.7168V1C7.79297 0.447867 8.24089 0.000239072 8.79297 0H10.168Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -114,14 +114,14 @@ function TagsMobile() {
 
 function HeadlinesMobile() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I59:589416;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I59:589416;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -286,7 +286,7 @@ function ItemMobile() {
         <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63095;80:63007;82:83939">
           <div className="absolute inset-[-2.95%_-3.8%]">
             <svg className="block size-full" fill="none" height="53.9179" preserveAspectRatio="none" viewBox="0 0 42.5177 53.9179" width="42.5177">
-              <path d="M26.5826 52.4179H15.8477M28.2151 45.6771H14.2152M26.5826 23.6401H15.8477M21.1942 38.3141V23.6401M21.2589 1.5C10.3471 1.5 1.5 10.3564 1.5 21.2795C1.5 28.5778 5.50823 34.883 11.3794 38.3141H31.1383C37.0256 34.883 41.0177 28.5778 41.0177 21.2795C41.0177 10.3564 32.1706 1.5 21.2589 1.5Z" id="Icon" stroke="#FFB92E" strokeWidth="3" />
+              <path d="M26.5826 52.4179H15.8477M28.2151 45.6771H14.2152M26.5826 23.6401H15.8477M21.1942 38.3141V23.6401M21.2589 1.5C10.3471 1.5 1.5 10.3564 1.5 21.2795C1.5 28.5778 5.50823 34.883 11.3794 38.3141H31.1383C37.0256 34.883 41.0177 28.5778 41.0177 21.2795C41.0177 10.3564 32.1706 1.5 21.2589 1.5Z" stroke="#FFB92E" strokeWidth="3" />
             </svg>
           </div>
         </div>
@@ -300,8 +300,8 @@ function AddContainerMobile() {
   return (
     <div className="h-[28px] relative shrink-0 w-[10px]" data-name="Add Container" data-node-id="I80:63095;101:91023">
       <svg className="absolute block inset-0 size-full" fill="none" height="28" preserveAspectRatio="none" viewBox="0 0 10 28" width="10">
-        <g id="Add Container">
-          <path d="M3.96456 28V24.0398H0V21.9491H3.96456V18H6.05759V21.9491H10V24.0398H6.05759V28H3.96456Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M3.96456 28V24.0398H0V21.9491H3.96456V18H6.05759V21.9491H10V24.0398H6.05759V28H3.96456Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -328,7 +328,7 @@ function ItemMobile1() {
         <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63095;80:63014;82:83944">
           <div className="absolute inset-[-6.44%_-4.83%_-3.22%_-4.83%]">
             <svg className="block size-full" fill="none" height="51.0765" preserveAspectRatio="none" viewBox="0 0 58.9781 51.0765" width="58.9781">
-              <path d="M29.2187 32.5108V19.976M29.2187 41.4245V37.6162M29.489 3L56.38 49.5765H2.59808L29.489 3Z" id="Icon" stroke="#FFB92E" strokeWidth="3" />
+              <path d="M29.2187 32.5108V19.976M29.2187 41.4245V37.6162M29.489 3L56.38 49.5765H2.59808L29.489 3Z" stroke="#FFB92E" strokeWidth="3" />
             </svg>
           </div>
         </div>
@@ -342,8 +342,8 @@ function AddContainerMobile1() {
   return (
     <div className="h-[28px] relative shrink-0 w-[10px]" data-name="Add Container" data-node-id="I80:63095;101:91117">
       <svg className="absolute block inset-0 size-full" fill="none" height="28" preserveAspectRatio="none" viewBox="0 0 10 28" width="10">
-        <g id="Add Container">
-          <path d="M3.96456 28V24.0398H0V21.9491H3.96456V18H6.05759V21.9491H10V24.0398H6.05759V28H3.96456Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M3.96456 28V24.0398H0V21.9491H3.96456V18H6.05759V21.9491H10V24.0398H6.05759V28H3.96456Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -370,7 +370,7 @@ function ItemMobile2() {
         <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63095;80:63021;82:83949">
           <div className="absolute inset-[-4.56%_-6.25%_-3.85%_-6.25%]">
             <svg className="block size-full" fill="none" height="52.6739" preserveAspectRatio="none" viewBox="0 0 26.9819 52.6739" width="26.9819">
-              <path d="M18.7335 24.1313V46.8864L13.4915 50.8016L8.24952 46.8864V24.1313M1.5 13.3541C1.5 8.3026 4.62369 3.98065 9.04485 2.21448V12.9516L13.4918 16.2173L17.9387 12.9516V2.21514C22.359 3.98172 25.4819 8.30323 25.4819 13.3541C25.4819 19.9765 20.1134 25.3451 13.4909 25.3451C6.86853 25.3451 1.5 19.9765 1.5 13.3541Z" id="Icon" stroke="#FFB92E" strokeWidth="3" />
+              <path d="M18.7335 24.1313V46.8864L13.4915 50.8016L8.24952 46.8864V24.1313M1.5 13.3541C1.5 8.3026 4.62369 3.98065 9.04485 2.21448V12.9516L13.4918 16.2173L17.9387 12.9516V2.21514C22.359 3.98172 25.4819 8.30323 25.4819 13.3541C25.4819 19.9765 20.1134 25.3451 13.4909 25.3451C6.86853 25.3451 1.5 19.9765 1.5 13.3541Z" stroke="#FFB92E" strokeWidth="3" />
             </svg>
           </div>
         </div>
@@ -407,34 +407,34 @@ function VerticalMobile() {
     <div className="absolute contents inset-[7.64%_39.98%_6.34%_40.41%]" data-name="Vertical" data-node-id="I109:204544;111:231383">
       <div aria-hidden className="absolute inset-[7.64%_39.98%_6.34%_59.43%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231671">
         <svg className="absolute block inset-0 size-full" fill="none" height="247.731" preserveAspectRatio="none" viewBox="0 0 3 247.731" width="3">
-          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_59.01%_6.34%_40.41%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231672">
         <svg className="absolute block inset-0 size-full" fill="none" height="247.731" preserveAspectRatio="none" viewBox="0 0 3 247.731" width="3">
-          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_55.43%_10.82%_43.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231673">
         <svg className="absolute block inset-0 size-full" fill="none" height="221.967" preserveAspectRatio="none" viewBox="0 0 3 221.967" width="3">
-          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_52.25%_10.82%_47.16%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231674">
         <svg className="absolute block inset-0 size-full" fill="none" height="221.967" preserveAspectRatio="none" viewBox="0 0 3 221.967" width="3">
-          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_52.63%_6.34%_46.79%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231675">
         <svg className="absolute block inset-0 size-full" fill="none" height="247.731" preserveAspectRatio="none" viewBox="0 0 3 247.731" width="3">
-          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div className="absolute flex inset-[52.84%_40.27%_33.09%_40.47%] items-center justify-center" style={{ containerType: "size" }} data-node-id="I109:204544;111:235054">
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -443,7 +443,7 @@ function VerticalMobile() {
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -452,7 +452,7 @@ function VerticalMobile() {
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -461,7 +461,7 @@ function VerticalMobile() {
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -470,7 +470,7 @@ function VerticalMobile() {
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -479,7 +479,7 @@ function VerticalMobile() {
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -488,7 +488,7 @@ function VerticalMobile() {
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -497,29 +497,29 @@ function VerticalMobile() {
         <div className="flex-none h-[hypot(98.9019cqw,93.0941cqh)] rotate-[-68.85deg] w-[hypot(1.09809cqw,-6.90593cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="104.533" preserveAspectRatio="none" viewBox="0 0 3 104.533" width="3">
-              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V104.533H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_49.43%_6.34%_49.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231676">
         <svg className="absolute block inset-0 size-full" fill="none" height="247.731" preserveAspectRatio="none" viewBox="0 0 3 247.731" width="3">
-          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_46.69%_10.82%_52.73%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231677">
         <svg className="absolute block inset-0 size-full" fill="none" height="221.967" preserveAspectRatio="none" viewBox="0 0 3 221.967" width="3">
-          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_46.31%_6.34%_53.1%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231678">
         <svg className="absolute block inset-0 size-full" fill="none" height="247.731" preserveAspectRatio="none" viewBox="0 0 3 247.731" width="3">
-          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V247.731H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_43.53%_10.82%_55.89%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231679">
         <svg className="absolute block inset-0 size-full" fill="none" height="221.967" preserveAspectRatio="none" viewBox="0 0 3 221.967" width="3">
-          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V221.967H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
     </div>
@@ -531,77 +531,77 @@ function GridExpandedMobile() {
     <div className="absolute contents inset-[7.64%_0_6.34%_0]" data-name="Grid Expanded" data-node-id="I109:204544;111:231356">
       <div aria-hidden className="absolute inset-[77.4%_0_21.56%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231541">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[76.32%_0_22.64%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231542">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[20.81%_0_78.15%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231543">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[27.28%_0_71.68%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231544">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[30.23%_0_68.73%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231545">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[41.63%_0_57.32%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231546">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[26.08%_0_72.88%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231547">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[19.6%_0_79.35%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231548">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[81.5%_0_17.45%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231549">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[55.9%_0_43.06%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231550">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[57.02%_0_41.94%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231551">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[59.15%_0_39.81%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231552">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[48.72%_0_50.24%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231553">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[46.58%_0_52.38%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231554">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[53.28%_0_45.68%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204544;111:231555">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 512 3" width="512">
-          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M512 0V3H0V0H512Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <VerticalMobile />
@@ -614,7 +614,7 @@ function RightMobile() {
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204544;111:289695">
       <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[48.715px_-56.808px] mask-size-[256px_288px]" role="presentation" style={{ maskImage: `url("${imgFill}")` }} data-name="Fill" data-node-id="I109:204544;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="178.396" preserveAspectRatio="none" viewBox="0 0 97.5049 178.396" width="97.5049">
-          <path d="M32.5273 138.391V157.335L48.8447 163.608L64.9922 157.273V150.783L79.2393 156.207V166.452L49.0146 178.396L18.2646 166.452V132.951L32.5273 138.391ZM79.2393 128.053V142.347L18.2646 119.137V104.519L79.2393 128.053ZM97.5049 18.5117V83.7354L79.2393 90.8896V113.93L63.0146 107.779V77.8018L79.2246 71.2969V30.7959L63.0146 24.4297V58.6875L48.8447 63.6943L34.5361 58.3633V24.1055L18.2949 30.7959V71.2969L34.5361 77.3076V96.8701L0 83.5498V18.5117L48.8447 0L97.5049 18.5117Z" fill="#FFB92E" id="Fill" />
+          <path d="M32.5273 138.391V157.335L48.8447 163.608L64.9922 157.273V150.783L79.2393 156.207V166.452L49.0146 178.396L18.2646 166.452V132.951L32.5273 138.391ZM79.2393 128.053V142.347L18.2646 119.137V104.519L79.2393 128.053ZM97.5049 18.5117V83.7354L79.2393 90.8896V113.93L63.0146 107.779V77.8018L79.2246 71.2969V30.7959L63.0146 24.4297V58.6875L48.8447 63.6943L34.5361 58.3633V24.1055L18.2949 30.7959V71.2969L34.5361 77.3076V96.8701L0 83.5498V18.5117L48.8447 0L97.5049 18.5117Z" fill="#FFB92E" />
         </svg>
       </div>
     </div>
@@ -655,7 +655,7 @@ function BrandMobile() {
         <GridExpandedMobile />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204544;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="178.382" preserveAspectRatio="none" viewBox="0 0 97.5049 178.382" width="97.5049">
-            <path d="M18.2646 132.968L32.5273 138.406V157.336L48.8447 163.609L65.0078 157.273V150.784L79.2402 156.208V166.438L49.0146 178.382L18.2646 166.438V132.968ZM19.7939 165.417L48.999 176.759L77.6787 165.417V157.289L66.5381 153.04V158.34L65.5645 158.727L49.4014 165.062L48.8447 165.278L48.2891 165.062L31.9707 158.788L30.9814 158.402V139.473L19.7939 135.224V165.417ZM79.2402 128.054V142.348L18.2646 119.138V104.535L79.2402 128.054ZM19.8096 118.071L77.6943 140.106V129.104L19.8096 106.775V118.071ZM97.5049 18.5127V83.7363L79.2402 90.8906V113.931L63.0146 107.78V77.8184L79.2402 71.2969V30.7969L63.0146 24.4307V58.7041L48.8447 63.71L34.5361 58.3789V24.1064L18.2959 30.7969V71.2969L34.5361 77.3086V96.8711L0 83.5508V18.5127L48.8447 0L97.5049 18.5127ZM1.51465 19.5938V82.5L32.96 94.6299V78.4053L17.7393 72.7656L16.7354 72.3945V29.792L17.6934 29.3906L33.9336 22.7002L36.0654 21.8193V57.3281L48.8447 62.0879L61.4541 57.6377V22.1895L63.5713 23.0244L79.7959 29.3906L80.7695 29.7773V72.3633L79.7959 72.75L64.5449 78.8848V106.745L77.6797 111.721V89.8555L78.668 89.4688L95.959 82.6855V19.5781L48.8145 1.66895L1.51465 19.5938Z" fill="#FFB92E" id="Stroke" />
+            <path d="M18.2646 132.968L32.5273 138.406V157.336L48.8447 163.609L65.0078 157.273V150.784L79.2402 156.208V166.438L49.0146 178.382L18.2646 166.438V132.968ZM19.7939 165.417L48.999 176.759L77.6787 165.417V157.289L66.5381 153.04V158.34L65.5645 158.727L49.4014 165.062L48.8447 165.278L48.2891 165.062L31.9707 158.788L30.9814 158.402V139.473L19.7939 135.224V165.417ZM79.2402 128.054V142.348L18.2646 119.138V104.535L79.2402 128.054ZM19.8096 118.071L77.6943 140.106V129.104L19.8096 106.775V118.071ZM97.5049 18.5127V83.7363L79.2402 90.8906V113.931L63.0146 107.78V77.8184L79.2402 71.2969V30.7969L63.0146 24.4307V58.7041L48.8447 63.71L34.5361 58.3789V24.1064L18.2959 30.7969V71.2969L34.5361 77.3086V96.8711L0 83.5508V18.5127L48.8447 0L97.5049 18.5127ZM1.51465 19.5938V82.5L32.96 94.6299V78.4053L17.7393 72.7656L16.7354 72.3945V29.792L17.6934 29.3906L33.9336 22.7002L36.0654 21.8193V57.3281L48.8447 62.0879L61.4541 57.6377V22.1895L63.5713 23.0244L79.7959 29.3906L80.7695 29.7773V72.3633L79.7959 72.75L64.5449 78.8848V106.745L77.6797 111.721V89.8555L78.668 89.4688L95.959 82.6855V19.5781L48.8145 1.66895L1.51465 19.5938Z" fill="#FFB92E" />
           </svg>
         </div>
         <RightMobile />
@@ -690,7 +690,7 @@ function ContainerMobile6() {
       <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I59:589434;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589434;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -780,7 +780,7 @@ function ContainerMobile8() {
       <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I60:709952;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709952;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -955,7 +955,7 @@ function MetricsMobile() {
                 <div className="relative shrink-0 size-[28px]" data-name="Icon" data-node-id="I83:87136;67:1270101;17:9091">
                   <div className="absolute inset-[2.34%_10.45%_4.46%_10.44%]" data-name="Union" data-node-id="I83:87136;67:1270101;17:9091;137:3521">
                     <svg className="absolute block inset-0 size-full" fill="none" height="26.0947" preserveAspectRatio="none" viewBox="0 0 22.1504 26.0947" width="22.1504">
-                      <path d="M7.23926 3.24902H14.9121V0H16.9121V3.24902H20.1504C21.255 3.24902 22.1504 4.14445 22.1504 5.24902V24.0947C22.15 25.199 21.2547 26.0947 20.1504 26.0947H2C0.895838 26.0945 0.000347188 25.1989 0 24.0947V5.24902C1.03069e-06 4.1446 0.89562 3.24925 2 3.24902H5.23926V0H7.23926V3.24902ZM2 24.0947H20.1504V10.9912H2V24.0947ZM15.5986 13.7686L10.9004 20.2217L10.3096 21.0322L9.5 20.4395L6.77051 18.4375L7.95215 16.8242L9.87305 18.2324L13.9814 12.5908L15.5986 13.7686ZM2 8.99121H20.1504V5.24902H2V8.99121Z" fill="#FFB92E" id="Union" />
+                      <path d="M7.23926 3.24902H14.9121V0H16.9121V3.24902H20.1504C21.255 3.24902 22.1504 4.14445 22.1504 5.24902V24.0947C22.15 25.199 21.2547 26.0947 20.1504 26.0947H2C0.895838 26.0945 0.000347188 25.1989 0 24.0947V5.24902C1.03069e-06 4.1446 0.89562 3.24925 2 3.24902H5.23926V0H7.23926V3.24902ZM2 24.0947H20.1504V10.9912H2V24.0947ZM15.5986 13.7686L10.9004 20.2217L10.3096 21.0322L9.5 20.4395L6.77051 18.4375L7.95215 16.8242L9.87305 18.2324L13.9814 12.5908L15.5986 13.7686ZM2 8.99121H20.1504V5.24902H2V8.99121Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -969,7 +969,7 @@ function MetricsMobile() {
                 <div className="relative shrink-0 size-[28px]" data-name="Icon" data-node-id="I83:87136;67:1270102;17:9091">
                   <div className="absolute inset-[4.46%_12.25%]" data-name="Union" data-node-id="I83:87136;67:1270102;17:9091;137:3368">
                     <svg className="absolute block inset-0 size-full" fill="none" height="25.502" preserveAspectRatio="none" viewBox="0 0 21.1406 25.502" width="21.1406">
-                      <path d="M19.1406 0C20.2452 0 21.1406 0.89543 21.1406 2V19.752C21.1406 20.3793 20.8464 20.9707 20.3457 21.3486L15.3779 25.0986C15.0309 25.3606 14.6077 25.5019 14.1729 25.502H2C0.895431 25.502 0 24.6065 0 23.502V2C1.9328e-07 0.895431 0.89543 0 2 0H19.1406ZM2 23.502H13.7812V17.7734H19.1406V2H2V23.502ZM15.7812 22.2871L19.1123 19.7734H15.7812V22.2871ZM10.293 5.87793C10.9587 5.02924 12.371 5.57591 12.2441 6.69141L11.7773 10.7969H14.8174C15.7368 10.7971 16.2502 11.859 15.6797 12.5801L10.2441 19.4473C9.54256 20.3337 8.12084 19.7127 8.29492 18.5957L8.87598 14.8643H6.43555C5.56097 14.8643 5.03541 13.8927 5.51465 13.1611L10.2314 5.96387L10.293 5.87793ZM8.10059 12.8643H9.92676C10.6017 12.8643 11.1175 13.4669 11.0137 14.1338L10.7959 15.5264L12.957 12.7969H10.7686C10.1118 12.7968 9.60149 12.2248 9.67578 11.5723L9.82812 10.2275L8.10059 12.8643Z" fill="#FFB92E" id="Union" />
+                      <path d="M19.1406 0C20.2452 0 21.1406 0.89543 21.1406 2V19.752C21.1406 20.3793 20.8464 20.9707 20.3457 21.3486L15.3779 25.0986C15.0309 25.3606 14.6077 25.5019 14.1729 25.502H2C0.895431 25.502 0 24.6065 0 23.502V2C1.9328e-07 0.895431 0.89543 0 2 0H19.1406ZM2 23.502H13.7812V17.7734H19.1406V2H2V23.502ZM15.7812 22.2871L19.1123 19.7734H15.7812V22.2871ZM10.293 5.87793C10.9587 5.02924 12.371 5.57591 12.2441 6.69141L11.7773 10.7969H14.8174C15.7368 10.7971 16.2502 11.859 15.6797 12.5801L10.2441 19.4473C9.54256 20.3337 8.12084 19.7127 8.29492 18.5957L8.87598 14.8643H6.43555C5.56097 14.8643 5.03541 13.8927 5.51465 13.1611L10.2314 5.96387L10.293 5.87793ZM8.10059 12.8643H9.92676C10.6017 12.8643 11.1175 13.4669 11.0137 14.1338L10.7959 15.5264L12.957 12.7969H10.7686C10.1118 12.7968 9.60149 12.2248 9.67578 11.5723L9.82812 10.2275L8.10059 12.8643Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -983,7 +983,7 @@ function MetricsMobile() {
                 <div className="relative shrink-0 size-[28px]" data-name="Icon" data-node-id="I83:87136;67:1270103;17:9091">
                   <div className="absolute inset-[5.22%_12.25%_4.46%_12.25%]" data-name="Union" data-node-id="I83:87136;67:1270103;17:9091;137:3452">
                     <svg className="absolute block inset-0 size-full" fill="none" height="25.29" preserveAspectRatio="none" viewBox="0 0 21.1406 25.29" width="21.1406">
-                      <path d="M14.2803 0C14.943 0 15.4805 0.537456 15.4805 1.2002V2.44434H19.1406C20.2452 2.44434 21.1406 3.33977 21.1406 4.44434V23.29C21.1403 24.3943 20.245 25.29 19.1406 25.29H2C0.895645 25.29 0.000347302 24.3943 0 23.29V4.44434C1.03082e-06 3.33977 0.895429 2.44434 2 2.44434H5.66016V1.2002C5.66016 0.537452 6.19761 0 6.86035 0H14.2803ZM2 4.44434V23.29H19.1406V4.44434H15.4805V5.6123C15.4805 6.27505 14.943 6.8125 14.2803 6.8125H6.86035C6.19761 6.8125 5.66016 6.27504 5.66016 5.6123V4.44434H2ZM15.4922 18.6797H5.53906V16.6797H15.4922V18.6797ZM15.4922 12.7734H5.53906V10.7734H15.4922V12.7734ZM7.66016 4.8125H13.4805V4.44434H13.4141V2.44434H13.4805V2H7.66016V4.8125Z" fill="#FFB92E" id="Union" />
+                      <path d="M14.2803 0C14.943 0 15.4805 0.537456 15.4805 1.2002V2.44434H19.1406C20.2452 2.44434 21.1406 3.33977 21.1406 4.44434V23.29C21.1403 24.3943 20.245 25.29 19.1406 25.29H2C0.895645 25.29 0.000347302 24.3943 0 23.29V4.44434C1.03082e-06 3.33977 0.895429 2.44434 2 2.44434H5.66016V1.2002C5.66016 0.537452 6.19761 0 6.86035 0H14.2803ZM2 4.44434V23.29H19.1406V4.44434H15.4805V5.6123C15.4805 6.27505 14.943 6.8125 14.2803 6.8125H6.86035C6.19761 6.8125 5.66016 6.27504 5.66016 5.6123V4.44434H2ZM15.4922 18.6797H5.53906V16.6797H15.4922V18.6797ZM15.4922 12.7734H5.53906V10.7734H15.4922V12.7734ZM7.66016 4.8125H13.4805V4.44434H13.4141V2.44434H13.4805V2H7.66016V4.8125Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -1002,7 +1002,7 @@ function TextMobile1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[1030px] relative shrink-0 w-full" data-name="Text" data-node-id="I83:87136;67:1270106;48:42580">
       <div aria-hidden className="h-[11px] relative shrink-0 w-[16px]" data-name="Symbol" data-node-id="I83:87136;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="11" preserveAspectRatio="none" viewBox="0 0 16 11" width="16">
-          <path d="M7.24933 0L3.86059 4.97895C4.7471 5.05614 5.47632 5.37778 6.04826 5.94386C6.6202 6.50994 6.90616 7.19181 6.90616 7.98947C6.90616 8.86433 6.5773 9.5848 5.91957 10.1509C5.26184 10.717 4.46113 11 3.51743 11C2.51653 11 1.67292 10.717 0.986596 10.1509C0.328866 9.5848 0 8.82573 0 7.87368C0 7.02456 0.343163 6.07252 1.02949 5.01754C1.71582 3.93684 2.8454 2.39298 4.41823 0.385964L4.76139 0H7.24933ZM16 0L12.6113 4.97895C13.4978 5.05614 14.227 5.37778 14.7989 5.94386C15.3995 6.50994 15.6997 7.19181 15.6997 7.98947C15.6997 8.86433 15.3709 9.5848 14.7131 10.1509C14.0554 10.717 13.2404 11 12.2681 11C11.2958 11 10.4665 10.717 9.78016 10.1509C9.09383 9.5848 8.75067 8.82573 8.75067 7.87368C8.75067 7.02456 9.09383 6.07252 9.78016 5.01754C10.4951 3.93684 11.639 2.39298 13.2118 0.385964L13.5121 0H16Z" fill="#FFB92E" id="Symbol" />
+          <path d="M7.24933 0L3.86059 4.97895C4.7471 5.05614 5.47632 5.37778 6.04826 5.94386C6.6202 6.50994 6.90616 7.19181 6.90616 7.98947C6.90616 8.86433 6.5773 9.5848 5.91957 10.1509C5.26184 10.717 4.46113 11 3.51743 11C2.51653 11 1.67292 10.717 0.986596 10.1509C0.328866 9.5848 0 8.82573 0 7.87368C0 7.02456 0.343163 6.07252 1.02949 5.01754C1.71582 3.93684 2.8454 2.39298 4.41823 0.385964L4.76139 0H7.24933ZM16 0L12.6113 4.97895C13.4978 5.05614 14.227 5.37778 14.7989 5.94386C15.3995 6.50994 15.6997 7.19181 15.6997 7.98947C15.6997 8.86433 15.3709 9.5848 14.7131 10.1509C14.0554 10.717 13.2404 11 12.2681 11C11.2958 11 10.4665 10.717 9.78016 10.1509C9.09383 9.5848 8.75067 8.82573 8.75067 7.87368C8.75067 7.02456 9.09383 6.07252 9.78016 5.01754C10.4951 3.93684 11.639 2.39298 13.2118 0.385964L13.5121 0H16Z" fill="#FFB92E" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[33px] min-w-full relative shrink-0 text-[#ffffffe0] text-[28px] text-center w-[min-content]" data-node-id="I83:87136;67:1270106;48:42585">
@@ -1152,17 +1152,16 @@ function HeaderMobile4() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315314;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315314;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315314;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[24px]" data-name="Background" data-node-id="I195:315314;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I195:315314;13:7671;52:155568">
               See the impact
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I195:315314;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315314;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -1212,7 +1211,7 @@ function CardMobile() {
 
 function CaseStudyCardMobile() {
   return (
-    <a aria-label="Portuguese Resuscitation Council case study" className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315314">
+    <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315314">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
           <CardMobile />
@@ -1226,12 +1225,14 @@ function MobileMobile() {
   return (
     <div className="bg-[#0e0d0b] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-59_589414" data-height="8469.150390625" data-name="Mobile" data-node-id="59:589414" data-width="360">
       <NavigationMobile />
-      <DetailHeaderMobile />
-      <BrandMobile />
-      <WebsiteMobile />
-      <ProductDesignMobile />
-      <DetailOutcomesMobile />
-      <CaseStudyCardMobile />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderMobile />
+        <BrandMobile />
+        <WebsiteMobile />
+        <ProductDesignMobile />
+        <DetailOutcomesMobile />
+        <CaseStudyCardMobile />
+      </main>
     </div>
   );
 }
@@ -1249,7 +1250,7 @@ function NavigationTablet() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="10.7188" preserveAspectRatio="none" viewBox="0 0 13.0303 10.7188" width="13.0303">
-                        <path d="M2.9375 6.38281C3.48968 6.38281 3.93734 6.83067 3.9375 7.38281V9.71875C3.9375 10.271 3.48978 10.7188 2.9375 10.7188H1C0.447748 10.7187 -4.3846e-08 10.271 0 9.71875V7.38281C0.000164462 6.83069 0.44785 6.38285 1 6.38281H2.9375ZM12.0303 6.38281C12.5822 6.38307 13.0301 6.83083 13.0303 7.38281V9.71875C13.0303 10.2709 12.5823 10.7185 12.0303 10.7188H6.41699C5.86485 10.7186 5.41699 10.2709 5.41699 9.71875V7.38281C5.41716 6.83077 5.86495 6.38298 6.41699 6.38281H12.0303ZM6.6123 0C7.16459 0 7.6123 0.447718 7.6123 1V3.33594C7.61218 3.88812 7.16451 4.33594 6.6123 4.33594H1C0.447793 4.33594 0.00012597 3.88812 0 3.33594V1C3.64613e-06 0.447718 0.447718 0 1 0H6.6123ZM12.0293 0C12.5816 0 13.0293 0.447718 13.0293 1V3.33594C13.0292 3.88811 12.5815 4.33594 12.0293 4.33594H10.0918C9.53978 4.33571 9.09192 3.88798 9.0918 3.33594V1C9.0918 0.447858 9.53971 0.000226738 10.0918 0H12.0293Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M2.9375 6.38281C3.48968 6.38281 3.93734 6.83067 3.9375 7.38281V9.71875C3.9375 10.271 3.48978 10.7188 2.9375 10.7188H1C0.447748 10.7187 -4.3846e-08 10.271 0 9.71875V7.38281C0.000164462 6.83069 0.44785 6.38285 1 6.38281H2.9375ZM12.0303 6.38281C12.5822 6.38307 13.0301 6.83083 13.0303 7.38281V9.71875C13.0303 10.2709 12.5823 10.7185 12.0303 10.7188H6.41699C5.86485 10.7186 5.41699 10.2709 5.41699 9.71875V7.38281C5.41716 6.83077 5.86495 6.38298 6.41699 6.38281H12.0303ZM6.6123 0C7.16459 0 7.6123 0.447718 7.6123 1V3.33594C7.61218 3.88812 7.16451 4.33594 6.6123 4.33594H1C0.447793 4.33594 0.00012597 3.88812 0 3.33594V1C3.64613e-06 0.447718 0.447718 0 1 0H6.6123ZM12.0293 0C12.5816 0 13.0293 0.447718 13.0293 1V3.33594C13.0292 3.88811 12.5815 4.33594 12.0293 4.33594H10.0918C9.53978 4.33571 9.09192 3.88798 9.0918 3.33594V1C9.0918 0.447858 9.53971 0.000226738 10.0918 0H12.0293Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -1329,14 +1330,14 @@ function TagsTablet() {
 
 function HeadlinesTablet() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I59:589393;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I59:589393;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
           <TextTablet />
           <TagsTablet />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -1501,7 +1502,7 @@ function ItemTablet() {
         <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63094;80:63007;82:83939">
           <div className="absolute inset-[-2.64%_-3.41%]">
             <svg className="block size-full" fill="none" height="99.5617" preserveAspectRatio="none" viewBox="0 0 78.3901 99.5617" width="78.3901">
-              <path d="M49.0819 97.0617H29.1457M52.1138 84.5432H26.1139M49.0819 43.6173H29.1457M39.075 70.8691V43.6173M39.1951 2.5C18.9304 2.5 2.5 18.9476 2.5 39.2334C2.5 52.7873 9.94385 64.497 20.8475 70.8691H57.5426C68.4762 64.497 75.8901 52.7873 75.8901 39.2334C75.8901 18.9476 59.4597 2.5 39.1951 2.5Z" id="Icon" stroke="#FFB92E" strokeWidth="5" />
+              <path d="M49.0819 97.0617H29.1457M52.1138 84.5432H26.1139M49.0819 43.6173H29.1457M39.075 70.8691V43.6173M39.1951 2.5C18.9304 2.5 2.5 18.9476 2.5 39.2334C2.5 52.7873 9.94385 64.497 20.8475 70.8691H57.5426C68.4762 64.497 75.8901 52.7873 75.8901 39.2334C75.8901 18.9476 59.4597 2.5 39.1951 2.5Z" stroke="#FFB92E" strokeWidth="5" />
             </svg>
           </div>
         </div>
@@ -1515,8 +1516,8 @@ function AddContainerTablet() {
   return (
     <div className="h-[62px] relative shrink-0 w-[24px]" data-name="Add Container" data-node-id="I80:63094;101:91023">
       <svg className="absolute block inset-0 size-full" fill="none" height="62" preserveAspectRatio="none" viewBox="0 0 24 62" width="24">
-        <g id="Add Container">
-          <path d="M9.51495 62V52.4956H0V47.4779H9.51495V38H14.5382V47.4779H24V52.4956H14.5382V62H9.51495Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M9.51495 62V52.4956H0V47.4779H9.51495V38H14.5382V47.4779H24V52.4956H14.5382V62H9.51495Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -1543,7 +1544,7 @@ function ItemTablet1() {
         <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63094;80:63014;82:83944">
           <div className="absolute inset-[-5.78%_-4.34%_-2.89%_-4.34%]">
             <svg className="block size-full" fill="none" height="93.9992" preserveAspectRatio="none" viewBox="0 0 108.541 93.9992" width="108.541">
-              <path d="M53.7685 59.8057V36.5268M53.7685 76.3597V69.2871M54.2705 5L104.211 91.4992H4.33013L54.2705 5Z" id="Icon" stroke="#FFB92E" strokeWidth="5" />
+              <path d="M53.7685 59.8057V36.5268M53.7685 76.3597V69.2871M54.2705 5L104.211 91.4992H4.33013L54.2705 5Z" stroke="#FFB92E" strokeWidth="5" />
             </svg>
           </div>
         </div>
@@ -1557,8 +1558,8 @@ function AddContainerTablet1() {
   return (
     <div className="h-[62px] relative shrink-0 w-[24px]" data-name="Add Container" data-node-id="I80:63094;101:91117">
       <svg className="absolute block inset-0 size-full" fill="none" height="62" preserveAspectRatio="none" viewBox="0 0 24 62" width="24">
-        <g id="Add Container">
-          <path d="M9.51495 62V52.4956H0V47.4779H9.51495V38H14.5382V47.4779H24V52.4956H14.5382V62H9.51495Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M9.51495 62V52.4956H0V47.4779H9.51495V38H14.5382V47.4779H24V52.4956H14.5382V62H9.51495Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -1585,7 +1586,7 @@ function ItemTablet2() {
         <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63094;80:63021;82:83949">
           <div className="absolute inset-[-4.09%_-5.61%_-3.46%_-5.61%]">
             <svg className="block size-full" fill="none" height="97.0445" preserveAspectRatio="none" viewBox="0 0 49.5378 97.0445" width="49.5378">
-              <path d="M34.5051 44.3934V86.653L24.7699 93.9241L15.0348 86.653V44.3934M2.5 24.3787C2.5 14.9973 8.30113 6.97082 16.5119 3.6908V23.6311L24.7704 29.696L33.029 23.6311V3.69203C41.2381 6.97282 47.0378 14.9985 47.0378 24.3787C47.0378 36.6775 37.0677 46.6476 24.7689 46.6476C12.4701 46.6476 2.5 36.6775 2.5 24.3787Z" id="Icon" stroke="#FFB92E" strokeWidth="5" />
+              <path d="M34.5051 44.3934V86.653L24.7699 93.9241L15.0348 86.653V44.3934M2.5 24.3787C2.5 14.9973 8.30113 6.97082 16.5119 3.6908V23.6311L24.7704 29.696L33.029 23.6311V3.69203C41.2381 6.97282 47.0378 14.9985 47.0378 24.3787C47.0378 36.6775 37.0677 46.6476 24.7689 46.6476C12.4701 46.6476 2.5 36.6775 2.5 24.3787Z" stroke="#FFB92E" strokeWidth="5" />
             </svg>
           </div>
         </div>
@@ -1622,34 +1623,34 @@ function VerticalTablet() {
     <div className="absolute contents inset-[7.64%_40.2%_6.34%_40.41%]" data-name="Vertical" data-node-id="I109:204543;111:231383">
       <div aria-hidden className="absolute inset-[7.64%_40.2%_6.34%_59.43%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231671">
         <svg className="absolute block inset-0 size-full" fill="none" height="392.886" preserveAspectRatio="none" viewBox="0 0 3 392.886" width="3">
-          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_59.22%_6.34%_40.41%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231672">
         <svg className="absolute block inset-0 size-full" fill="none" height="392.886" preserveAspectRatio="none" viewBox="0 0 3 392.886" width="3">
-          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_55.65%_10.82%_43.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231673">
         <svg className="absolute block inset-0 size-full" fill="none" height="352.026" preserveAspectRatio="none" viewBox="0 0 3 352.026" width="3">
-          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_52.47%_10.82%_47.16%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231674">
         <svg className="absolute block inset-0 size-full" fill="none" height="352.026" preserveAspectRatio="none" viewBox="0 0 3 352.026" width="3">
-          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_52.84%_6.34%_46.79%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231675">
         <svg className="absolute block inset-0 size-full" fill="none" height="392.886" preserveAspectRatio="none" viewBox="0 0 3 392.886" width="3">
-          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div className="absolute flex inset-[53.2%_40.35%_33.09%_40.47%] items-center justify-center" style={{ containerType: "size" }} data-node-id="I109:204543;111:235054">
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -1658,7 +1659,7 @@ function VerticalTablet() {
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -1667,7 +1668,7 @@ function VerticalTablet() {
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -1676,7 +1677,7 @@ function VerticalTablet() {
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -1685,7 +1686,7 @@ function VerticalTablet() {
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -1694,7 +1695,7 @@ function VerticalTablet() {
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -1703,7 +1704,7 @@ function VerticalTablet() {
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -1712,29 +1713,29 @@ function VerticalTablet() {
         <div className="flex-none h-[hypot(99.3048cqw,95.5315cqh)] rotate-[-68.85deg] w-[hypot(0.695211cqw,-4.46849cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="165.783" preserveAspectRatio="none" viewBox="0 0 3 165.783" width="3">
-              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V165.783H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_49.65%_6.34%_49.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231676">
         <svg className="absolute block inset-0 size-full" fill="none" height="392.886" preserveAspectRatio="none" viewBox="0 0 3 392.886" width="3">
-          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_46.9%_10.82%_52.73%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231677">
         <svg className="absolute block inset-0 size-full" fill="none" height="352.026" preserveAspectRatio="none" viewBox="0 0 3 352.026" width="3">
-          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_46.53%_6.34%_53.1%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231678">
         <svg className="absolute block inset-0 size-full" fill="none" height="392.886" preserveAspectRatio="none" viewBox="0 0 3 392.886" width="3">
-          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V392.886H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_43.74%_10.82%_55.89%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231679">
         <svg className="absolute block inset-0 size-full" fill="none" height="352.026" preserveAspectRatio="none" viewBox="0 0 3 352.026" width="3">
-          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V352.026H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
     </div>
@@ -1746,77 +1747,77 @@ function GridExpandedTablet() {
     <div className="absolute contents inset-[7.64%_0_6.34%_0]" data-name="Grid Expanded" data-node-id="I109:204543;111:231356">
       <div aria-hidden className="absolute inset-[77.4%_0_21.95%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231541">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[76.32%_0_23.02%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231542">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[20.81%_0_78.54%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231543">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[27.28%_0_72.06%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231544">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[30.23%_0_69.11%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231545">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[41.63%_0_57.71%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231546">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[26.08%_0_73.27%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231547">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[19.6%_0_79.74%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231548">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[81.5%_0_17.84%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231549">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[55.9%_0_43.45%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231550">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[57.02%_0_42.33%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231551">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[59.15%_0_40.19%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231552">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[48.72%_0_50.62%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231553">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[46.58%_0_52.77%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231554">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[53.28%_0_46.06%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204543;111:231555">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 812 3" width="812">
-          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M812 0V3H0V0H812Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <VerticalTablet />
@@ -1829,7 +1830,7 @@ function RightTablet() {
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204543;111:289695">
       <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[77.258px_-90.093px] mask-size-[406px_456.75px]" role="presentation" style={{ maskImage: `url("${imgFill1}")` }} data-name="Fill" data-node-id="I109:204543;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="282.926" preserveAspectRatio="none" viewBox="0 0 154.636 282.926" width="154.636">
-          <path d="M51.5859 219.479V249.524L77.4648 259.474L103.074 249.426V239.133L125.669 247.735V263.982L77.7344 282.926L28.9658 263.982V210.853L51.5859 219.479ZM125.669 203.085V225.753L28.9658 188.944V165.761L125.669 203.085ZM154.636 29.3584V132.8L125.669 144.146V180.686L99.9375 170.932V123.39L125.645 113.072V48.8408L99.9375 38.7441V93.0752L77.4648 101.016L54.7715 92.5605V38.2295L29.0156 48.8408V113.072L54.7715 122.605V153.631L0 132.506V29.3584L77.4648 0L154.636 29.3584Z" fill="#FFB92E" id="Fill" />
+          <path d="M51.5859 219.479V249.524L77.4648 259.474L103.074 249.426V239.133L125.669 247.735V263.982L77.7344 282.926L28.9658 263.982V210.853L51.5859 219.479ZM125.669 203.085V225.753L28.9658 188.944V165.761L125.669 203.085ZM154.636 29.3584V132.8L125.669 144.146V180.686L99.9375 170.932V123.39L125.645 113.072V48.8408L99.9375 38.7441V93.0752L77.4648 101.016L54.7715 92.5605V38.2295L29.0156 48.8408V113.072L54.7715 122.605V153.631L0 132.506V29.3584L77.4648 0L154.636 29.3584Z" fill="#FFB92E" />
         </svg>
       </div>
     </div>
@@ -1870,7 +1871,7 @@ function BrandTablet() {
         <GridExpandedTablet />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204543;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="282.901" preserveAspectRatio="none" viewBox="0 0 154.636 282.901" width="154.636">
-            <path d="M28.9658 210.877L51.5859 219.504V249.523L77.4648 259.474L103.099 249.426V239.133L125.669 247.734V263.958L77.7344 282.901L28.9658 263.958V210.877ZM31.3926 262.341L77.71 280.328L123.193 262.341V249.45L105.524 242.711V251.116L103.98 251.729L78.3467 261.777L77.4648 262.12L76.582 261.777L50.7031 251.827L49.1348 251.215V221.194L31.3926 214.455V262.341ZM125.669 203.084V225.753L28.9658 188.944V165.785L125.669 203.084ZM31.417 187.253L123.219 222.199V204.751L31.417 169.339V187.253ZM154.636 29.3584V132.8L125.669 144.146V180.686L99.9375 170.932V123.414L125.669 113.072V48.8408L99.9375 38.7441V93.0996L77.4648 101.04L54.7715 92.585V38.2295L29.0156 48.8408V113.072L54.7715 122.605V153.63L0 132.506V29.3584L77.4648 0L154.636 29.3584ZM2.40137 31.0742V130.84L52.2725 150.077V124.345L28.1328 115.4L26.54 114.812V47.248L28.0596 46.6113L53.8164 36L57.1982 34.6025V90.9189L77.4648 98.4668L97.4619 91.4082V35.1914L100.819 36.5146L126.552 46.6113L128.096 47.2236V114.763L126.552 115.376L102.363 125.104V169.29L123.194 177.181V142.505L124.763 141.892L152.186 131.134V31.0498L77.416 2.64648L2.40137 31.0742Z" fill="#FFB92E" id="Stroke" />
+            <path d="M28.9658 210.877L51.5859 219.504V249.523L77.4648 259.474L103.099 249.426V239.133L125.669 247.734V263.958L77.7344 282.901L28.9658 263.958V210.877ZM31.3926 262.341L77.71 280.328L123.193 262.341V249.45L105.524 242.711V251.116L103.98 251.729L78.3467 261.777L77.4648 262.12L76.582 261.777L50.7031 251.827L49.1348 251.215V221.194L31.3926 214.455V262.341ZM125.669 203.084V225.753L28.9658 188.944V165.785L125.669 203.084ZM31.417 187.253L123.219 222.199V204.751L31.417 169.339V187.253ZM154.636 29.3584V132.8L125.669 144.146V180.686L99.9375 170.932V123.414L125.669 113.072V48.8408L99.9375 38.7441V93.0996L77.4648 101.04L54.7715 92.585V38.2295L29.0156 48.8408V113.072L54.7715 122.605V153.63L0 132.506V29.3584L77.4648 0L154.636 29.3584ZM2.40137 31.0742V130.84L52.2725 150.077V124.345L28.1328 115.4L26.54 114.812V47.248L28.0596 46.6113L53.8164 36L57.1982 34.6025V90.9189L77.4648 98.4668L97.4619 91.4082V35.1914L100.819 36.5146L126.552 46.6113L128.096 47.2236V114.763L126.552 115.376L102.363 125.104V169.29L123.194 177.181V142.505L124.763 141.892L152.186 131.134V31.0498L77.416 2.64648L2.40137 31.0742Z" fill="#FFB92E" />
           </svg>
         </div>
         <RightTablet />
@@ -1905,7 +1906,7 @@ function ContainerTablet6() {
       <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I59:589411;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589411;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -1995,7 +1996,7 @@ function ContainerTablet8() {
       <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I60:709937;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709937;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -2150,7 +2151,7 @@ function MetricsTablet() {
                 <div className="relative shrink-0 size-[32px]" data-name="Icon" data-node-id="I83:87135;67:1270101;17:9091">
                   <div className="absolute inset-[2.34%_10.89%_4.91%_10.89%]" data-name="Union" data-node-id="I83:87135;67:1270101;17:9091;137:3521">
                     <svg className="absolute block inset-0 size-full" fill="none" height="29.6787" preserveAspectRatio="none" viewBox="0 0 25.0293 29.6787" width="25.0293">
-                      <path d="M7.9873 3.85547H17.041V0H19.041V3.85547H23.0293C24.1336 3.85576 25.0293 4.75108 25.0293 5.85547V27.6787C25.0293 28.7831 24.1336 29.6784 23.0293 29.6787H2C0.895431 29.6787 0 28.7833 0 27.6787V5.85547C0 4.7509 0.895431 3.85547 2 3.85547H5.9873V0H7.9873V3.85547ZM2 27.6787H23.0293V12.418H2V27.6787ZM17.5684 15.6514L12.1982 23.0264L11.6074 23.8369L10.7988 23.2441L7.67871 20.9561L8.26953 20.1494L8.86035 19.3438L11.1709 21.0371L15.9512 14.4736L17.5684 15.6514ZM2 10.418H23.0293V5.85547H2V10.418Z" fill="#FFB92E" id="Union" />
+                      <path d="M7.9873 3.85547H17.041V0H19.041V3.85547H23.0293C24.1336 3.85576 25.0293 4.75108 25.0293 5.85547V27.6787C25.0293 28.7831 24.1336 29.6784 23.0293 29.6787H2C0.895431 29.6787 0 28.7833 0 27.6787V5.85547C0 4.7509 0.895431 3.85547 2 3.85547H5.9873V0H7.9873V3.85547ZM2 27.6787H23.0293V12.418H2V27.6787ZM17.5684 15.6514L12.1982 23.0264L11.6074 23.8369L10.7988 23.2441L7.67871 20.9561L8.26953 20.1494L8.86035 19.3438L11.1709 21.0371L15.9512 14.4736L17.5684 15.6514ZM2 10.418H23.0293V5.85547H2V10.418Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -2164,7 +2165,7 @@ function MetricsTablet() {
                 <div className="relative shrink-0 size-[32px]" data-name="Icon" data-node-id="I83:87135;67:1270102;17:9091">
                   <div className="absolute inset-[4.91%_12.7%]" data-name="Union" data-node-id="I83:87135;67:1270102;17:9091;137:3368">
                     <svg className="absolute block inset-0 size-full" fill="none" height="28.8594" preserveAspectRatio="none" viewBox="0 0 23.875 28.8594" width="23.875">
-                      <path d="M21.875 0C22.9796 0 23.875 0.895431 23.875 2V22.502C23.875 23.1293 23.5808 23.7207 23.0801 24.0986L17.3076 28.4561C16.9606 28.718 16.5373 28.8594 16.1025 28.8594H2C0.89543 28.8594 0 27.9639 0 26.8594V2C3.22133e-07 0.895431 0.89543 0 2 0H21.875ZM2 26.8594H15.75V20.3125H21.875V2H2V26.8594ZM17.75 25.6152L21.875 22.502V22.3125H17.75V25.6152ZM11.7646 6.61523C12.4304 5.76678 13.8427 6.31317 13.7158 7.42871L13.1562 12.3398H16.8203C17.74 12.3398 18.2533 13.4009 17.6826 14.1221L11.4189 22.0371C10.7175 22.9234 9.29606 22.3023 9.46973 21.1855L10.168 16.7021H7.18555C6.31097 16.7021 5.78543 15.7306 6.26465 14.999L11.7021 6.70117L11.7646 6.61523ZM8.85059 14.7021H11.2188C11.8938 14.7021 12.4095 15.3047 12.3057 15.9717L11.9707 18.1152L14.96 14.3398H12.1484C11.4917 14.3398 10.9814 13.7678 11.0557 13.1152L11.2998 10.9629L8.85059 14.7021Z" fill="#FFB92E" id="Union" />
+                      <path d="M21.875 0C22.9796 0 23.875 0.895431 23.875 2V22.502C23.875 23.1293 23.5808 23.7207 23.0801 24.0986L17.3076 28.4561C16.9606 28.718 16.5373 28.8594 16.1025 28.8594H2C0.89543 28.8594 0 27.9639 0 26.8594V2C3.22133e-07 0.895431 0.89543 0 2 0H21.875ZM2 26.8594H15.75V20.3125H21.875V2H2V26.8594ZM17.75 25.6152L21.875 22.502V22.3125H17.75V25.6152ZM11.7646 6.61523C12.4304 5.76678 13.8427 6.31317 13.7158 7.42871L13.1562 12.3398H16.8203C17.74 12.3398 18.2533 13.4009 17.6826 14.1221L11.4189 22.0371C10.7175 22.9234 9.29606 22.3023 9.46973 21.1855L10.168 16.7021H7.18555C6.31097 16.7021 5.78543 15.7306 6.26465 14.999L11.7021 6.70117L11.7646 6.61523ZM8.85059 14.7021H11.2188C11.8938 14.7021 12.4095 15.3047 12.3057 15.9717L11.9707 18.1152L14.96 14.3398H12.1484C11.4917 14.3398 10.9814 13.7678 11.0557 13.1152L11.2998 10.9629L8.85059 14.7021Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -2178,7 +2179,7 @@ function MetricsTablet() {
                 <div className="relative shrink-0 size-[32px]" data-name="Icon" data-node-id="I83:87135;67:1270103;17:9091">
                   <div className="absolute inset-[5.66%_12.7%_4.91%_12.7%]" data-name="Union" data-node-id="I83:87135;67:1270103;17:9091;137:3452">
                     <svg className="absolute block inset-0 size-full" fill="none" height="28.6162" preserveAspectRatio="none" viewBox="0 0 23.875 28.6162" width="23.875">
-                      <path d="M16.2061 0C16.8688 0 17.4062 0.537454 17.4062 1.2002V2.79297H21.875C22.9796 2.79297 23.875 3.6884 23.875 4.79297V26.6162C23.875 27.7208 22.9796 28.6162 21.875 28.6162H2C0.89543 28.6162 0 27.7208 0 26.6162V4.79297C0 3.6884 0.895431 2.79297 2 2.79297H6.46875V1.2002C6.46875 0.537452 7.00621 0 7.66895 0H16.2061ZM2 4.79297V26.6162H21.875V4.79297H17.4062V6.2998C17.4062 6.96255 16.8688 7.5 16.2061 7.5H7.66895C7.0062 7.5 6.46875 6.96255 6.46875 6.2998V4.79297H2ZM17.5625 21.0625H6.1875V19.0625H17.5625V21.0625ZM17.5625 14.3125H6.1875V12.3125H17.5625V14.3125ZM8.46875 5.5H15.4062V4.79297H15.1875V2.79297H15.4062V2H8.46875V5.5Z" fill="#FFB92E" id="Union" />
+                      <path d="M16.2061 0C16.8688 0 17.4062 0.537454 17.4062 1.2002V2.79297H21.875C22.9796 2.79297 23.875 3.6884 23.875 4.79297V26.6162C23.875 27.7208 22.9796 28.6162 21.875 28.6162H2C0.89543 28.6162 0 27.7208 0 26.6162V4.79297C0 3.6884 0.895431 2.79297 2 2.79297H6.46875V1.2002C6.46875 0.537452 7.00621 0 7.66895 0H16.2061ZM2 4.79297V26.6162H21.875V4.79297H17.4062V6.2998C17.4062 6.96255 16.8688 7.5 16.2061 7.5H7.66895C7.0062 7.5 6.46875 6.96255 6.46875 6.2998V4.79297H2ZM17.5625 21.0625H6.1875V19.0625H17.5625V21.0625ZM17.5625 14.3125H6.1875V12.3125H17.5625V14.3125ZM8.46875 5.5H15.4062V4.79297H15.1875V2.79297H15.4062V2H8.46875V5.5Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -2197,7 +2198,7 @@ function TextTablet1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[1030px] relative shrink-0 w-full" data-name="Text" data-node-id="I83:87135;67:1270106;48:42580">
       <div aria-hidden className="h-[19px] relative shrink-0 w-[24px]" data-name="Symbol" data-node-id="I83:87135;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="19" preserveAspectRatio="none" viewBox="0 0 24 19" width="24">
-          <path d="M10.874 0L5.79088 8.6C7.12064 8.73333 8.21448 9.28889 9.07239 10.2667C9.93029 11.2444 10.3592 12.4222 10.3592 13.8C10.3592 15.3111 9.86595 16.5556 8.87935 17.5333C7.89276 18.5111 6.69169 19 5.27614 19C3.7748 19 2.50938 18.5111 1.47989 17.5333C0.493298 16.5556 0 15.2444 0 13.6C0 12.1333 0.514745 10.4889 1.54424 8.66667C2.57373 6.8 4.2681 4.13333 6.62735 0.666666L7.14209 0H10.874ZM24 0L18.9169 8.6C20.2466 8.73333 21.3405 9.28889 22.1984 10.2667C23.0992 11.2444 23.5496 12.4222 23.5496 13.8C23.5496 15.3111 23.0563 16.5556 22.0697 17.5333C21.0831 18.5111 19.8606 19 18.4021 19C16.9437 19 15.6997 18.5111 14.6702 17.5333C13.6407 16.5556 13.126 15.2444 13.126 13.6C13.126 12.1333 13.6407 10.4889 14.6702 8.66667C15.7426 6.8 17.4584 4.13333 19.8177 0.666666L20.2681 0H24Z" fill="#FFB92E" id="Symbol" />
+          <path d="M10.874 0L5.79088 8.6C7.12064 8.73333 8.21448 9.28889 9.07239 10.2667C9.93029 11.2444 10.3592 12.4222 10.3592 13.8C10.3592 15.3111 9.86595 16.5556 8.87935 17.5333C7.89276 18.5111 6.69169 19 5.27614 19C3.7748 19 2.50938 18.5111 1.47989 17.5333C0.493298 16.5556 0 15.2444 0 13.6C0 12.1333 0.514745 10.4889 1.54424 8.66667C2.57373 6.8 4.2681 4.13333 6.62735 0.666666L7.14209 0H10.874ZM24 0L18.9169 8.6C20.2466 8.73333 21.3405 9.28889 22.1984 10.2667C23.0992 11.2444 23.5496 12.4222 23.5496 13.8C23.5496 15.3111 23.0563 16.5556 22.0697 17.5333C21.0831 18.5111 19.8606 19 18.4021 19C16.9437 19 15.6997 18.5111 14.6702 17.5333C13.6407 16.5556 13.126 15.2444 13.126 13.6C13.126 12.1333 13.6407 10.4889 14.6702 8.66667C15.7426 6.8 17.4584 4.13333 19.8177 0.666666L20.2681 0H24Z" fill="#FFB92E" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[52px] min-w-full relative shrink-0 text-[#ffffffe0] text-[48px] text-center w-[min-content]" data-node-id="I83:87135;67:1270106;48:42585">
@@ -2357,17 +2358,16 @@ function HeaderTablet4() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315313;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315313;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315313;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[24px]" data-name="Background" data-node-id="I195:315313;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I195:315313;13:7671;52:155568">
               See the impact
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I195:315313;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315313;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -2417,7 +2417,7 @@ function CardTablet() {
 
 function CaseStudyCardTablet() {
   return (
-    <a aria-label="Portuguese Resuscitation Council case study" className="cursor-pointer max-w-[1000px] relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315313">
+    <a className="cursor-pointer max-w-[1000px] relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315313">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
           <CardTablet />
@@ -2431,12 +2431,14 @@ function TabletTablet() {
   return (
     <div className="bg-[#0e0d0b] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-59_589391" data-height="12161.25" data-name="Tablet" data-node-id="59:589391" data-width="720">
       <NavigationTablet />
-      <DetailHeaderTablet />
-      <BrandTablet />
-      <WebsiteTablet />
-      <ProductDesignTablet />
-      <DetailOutcomesTablet />
-      <CaseStudyCardTablet />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderTablet />
+        <BrandTablet />
+        <WebsiteTablet />
+        <ProductDesignTablet />
+        <DetailOutcomesTablet />
+        <CaseStudyCardTablet />
+      </main>
     </div>
   );
 }
@@ -2454,7 +2456,7 @@ function NavigationLaptop() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="12.25" preserveAspectRatio="none" viewBox="0 0 14.8916 12.25" width="14.8916">
-                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -2534,14 +2536,14 @@ function TagsLaptop() {
 
 function HeadlinesLaptop() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I59:589370;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I59:589370;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[40px] relative size-full">
           <TextLaptop />
           <TagsLaptop />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -2649,7 +2651,7 @@ function ListLaptop() {
 
 function ContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative shrink-0 w-[1568px] z-[1]" data-name="Container" data-node-id="I59:589370;68:6790">
+    <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589370;68:6790">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589370;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
       <ListLaptop />
     </div>
@@ -2702,7 +2704,7 @@ function ItemLaptop() {
         <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63093;80:63007;82:83939">
           <div className="absolute inset-[-2.09%_-2.7%]">
             <svg className="block size-full" fill="none" height="174.302" preserveAspectRatio="none" viewBox="0 0 136.844 174.302" width="136.844">
-              <path d="M85.9142 170.802H50.6425M91.2782 148.653H45.2784M85.9142 76.246H50.6425M68.2097 124.461V76.246M68.422 3.5C32.5692 3.5 3.5 32.5995 3.5 68.4899C3.5 92.4698 16.6699 113.187 35.961 124.461H100.883C120.227 113.187 133.344 92.4698 133.344 68.4899C133.344 32.5995 104.275 3.5 68.422 3.5Z" id="Icon" stroke="#FFB92E" strokeWidth="7" />
+              <path d="M85.9142 170.802H50.6425M91.2782 148.653H45.2784M85.9142 76.246H50.6425M68.2097 124.461V76.246M68.422 3.5C32.5692 3.5 3.5 32.5995 3.5 68.4899C3.5 92.4698 16.6699 113.187 35.961 124.461H100.883C120.227 113.187 133.344 92.4698 133.344 68.4899C133.344 32.5995 104.275 3.5 68.422 3.5Z" stroke="#FFB92E" strokeWidth="7" />
             </svg>
           </div>
         </div>
@@ -2716,8 +2718,8 @@ function AddContainerLaptop() {
   return (
     <div className="h-[104px] relative shrink-0 w-[32px]" data-name="Add Container" data-node-id="I80:63093;101:91023">
       <svg className="absolute block inset-0 size-full" fill="none" height="104" preserveAspectRatio="none" viewBox="0 0 32 104" width="32">
-        <g id="Add Container">
-          <path d="M12.6866 104V91.3274H0V84.6372H12.6866V72H19.3843V84.6372H32V91.3274H19.3843V104H12.6866Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M12.6866 104V91.3274H0V84.6372H12.6866V72H19.3843V84.6372H32V91.3274H19.3843V104H12.6866Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -2744,7 +2746,7 @@ function ItemLaptop1() {
         <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63093;80:63014;82:83944">
           <div className="absolute inset-[-4.57%_-3.43%_-2.29%_-3.43%]">
             <svg className="block size-full" fill="none" height="163.537" preserveAspectRatio="none" viewBox="0 0 188.836 163.537" width="188.836">
-              <path d="M93.5301 103.964V62.7783M93.5301 133.252V120.739M94.4182 7L182.774 160.037H6.06218L94.4182 7Z" id="Icon" stroke="#FFB92E" strokeWidth="7" />
+              <path d="M93.5301 103.964V62.7783M93.5301 133.252V120.739M94.4182 7L182.774 160.037H6.06218L94.4182 7Z" stroke="#FFB92E" strokeWidth="7" />
             </svg>
           </div>
         </div>
@@ -2758,8 +2760,8 @@ function AddContainerLaptop1() {
   return (
     <div className="h-[104px] relative shrink-0 w-[32px]" data-name="Add Container" data-node-id="I80:63093;101:91117">
       <svg className="absolute block inset-0 size-full" fill="none" height="104" preserveAspectRatio="none" viewBox="0 0 32 104" width="32">
-        <g id="Add Container">
-          <path d="M12.6866 104V91.3274H0V84.6372H12.6866V72H19.3843V84.6372H32V91.3274H19.3843V104H12.6866Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M12.6866 104V91.3274H0V84.6372H12.6866V72H19.3843V84.6372H32V91.3274H19.3843V104H12.6866Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -2786,7 +2788,7 @@ function ItemLaptop2() {
         <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63093;80:63021;82:83949">
           <div className="absolute inset-[-3.24%_-4.44%_-2.74%_-4.44%]">
             <svg className="block size-full" fill="none" height="169.179" preserveAspectRatio="none" viewBox="0 0 85.7977 169.179" width="85.7977">
-              <path d="M60.1244 77.1794V151.946L42.9007 164.811L25.677 151.946V77.1794M3.5 41.7688C3.5 25.1709 13.7635 10.9702 28.2902 5.16712V40.4462L42.9015 51.1763L57.5129 40.4462V5.16929C72.0367 10.9738 82.2977 25.173 82.2977 41.7688C82.2977 63.5282 64.6582 81.1676 42.8988 81.1676C21.1395 81.1676 3.5 63.5282 3.5 41.7688Z" id="Icon" stroke="#FFB92E" strokeWidth="7" />
+              <path d="M60.1244 77.1794V151.946L42.9007 164.811L25.677 151.946V77.1794M3.5 41.7688C3.5 25.1709 13.7635 10.9702 28.2902 5.16712V40.4462L42.9015 51.1763L57.5129 40.4462V5.16929C72.0367 10.9738 82.2977 25.173 82.2977 41.7688C82.2977 63.5282 64.6582 81.1676 42.8988 81.1676C21.1395 81.1676 3.5 63.5282 3.5 41.7688Z" stroke="#FFB92E" strokeWidth="7" />
             </svg>
           </div>
         </div>
@@ -2823,34 +2825,34 @@ function VerticalLaptop() {
     <div className="absolute contents inset-[7.64%_40.33%_6.34%_40.41%]" data-name="Vertical" data-node-id="I109:204542;111:231383">
       <div aria-hidden className="absolute inset-[7.64%_40.33%_6.34%_59.43%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231671">
         <svg className="absolute block inset-0 size-full" fill="none" height="615.457" preserveAspectRatio="none" viewBox="0 0 3 615.457" width="3">
-          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_59.36%_6.34%_40.41%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231672">
         <svg className="absolute block inset-0 size-full" fill="none" height="615.457" preserveAspectRatio="none" viewBox="0 0 3 615.457" width="3">
-          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_55.78%_10.82%_43.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231673">
         <svg className="absolute block inset-0 size-full" fill="none" height="551.45" preserveAspectRatio="none" viewBox="0 0 3 551.45" width="3">
-          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_52.6%_10.82%_47.16%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231674">
         <svg className="absolute block inset-0 size-full" fill="none" height="551.45" preserveAspectRatio="none" viewBox="0 0 3 551.45" width="3">
-          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_52.98%_6.34%_46.79%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231675">
         <svg className="absolute block inset-0 size-full" fill="none" height="615.457" preserveAspectRatio="none" viewBox="0 0 3 615.457" width="3">
-          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div className="absolute flex inset-[53.42%_40.4%_33.09%_40.47%] items-center justify-center" style={{ containerType: "size" }} data-node-id="I109:204542;111:235054">
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -2859,7 +2861,7 @@ function VerticalLaptop() {
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -2868,7 +2870,7 @@ function VerticalLaptop() {
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -2877,7 +2879,7 @@ function VerticalLaptop() {
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -2886,7 +2888,7 @@ function VerticalLaptop() {
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -2895,7 +2897,7 @@ function VerticalLaptop() {
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -2904,7 +2906,7 @@ function VerticalLaptop() {
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -2913,29 +2915,29 @@ function VerticalLaptop() {
         <div className="flex-none h-[hypot(99.5551cqw,97.1006cqh)] rotate-[-68.85deg] w-[hypot(0.444917cqw,-2.89938cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="259.7" preserveAspectRatio="none" viewBox="0 0 3 259.7" width="3">
-              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V259.7H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_49.78%_6.34%_49.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231676">
         <svg className="absolute block inset-0 size-full" fill="none" height="615.457" preserveAspectRatio="none" viewBox="0 0 3 615.457" width="3">
-          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_47.04%_10.82%_52.73%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231677">
         <svg className="absolute block inset-0 size-full" fill="none" height="551.45" preserveAspectRatio="none" viewBox="0 0 3 551.45" width="3">
-          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_46.66%_6.34%_53.1%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231678">
         <svg className="absolute block inset-0 size-full" fill="none" height="615.457" preserveAspectRatio="none" viewBox="0 0 3 615.457" width="3">
-          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V615.457H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_43.88%_10.82%_55.89%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231679">
         <svg className="absolute block inset-0 size-full" fill="none" height="551.45" preserveAspectRatio="none" viewBox="0 0 3 551.45" width="3">
-          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V551.45H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
     </div>
@@ -2947,77 +2949,77 @@ function GridExpandedLaptop() {
     <div className="absolute contents inset-[7.64%_0_6.34%_0]" data-name="Grid Expanded" data-node-id="I109:204542;111:231356">
       <div aria-hidden className="absolute inset-[77.4%_0_22.19%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231541">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[76.32%_0_23.26%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231542">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[20.81%_0_78.77%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231543">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[27.28%_0_72.3%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231544">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[30.23%_0_69.35%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231545">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[41.63%_0_57.95%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231546">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[26.08%_0_73.51%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231547">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[19.6%_0_79.98%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231548">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[81.5%_0_18.08%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231549">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[55.9%_0_43.68%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231550">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[57.02%_0_42.56%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231551">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[59.15%_0_40.43%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231552">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[48.72%_0_50.86%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231553">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[46.58%_0_53%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231554">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[53.28%_0_46.3%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204542;111:231555">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1272 3" width="1272">
-          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1272 0V3H0V0H1272Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <VerticalLaptop />
@@ -3030,7 +3032,7 @@ function RightLaptop() {
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204542;111:289695">
       <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[121.027px_-141.131px] mask-size-[636px_715.5px]" role="presentation" style={{ maskImage: `url("${imgFill2}")` }} data-name="Fill" data-node-id="I109:204542;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="443.204" preserveAspectRatio="none" viewBox="0 0 242.238 443.204" width="242.238">
-          <path d="M80.8096 343.814V390.88L121.349 406.466L161.466 390.727V374.603L196.861 388.077V413.529L121.771 443.204L45.376 413.529V330.302L80.8096 343.814ZM196.861 318.133V353.643L45.376 295.981V259.665L196.861 318.133ZM242.238 45.9902V208.031L196.861 225.806V283.044L156.553 267.766V193.29L196.823 177.128V76.5098L156.553 60.6934V145.803L121.35 158.24L85.8008 144.996V59.8867L45.4531 76.5098V177.128L85.8008 192.062V240.662L0 207.571V45.9902L121.35 0L242.238 45.9902Z" fill="#FFB92E" id="Fill" />
+          <path d="M80.8096 343.814V390.88L121.349 406.466L161.466 390.727V374.603L196.861 388.077V413.529L121.771 443.204L45.376 413.529V330.302L80.8096 343.814ZM196.861 318.133V353.643L45.376 295.981V259.665L196.861 318.133ZM242.238 45.9902V208.031L196.861 225.806V283.044L156.553 267.766V193.29L196.823 177.128V76.5098L156.553 60.6934V145.803L121.35 158.24L85.8008 144.996V59.8867L45.4531 76.5098V177.128L85.8008 192.062V240.662L0 207.571V45.9902L121.35 0L242.238 45.9902Z" fill="#FFB92E" />
         </svg>
       </div>
     </div>
@@ -3071,7 +3073,7 @@ function BrandLaptop() {
         <GridExpandedLaptop />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204542;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="443.166" preserveAspectRatio="none" viewBox="0 0 242.238 443.166" width="242.238">
-            <path d="M45.376 330.34L80.8096 343.854V390.88L121.35 406.466L161.505 390.727V374.604L196.861 388.078V413.491L121.771 443.166L45.376 413.491V330.34ZM49.1768 410.958L121.733 439.136L192.984 410.958V390.765L165.306 380.208V393.376L162.887 394.335L122.731 410.075L121.35 410.612L119.968 410.075L79.4277 394.488L76.9707 393.529V346.502L49.1768 335.945V410.958ZM196.861 318.133V353.644L45.376 295.982V259.704L196.861 318.133ZM49.2148 293.333L193.022 348.076V320.743L49.2148 265.271V293.333ZM242.238 45.9902V208.032L196.862 225.807V283.045L156.553 267.766V193.329L196.862 177.129V76.5098L156.553 60.6934V145.841L121.35 158.279L85.8008 145.035V59.8877L45.4531 76.5098V177.129L85.8008 192.062V240.663L0 207.571V45.9902L121.35 0L242.238 45.9902ZM3.7627 48.6777V204.961L81.8848 235.097V194.788L44.0713 180.775L41.5762 179.854V74.0146L43.9561 73.0166L84.3037 56.3945L89.6016 54.2061V142.425L121.35 154.248L152.676 143.192V55.127L157.935 57.2002L198.244 73.0166L200.662 73.9766V179.777L198.244 180.737L160.354 195.978V265.193L192.984 277.555V223.234L195.441 222.274L238.399 205.422V48.6396L121.272 4.14648L3.7627 48.6777Z" fill="#FFB92E" id="Stroke" />
+            <path d="M45.376 330.34L80.8096 343.854V390.88L121.35 406.466L161.505 390.727V374.604L196.861 388.078V413.491L121.771 443.166L45.376 413.491V330.34ZM49.1768 410.958L121.733 439.136L192.984 410.958V390.765L165.306 380.208V393.376L162.887 394.335L122.731 410.075L121.35 410.612L119.968 410.075L79.4277 394.488L76.9707 393.529V346.502L49.1768 335.945V410.958ZM196.861 318.133V353.644L45.376 295.982V259.704L196.861 318.133ZM49.2148 293.333L193.022 348.076V320.743L49.2148 265.271V293.333ZM242.238 45.9902V208.032L196.862 225.807V283.045L156.553 267.766V193.329L196.862 177.129V76.5098L156.553 60.6934V145.841L121.35 158.279L85.8008 145.035V59.8877L45.4531 76.5098V177.129L85.8008 192.062V240.663L0 207.571V45.9902L121.35 0L242.238 45.9902ZM3.7627 48.6777V204.961L81.8848 235.097V194.788L44.0713 180.775L41.5762 179.854V74.0146L43.9561 73.0166L84.3037 56.3945L89.6016 54.2061V142.425L121.35 154.248L152.676 143.192V55.127L157.935 57.2002L198.244 73.0166L200.662 73.9766V179.777L198.244 180.737L160.354 195.978V265.193L192.984 277.555V223.234L195.441 222.274L238.399 205.422V48.6396L121.272 4.14648L3.7627 48.6777Z" fill="#FFB92E" />
           </svg>
         </div>
         <RightLaptop />
@@ -3106,7 +3108,7 @@ function ContainerLaptop6() {
       <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I59:589388;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589388;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -3196,7 +3198,7 @@ function ContainerLaptop8() {
       <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I60:709922;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709922;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -3370,7 +3372,7 @@ function MetricsLaptop() {
                 <div className="relative shrink-0 size-[32px]" data-name="Icon" data-node-id="I83:87134;67:1270101;17:9091">
                   <div className="absolute inset-[2.34%_10.11%_4.13%_10.11%]" data-name="Union" data-node-id="I83:87134;67:1270101;17:9091;137:3521">
                     <svg className="absolute block inset-0 size-full" fill="none" height="29.9287" preserveAspectRatio="none" viewBox="0 0 25.5293 29.9287" width="25.5293">
-                      <path d="M8.4873 3.60547H17.041V0H19.541V3.60547H23.2793C24.5217 3.60576 25.5293 4.61301 25.5293 5.85547V27.6787C25.5293 28.9212 24.5217 29.9284 23.2793 29.9287H2.25C1.00736 29.9287 0 28.9214 0 27.6787V5.85547C0 4.61283 1.00736 3.60547 2.25 3.60547H5.9873V0H8.4873V3.60547ZM2.5 27.4287H23.0293V12.668H2.5V27.4287ZM17.0098 15.0625L18.0195 15.7979L12.6504 23.1729L11.9121 24.1875L10.9014 23.4453L7.78027 21.1582L8.51953 20.1494L9.25879 19.1416L11.3672 20.6875L15.999 14.3271L17.0098 15.0625ZM2.5 10.168H23.0293V6.10547H2.5V10.168Z" fill="#FFB92E" id="Union" />
+                      <path d="M8.4873 3.60547H17.041V0H19.541V3.60547H23.2793C24.5217 3.60576 25.5293 4.61301 25.5293 5.85547V27.6787C25.5293 28.9212 24.5217 29.9284 23.2793 29.9287H2.25C1.00736 29.9287 0 28.9214 0 27.6787V5.85547C0 4.61283 1.00736 3.60547 2.25 3.60547H5.9873V0H8.4873V3.60547ZM2.5 27.4287H23.0293V12.668H2.5V27.4287ZM17.0098 15.0625L18.0195 15.7979L12.6504 23.1729L11.9121 24.1875L10.9014 23.4453L7.78027 21.1582L8.51953 20.1494L9.25879 19.1416L11.3672 20.6875L15.999 14.3271L17.0098 15.0625ZM2.5 10.168H23.0293V6.10547H2.5V10.168Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -3384,7 +3386,7 @@ function MetricsLaptop() {
                 <div className="relative shrink-0 size-[32px]" data-name="Icon" data-node-id="I83:87134;67:1270102;17:9091">
                   <div className="absolute inset-[4.13%_11.91%]" data-name="Union" data-node-id="I83:87134;67:1270102;17:9091;137:3368">
                     <svg className="absolute block inset-0 size-full" fill="none" height="29.3594" preserveAspectRatio="none" viewBox="0 0 24.375 29.3594" width="24.375">
-                      <path d="M22.125 0C23.3676 0 24.375 1.00736 24.375 2.25V22.752C24.375 23.4577 24.0438 24.1227 23.4805 24.5479L17.708 28.9053C17.3176 29.2 16.8417 29.3594 16.3525 29.3594H2.25C1.00736 29.3594 0 28.352 0 27.1094V2.25C3.22133e-07 1.00736 1.00736 0 2.25 0H22.125ZM2.5 26.8594H15.75V20.3125H21.875V2.5H2.5V26.8594ZM18.25 25.3633L21.6289 22.8125H18.25V25.3633ZM11.7432 6.81445C12.5227 5.62496 14.3747 6.29392 14.2139 7.70703L13.6865 12.3398H17.0703C18.199 12.3398 18.8293 13.6423 18.1289 14.5273L11.8652 22.4424C11.0042 23.5303 9.25901 22.7674 9.47266 21.3965L10.126 17.2021H7.43555C6.36226 17.2021 5.71767 16.0101 6.30566 15.1123L11.7432 6.81445ZM9.56348 14.7021H11.4688C12.2972 14.7021 12.9302 15.4412 12.8027 16.2598L12.6143 17.4658L14.6934 14.8398H12.3984C11.5924 14.8398 10.9655 14.1378 11.0566 13.3369L11.1816 12.2305L9.56348 14.7021Z" fill="#FFB92E" id="Union" />
+                      <path d="M22.125 0C23.3676 0 24.375 1.00736 24.375 2.25V22.752C24.375 23.4577 24.0438 24.1227 23.4805 24.5479L17.708 28.9053C17.3176 29.2 16.8417 29.3594 16.3525 29.3594H2.25C1.00736 29.3594 0 28.352 0 27.1094V2.25C3.22133e-07 1.00736 1.00736 0 2.25 0H22.125ZM2.5 26.8594H15.75V20.3125H21.875V2.5H2.5V26.8594ZM18.25 25.3633L21.6289 22.8125H18.25V25.3633ZM11.7432 6.81445C12.5227 5.62496 14.3747 6.29392 14.2139 7.70703L13.6865 12.3398H17.0703C18.199 12.3398 18.8293 13.6423 18.1289 14.5273L11.8652 22.4424C11.0042 23.5303 9.25901 22.7674 9.47266 21.3965L10.126 17.2021H7.43555C6.36226 17.2021 5.71767 16.0101 6.30566 15.1123L11.7432 6.81445ZM9.56348 14.7021H11.4688C12.2972 14.7021 12.9302 15.4412 12.8027 16.2598L12.6143 17.4658L14.6934 14.8398H12.3984C11.5924 14.8398 10.9655 14.1378 11.0566 13.3369L11.1816 12.2305L9.56348 14.7021Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -3398,7 +3400,7 @@ function MetricsLaptop() {
                 <div className="relative shrink-0 size-[32px]" data-name="Icon" data-node-id="I83:87134;67:1270103;17:9091">
                   <div className="absolute inset-[4.88%_11.91%_4.13%_11.91%]" data-name="Union" data-node-id="I83:87134;67:1270103;17:9091;137:3452">
                     <svg className="absolute block inset-0 size-full" fill="none" height="29.1162" preserveAspectRatio="none" viewBox="0 0 24.375 29.1162" width="24.375">
-                      <path d="M16.4561 0C17.2569 0 17.9062 0.649383 17.9062 1.4502V2.79297H22.125C23.3676 2.79297 24.375 3.80033 24.375 5.04297V26.8662C24.375 28.1089 23.3676 29.1162 22.125 29.1162H2.25C1.00736 29.1162 0 28.1089 0 26.8662V5.04297C0 3.80033 1.00736 2.79297 2.25 2.79297H6.46875V1.4502C6.46875 0.649381 7.11813 0 7.91895 0H16.4561ZM2.5 5.29297V26.6162H21.875V5.29297H17.9062V6.5498C17.9062 7.35062 17.2569 8 16.4561 8H7.91895C7.11813 8 6.46875 7.35062 6.46875 6.5498V5.29297H2.5ZM17.8125 21.5625H6.4375V19.0625H17.8125V21.5625ZM17.8125 14.8125H6.4375V12.3125H17.8125V14.8125ZM8.96875 5.5H15.4062V2.5H8.96875V5.5Z" fill="#FFB92E" id="Union" />
+                      <path d="M16.4561 0C17.2569 0 17.9062 0.649383 17.9062 1.4502V2.79297H22.125C23.3676 2.79297 24.375 3.80033 24.375 5.04297V26.8662C24.375 28.1089 23.3676 29.1162 22.125 29.1162H2.25C1.00736 29.1162 0 28.1089 0 26.8662V5.04297C0 3.80033 1.00736 2.79297 2.25 2.79297H6.46875V1.4502C6.46875 0.649381 7.11813 0 7.91895 0H16.4561ZM2.5 5.29297V26.6162H21.875V5.29297H17.9062V6.5498C17.9062 7.35062 17.2569 8 16.4561 8H7.91895C7.11813 8 6.46875 7.35062 6.46875 6.5498V5.29297H2.5ZM17.8125 21.5625H6.4375V19.0625H17.8125V21.5625ZM17.8125 14.8125H6.4375V12.3125H17.8125V14.8125ZM8.96875 5.5H15.4062V2.5H8.96875V5.5Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -3417,7 +3419,7 @@ function TextLaptop1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[894px] relative shrink-0 w-full" data-name="Text" data-node-id="I83:87134;67:1270106;48:42580">
       <div aria-hidden className="h-[30px] relative shrink-0 w-[40px]" data-name="Symbol" data-node-id="I83:87134;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="30" preserveAspectRatio="none" viewBox="0 0 40 30" width="40">
-          <path d="M18.1233 0L9.65147 13.5789C11.8677 13.7895 13.6908 14.6667 15.1206 16.2105C16.5505 17.7544 17.2654 19.614 17.2654 21.7895C17.2654 24.1754 16.4433 26.1404 14.7989 27.6842C13.1546 29.2281 11.1528 30 8.79357 30C6.29133 30 4.18231 29.2281 2.46649 27.6842C0.822164 26.1404 0 24.0702 0 21.4737C0 19.1579 0.857908 16.5614 2.57373 13.6842C4.28954 10.7368 7.11349 6.52632 11.0456 1.05263L11.9035 0H18.1233ZM40 0L31.5281 13.5789C33.7444 13.7895 35.5675 14.6667 36.9973 16.2105C38.4987 17.7544 39.2493 19.614 39.2493 21.7895C39.2493 24.1754 38.4272 26.1404 36.7828 27.6842C35.1385 29.2281 33.101 30 30.6702 30C28.2395 30 26.1662 29.2281 24.4504 27.6842C22.7346 26.1404 21.8767 24.0702 21.8767 21.4737C21.8767 19.1579 22.7346 16.5614 24.4504 13.6842C26.2377 10.7368 29.0974 6.52632 33.0295 1.05263L33.7802 0H40Z" fill="#FFB92E" id="Symbol" />
+          <path d="M18.1233 0L9.65147 13.5789C11.8677 13.7895 13.6908 14.6667 15.1206 16.2105C16.5505 17.7544 17.2654 19.614 17.2654 21.7895C17.2654 24.1754 16.4433 26.1404 14.7989 27.6842C13.1546 29.2281 11.1528 30 8.79357 30C6.29133 30 4.18231 29.2281 2.46649 27.6842C0.822164 26.1404 0 24.0702 0 21.4737C0 19.1579 0.857908 16.5614 2.57373 13.6842C4.28954 10.7368 7.11349 6.52632 11.0456 1.05263L11.9035 0H18.1233ZM40 0L31.5281 13.5789C33.7444 13.7895 35.5675 14.6667 36.9973 16.2105C38.4987 17.7544 39.2493 19.614 39.2493 21.7895C39.2493 24.1754 38.4272 26.1404 36.7828 27.6842C35.1385 29.2281 33.101 30 30.6702 30C28.2395 30 26.1662 29.2281 24.4504 27.6842C22.7346 26.1404 21.8767 24.0702 21.8767 21.4737C21.8767 19.1579 22.7346 16.5614 24.4504 13.6842C26.2377 10.7368 29.0974 6.52632 33.0295 1.05263L33.7802 0H40Z" fill="#FFB92E" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[64px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] text-center w-[min-content]" data-node-id="I83:87134;67:1270106;48:42585">
@@ -3513,7 +3515,7 @@ function DetailOutcomesLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315312;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315312;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315312;161:26522">
         <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
@@ -3582,7 +3584,7 @@ function HeaderLaptop4() {
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315312;163:51263">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315312;163:51263">
       <div className="bg-[#ff4747] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315312;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
@@ -3593,7 +3595,7 @@ function ButtonMaskLaptop() {
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315312;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315312;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" />
                 </svg>
               </div>
             </div>
@@ -3624,7 +3626,7 @@ function ContainerLaptop10() {
 
 function CaseStudyCardLaptop() {
   return (
-    <a aria-label="Portuguese Resuscitation Council case study" className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315312">
+    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315312">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
           <ContainerLaptop10 />
@@ -3639,12 +3641,14 @@ function LaptopLaptop() {
   return (
     <div className="bg-[#0e0d0b] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-59_589368" data-height="16722.560546875" data-name="Laptop" data-node-id="59:589368" data-width="1140">
       <NavigationLaptop />
-      <DetailHeaderLaptop />
-      <BrandLaptop />
-      <WebsiteLaptop />
-      <ProductDesignLaptop />
-      <DetailOutcomesLaptop />
-      <CaseStudyCardLaptop />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderLaptop />
+        <BrandLaptop />
+        <WebsiteLaptop />
+        <ProductDesignLaptop />
+        <DetailOutcomesLaptop />
+        <CaseStudyCardLaptop />
+      </main>
     </div>
   );
 }
@@ -3662,7 +3666,7 @@ function NavigationDesktop() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="12.25" preserveAspectRatio="none" viewBox="0 0 14.8916 12.25" width="14.8916">
-                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -3742,14 +3746,14 @@ function TagsDesktop() {
 
 function HeadlinesDesktop() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I59:589347;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I59:589347;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
           <TextDesktop />
           <TagsDesktop />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -3914,7 +3918,7 @@ function ItemDesktop() {
         <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63092;80:63007;82:83939">
           <div className="absolute inset-[-2.12%_-2.73%]">
             <svg className="block size-full" fill="none" height="197.123" preserveAspectRatio="none" viewBox="0 0 154.78 197.123" width="154.78">
-              <path d="M97.1639 193.123H57.2915M103.228 168.086H51.2278M97.1639 86.2346H57.2915M77.1501 140.738V86.2346M77.3901 4C36.8608 4 4 36.8951 4 77.4668C4 104.575 18.8877 127.994 40.6951 140.738H114.085C135.952 127.994 150.78 104.575 150.78 77.4668C150.78 36.8951 117.919 4 77.3901 4Z" id="Icon" stroke="#FFB92E" strokeWidth="8" />
+              <path d="M97.1639 193.123H57.2915M103.228 168.086H51.2278M97.1639 86.2346H57.2915M77.1501 140.738V86.2346M77.3901 4C36.8608 4 4 36.8951 4 77.4668C4 104.575 18.8877 127.994 40.6951 140.738H114.085C135.952 127.994 150.78 104.575 150.78 77.4668C150.78 36.8951 117.919 4 77.3901 4Z" stroke="#FFB92E" strokeWidth="8" />
             </svg>
           </div>
         </div>
@@ -3928,8 +3932,8 @@ function AddContainerDesktop() {
   return (
     <div className="h-[112px] relative shrink-0 w-[40px]" data-name="Add Container" data-node-id="I80:63092;101:91023">
       <svg className="absolute block inset-0 size-full" fill="none" height="112" preserveAspectRatio="none" viewBox="0 0 40 112" width="40">
-        <g id="Add Container">
-          <path d="M15.8583 112V96.1593H0V87.7965H15.8583V72H24.2303V87.7965H40V96.1593H24.2303V112H15.8583Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M15.8583 112V96.1593H0V87.7965H15.8583V72H24.2303V87.7965H40V96.1593H24.2303V112H15.8583Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -3956,7 +3960,7 @@ function ItemDesktop1() {
         <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63092;80:63014;82:83944">
           <div className="absolute inset-[-4.62%_-3.47%_-2.31%_-3.47%]">
             <svg className="block size-full" fill="none" height="184.998" preserveAspectRatio="none" viewBox="0 0 213.618 184.998" width="213.618">
-              <path d="M105.805 117.611V71.0537M105.805 150.719V136.574M106.809 8L206.69 180.998H6.9282L106.809 8Z" id="Icon" stroke="#FFB92E" strokeWidth="8" />
+              <path d="M105.805 117.611V71.0537M105.805 150.719V136.574M106.809 8L206.69 180.998H6.9282L106.809 8Z" stroke="#FFB92E" strokeWidth="8" />
             </svg>
           </div>
         </div>
@@ -3970,8 +3974,8 @@ function AddContainerDesktop1() {
   return (
     <div className="h-[112px] relative shrink-0 w-[40px]" data-name="Add Container" data-node-id="I80:63092;101:91117">
       <svg className="absolute block inset-0 size-full" fill="none" height="112" preserveAspectRatio="none" viewBox="0 0 40 112" width="40">
-        <g id="Add Container">
-          <path d="M15.8583 112V96.1593H0V87.7965H15.8583V72H24.2303V87.7965H40V96.1593H24.2303V112H15.8583Z" fill="white" fillOpacity="0.88" id="+" opacity="0.24" />
+        <g>
+          <path d="M15.8583 112V96.1593H0V87.7965H15.8583V72H24.2303V87.7965H40V96.1593H24.2303V112H15.8583Z" fill="white" fillOpacity="0.88" opacity="0.24" />
         </g>
       </svg>
     </div>
@@ -3998,7 +4002,7 @@ function ItemDesktop2() {
         <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63092;80:63021;82:83949">
           <div className="absolute inset-[-3.27%_-4.49%_-2.77%_-4.49%]">
             <svg className="block size-full" fill="none" height="191.364" preserveAspectRatio="none" viewBox="0 0 97.0756 191.364" width="97.0756">
-              <path d="M68.0102 87.3104V171.83L48.5399 186.372L29.0696 171.83V87.3104M4 47.2811C4 28.5183 15.6023 12.4653 32.0237 5.90528V45.786L48.5409 57.9156L65.058 45.786V5.90773C81.4762 12.4693 93.0756 28.5206 93.0756 47.2811C93.0756 71.8786 73.1354 91.8189 48.5378 91.8189C23.9403 91.8189 4 71.8786 4 47.2811Z" id="Icon" stroke="#FFB92E" strokeWidth="8" />
+              <path d="M68.0102 87.3104V171.83L48.5399 186.372L29.0696 171.83V87.3104M4 47.2811C4 28.5183 15.6023 12.4653 32.0237 5.90528V45.786L48.5409 57.9156L65.058 45.786V5.90773C81.4762 12.4693 93.0756 28.5206 93.0756 47.2811C93.0756 71.8786 73.1354 91.8189 48.5378 91.8189C23.9403 91.8189 4 71.8786 4 47.2811Z" stroke="#FFB92E" strokeWidth="8" />
             </svg>
           </div>
         </div>
@@ -4035,34 +4039,34 @@ function VerticalDesktop() {
     <div className="absolute contents inset-[7.64%_40.39%_6.34%_40.41%]" data-name="Vertical" data-node-id="I109:204545;111:231383">
       <div aria-hidden className="absolute inset-[7.64%_40.39%_6.34%_59.43%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231671">
         <svg className="absolute block inset-0 size-full" fill="none" height="812.868" preserveAspectRatio="none" viewBox="0 0 3 812.868" width="3">
-          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_59.41%_6.34%_40.41%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231672">
         <svg className="absolute block inset-0 size-full" fill="none" height="812.868" preserveAspectRatio="none" viewBox="0 0 3 812.868" width="3">
-          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_55.84%_10.82%_43.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231673">
         <svg className="absolute block inset-0 size-full" fill="none" height="728.33" preserveAspectRatio="none" viewBox="0 0 3 728.33" width="3">
-          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_52.66%_10.82%_47.16%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231674">
         <svg className="absolute block inset-0 size-full" fill="none" height="728.33" preserveAspectRatio="none" viewBox="0 0 3 728.33" width="3">
-          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_53.04%_6.34%_46.79%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231675">
         <svg className="absolute block inset-0 size-full" fill="none" height="812.868" preserveAspectRatio="none" viewBox="0 0 3 812.868" width="3">
-          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div className="absolute flex inset-[53.52%_40.42%_33.09%_40.47%] items-center justify-center" style={{ containerType: "size" }} data-node-id="I109:204545;111:235054">
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -4071,7 +4075,7 @@ function VerticalDesktop() {
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -4080,7 +4084,7 @@ function VerticalDesktop() {
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -4089,7 +4093,7 @@ function VerticalDesktop() {
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -4098,7 +4102,7 @@ function VerticalDesktop() {
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -4107,7 +4111,7 @@ function VerticalDesktop() {
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -4116,7 +4120,7 @@ function VerticalDesktop() {
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
@@ -4125,29 +4129,29 @@ function VerticalDesktop() {
         <div className="flex-none h-[hypot(99.6628cqw,97.7892cqh)] rotate-[-68.85deg] w-[hypot(0.33723cqw,-2.21081cqh)]">
           <div aria-hidden className="opacity-8 relative size-full" role="presentation" data-name="Vector (Stroke)">
             <svg className="absolute block inset-0 size-full" fill="none" height="343" preserveAspectRatio="none" viewBox="0 0 3 343" width="3">
-              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+              <path d="M3 0V343H0V0H3Z" fill="white" fillOpacity="0.88" />
             </svg>
           </div>
         </div>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_49.84%_6.34%_49.98%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231676">
         <svg className="absolute block inset-0 size-full" fill="none" height="812.868" preserveAspectRatio="none" viewBox="0 0 3 812.868" width="3">
-          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_47.1%_10.82%_52.73%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231677">
         <svg className="absolute block inset-0 size-full" fill="none" height="728.33" preserveAspectRatio="none" viewBox="0 0 3 728.33" width="3">
-          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[7.64%_46.72%_6.34%_53.1%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231678">
         <svg className="absolute block inset-0 size-full" fill="none" height="812.868" preserveAspectRatio="none" viewBox="0 0 3 812.868" width="3">
-          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V812.868H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[12.11%_43.93%_10.82%_55.89%] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231679">
         <svg className="absolute block inset-0 size-full" fill="none" height="728.33" preserveAspectRatio="none" viewBox="0 0 3 728.33" width="3">
-          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M3 0V728.33H0V0H3Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
     </div>
@@ -4159,77 +4163,77 @@ function GridExpandedDesktop() {
     <div className="absolute contents inset-[7.64%_0_6.34%_0]" data-name="Grid Expanded" data-node-id="I109:204545;111:231356">
       <div aria-hidden className="absolute inset-[77.4%_0_22.29%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231541">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[76.32%_0_23.36%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231542">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[20.81%_0_78.88%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231543">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[27.28%_0_72.4%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231544">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[30.23%_0_69.45%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231545">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[41.63%_0_58.05%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231546">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[26.08%_0_73.61%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231547">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[19.6%_0_80.08%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231548">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[81.5%_0_18.18%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231549">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[55.9%_0_43.79%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231550">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[57.02%_0_42.67%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231551">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[59.15%_0_40.53%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231552">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[48.72%_0_50.96%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231553">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[46.58%_0_53.11%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231554">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <div aria-hidden className="absolute inset-[53.28%_0_46.4%_0] opacity-8" role="presentation" data-name="Vector (Stroke)" data-node-id="I109:204545;111:231555">
         <svg className="absolute block inset-0 size-full" fill="none" height="3" preserveAspectRatio="none" viewBox="0 0 1680 3" width="1680">
-          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" id="Vector (Stroke)" />
+          <path d="M1680 0V3H0V0H1680Z" fill="white" fillOpacity="0.88" />
         </svg>
       </div>
       <VerticalDesktop />
@@ -4242,7 +4246,7 @@ function RightDesktop() {
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204545;111:289695">
       <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[159.847px_-186.4px] mask-size-[840px_945px]" role="presentation" style={{ maskImage: `url("${imgFill3}")` }} data-name="Fill" data-node-id="I109:204545;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="585.364" preserveAspectRatio="none" viewBox="0 0 319.938 585.364" width="319.938">
-          <path d="M106.729 454.095V516.256L160.272 536.842L213.258 516.054V494.758L260.006 512.555V546.171L160.83 585.364L59.9307 546.171V436.247L106.729 454.095ZM260.006 420.175V467.075L59.9307 390.919V342.954L260.006 420.175ZM319.938 60.7422V274.759L260.006 298.234V373.832L206.768 353.652V255.289L259.955 233.942V101.051L206.768 80.1611V192.569L160.273 208.997L113.322 191.505V79.0967L60.0332 101.051V233.942L113.322 253.666V317.856L0 274.15V60.7422L160.273 0L319.938 60.7422Z" fill="#FFB92E" id="Fill" />
+          <path d="M106.729 454.095V516.256L160.272 536.842L213.258 516.054V494.758L260.006 512.555V546.171L160.83 585.364L59.9307 546.171V436.247L106.729 454.095ZM260.006 420.175V467.075L59.9307 390.919V342.954L260.006 420.175ZM319.938 60.7422V274.759L260.006 298.234V373.832L206.768 353.652V255.289L259.955 233.942V101.051L206.768 80.1611V192.569L160.273 208.997L113.322 191.505V79.0967L60.0332 101.051V233.942L113.322 253.666V317.856L0 274.15V60.7422L160.273 0L319.938 60.7422Z" fill="#FFB92E" />
         </svg>
       </div>
     </div>
@@ -4283,7 +4287,7 @@ function BrandDesktop() {
         <GridExpandedDesktop />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204545;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="585.313" preserveAspectRatio="none" viewBox="0 0 319.938 585.313" width="319.938">
-            <path d="M59.9316 436.298L106.73 454.146V516.256L160.272 536.842L213.309 516.054V494.758L260.006 512.555V546.12L160.831 585.313L59.9316 546.12V436.298ZM64.9512 542.773L160.78 579.989L254.885 542.773V516.104L218.328 502.161V519.552L215.134 520.819L162.099 541.607L160.272 542.317L158.447 541.607L104.905 521.022L101.66 519.755V457.644L64.9512 443.7V542.773ZM260.006 420.175V467.075L59.9316 390.919V343.005L260.006 420.175ZM65.002 387.421L254.936 459.724V423.622L65.002 350.356V387.421ZM319.938 60.7422V274.759L260.007 298.234V373.832L206.769 353.652V255.339L260.007 233.942V101.051L206.769 80.1611V192.62L160.273 209.048L113.322 191.555V79.0957L60.0332 101.051V233.942L113.322 253.666V317.855L0.000976562 274.15V60.7422L160.273 0L319.938 60.7422ZM4.96973 64.291V270.702L108.15 310.504V257.266L58.208 238.76L54.9121 237.543V97.7549L58.0557 96.4365L111.345 74.4824L118.342 71.5918V188.107L160.273 203.724L201.647 189.121V72.8086L208.594 75.5469L261.832 96.4365L265.026 97.7041V237.441L261.832 238.709L211.788 258.838V350.255L254.886 366.581V294.837L258.131 293.569L314.867 271.311V64.2402L160.172 5.47559L4.96973 64.291Z" fill="#FFB92E" id="Stroke" />
+            <path d="M59.9316 436.298L106.73 454.146V516.256L160.272 536.842L213.309 516.054V494.758L260.006 512.555V546.12L160.831 585.313L59.9316 546.12V436.298ZM64.9512 542.773L160.78 579.989L254.885 542.773V516.104L218.328 502.161V519.552L215.134 520.819L162.099 541.607L160.272 542.317L158.447 541.607L104.905 521.022L101.66 519.755V457.644L64.9512 443.7V542.773ZM260.006 420.175V467.075L59.9316 390.919V343.005L260.006 420.175ZM65.002 387.421L254.936 459.724V423.622L65.002 350.356V387.421ZM319.938 60.7422V274.759L260.007 298.234V373.832L206.769 353.652V255.339L260.007 233.942V101.051L206.769 80.1611V192.62L160.273 209.048L113.322 191.555V79.0957L60.0332 101.051V233.942L113.322 253.666V317.855L0.000976562 274.15V60.7422L160.273 0L319.938 60.7422ZM4.96973 64.291V270.702L108.15 310.504V257.266L58.208 238.76L54.9121 237.543V97.7549L58.0557 96.4365L111.345 74.4824L118.342 71.5918V188.107L160.273 203.724L201.647 189.121V72.8086L208.594 75.5469L261.832 96.4365L265.026 97.7041V237.441L261.832 238.709L211.788 258.838V350.255L254.886 366.581V294.837L258.131 293.569L314.867 271.311V64.2402L160.172 5.47559L4.96973 64.291Z" fill="#FFB92E" />
           </svg>
         </div>
         <RightDesktop />
@@ -4318,7 +4322,7 @@ function ContainerDesktop6() {
       <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I59:589365;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589365;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -4408,7 +4412,7 @@ function ContainerDesktop8() {
       <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I60:709967;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709967;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -4582,7 +4586,7 @@ function MetricsDesktop() {
                 <div className="relative shrink-0 size-[40px]" data-name="Icon" data-node-id="I83:87133;67:1270101;17:9091">
                   <div className="absolute inset-[2.34%_10.27%_4.28%_10.27%]" data-name="Union" data-node-id="I83:87133;67:1270101;17:9091;137:3521">
                     <svg className="absolute block inset-0 size-full" fill="none" height="37.3486" preserveAspectRatio="none" viewBox="0 0 31.7861 37.3486" width="31.7861">
-                      <path d="M10.4844 4.56934H21.3018V0H24.3018V4.56934H29.2861C30.6668 4.56943 31.7861 5.68868 31.7861 7.06934V34.8486C31.7861 36.2293 30.6668 37.3485 29.2861 37.3486H2.5C1.11929 37.3486 0 36.2293 0 34.8486V7.06934C0 5.68862 1.11929 4.56934 2.5 4.56934H7.48438V0H10.4844V4.56934ZM3 34.3486H28.7861V15.7725H3V34.3486ZM22.4121 19.7109L15.7002 28.9297L14.8145 30.1465L13.6006 29.2568L9.7002 26.3975L11.4736 23.9775L14.1602 25.9463L19.9863 17.9453L22.4121 19.7109ZM3 12.7725H28.7861V7.56934H3V12.7725Z" fill="#FFB92E" id="Union" />
+                      <path d="M10.4844 4.56934H21.3018V0H24.3018V4.56934H29.2861C30.6668 4.56943 31.7861 5.68868 31.7861 7.06934V34.8486C31.7861 36.2293 30.6668 37.3485 29.2861 37.3486H2.5C1.11929 37.3486 0 36.2293 0 34.8486V7.06934C0 5.68862 1.11929 4.56934 2.5 4.56934H7.48438V0H10.4844V4.56934ZM3 34.3486H28.7861V15.7725H3V34.3486ZM22.4121 19.7109L15.7002 28.9297L14.8145 30.1465L13.6006 29.2568L9.7002 26.3975L11.4736 23.9775L14.1602 25.9463L19.9863 17.9453L22.4121 19.7109ZM3 12.7725H28.7861V7.56934H3V12.7725Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -4596,7 +4600,7 @@ function MetricsDesktop() {
                 <div className="relative shrink-0 size-[40px]" data-name="Icon" data-node-id="I83:87133;67:1270102;17:9091">
                   <div className="absolute inset-[4.28%_12.07%]" data-name="Union" data-node-id="I83:87133;67:1270102;17:9091;137:3368">
                     <svg className="absolute block inset-0 size-full" fill="none" height="36.5742" preserveAspectRatio="none" viewBox="0 0 30.3438 36.5742" width="30.3438">
-                      <path d="M27.8438 0C29.2245 0 30.3438 1.11929 30.3438 2.5V28.502C30.3437 29.2861 29.9755 30.0246 29.3496 30.4971L21.9678 36.0693C21.534 36.3968 21.0054 36.5742 20.4619 36.5742H2.5C1.11929 36.5742 0 35.4549 0 34.0742V2.5C0 1.11929 1.11929 0 2.5 0H27.8438ZM3 33.5742H19.6875V25.3906H27.3438V3H3V33.5742ZM22.6875 31.7666L27.1602 28.3906H22.6875V31.7666ZM14.8174 8.27637C15.7859 7.0426 17.839 7.83742 17.6543 9.45996L16.9756 15.4248H21.3271C22.6648 15.4248 23.412 16.9686 22.582 18.0176L14.6602 28.0264C13.6397 29.3152 11.5723 28.4115 11.8252 26.7871L12.668 21.3779H9.18555C7.9134 21.3779 7.14949 19.9645 7.84668 18.9004L14.7266 8.40137L14.8174 8.27637ZM11.7764 18.3779H14.3027C15.2845 18.3779 16.0347 19.2536 15.8838 20.2236L15.6074 21.9951L18.4336 18.4248H15.4072C14.4519 18.4248 13.7094 17.5927 13.8174 16.6436L14.0068 14.9727L11.7764 18.3779Z" fill="#FFB92E" id="Union" />
+                      <path d="M27.8438 0C29.2245 0 30.3438 1.11929 30.3438 2.5V28.502C30.3437 29.2861 29.9755 30.0246 29.3496 30.4971L21.9678 36.0693C21.534 36.3968 21.0054 36.5742 20.4619 36.5742H2.5C1.11929 36.5742 0 35.4549 0 34.0742V2.5C0 1.11929 1.11929 0 2.5 0H27.8438ZM3 33.5742H19.6875V25.3906H27.3438V3H3V33.5742ZM22.6875 31.7666L27.1602 28.3906H22.6875V31.7666ZM14.8174 8.27637C15.7859 7.0426 17.839 7.83742 17.6543 9.45996L16.9756 15.4248H21.3271C22.6648 15.4248 23.412 16.9686 22.582 18.0176L14.6602 28.0264C13.6397 29.3152 11.5723 28.4115 11.8252 26.7871L12.668 21.3779H9.18555C7.9134 21.3779 7.14949 19.9645 7.84668 18.9004L14.7266 8.40137L14.8174 8.27637ZM11.7764 18.3779H14.3027C15.2845 18.3779 16.0347 19.2536 15.8838 20.2236L15.6074 21.9951L18.4336 18.4248H15.4072C14.4519 18.4248 13.7094 17.5927 13.8174 16.6436L14.0068 14.9727L11.7764 18.3779Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -4610,7 +4614,7 @@ function MetricsDesktop() {
                 <div className="relative shrink-0 size-[40px]" data-name="Icon" data-node-id="I83:87133;67:1270103;17:9091">
                   <div className="absolute inset-[5.04%_12.07%_4.28%_12.07%]" data-name="Union" data-node-id="I83:87133;67:1270103;17:9091;137:3452">
                     <svg className="absolute block inset-0 size-full" fill="none" height="36.2705" preserveAspectRatio="none" viewBox="0 0 30.3438 36.2705" width="30.3438">
-                      <path d="M20.5576 0C21.4965 0 22.2578 0.761314 22.2578 1.7002V3.49121H27.8438C29.2245 3.49121 30.3438 4.6105 30.3438 5.99121V33.7705C30.3438 35.1512 29.2245 36.2705 27.8438 36.2705H2.5C1.11929 36.2705 0 35.1512 0 33.7705V5.99121C0 4.6105 1.11929 3.49121 2.5 3.49121H8.08594V1.7002C8.08594 0.761309 8.84725 0 9.78613 0H20.5576ZM3 6.49121V33.2705H27.3438V6.49121H22.2578V8.1748C22.2578 9.11369 21.4965 9.875 20.5576 9.875H9.78613C8.84725 9.875 8.08594 9.11369 8.08594 8.1748V6.49121H3ZM22.2031 26.8281H7.98438V23.8281H22.2031V26.8281ZM22.2031 18.3906H7.98438V15.3906H22.2031V18.3906ZM11.0859 6.875H19.2578V6.49121H19.2344V3.49121H19.2578V3H11.0859V6.875Z" fill="#FFB92E" id="Union" />
+                      <path d="M20.5576 0C21.4965 0 22.2578 0.761314 22.2578 1.7002V3.49121H27.8438C29.2245 3.49121 30.3438 4.6105 30.3438 5.99121V33.7705C30.3438 35.1512 29.2245 36.2705 27.8438 36.2705H2.5C1.11929 36.2705 0 35.1512 0 33.7705V5.99121C0 4.6105 1.11929 3.49121 2.5 3.49121H8.08594V1.7002C8.08594 0.761309 8.84725 0 9.78613 0H20.5576ZM3 6.49121V33.2705H27.3438V6.49121H22.2578V8.1748C22.2578 9.11369 21.4965 9.875 20.5576 9.875H9.78613C8.84725 9.875 8.08594 9.11369 8.08594 8.1748V6.49121H3ZM22.2031 26.8281H7.98438V23.8281H22.2031V26.8281ZM22.2031 18.3906H7.98438V15.3906H22.2031V18.3906ZM11.0859 6.875H19.2578V6.49121H19.2344V3.49121H19.2578V3H11.0859V6.875Z" fill="#FFB92E" />
                     </svg>
                   </div>
                 </div>
@@ -4629,7 +4633,7 @@ function TextDesktop1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[920px] relative shrink-0 w-full" data-name="Text" data-node-id="I83:87133;67:1270106;48:42580">
       <div aria-hidden className="h-[31px] relative shrink-0 w-[40px]" data-name="Symbol" data-node-id="I83:87133;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="31" preserveAspectRatio="none" viewBox="0 0 40 31" width="40">
-          <path d="M18.1233 0L9.65147 14.0316C11.8677 14.2491 13.6908 15.1556 15.1206 16.7509C16.5505 18.3462 17.2654 20.2678 17.2654 22.5158C17.2654 24.9813 16.4433 27.0117 14.7989 28.607C13.1546 30.2023 11.1528 31 8.79357 31C6.29133 31 4.18231 30.2023 2.46649 28.607C0.822164 27.0117 0 24.8725 0 22.1895C0 19.7965 0.857908 17.1135 2.57373 14.1404C4.28954 11.0947 7.11349 6.74386 11.0456 1.08772L11.9035 0H18.1233ZM40 0L31.5281 14.0316C33.7444 14.2491 35.5675 15.1556 36.9973 16.7509C38.4987 18.3462 39.2493 20.2678 39.2493 22.5158C39.2493 24.9813 38.4272 27.0117 36.7828 28.607C35.1385 30.2023 33.101 31 30.6702 31C28.2395 31 26.1662 30.2023 24.4504 28.607C22.7346 27.0117 21.8767 24.8725 21.8767 22.1895C21.8767 19.7965 22.7346 17.1135 24.4504 14.1404C26.2377 11.0947 29.0974 6.74386 33.0295 1.08772L33.7802 0H40Z" fill="#FFB92E" id="Symbol" />
+          <path d="M18.1233 0L9.65147 14.0316C11.8677 14.2491 13.6908 15.1556 15.1206 16.7509C16.5505 18.3462 17.2654 20.2678 17.2654 22.5158C17.2654 24.9813 16.4433 27.0117 14.7989 28.607C13.1546 30.2023 11.1528 31 8.79357 31C6.29133 31 4.18231 30.2023 2.46649 28.607C0.822164 27.0117 0 24.8725 0 22.1895C0 19.7965 0.857908 17.1135 2.57373 14.1404C4.28954 11.0947 7.11349 6.74386 11.0456 1.08772L11.9035 0H18.1233ZM40 0L31.5281 14.0316C33.7444 14.2491 35.5675 15.1556 36.9973 16.7509C38.4987 18.3462 39.2493 20.2678 39.2493 22.5158C39.2493 24.9813 38.4272 27.0117 36.7828 28.607C35.1385 30.2023 33.101 31 30.6702 31C28.2395 31 26.1662 30.2023 24.4504 28.607C22.7346 27.0117 21.8767 24.8725 21.8767 22.1895C21.8767 19.7965 22.7346 17.1135 24.4504 14.1404C26.2377 11.0947 29.0974 6.74386 33.0295 1.08772L33.7802 0H40Z" fill="#FFB92E" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[70px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] text-center w-[min-content]" data-node-id="I83:87133;67:1270106;48:42585">
@@ -4725,7 +4729,7 @@ function DetailOutcomesDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315311;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315311;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315311;161:26522">
         <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
@@ -4794,7 +4798,7 @@ function HeaderDesktop4() {
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315311;163:51263">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315311;163:51263">
       <div className="bg-[#ff4747] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315311;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
@@ -4805,7 +4809,7 @@ function ButtonMaskDesktop() {
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315311;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315311;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" />
                 </svg>
               </div>
             </div>
@@ -4836,7 +4840,7 @@ function ContainerDesktop10() {
 
 function CaseStudyCardDesktop() {
   return (
-    <a aria-label="Portuguese Resuscitation Council case study" className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315311">
+    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315311">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
           <ContainerDesktop10 />
@@ -4851,12 +4855,14 @@ function DesktopDesktop() {
   return (
     <div className="bg-[#0e0d0b] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-59_589345" data-height="22000.62890625" data-name="Desktop" data-node-id="59:589345" data-width="1680">
       <NavigationDesktop />
-      <DetailHeaderDesktop />
-      <BrandDesktop />
-      <WebsiteDesktop />
-      <ProductDesignDesktop />
-      <DetailOutcomesDesktop />
-      <CaseStudyCardDesktop />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderDesktop />
+        <BrandDesktop />
+        <WebsiteDesktop />
+        <ProductDesignDesktop />
+        <DetailOutcomesDesktop />
+        <CaseStudyCardDesktop />
+      </main>
     </div>
   );
 }
