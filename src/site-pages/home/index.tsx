@@ -3,7 +3,7 @@ import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
 import { homepageLeadImage as imgHeroImage, homepagePortraits } from "../../../homepage-images";
 const [[, imgPicture], [, imgPicture1], [, imgPicture2], [, imgPicture3]] = homepagePortraits;
-const imgHeroImage1 = "/assets/optimized/8ece1421c3d562a398ef20b018ce2533a8bd5ad6.webp";
+const imgHeroImage1 = "/assets/optimized/8fe97a81355d0b6ca7073d9d8e1dfcd8d8b59413.webp";
 const imgHeroImage2 = "/assets/optimized/7294dc824c53311bfe5e02c11c6814351a24f1ec.webp";
 const imgHeroImage3 = "/assets/optimized/40901ab79f221b9b42fdaf93de11ecf7ec277950.webp";
 const imgHeroImage4 = "/assets/optimized/77633a2f32d6ff413ec376130d38c32cfe8720e7.webp";

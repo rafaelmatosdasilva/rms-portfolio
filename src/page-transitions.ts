@@ -9,7 +9,8 @@ type Entry = { page?: Path; from?: Path | null; scrollY?: number } | null
 
 const heroSelector = '[data-name="Hero Image"]'
 const gradientSelector = ':scope > [data-name="gradient"]'
-const flight = { duration: 700, easing: 'cubic-bezier(.3, 0, .1, 1)', fill: 'both' } as const
+const flight = { duration: 650, easing: 'cubic-bezier(.5, 0, .1, 1)', fill: 'both' } as const
+const steps = 40
 
 function firstOnScreen(selector: string) {
   return Array.from(document.querySelectorAll<HTMLElement>(selector)).find(element => {
@@ -21,58 +22,158 @@ function firstOnScreen(selector: string) {
 const headerHero = () => firstOnScreen(`[data-name="Background Image"] ${heroSelector}`)
 const cardHero = (path: Path) => firstOnScreen(`a[data-name="Case Study Card"][href="${path}"] ${heroSelector}`)
 
-function cornerRadius(element: HTMLElement) {
-  for (let node: HTMLElement | null = element; node && node.id !== 'site-content'; node = node.parentElement) {
-    const radius = getComputedStyle(node).borderTopLeftRadius
-    if (radius !== '0px') return radius
-  }
-  return '0px'
-}
-
+/** Where a project grid is on screen: its visible frame, and the full grid behind it. */
 function measure(hero: HTMLElement) {
-  const { left, top, width, height } = hero.getBoundingClientRect()
-  const tiles = Array.from(hero.querySelectorAll<HTMLElement>('[data-grid-tile]'), tile => {
-    const { translate, transform } = getComputedStyle(tile)
-    return { translate, transform }
-  })
-  return { left, top, width, height, tiles, opacity: getComputedStyle(hero).opacity, radius: cornerRadius(hero) }
+  const container = hero.closest<HTMLElement>('[data-name="Image Container"]')
+  const frame = (container ?? hero).getBoundingClientRect()
+  const tiles = Array.from(hero.querySelectorAll<HTMLElement>('[data-grid-tile]'))
+  const grid = tiles[0].parentElement!
+  const { left, top, width } = grid.getBoundingClientRect()
+  const scale = width / grid.offsetWidth
+  let radius = 0
+  for (let node = container; node && !radius && node.id !== 'site-content'; node = node.parentElement) {
+    radius = parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0
+  }
+  return {
+    frame: { x: frame.left + scrollX, y: frame.top + scrollY, width: frame.width, height: frame.height },
+    grid: { x: left + scrollX, y: top + scrollY, width },
+    // How far each tile has slid, in parts of the grid width.
+    slides: tiles.map(tile => {
+      const { translate, transform } = getComputedStyle(tile)
+      return ((parseFloat(translate.split(' ')[1]) || 0) + new DOMMatrix(transform).f) * scale / width
+    }),
+    radius,
+    opacity: Number(getComputedStyle(hero).opacity),
+  }
 }
 
-/** Copies a project grid, so that it can travel from the old page to the new one. */
+const between = (from: number, to: number, progress: number) => from + (to - from) * progress
+
+/**
+ * Copies a project grid, so that it can travel from the old page to the new one.
+ * It only moves with transforms, which stay smooth while the page is busy.
+ */
 function liftGrid(hero: HTMLElement) {
   const start = measure(hero)
+  const grid = hero.querySelector<HTMLElement>('[data-grid-tile]')!.parentElement!
   const layer = document.createElement('div')
+  const copy = grid.cloneNode(true) as HTMLElement
+  const tiles = Array.from(copy.querySelectorAll<HTMLElement>('[data-grid-tile]'))
   layer.setAttribute('aria-hidden', 'true')
-  Object.assign(layer.style, { position: 'absolute', overflow: 'clip', zIndex: '40', pointerEvents: 'none' })
-  const copy = hero.cloneNode(true) as HTMLElement
-  Object.assign(copy.style, { position: 'absolute', inset: '0', width: 'auto', height: 'auto', opacity: '1' })
+  Object.assign(layer.style, {
+    position: 'absolute', left: '0', top: '0', zIndex: '40', overflow: 'hidden', pointerEvents: 'none',
+    transformOrigin: '0 0', willChange: 'transform, opacity', background: grid.parentElement!.style.background,
+  })
+  copy.className = ''
+  copy.style.cssText = 'position:absolute;left:0;top:0;aspect-ratio:16/9;transform-origin:0 0;will-change:transform'
   copy.querySelectorAll('img').forEach(image => { image.loading = 'eager' })
   layer.append(copy)
+  const startGradient = hero.querySelector(gradientSelector)
+  if (startGradient) layer.append(startGradient.cloneNode(true))
 
-  return (target: HTMLElement | undefined) => {
-    const end = target ? measure(target) : { ...start, opacity: '0' }
-    const frame = ({ left, top, width, height, opacity, radius }: typeof end) => ({
-      left: `${left + scrollX}px`, top: `${top + scrollY}px`, width: `${width}px`, height: `${height}px`, borderRadius: radius, opacity,
-    })
-    document.body.append(layer)
-    if (target) target.style.visibility = 'hidden'
-    copy.querySelectorAll<HTMLElement>('[data-grid-tile]').forEach((tile, index) => {
-      if (start.tiles[index] && end.tiles[index]) tile.animate([start.tiles[index], end.tiles[index]], flight)
-    })
-    const finish = () => {
-      if (target) target.style.visibility = ''
-      layer.remove()
+  /** Lays the copy out at the size of `base`, then returns its transforms at any other place. */
+  const layOut = (base: typeof start) => {
+    Object.assign(layer.style, { width: `${base.frame.width}px`, height: `${base.frame.height}px` })
+    copy.style.width = `${base.grid.width}px`
+    return ({ frame, grid }: Pick<typeof start, 'frame' | 'grid'>) => {
+      const x = frame.width / base.frame.width
+      const y = frame.height / base.frame.height
+      const size = grid.width / base.grid.width
+      return [
+        `translate(${frame.x}px, ${frame.y}px) scale(${x}, ${y})`,
+        `translate(${(grid.x - frame.x) / x}px, ${(grid.y - frame.y) / y}px) scale(${size / x}, ${size / y})`,
+      ]
     }
-    // Only some grids fade into the page, so blend that in or out on the way.
-    const before = copy.querySelector(gradientSelector)
-    const after = target?.querySelector(gradientSelector)
-    if (before && target && !after) before.animate({ opacity: [1, 0] }, flight)
-    if (!before && after) {
-      const gradient = after.cloneNode(true) as HTMLElement
-      copy.append(gradient)
-      gradient.animate({ opacity: [0, 1] }, flight)
+  }
+  const corners = ({ frame, radius }: typeof start, base: typeof start) =>
+    `${radius * base.frame.width / frame.width}px / ${radius * base.frame.height / frame.height}px`
+  const slide = (index: number, { slides }: typeof start, base: typeof start) =>
+    `translateY(${(slides[index] ?? 0) * base.grid.width}px)`
+
+  // Rest exactly over the original while the old page fades and the new one loads.
+  const [layerRest, copyRest] = layOut(start)(start)
+  layer.style.transform = layerRest
+  copy.style.transform = copyRest
+  layer.style.opacity = String(start.opacity)
+  layer.style.borderRadius = corners(start, start)
+  tiles.forEach((tile, index) => { tile.style.transform = slide(index, start, start) })
+  document.body.append(layer)
+
+  return {
+    /** Keeps the copy in place on screen when the new page starts at another scroll position. */
+    hold(offset: number) {
+      start.frame.y += offset
+      start.grid.y += offset
+      layer.style.transform = layOut(start)(start)[0]
+    },
+    async land(target: HTMLElement | undefined) {
+      if (!target) {
+        await layer.animate({ opacity: 0 }, { duration: 200, fill: 'both' }).finished.catch(() => {})
+        layer.remove()
+        return
+      }
+      const end = measure(target)
+      const base = end.grid.width > start.grid.width ? end : start
+      const place = layOut(base)
+      const path = Array.from({ length: steps + 1 }, (_, step) => {
+        const progress = step / steps
+        return place({
+          frame: {
+            x: between(start.frame.x, end.frame.x, progress),
+            y: between(start.frame.y, end.frame.y, progress),
+            width: between(start.frame.width, end.frame.width, progress),
+            height: between(start.frame.height, end.frame.height, progress),
+          },
+          grid: {
+            x: between(start.grid.x, end.grid.x, progress),
+            y: between(start.grid.y, end.grid.y, progress),
+            width: between(start.grid.width, end.grid.width, progress),
+          },
+        })
+      })
+      const endGradient = target.querySelector(gradientSelector)
+      const copiedGradient = layer.querySelector(gradientSelector)
+      if (copiedGradient && !endGradient) copiedGradient.animate({ opacity: [1, 0] }, flight)
+      if (!copiedGradient && endGradient) {
+        const gradient = endGradient.cloneNode(true) as HTMLElement
+        layer.append(gradient)
+        gradient.animate({ opacity: [0, 1] }, flight)
+      }
+      tiles.forEach((tile, index) => {
+        tile.animate({ transform: [slide(index, start, base), slide(index, end, base)] }, flight)
+      })
+      copy.animate({ transform: path.map(([, transform]) => transform) }, flight)
+      layer.animate({ borderRadius: [corners(start, base), corners(end, base)] }, flight)
+      layer.animate({ opacity: [start.opacity, end.opacity] }, flight)
+      const landing = layer.animate({ transform: path.map(([transform]) => transform) }, flight)
+
+      target.style.visibility = 'hidden'
+      try {
+        const images = Array.from(target.querySelectorAll('img'), image => image.decode().catch(() => {}))
+        await landing.finished
+        await Promise.race([Promise.all(images), new Promise(resolve => setTimeout(resolve, 1000))])
+      } finally {
+        target.style.visibility = ''
+        layer.remove()
+      }
+    },
+  }
+}
+
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve))
+
+/** Blends in the page colour, then everything around the grid once it has nearly settled. */
+function revealAround(target: HTMLElement) {
+  const timing = { duration: 400, delay: flight.duration - 80, easing: 'ease-out', fill: 'backwards' } as const
+  const backdrop = getComputedStyle(document.body).backgroundColor
+  for (let node = target; node.id !== 'site-content' && node.parentElement; node = node.parentElement) {
+    const { backgroundColor } = getComputedStyle(node.parentElement)
+    if (!backgroundColor.endsWith(', 0)')) {
+      node.parentElement.animate({ backgroundColor: [backdrop, backgroundColor] }, { duration: flight.duration, easing: 'ease-in-out' })
     }
-    layer.animate([frame(start), frame(end)], flight).finished.then(finish, finish)
+    for (const other of node.parentElement.children) {
+      if (other !== node) other.animate([{ opacity: 0 }, {}], timing)
+    }
   }
 }
 
@@ -89,26 +190,47 @@ export function usePageTransitions(pages: Pages, initialView: () => View) {
 
     const show = async (path: Path, scroll: number, source: HTMLElement | undefined, commit?: () => void) => {
       const visit = ++latest
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+      const content = document.getElementById('site-content')!
+      const lifted = !still && source?.querySelector('[data-grid-tile]') ? liftGrid(source) : undefined
+      const leaving = still ? undefined : content.animate({ opacity: [1, 0] }, { duration: 160, easing: 'ease-out', fill: 'forwards' })
       let Page: ComponentType
       try {
-        Page = (await pages[path]()).default
+        [{ default: Page }] = await Promise.all([pages[path](), leaving?.finished])
       } catch {
         location.assign(path)
         return
       }
-      if (visit !== latest) return
+      if (visit !== latest) {
+        leaving?.cancel()
+        void lifted?.land(undefined)
+        return
+      }
 
       const previous = current
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-      const land = !still && source?.isConnected ? liftGrid(source) : undefined
+      const from = scrollY
       commit?.()
       current = path
       flushSync(() => setView({ path, Page }))
       scrollTo(0, scroll)
-      const content = document.getElementById('site-content')
-      content?.focus({ preventScroll: true })
-      if (!still) content?.animate({ opacity: [0, 1] }, land ? { duration: 450, delay: 250, easing: 'ease-out', fill: 'backwards' } : { duration: 300, easing: 'ease-out' })
-      land?.((previous && cardHero(previous)) || headerHero())
+      lifted?.hold(scrollY - from)
+      content.focus({ preventScroll: true })
+
+      const target = lifted && ((previous && cardHero(previous)) || headerHero())
+      if (!target?.querySelector('[data-grid-tile]')) {
+        leaving?.cancel()
+        if (!still) content.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-out' })
+        void lifted?.land(undefined)
+        return
+      }
+      // Let the browser lay out and paint the new page before anything moves.
+      await nextFrame()
+      await nextFrame()
+      if (visit === latest) {
+        leaving?.cancel()
+        revealAround(target)
+      }
+      void lifted?.land(target)
     }
 
     const linkedPage = (event: Event) => {

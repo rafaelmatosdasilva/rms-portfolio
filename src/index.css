@@ -273,6 +273,6 @@
 }
 
 @keyframes grid-drift {
-  from { transform: translateY(4.5cqh); }
-  to { transform: translateY(-4.5cqh); }
+  from { transform: translateY(10cqh); }
+  to { transform: translateY(-10cqh); }
 }
