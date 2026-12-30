@@ -869,7 +869,7 @@ a:is(:hover, :focus-visible) .system-type {
   .home-header {
     --photo: clamp(255px, 20vw, 323px);
 
-    gap: 16px;
+    gap: 8px;
   }
 
   .home-header-actions {
