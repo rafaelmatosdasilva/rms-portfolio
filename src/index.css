@@ -527,7 +527,7 @@ a:is(:hover, :focus-visible) .system-type {
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
   --photo: calc(min(42vw - 6px, 176px) * .9);
-  --header-space: calc(var(--section-space) + 48px);
+  --header-space: calc(var(--section-space) + 28px);
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
   --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
@@ -911,6 +911,24 @@ a:is(:hover, :focus-visible) .system-type {
   justify-self: start;
 }
 
+/* Phones: the button on its own row, with the two links side by side below. */
+@media (max-width: 719px) {
+  .home-header-actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 28px;
+  }
+
+  .home-header-actions [data-name='Button/Primary'] {
+    grid-area: 1 / 1 / 2 / 3;
+    justify-self: center;
+  }
+
+  .home-header-actions a:first-child,
+  .home-header-actions a:last-child {
+    grid-row: 2;
+  }
+}
+
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
    The tonal scale fills the circle behind it, and the same circle cuts the photo at the sides and the bottom. */
 .portrait {
@@ -1007,12 +1025,6 @@ a:is(:hover, :focus-visible) .system-type {
 /* The portrait comes first, then the headline. */
 .home-header .portrait {
   order: -1;
-}
-
-@media (max-width: 359px) {
-  .home-header-actions {
-    gap: 6px;
-  }
 }
 
 @media (min-width: 720px) {
