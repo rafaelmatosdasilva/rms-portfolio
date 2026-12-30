@@ -4,7 +4,6 @@ import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
-import { imgFill, imgFill1, imgFill2, imgFill3 } from "./svg-yyq0k";
 const imgHeroImage = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 const imgImg = "/assets/5a2eb4d86072478f70e9c3ff5c39f427c23e005f.png";
 const imgImg1 = "/assets/34ca2c8a27238b84760fe2b7b6a1b8ec322622a5.png";
@@ -1844,7 +1843,7 @@ function GridExpandedTablet() {
 function RightTablet() {
   return (
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204543;111:289695">
-      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[77.258px_-90.093px] mask-size-[406px_456.75px]" role="presentation" style={{ maskImage: `url("${imgFill1}")` }} data-name="Fill" data-node-id="I109:204543;109:204362">
+      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%]" role="presentation" data-name="Fill" data-node-id="I109:204543;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="282.926" preserveAspectRatio="none" viewBox="0 0 154.636 282.926" width="154.636">
           <path d="M51.5859 219.479V249.524L77.4648 259.474L103.074 249.426V239.133L125.669 247.735V263.982L77.7344 282.926L28.9658 263.982V210.853L51.5859 219.479ZM125.669 203.085V225.753L28.9658 188.944V165.761L125.669 203.085ZM154.636 29.3584V132.8L125.669 144.146V180.686L99.9375 170.932V123.39L125.645 113.072V48.8408L99.9375 38.7441V93.0752L77.4648 101.016L54.7715 92.5605V38.2295L29.0156 48.8408V113.072L54.7715 122.605V153.631L0 132.506V29.3584L77.4648 0L154.636 29.3584Z" fill="#FFB92E" />
         </svg>
@@ -3056,7 +3055,7 @@ function GridExpandedLaptop() {
 function RightLaptop() {
   return (
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204542;111:289695">
-      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[121.027px_-141.131px] mask-size-[636px_715.5px]" role="presentation" style={{ maskImage: `url("${imgFill2}")` }} data-name="Fill" data-node-id="I109:204542;109:204362">
+      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%]" role="presentation" data-name="Fill" data-node-id="I109:204542;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="443.204" preserveAspectRatio="none" viewBox="0 0 242.238 443.204" width="242.238">
           <path d="M80.8096 343.814V390.88L121.349 406.466L161.466 390.727V374.603L196.861 388.077V413.529L121.771 443.204L45.376 413.529V330.302L80.8096 343.814ZM196.861 318.133V353.643L45.376 295.981V259.665L196.861 318.133ZM242.238 45.9902V208.031L196.861 225.806V283.044L156.553 267.766V193.29L196.823 177.128V76.5098L156.553 60.6934V145.803L121.35 158.24L85.8008 144.996V59.8867L45.4531 76.5098V177.128L85.8008 192.062V240.662L0 207.571V45.9902L121.35 0L242.238 45.9902Z" fill="#FFB92E" />
         </svg>
@@ -4280,7 +4279,7 @@ function GridExpandedDesktop() {
 function RightDesktop() {
   return (
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204545;111:289695">
-      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[159.847px_-186.4px] mask-size-[840px_945px]" role="presentation" style={{ maskImage: `url("${imgFill3}")` }} data-name="Fill" data-node-id="I109:204545;109:204362">
+      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%]" role="presentation" data-name="Fill" data-node-id="I109:204545;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="585.364" preserveAspectRatio="none" viewBox="0 0 319.938 585.364" width="319.938">
           <path d="M106.729 454.095V516.256L160.272 536.842L213.258 516.054V494.758L260.006 512.555V546.171L160.83 585.364L59.9307 546.171V436.247L106.729 454.095ZM260.006 420.175V467.075L59.9307 390.919V342.954L260.006 420.175ZM319.938 60.7422V274.759L260.006 298.234V373.832L206.768 353.652V255.289L259.955 233.942V101.051L206.768 80.1611V192.569L160.273 208.997L113.322 191.505V79.0967L60.0332 101.051V233.942L113.322 253.666V317.856L0 274.15V60.7422L160.273 0L319.938 60.7422Z" fill="#FFB92E" />
         </svg>
