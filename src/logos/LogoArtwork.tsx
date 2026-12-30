@@ -39,36 +39,32 @@ export function OutlinedShape({ d, edge }: { d: string; edge: number }) {
   )
 }
 
-/** The construction grid. Everything on it stays grey, so that the colour is on the logo. */
-export function Grid({ x = [], y = [], diagonals, circles }: { x?: number[]; y?: number[]; diagonals?: ReactNode; circles: ReactNode }) {
-  const id = useId()
+/** How thick an outline is on the drawing, so that every logo ends up with the same outline on the page.
+    `zoom` is the one given to Compare, and `width` is how much of the drawing its frame shows. */
+export const edgeAt = (zoom: number, width = 1920) => .0018 * width / zoom
+
+/** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css). */
+export function Grid({ x = [], y = [], diagonals, circles }: { x?: number[]; y?: number[]; diagonals?: ReactNode; circles?: ReactNode }) {
   return (
-    <g fill="none" stroke="#fff">
-      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1080">
-        <stop offset="0" stopColor="#fff" stopOpacity="0" />
-        <stop offset=".34" stopColor="#fff" />
-        <stop offset=".66" stopColor="#fff" />
-        <stop offset="1" stopColor="#fff" stopOpacity="0" />
-      </linearGradient>
-      <path d={y.map(value => `M0 ${value}H1920`).join('')} strokeOpacity=".2" />
-      <g fill={`url(#${id})`} stroke="none" opacity=".24">{x.map(value => <rect key={value} x={value} width="1.2" height="1080" />)}</g>
-      {diagonals && <g stroke={`url(#${id})`} strokeOpacity=".24" strokeWidth="1.2">{diagonals}</g>}
-      <g strokeOpacity=".5" strokeWidth="1.4" strokeDasharray="8 8">{circles}</g>
+    <g className="logo-grid">
+      {[...x.map(value => `M${value} 0V1200`), ...y.map(value => `M0 ${value}H1920`)].map(d => <path key={d} d={d} />)}
+      {diagonals}
+      {circles && <g strokeDasharray="8 8">{circles}</g>}
     </g>
   )
 }
 
-/** The registered mark. `thin` is for the construction drawings, where it has to match the outlines. */
-export function Registered({ x, y, thin }: { x: number; y: number; thin?: boolean }) {
+/** The registered mark. `edge` is for the construction drawings, where it has to match the outlines. */
+export function Registered({ x, y, edge }: { x: number; y: number; edge?: number }) {
   return (
-    <g {...round} strokeWidth={thin ? 4 : 5.6} transform={`translate(${x} ${y})`}>
-      <circle r={thin ? 27.8 : 25.2} strokeWidth={thin ? 4 : 9.4} />
-      <path d={thin ? 'M-6.6 11V-10.6H1.2A6.4 6.4 0 0 1 1.2 2.2H-6.6M1.6 2.2L7.6 11' : 'M-5.1 8.3V-8H.6A4.9 4.9 0 0 1 .6 1.8H-5.1M1.1 1.8L5.8 8.3'} />
+    <g {...round} strokeWidth={edge ?? 5.6} transform={`translate(${x} ${y})`}>
+      <circle r={edge ? 27.8 : 25.2} strokeWidth={edge ?? 9.4} />
+      <path d={edge ? 'M-6.6 11V-10.6H1.2A6.4 6.4 0 0 1 1.2 2.2H-6.6M1.6 2.2L7.6 11' : 'M-5.1 8.3V-8H.6A4.9 4.9 0 0 1 .6 1.8H-5.1M1.1 1.8L5.8 8.3'} />
     </g>
   )
 }
 
 /** The same for the logos that have their own letters in the mark. */
-export function Mark({ d, thin }: { d: string; thin?: boolean }) {
-  return <path {...round} strokeWidth={thin ? 2 : 3.2} d={d} />
+export function Mark({ d, edge = 3.2 }: { d: string; edge?: number }) {
+  return <path {...round} strokeWidth={edge} d={d} />
 }

@@ -1,4 +1,4 @@
-import { Grid, LogoFrame, OutlinedStrokes, Registered, Strokes } from './LogoArtwork'
+import { edgeAt, Grid, LogoFrame, OutlinedStrokes, Registered, Strokes } from './LogoArtwork'
 
 /** The centre lines of the logo. */
 const lines = [
@@ -9,6 +9,7 @@ const lines = [
   'M884.7 505.5H973A98.7 101.9 0 0 1 973 709.3H797',
   'M1124 479.7V680A33.4 33.2 0 0 0 1190.8 680V470.8L1277.3 565.3L1324.7 515.6',
 ]
+const edge = edgeAt(1.35)
 
 /** How the logo is drawn: its outline, the grid it sits on and the circles behind its curves. */
 export function OsmLogoConstruction() {
@@ -27,8 +28,8 @@ export function OsmLogoConstruction() {
           <circle cx="1399.3" cy="674.5" r="34" />
         </>}
       />
-      <OutlinedStrokes lines={lines} width={22} edge={4.8} />
-      <Registered x={1510.4} y={421.2} thin />
+      <OutlinedStrokes lines={lines} width={22} edge={edge} />
+      <Registered x={1510.4} y={421.2} edge={edge} />
     </LogoFrame>
   )
 }
