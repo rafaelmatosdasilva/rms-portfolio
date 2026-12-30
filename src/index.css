@@ -794,6 +794,11 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* Project pages: a row with the number and colours of the project, and lines where each section starts. */
+/* The start of a project shows its colours only, as small squares. */
+.system-project .system-swatches > span > span {
+  display: none;
+}
+
 .system-row.system-project {
   top: -40px;
   left: 50%;
@@ -1179,7 +1184,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Project cards on phones show the colours alone, without their names. */
 @media (max-width: 719px) {
-  .system-row:not(.system-project) .system-swatches > span > span {
+  .system-row .system-swatches > span > span {
     display: none;
   }
 }

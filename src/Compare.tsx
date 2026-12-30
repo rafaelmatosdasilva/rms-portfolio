@@ -16,7 +16,7 @@ type CompareProps = {
 /** Two versions of the same thing in one frame, with a line between them to drag. */
 export default function Compare({ before, after, action, label, className = '' }: CompareProps) {
   const stage = useRef<HTMLDivElement>(null)
-  const start = useRef<number | null>(null)
+  const start = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
   /** Empty until the visitor moves the line. Until then index.css sweeps it into place whenever the frame scrolls into view. */
   const [split, setSplit] = useState<number>()
@@ -53,7 +53,7 @@ export default function Compare({ before, after, action, label, className = '' }
 
   const down = (event: PointerEvent) => {
     if (event.button) return
-    start.current = event.clientX
+    start.current = { x: event.clientX, y: event.clientY }
     dragged.current = false
   }
 
@@ -64,7 +64,14 @@ export default function Compare({ before, after, action, label, className = '' }
       element.style.setProperty('--handle', `${Math.min(Math.max(event.clientY - top, 32), height - 32)}px`)
     }
     if (start.current === null) return
-    if (!dragged.current && Math.abs(event.clientX - start.current) > 3) {
+    const x = Math.abs(event.clientX - start.current.x)
+    const y = Math.abs(event.clientY - start.current.y)
+    if (!dragged.current && event.pointerType !== 'mouse' && Math.max(x, y) > 6 && y > x) {
+      // A finger going up or down is scrolling the page, so the rest of this gesture is not for the line.
+      start.current = null
+      return
+    }
+    if (!dragged.current && x > (event.pointerType === 'mouse' ? 3 : 10)) {
       dragged.current = true
       element.dataset.dragging = 'true'
       element.setPointerCapture(event.pointerId)
