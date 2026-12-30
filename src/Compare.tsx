@@ -108,7 +108,7 @@ export default function Compare({ before, after, action, label, zoom, raise, cla
       </div>
       <div className="compare-line">
         <div role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(split ?? 50)} aria-valuetext={`${Math.round(split ?? 50)}%`} onKeyDown={press}>
-          <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5.6 2.6V13.4L.2 8Z" /><path d="M10.4 2.6V13.4L15.8 8Z" /></svg>
+          <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 2H5V14H3.5ZM7.25 2H8.75V14H7.25ZM11 2H12.5V14H11Z" /></svg>
         </div>
       </div>
     </div>
