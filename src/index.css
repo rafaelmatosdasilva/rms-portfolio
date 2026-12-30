@@ -32,19 +32,12 @@
   initial-value: #ff4747;
 }
 
-/* A lighter blue than the page backgrounds use, so that the highlighted words stay readable. */
+/* Each colour stays for 2.1 seconds and takes 2 to become the next. A lighter blue than the page backgrounds use, so that the highlighted words stay readable. */
 @keyframes header-color {
-  0%, 0.81%, 100% { --header-color: #ff4747; }
-  25%, 25.81% { --header-color: #18d818; }
-  50%, 50.81% { --header-color: #ffb92e; }
-  75%, 75.81% { --header-color: #5295ff; }
-}
-
-@keyframes source-colorshift {
-  0%, 0.81%, 100% { background-color: #ff4747; }
-  25%, 25.81% { background-color: #18d818; }
-  50%, 50.81% { background-color: #ffb92e; }
-  75%, 75.81% { background-color: #0015fe; }
+  0%, 12.8%, 100% { --header-color: #ff4747; }
+  25%, 37.8% { --header-color: #18d818; }
+  50%, 62.8% { --header-color: #ffb92e; }
+  75%, 87.8% { --header-color: #5295ff; }
 }
 
 @keyframes project-marquee-scroll {
@@ -136,10 +129,6 @@
   /* The header text sits on top of this video, so its own text is blurred. */
   [data-name='Video Background'] video {
     filter: blur(3px);
-  }
-
-  [data-name='Colorshift'] > [data-name='Background'] {
-    animation: source-colorshift 12.4s linear infinite;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -526,7 +515,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: calc(min(42vw - 6px, 176px) * .9);
+  --photo: calc(min(42vw - 6px, 176px) * .9 + 8px);
   --header-space: calc(var(--section-space) + 28px);
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
@@ -550,7 +539,7 @@ a:is(:hover, :focus-visible) .system-type {
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
   font-weight: 650;
-  animation: header-color 12.4s linear infinite;
+  animation: header-color 16.4s linear infinite;
 }
 
 .home-header[data-portrait-color] {
@@ -735,6 +724,29 @@ a:is(:hover, :focus-visible) .system-type {
 .system-arcs i:nth-child(2) { --grow: .55; border-style: dashed; border-color: #ffffff2e; }
 .system-arcs i:nth-child(3) { --grow: 1.05; border-color: #ffffff1f; }
 
+/* An echo from the photo: each ring leaves its edge, widens and fades, one after the other. */
+@property --grow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes quote-echo {
+  0% { --grow: 0; opacity: 0; }
+  12% { opacity: 1; }
+  100% { --grow: 1.6; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .system-arcs i:nth-child(-n + 3) {
+    border: 1px solid #ffffff70;
+    animation: quote-echo 4.8s cubic-bezier(.2, .6, .4, 1) infinite backwards;
+  }
+
+  .system-arcs i:nth-child(2) { animation-delay: 1.6s; }
+  .system-arcs i:nth-child(3) { animation-delay: 3.2s; }
+}
+
 .system-arcs i:nth-child(4) {
   inset: 50% auto auto 50%;
   width: 100vw;
@@ -756,41 +768,13 @@ a:is(:hover, :focus-visible) .system-type {
   transition: background-size 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
 }
 
-.selected-text::after {
-  content: '';
-  position: absolute;
-  right: -2px;
-  bottom: 4%;
-  width: 2px;
-  height: 92%;
-  background: var(--selection);
-  opacity: 0;
-}
-
 .selected-text[data-selected] {
   background-size: 100% 92%;
 }
 
-.selected-text[data-selected]::after {
-  animation: cursor-blink 1s steps(1) 850ms 5;
-}
-
-/* With two words in a title, the second is selected after the first and keeps the cursor. */
-.selected-text:has(~ .selected-text)::after {
-  content: none;
-}
-
+/* With two words in a title, the second is selected after the first. */
 .selected-text ~ .selected-text {
   transition-delay: 750ms;
-}
-
-.selected-text ~ .selected-text[data-selected]::after {
-  animation-delay: 1450ms;
-}
-
-@keyframes cursor-blink {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
 }
 
 /* Project pages: a row with the number and colours of the project, and lines where each section starts. */
