@@ -471,7 +471,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: min(65vw - 10px, 276px);
+  --photo: min(72vw - 10px, 310px);
   --space: 64px;
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
@@ -538,7 +538,7 @@ a:is(:hover, :focus-visible) .system-type {
   text-wrap: balance;
 }
 
-/* The two words that carry the running colour are marked with its token. */
+/* The two words that carry the running colour have fine crop marks, like the project images. */
 .home-header em {
   position: relative;
   font-style: normal;
@@ -546,11 +546,16 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .home-header em::before {
+  --mark: linear-gradient(#ffffff80 0 0) no-repeat;
+
   content: '';
   position: absolute;
-  inset: 16% -5px 1%;
-  border: 1px dashed color-mix(in srgb, var(--brand-500) 75%, transparent);
-  border-radius: 8px;
+  inset: 15% -4px -1%;
+  background:
+    var(--mark) 0 0 / 7px 1px, var(--mark) 0 0 / 1px 7px,
+    var(--mark) 100% 0 / 7px 1px, var(--mark) 100% 0 / 1px 7px,
+    var(--mark) 0 100% / 7px 1px, var(--mark) 0 100% / 1px 7px,
+    var(--mark) 100% 100% / 7px 1px, var(--mark) 100% 100% / 1px 7px;
 }
 
 .home-header-name {
@@ -617,7 +622,7 @@ a:is(:hover, :focus-visible) .system-type {
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
    The tonal scale fills the circle behind it, and the same circle cuts the photo at the sides and the bottom. */
 .portrait {
-  --scale-width: calc(var(--photo) * .9);
+  --scale-width: calc(var(--photo) * .8);
 
   width: var(--photo);
   height: var(--photo);
@@ -644,8 +649,16 @@ a:is(:hover, :focus-visible) .system-type {
   border-radius: 50%;
 }
 
+/* Each column is twice as tall as the circle. The half out of view holds the tone that slides in on scroll. */
 .portrait-scale > span {
-  flex: 0 0 calc(100% / 9);
+  flex: 1;
+  height: 200%;
+  background: linear-gradient(var(--tone) 50%, var(--next-tone) 50%);
+}
+
+.portrait-scale > span:nth-child(even) {
+  background: linear-gradient(var(--next-tone) 50%, var(--tone) 50%);
+  transform: translateY(-50%);
 }
 
 .portrait-photo {
@@ -696,6 +709,10 @@ a:is(:hover, :focus-visible) .system-type {
   color: #ffffffd1;
 }
 
+.portrait-note-long {
+  display: none;
+}
+
 /* These labels sit in the free space beside the circle. */
 .portrait-note[data-side='left'] {
   width: calc(var(--photo) * .145);
@@ -734,7 +751,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 @media (min-width: 720px) {
   .home-header {
-    --photo: 380px;
+    --photo: 420px;
 
     gap: 56px;
     --space: 80px;
@@ -757,17 +774,29 @@ a:is(:hover, :focus-visible) .system-type {
   .portrait-note > span {
     top: -8px;
   }
+
+  .portrait-note-long {
+    display: inline;
+  }
+
+  .portrait-note-short {
+    display: none;
+  }
 }
 
-/* On scroll the tones slide through the circle, the head grows out of it and the notes fold back into the photo. */
+/* On scroll the columns slide up and down in turn, like the project grids, the head grows out of it and the notes fold back into the photo. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .portrait-scale > span,
     .portrait-photo img,
     .portrait-note {
-      animation: tones-slide linear both;
+      animation: tone-up linear both;
       animation-timeline: scroll(root);
       animation-range: 0 calc(var(--photo) + var(--space));
+    }
+
+    .portrait-scale > span:nth-child(even) {
+      animation-name: tone-down;
     }
 
     .portrait-photo img {
@@ -788,22 +817,27 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-@keyframes tones-slide {
-  to { transform: translateX(-400%); }
+@keyframes tone-up {
+  to { transform: translateY(-50%); }
+}
+
+@keyframes tone-down {
+  from { transform: translateY(-50%); }
+  to { transform: none; }
 }
 
 @keyframes head-grow {
-  to { transform: scale(1.1); }
+  to { transform: scale(1.14); }
 }
 
 @keyframes note-fold {
-  to { opacity: 0; transform: translateX(var(--fold)); }
+  to { opacity: 0; transform: translateY(var(--fold)); }
 }
 
 /* From here on the headline and the portrait form one centred group, off the margins of the project cards. */
 @media (min-width: 1140px) {
   .home-header {
-    --photo: clamp(404px, 36vw, 580px);
+    --photo: clamp(430px, 38vw, 610px);
     --space: 108px;
 
     grid-template-columns: auto auto;

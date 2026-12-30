@@ -4,20 +4,19 @@ import { homepagePortrait } from '../homepage-images'
 /** Colour tokens from index.css. The first variant keeps the colours changing by themselves. */
 const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebulae-1', '--slagen-zonen-1'] as const
 
-/** Nine tones fill the circle. The others wait on the right and slide in on scroll. */
-const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900, 800, 700, 600, 500]
+const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900]
 
 /**
  * Notes that describe the photo as if it were a component, at a point given in % of its size.
- * The lines on the right end at the same place.
+ * The lines on the right end at the same place. Phones use the short value.
  */
-const notes: { name: string; value: string; x: number; y: number; left?: boolean }[] = [
+const notes: { name: string; value: string; x: number; y: number; left?: boolean; short?: string }[] = [
   { name: 'hair', value: 'z-index: 999', x: 36, y: 15, left: true },
   { name: 'glasses', value: 'required', x: 67.7, y: 37.2 },
-  { name: 'state', value: 'happy', x: 59.5, y: 54 },
+  { name: 'smile', value: 'aria-expanded: true', short: 'expanded', x: 59.5, y: 54 },
   { name: 'shirt', value: 'dark mode', x: 29, y: 85, left: true },
 ]
-const rightEnd = 97
+const rightEnd = 94
 
 /**
  * The home page header. One colour, --header-color, runs through the background, the tonal scale
@@ -69,13 +68,16 @@ export default function HomeHeader() {
       <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <span aria-hidden className="portrait-scale">
           {tones.map((tone, index) => (
-            <span key={index} style={{ background: `var(--brand-${tone})` }} />
+            <span
+              key={tone}
+              style={{ '--tone': `var(--brand-${tone})`, '--next-tone': `var(--brand-${tones[(index + 4) % 9]})` } as CSSProperties}
+            />
           ))}
         </span>
         <span className="portrait-photo">
           <img alt="" data-name="Picture" src={homepagePortrait} width="372" height="372" />
         </span>
-        {notes.map(({ name, value, x, y, left }) => (
+        {notes.map(({ name, value, short, x, y, left }) => (
           <span
             key={name}
             aria-hidden
@@ -85,7 +87,7 @@ export default function HomeHeader() {
           >
             <span>
               <b>{name}</b>
-              {value}
+              {short ? <><span className="portrait-note-long">{value}</span><span className="portrait-note-short">{short}</span></> : value}
             </span>
           </span>
         ))}
