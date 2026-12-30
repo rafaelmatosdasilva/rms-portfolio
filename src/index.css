@@ -124,6 +124,16 @@
     top: 0;
   }
 
+  /* The header text sits on top of this video, so its own text is blurred. */
+  [data-name='Video Background'] {
+    overflow: clip;
+  }
+
+  [data-name='Video Background'] video {
+    filter: blur(12px);
+    scale: 1.06;
+  }
+
   [data-name='Colorshift'] > [data-name='Background'] {
     animation: source-colorshift 12.4s linear infinite;
   }
