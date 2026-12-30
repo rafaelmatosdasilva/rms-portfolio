@@ -1,5 +1,5 @@
 import Compare from "../../Compare";
-import { OsmLogoConstruction, OsmLogoFinished } from "../../OsmLogo";
+import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
 import CountUp from "../../CountUp";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
@@ -320,7 +320,7 @@ function BrandMobile() {
       <Compare
         action="Compare how the logo is built with the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
-        className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full"
+        className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
@@ -1276,7 +1276,7 @@ function BrandTablet() {
       <Compare
         action="Compare how the logo is built with the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
-        className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full"
+        className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
@@ -2222,7 +2222,7 @@ function BrandLaptop() {
       <Compare
         action="Compare how the logo is built with the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
-        className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full"
+        className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
@@ -3176,7 +3176,7 @@ function BrandDesktop() {
       <Compare
         action="Compare how the logo is built with the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
-        className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full"
+        className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
