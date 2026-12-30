@@ -119,6 +119,8 @@ jobs:
             console.log(phones.at(-1).udid)')
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
+          xcrun simctl launch "$udid" com.apple.mobilesafari
+          sleep 30
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
       - name: Start the Safari driver
         run: |

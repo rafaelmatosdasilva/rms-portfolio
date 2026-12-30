@@ -140,7 +140,18 @@ async function safari(capabilities, name) {
     if (!response.ok) throw new Error(`${value.error}: ${value.message}`)
     return value
   }
-  const { sessionId, capabilities: actual } = await call('POST', '/session', { capabilities: { alwaysMatch: capabilities } })
+  // A simulated iPhone can be slow to open Safari the first few times.
+  const start = async tries => {
+    try {
+      return await call('POST', '/session', { capabilities: { alwaysMatch: capabilities } })
+    } catch (error) {
+      if (tries === 1) throw error
+      console.log(`trying again: ${error.message}`)
+      await sleep(15_000)
+      return start(tries - 1)
+    }
+  }
+  const { sessionId, capabilities: actual } = await start(4)
   console.log(name, actual.browserVersion, actual.platformName, actual['safari:deviceName'] ?? '')
   const session = `/session/${sessionId}`
   try {
