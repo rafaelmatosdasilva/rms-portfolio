@@ -130,7 +130,7 @@ function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I61:770285;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
@@ -245,7 +245,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770285;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770285;51:86342">
             Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life-saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
           </p>
@@ -303,7 +303,7 @@ function IdentityMobile() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770286">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770287">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[16px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770287;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
@@ -392,7 +392,7 @@ function ContainerMobile2() {
     <div className="bg-[#0a171f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="69:22492">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770299">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770299;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
@@ -403,7 +403,7 @@ function ContainerMobile2() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770300">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
             <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I61:770300;52:165087"><PortfolioVideo assetId="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185" /></div>
           </div>
         </div>
@@ -439,7 +439,7 @@ function Frame2Mobile() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="69:33895">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770305">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -493,7 +493,7 @@ function ImageCaptionMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I67:1267747;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[16px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[var(--page-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I67:1267747;130:10390">
             From learning to lifesaving
           </p>
@@ -599,7 +599,7 @@ function EndMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I67:1267747;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I67:1267747;70:83132">
             Beyond design, this work supports people who step forward when clarity and action are needed most. By strengthening how knowledge is shared and applied, it enables communities to respond together with confidence, care, and purpose.
           </p>
@@ -617,7 +617,7 @@ function DetailOutcomesMobile() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[88px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I67:1267747;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[16px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile2 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I67:1267747;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
               </div>
@@ -626,7 +626,7 @@ function DetailOutcomesMobile() {
           <MarqueeMobile />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I67:1267747;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[24px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--page-margin)] py-[24px] relative size-full">
                 <TextMobile1 />
                 <AuthorMobile />
               </div>
@@ -758,7 +758,7 @@ function CaseStudyCardMobile() {
   return (
     <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315459">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
         </div>
       </div>

@@ -133,7 +133,7 @@ function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162436;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
@@ -248,7 +248,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162436;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[8px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I27:162436;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
@@ -309,7 +309,7 @@ function BrandMobile() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[6]" data-name="Brand" data-node-id="51:215696">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="50:48296">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[16px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I50:48296;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
@@ -351,7 +351,7 @@ function RenderingsMobile() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[5]" data-name="Renderings" data-node-id="51:215676">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:215602">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[16px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215602;172:65781">
               3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
@@ -453,7 +453,7 @@ function ContainerMobile4() {
     <div className="bg-[#120d0d] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="99:90812">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172357">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -474,7 +474,7 @@ function WebsiteMobile() {
     <section className="content-stretch flex flex-col items-start relative shrink-0 w-full z-[4]" data-name="Website" data-node-id="51:215671">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:215638">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215638;172:65781">
               The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
@@ -485,7 +485,7 @@ function WebsiteMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165117">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
             <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:165117;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
@@ -565,7 +565,7 @@ function MobileAppMobile() {
     <section className="content-stretch flex flex-col items-start relative shrink-0 w-full z-[3]" data-name="Mobile App" data-node-id="51:218863">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:215656">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215656;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
@@ -576,7 +576,7 @@ function MobileAppMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175550">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
             <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:175550;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
@@ -647,7 +647,7 @@ function MetricsMobile() {
   return (
     <div className="relative shrink-0 w-full z-[4]" data-name="Metrics" data-node-id="I111:294180;67:1270100">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[16px] relative size-full">
+        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[var(--page-margin)] relative size-full">
           <div className="flex-[1_0_0] max-w-[200px] min-w-px relative" data-name="Metric" data-node-id="I111:294180;67:1270101">
             <div className="flex flex-col items-center justify-center max-w-[inherit] size-full">
               <div className="content-stretch flex flex-col gap-[7px] items-center justify-center max-w-[inherit] py-[24px] relative size-full">
@@ -700,7 +700,7 @@ function ImageCaptionMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I111:294180;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[16px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[20px] px-[var(--page-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294180;130:10390">
             Operational consistency
           </p>
@@ -806,7 +806,7 @@ function EndMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294180;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
@@ -824,7 +824,7 @@ function DetailOutcomesMobile() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[88px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I111:294180;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[16px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile4 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
@@ -836,7 +836,7 @@ function DetailOutcomesMobile() {
           <MarqueeMobile />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I111:294180;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[24px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--page-margin)] py-[24px] relative size-full">
                 <TextMobile1 />
                 <AuthorMobile />
               </div>
@@ -968,7 +968,7 @@ function CaseStudyCardMobile() {
   return (
     <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6404">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
         </div>
       </div>

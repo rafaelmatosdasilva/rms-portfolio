@@ -114,7 +114,7 @@ function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I118:316215;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
@@ -229,7 +229,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316215;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316215;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
@@ -382,7 +382,7 @@ function ContextMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="118:316218">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[32px] px-[var(--page-margin)] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="120:317868">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[24px] relative size-full">
@@ -418,7 +418,7 @@ function IdentityMobile() {
     <section className="bg-[#131320] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[3]" data-name="Identity" data-node-id="118:316216">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="118:316217">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316217;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
@@ -528,7 +528,7 @@ function EndMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316246;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
@@ -546,7 +546,7 @@ function DetailOutcomesMobile() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[88px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I118:316246;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[16px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile1 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
@@ -554,7 +554,7 @@ function DetailOutcomesMobile() {
           </div>
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I118:316246;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[24px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--page-margin)] py-[24px] relative size-full">
                 <TextMobile1 />
                 <AuthorMobile />
               </div>
@@ -684,7 +684,7 @@ function CaseStudyCardMobile() {
   return (
     <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315764">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
         </div>
       </div>
