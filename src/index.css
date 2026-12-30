@@ -892,7 +892,7 @@ a:is(:hover, :focus-visible) .system-type {
   bottom: 24px;
 }
 
-/* Phones and tablets: each card is the desktop strip in one column, with the image first and the text aligned left.
+/* Phones and tablets: each card is the desktop strip in one column, with the image first and the text centred.
    The number and the colours share a row above the image. */
 .system-small {
   position: absolute;
@@ -944,19 +944,9 @@ a:is(:hover, :focus-visible) .system-type {
 
       > div,
       > div > div {
-        align-items: flex-start;
         max-width: none;
         padding: 0;
       }
-    }
-
-    [data-name='Title'] {
-      align-items: flex-start;
-      text-align: left;
-    }
-
-    [data-name='Tags'] {
-      justify-content: flex-start;
     }
   }
 
