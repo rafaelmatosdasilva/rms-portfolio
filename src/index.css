@@ -1153,6 +1153,13 @@ a:is(:hover, :focus-visible) .system-type {
   container-type: normal;
 }
 
+/* Project cards on phones show the colours alone, without their names. */
+@media (max-width: 719px) {
+  .system-row:not(.system-project) .system-swatches > span > span {
+    display: none;
+  }
+}
+
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
     > div > div {
