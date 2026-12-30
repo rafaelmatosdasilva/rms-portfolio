@@ -339,7 +339,7 @@
 :root {
   --section-space: 48px;
   /* Space at both sides of the content on phones. */
-  --page-margin: 24px;
+  --page-margin: 20px;
 
   /* The four whites used for text, and the shared colour of the crop marks. */
   --text-title: #ffffffe0;

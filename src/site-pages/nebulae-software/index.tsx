@@ -269,10 +269,10 @@ function HeaderMobile() {
 function ContainerMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Container" data-node-id="I120:317868;80:63008">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] w-full" data-node-id="I120:317868;80:63009">
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I120:317868;80:63009">
         Space
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I120:317868;80:63010">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I120:317868;80:63010">
         Scientific and expansible
       </p>
     </div>
@@ -309,10 +309,10 @@ function AddContainerMobile() {
 function ContainerMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Container" data-node-id="I120:317868;80:63015">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] w-full" data-node-id="I120:317868;80:63016">
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I120:317868;80:63016">
         Coding
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I120:317868;80:63017">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I120:317868;80:63017">
         Logical and mechanical
       </p>
     </div>
@@ -349,10 +349,10 @@ function AddContainerMobile1() {
 function ContainerMobile3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Container" data-node-id="I120:317868;80:63022">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] w-full" data-node-id="I120:317868;80:63023">
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I120:317868;80:63023">
         Digital
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I120:317868;80:63024">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I120:317868;80:63024">
         Artificial and technological
       </p>
     </div>
