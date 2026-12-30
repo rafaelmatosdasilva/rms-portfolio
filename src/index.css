@@ -1610,6 +1610,9 @@ nav[data-name='Navigation'] {
   }
 
   dl > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
     padding: 9px 14px;
     border: 0;
   }
@@ -1626,12 +1629,27 @@ nav[data-name='Navigation'] {
   }
 
   dd {
+    display: flex;
+    gap: 3px;
+    align-items: center;
     margin-top: 0;
-    text-align: left;
+    font-size: 14px;
+    line-height: 20px;
+    color: #ffffffb8;
+    white-space: nowrap;
   }
 
   @media (min-width: 1140px) {
     margin-left: 0;
+
+    dl > div:last-child {
+      column-gap: 16px;
+    }
+
+    dd {
+      font-size: 16px;
+      line-height: 24px;
+    }
   }
 }
 
