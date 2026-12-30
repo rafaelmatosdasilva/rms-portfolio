@@ -18,6 +18,28 @@
   font-display: swap;
 }
 
+/* Manrope ExtraBold hex digits with merged contours, so outlined text has no inner lines. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@property --header-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff4747;
+}
+
+/* A lighter blue than the page backgrounds use, so that the highlighted words stay readable. */
+@keyframes header-color {
+  0%, 0.81%, 100% { --header-color: #ff4747; }
+  25%, 25.81% { --header-color: #18d818; }
+  50%, 50.81% { --header-color: #ffb92e; }
+  75%, 75.81% { --header-color: #5295ff; }
+}
+
 @keyframes source-colorshift {
   0%, 0.81%, 100% { background-color: #ff4747; }
   25%, 25.81% { background-color: #18d818; }
@@ -45,6 +67,15 @@
 }
 
 @layer base {
+  /* Tidier line breaks: even lines in titles, no single word left alone at the end of a paragraph. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+  }
+
+  :is(p, li, blockquote, figcaption) {
+    text-wrap: pretty;
+  }
+
   :root {
     --focus-ring-color: #fff;
     --focus-ring-width: 3px;
@@ -102,17 +133,28 @@
     top: 0;
   }
 
+  /* The header text sits on top of this video, so its own text is blurred. */
+  [data-name='Video Background'] video {
+    filter: blur(3px);
+  }
+
   [data-name='Colorshift'] > [data-name='Background'] {
     animation: source-colorshift 12.4s linear infinite;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    #site-content:not([data-homepage]) img:not([data-image-loaded], [data-image-unavailable]) {
+    /* Images fade in once they load, and the columns of a project grid follow each other. */
+    :is(#site-content:not([data-homepage]) img, #site-content [data-grid-tile] img):not([data-image-loaded], [data-image-unavailable]) {
       opacity: 0;
     }
 
-    #site-content:not([data-homepage]) img[data-image-loaded] {
-      animation: site-image-fade-in 80ms ease-out;
+    :is(#site-content:not([data-homepage]) img, #site-content [data-grid-tile] img)[data-image-loaded] {
+      animation: site-image-fade-in 500ms ease-out backwards;
+      animation-delay: calc(var(--column, 0) * 70ms);
+    }
+
+    [data-grid-tile] {
+      background: #ffffff08;
     }
 
     [data-marquee-track] {
@@ -168,6 +210,11 @@
     outline-color: transparent;
   }
 
+  /* Lets the card background show through the gaps of the image grid. */
+  a[data-name='Case Study Card'] [data-name='Hero Image'] {
+    background-color: transparent;
+  }
+
   /* The marquee frame stays in place even when its contents scroll. */
   a[data-name='Case Study Card']:focus-visible::after,
   [data-marquee-frame]:has(> [data-marquee-direction]:focus-visible)::after,
@@ -192,9 +239,8 @@
     }
 
     a[data-name='Case Study Card'] > div > div > [data-name='Background'],
-    a[data-name='Case Study Card'] [data-name='ButtonMask'],
-    a[data-name='Case Study Card'] [data-name='Image Container'] [data-name='Hero Image'] {
-      transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), margin-block-start 400ms cubic-bezier(.42, 0, .58, 1), scale 400ms cubic-bezier(.42, 0, .58, 1);
+    a[data-name='Case Study Card'] [data-name='ButtonMask'] {
+      transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), margin-block-start 400ms cubic-bezier(.42, 0, .58, 1);
     }
 
     a[data-name='Case Study Card']:is(:hover, :focus-visible) > div > div > [data-name='Background'] {
@@ -207,21 +253,58 @@
       opacity: 1;
     }
 
-    a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-name='Image Container'] [data-name='Hero Image'] {
-      scale: 1.031;
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       a[data-name='Case Study Card'] [data-grid-tile] {
-        transition: translate 600ms cubic-bezier(.2, .8, .2, 1);
+        transition: translate 900ms cubic-bezier(.22, 1, .36, 1);
       }
 
       a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='up'] {
-        translate: 0 -6px;
+        translate: 0 -16px;
       }
 
       a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='down'] {
-        translate: 0 6px;
+        translate: 0 16px;
+      }
+    }
+  }
+
+  /* Project grid columns drift in opposite directions as a card crosses the screen. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      a[data-name='Case Study Card'] {
+        view-timeline: --project-card block;
+      }
+
+      a[data-name='Case Study Card'] [data-grid-tile] {
+        animation: grid-drift linear both;
+        animation-timeline: --project-card;
+      }
+
+      a[data-name='Case Study Card'] [data-grid-tile='down'] {
+        animation-direction: reverse;
+      }
+
+      /* Project headers start still, so the grid lands in place when a project opens. */
+      [data-name='Detail Header'] [data-grid-tile] {
+        --header-drift: -10cqh;
+
+        animation: header-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+
+      [data-name='Detail Header'] [data-grid-tile='down'] {
+        --header-drift: 10cqh;
+      }
+
+      @media (min-width: 1140px) {
+        [data-name='Detail Header'] [data-grid-tile] {
+          --header-drift: -24cqh;
+        }
+
+        [data-name='Detail Header'] [data-grid-tile='down'] {
+          --header-drift: 24cqh;
+        }
       }
     }
   }
@@ -251,5 +334,888 @@
 
   img[data-image-unavailable='true'][alt=''] {
     visibility: hidden;
+  }
+}
+
+@keyframes header-drift {
+  to { transform: translateY(var(--header-drift)); }
+}
+
+@keyframes grid-drift {
+  from { transform: translateY(10cqh); }
+  to { transform: translateY(-10cqh); }
+}
+
+/* Space above and below the content of the home header and, on desktop, of every project strip. */
+:root {
+  --section-space: 48px;
+
+  /* The four whites used for text, and the shared colour of the crop marks. */
+  --text-title: #ffffffe0;
+  --text-body: #ffffffb8;
+  --text-muted: #ffffff8f;
+  --text-note: #ffffff80;
+  --line-mark: #ffffff66;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --section-space: 64px;
+  }
+}
+
+@media (min-width: 1140px) {
+  :root {
+    --section-space: 76px;
+  }
+}
+
+@media (min-width: 1680px) {
+  :root {
+    --section-space: 106px;
+  }
+}
+
+/* Project colours, matching the Figma variables of the same name (OSM/1 is --osm-1). */
+:root {
+  --background: #050505;
+  --eco-1: #18d818;
+  --eco-2: #0f150f;
+  --eco-3: #090c09;
+  --osm-1: #ff4747;
+  --osm-2: #1d1616;
+  --osm-3: #120d0d;
+  --smartspanner-1: #ffb92e;
+  --smartspanner-2: #171512;
+  --smartspanner-3: #0e0d0b;
+  --nebulae-1: #f02da1;
+  --nebulae-2: #131320;
+  --nebulae-3: #0a0b10;
+  --cpr-1: var(--osm-1);
+  --cpr-2: var(--osm-2);
+  --cpr-3: var(--osm-3);
+  --slagen-zonen-1: #5295ff;
+  --slagen-zonen-2: #131820;
+  --slagen-zonen-3: #090c10;
+}
+
+/* System details: the tokens and guides behind the home page.
+   Neutral, so that project colours stay on the images and buttons. Only the title outline takes one. */
+.system-layer {
+  display: contents;
+}
+
+.system-back,
+.system-front,
+.system-edge,
+.system-small {
+  pointer-events: none;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font-variant-ligatures: none;
+  color: var(--text-note);
+}
+
+.system-back,
+.system-front {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.system-back {
+  z-index: 1;
+}
+
+.system-front {
+  z-index: 3;
+}
+
+.system-back::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid #ffffff12;
+}
+
+.system-guide {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px dashed #ffffff14;
+}
+
+/* A small cross where each guide meets the top of the card. */
+.system-guide::before {
+  content: '+';
+  position: absolute;
+  top: -9px;
+  left: -4px;
+  color: #ffffff66;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
+}
+
+.system-crop {
+  position: absolute;
+}
+
+.system-crop i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 0 solid var(--line-mark);
+}
+
+.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
+.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
+.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
+.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
+
+.system-row {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.system-swatches {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  container-type: inline-size;
+  white-space: nowrap;
+}
+
+.system-swatches > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.system-swatches i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #ffffff3d;
+}
+
+@media (min-width: 720px) {
+  .system-swatches {
+    gap: 16px;
+  }
+}
+
+@container (max-width: 356px) {
+  .system-value {
+    display: none;
+  }
+}
+
+/* Outlines the title on hover, and moves up with it as the card button opens below. */
+.system-type {
+  position: absolute;
+  outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
+  outline-offset: 4px;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 300ms ease-out, translate 400ms cubic-bezier(.42, 0, .58, 1);
+}
+
+a:is(:hover, :focus-visible) .system-type {
+  translate: 0 calc((47px + var(--case-study-button-gap, 32px)) / -2);
+  opacity: 1;
+}
+
+/* Home header: the video shows through from behind, tinted by the running colour. */
+.home-header {
+  --photo: min(42vw - 6px, 176px);
+  --brand-500: var(--header-color);
+  --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
+  --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
+  --brand-300: color-mix(in oklab, var(--brand-500), white 36%);
+  --brand-400: color-mix(in oklab, var(--brand-500), white 18%);
+  --brand-600: color-mix(in oklab, var(--brand-500), black 16%);
+  --brand-700: color-mix(in oklab, var(--brand-500), black 32%);
+  --brand-800: color-mix(in oklab, var(--brand-500), black 46%);
+  --brand-900: color-mix(in oklab, var(--brand-500), black 58%);
+
+  position: relative;
+  z-index: 4;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  width: 100%;
+  /* The top margin counts from the circle, which starts 13% down the photo, so the hair rises into it. */
+  padding: calc(var(--section-space) - var(--photo) * .13) 16px var(--section-space);
+  text-align: center;
+  overflow: clip;
+  font-family: 'Manrope:Bold', sans-serif;
+  font-weight: 650;
+  animation: header-color 12.4s linear infinite;
+}
+
+.home-header[data-portrait-color] {
+  animation: none;
+}
+
+.home-header::before,
+.home-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-header::before {
+  background: var(--header-color);
+  opacity: .16;
+}
+
+.home-header::after {
+  background: linear-gradient(#05050500, #050505);
+}
+
+.home-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-header-copy {
+  display: grid;
+  justify-items: center;
+}
+
+.home-header h1 {
+  max-width: 11.8em;
+  font-size: calc(8.7vw - 8px);
+  font-weight: 700;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
+/* Videos in project pages also have a small cross halfway along each side. */
+.system-frame .system-crop span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background:
+    linear-gradient(var(--line-mark) 0 0) center / 100% 1px no-repeat,
+    linear-gradient(var(--line-mark) 0 0) center / 1px 100% no-repeat;
+}
+
+.system-frame .system-crop span:nth-of-type(1) { top: -15px; left: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(2) { right: -15px; top: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(3) { bottom: -15px; left: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(4) { left: -15px; top: calc(50% - 3.5px); }
+
+/* A dimension line along each gallery row, above the first and below the second, with the real size,
+   corner radius and spacing of its images. It travels with them. */
+.marquee-notes {
+  position: absolute;
+  inset: auto 0 calc(100% + 12px);
+  height: 9px;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--text-note);
+  pointer-events: none;
+}
+
+[data-marquee-direction='right'] .marquee-notes {
+  inset: calc(100% + 12px) 0 auto;
+}
+
+.marquee-notes::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0 auto;
+  border-top: 1px solid #ffffff2e;
+}
+
+.marquee-notes span {
+  position: absolute;
+  bottom: 13px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+[data-marquee-direction='right'] .marquee-notes span {
+  top: 13px;
+  bottom: auto;
+}
+
+.marquee-notes i {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid var(--line-mark);
+}
+
+/* The square corners that the radius cuts away. */
+.marquee-notes em {
+  position: absolute;
+  background:
+    linear-gradient(#ffffff52 0 0) 0 0 / var(--r) 1px, linear-gradient(#ffffff52 0 0) 0 0 / 1px var(--r),
+    linear-gradient(#ffffff52 0 0) 100% 0 / var(--r) 1px, linear-gradient(#ffffff52 0 0) 100% 0 / 1px var(--r),
+    linear-gradient(#ffffff52 0 0) 0 100% / var(--r) 1px, linear-gradient(#ffffff52 0 0) 0 100% / 1px var(--r),
+    linear-gradient(#ffffff52 0 0) 100% 100% / var(--r) 1px, linear-gradient(#ffffff52 0 0) 100% 100% / 1px var(--r);
+  background-repeat: no-repeat;
+  top: 21px;
+}
+
+[data-marquee-direction='right'] .marquee-notes em {
+  top: auto;
+  bottom: 21px;
+}
+
+@media (max-width: 719px) {
+  [data-name='Marquee'] {
+    margin-top: 20px;
+  }
+}
+
+[data-name='Marquee'] [data-name='Image Caption'] {
+  margin-top: max(40px, var(--section-space) / 2);
+}
+
+/* Behind a quote. Lines follow the edges of its text and run past them by different lengths. */
+.system-quote {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.system-quote > div,
+.system-quote i {
+  position: absolute;
+}
+
+.system-quote > div:first-child i {
+  --line: #ffffff2e;
+}
+
+.system-quote > div:first-child i:nth-child(-n + 2) {
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  border-top: 1px solid var(--line);
+}
+
+.system-quote > div:first-child i:nth-child(1) { top: 0; }
+.system-quote > div:first-child i:nth-child(2) { bottom: 0; }
+.system-quote > div:first-child i:nth-child(n + 3) { border-left: 1px solid var(--line); }
+.system-quote > div:first-child i:nth-child(3) { inset: -72px auto -28px -16px; }
+.system-quote > div:first-child i:nth-child(4) { inset: -24px -16px -96px auto; }
+
+/* The arcs only show beside the photo, never behind the text above and below it. */
+.system-arcs {
+  clip-path: inset(0 -100vw);
+}
+
+.system-arcs i {
+  inset: calc(var(--size) * var(--grow) * -1);
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+}
+
+.system-arcs i:nth-child(1) { --grow: .2; }
+.system-arcs i:nth-child(2) { --grow: .55; border-style: dashed; border-color: #ffffff2e; }
+.system-arcs i:nth-child(3) { --grow: 1.05; border-color: #ffffff1f; }
+
+.system-arcs i:nth-child(4) {
+  inset: 50% auto auto 50%;
+  width: 100vw;
+  height: 0;
+  translate: -50% 0;
+  border: 0;
+  border-top: 1px solid #ffffff1f;
+  border-radius: 0;
+}
+
+/* The selected word in the title of each project section, followed by a cursor that blinks a few times. */
+.selected-text {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  margin-inline: -.08em;
+  padding-inline: .08em;
+  background: linear-gradient(color-mix(in srgb, var(--selection) 34%, transparent) 0 0) 0 50% / 0 92% no-repeat;
+  transition: background-size 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
+}
+
+.selected-text::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: 4%;
+  width: 2px;
+  height: 92%;
+  background: var(--selection);
+  opacity: 0;
+}
+
+.selected-text[data-selected] {
+  background-size: 100% 92%;
+}
+
+.selected-text[data-selected]::after {
+  animation: cursor-blink 1s steps(1) 850ms 5;
+}
+
+/* With two words in a title, the second is selected after the first and keeps the cursor. */
+.selected-text:has(~ .selected-text)::after {
+  content: none;
+}
+
+.selected-text ~ .selected-text {
+  transition-delay: 750ms;
+}
+
+.selected-text ~ .selected-text[data-selected]::after {
+  animation-delay: 1450ms;
+}
+
+@keyframes cursor-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Project pages: a row with the number and colours of the project, and lines where each section starts. */
+.system-row.system-project {
+  top: -40px;
+  left: 50%;
+  width: var(--column-width);
+  translate: -50% 0;
+}
+
+.system-section {
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid #ffffff12;
+  pointer-events: none;
+}
+
+.system-section i {
+  position: absolute;
+  top: -9px;
+  left: calc(50% - var(--column-width) / 2);
+  translate: -50% 0;
+  font: normal 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--line-mark);
+}
+
+.system-section i + i {
+  right: calc(50% - var(--column-width) / 2);
+  left: auto;
+  translate: 50% 0;
+}
+
+.home-header-line {
+  position: absolute !important;
+  top: 0;
+  bottom: 34%;
+  left: 7%;
+  border-left: 1px dashed #ffffff1f;
+}
+
+.home-header-line + .home-header-line {
+  top: 42%;
+  bottom: 0;
+  left: 90.5%;
+}
+
+.home-header-line::after {
+  content: '+';
+  position: absolute;
+  bottom: -9px;
+  left: -4px;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--line-mark);
+}
+
+.home-header-line + .home-header-line::after {
+  top: -9px;
+  bottom: auto;
+}
+
+@media (min-width: 1140px) {
+  .home-header-line {
+    left: 14.5%;
+  }
+
+  .home-header-line + .home-header-line {
+    left: 87%;
+  }
+}
+
+/* The two words that carry the running colour have the same crop marks as the project images. */
+.home-header em {
+  position: relative;
+  display: inline-block;
+  font-style: normal;
+  color: var(--brand-500);
+}
+
+.home-header em i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 0 solid var(--line-mark);
+}
+
+.home-header em i:nth-child(1) { top: 13%; left: -5px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
+.home-header em i:nth-child(2) { top: 13%; right: -5px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
+.home-header em i:nth-child(3) { bottom: 0; right: -5px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
+.home-header em i:nth-child(4) { bottom: 0; left: -5px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
+
+.home-header-name {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.home-header-name p {
+  text-wrap: balance;
+}
+
+.home-header-name p:first-child {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--text-title);
+}
+
+/* On small screens the button stays exactly in the middle, with one link on each side. */
+.home-header-actions {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.home-header-actions a:first-child {
+  justify-self: end;
+}
+
+.home-header-actions a:last-child {
+  justify-self: start;
+}
+
+/* The portrait is a button that changes the colour. Everything in it is sized from the photo.
+   The tonal scale fills the circle behind it, and the same circle cuts the photo at the sides and the bottom. */
+.portrait {
+  --scale-width: calc(var(--photo) * .87);
+
+  width: var(--photo);
+  height: var(--photo);
+}
+
+.portrait button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.portrait button:focus-visible {
+  border-radius: 16px;
+}
+
+.portrait-scale,
+.portrait-photo {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--scale-width) / 2);
+  width: var(--scale-width);
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--scale-width) / 2) calc(var(--scale-width) / 2);
+}
+
+.portrait-scale {
+  display: flex;
+  flex-direction: column;
+  height: var(--scale-width);
+  border-radius: 50%;
+}
+
+.portrait-scale > span {
+  flex: 1;
+}
+
+.portrait-photo {
+  height: 104%;
+}
+
+.portrait-photo img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--photo);
+  max-width: none;
+  height: var(--photo);
+  translate: -50%;
+}
+
+/* Colours sampled from the photo: a dot, a hairline and a small grey label outside the circle. */
+.portrait-note {
+  --note-reach: 24px;
+
+  position: absolute;
+  border-top: 1px solid #ffffff80;
+  font: 600 10px / 14px 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+}
+
+.portrait-note > span {
+  position: absolute;
+  top: -7px;
+  left: calc(100% + 6px);
+  display: grid;
+  width: max-content;
+  text-align: left;
+}
+
+.portrait-note strong {
+  font-weight: inherit;
+  color: var(--text-body);
+}
+
+.portrait-note-long {
+  display: none;
+}
+
+/* These labels sit in the free space beside the circle. */
+.portrait-note[data-side='left'] {
+  translate: -100%;
+}
+
+.portrait-note[data-side='left'] > span {
+  right: calc(100% + 6px);
+  left: auto;
+}
+
+/* The portrait comes first, then the headline. */
+.home-header .portrait {
+  order: -1;
+}
+
+@media (max-width: 359px) {
+  .home-header-actions {
+    gap: 6px;
+  }
+}
+
+@media (min-width: 720px) {
+  .home-header {
+    --photo: 282px;
+
+    gap: 16px;
+  }
+
+  .home-header h1 {
+    font-size: clamp(28px, 8.7vw, 60px);
+  }
+
+  .home-header-name {
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .home-header-name p:first-child {
+    font-size: 25px;
+    line-height: 32px;
+  }
+
+  .home-header-actions {
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .portrait-note {
+    --note-reach: 40px;
+
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .portrait-note > span {
+    top: -8px;
+  }
+
+  .portrait-note-long {
+    display: inline;
+  }
+
+  .portrait-note-short {
+    display: none;
+  }
+}
+
+/* On scroll the head grows slightly and the notes fold back into the photo. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait-photo img,
+    .portrait-note {
+      animation: head-grow linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 calc(var(--photo) + var(--section-space));
+    }
+
+    .portrait-photo img {
+      transform-origin: 50% 100%;
+    }
+
+    .portrait-note {
+      --fold: -32px;
+
+      animation-name: note-fold;
+      animation-range: 0 calc(var(--photo) * .4);
+    }
+
+    .portrait-note[data-side='left'] {
+      --fold: 32px;
+    }
+  }
+}
+
+@keyframes head-grow {
+  to { transform: scale(1.05); }
+}
+
+@keyframes note-fold {
+  to { opacity: 0; transform: translateY(var(--fold)); }
+}
+
+@media (min-width: 1140px) {
+  .home-header {
+    --photo: clamp(255px, 20vw, 323px);
+
+    gap: 8px;
+  }
+
+  .home-header-actions {
+    margin-top: 44px;
+  }
+
+  .home-header h1 {
+    line-height: 1.1;
+    font-size: clamp(48px, 4.45vw, 76px);
+  }
+}
+
+/* Vertical notes in the page margins, clear of the content: screen size top left, breakpoint bottom right. */
+.system-edge {
+  font-size: 12px;
+  color: #8f8f8f;
+  /* Turns dark over light images, so it can always be read. */
+  mix-blend-mode: difference;
+  position: fixed;
+  z-index: 5;
+  writing-mode: vertical-rl;
+}
+
+.system-edge-left {
+  top: 24px;
+  left: 16px;
+  rotate: 180deg;
+}
+
+.system-edge-right {
+  right: 16px;
+  bottom: 24px;
+}
+
+/* Phones and tablets: each card is the desktop strip in one column, with the image first and the text centred.
+   The number and the colours share a row above the image. */
+.system-small {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+
+.system-small .system-crop i {
+  translate: var(--in-x) var(--in-y);
+}
+
+.system-small .system-crop i:nth-child(1) { --in-x: 5px; --in-y: 5px; }
+.system-small .system-crop i:nth-child(2) { --in-x: -5px; --in-y: 5px; }
+.system-small .system-crop i:nth-child(3) { --in-x: -5px; --in-y: -5px; }
+.system-small .system-crop i:nth-child(4) { --in-x: 5px; --in-y: -5px; }
+
+.system-small .system-swatches {
+  position: static;
+  container-type: normal;
+}
+
+@media (max-width: 1139px) {
+  #main-content a[data-name='Case Study Card'] {
+    > div > div {
+      padding-bottom: 16px;
+    }
+
+    [data-name='Card'] {
+      padding: 44px 16px 16px;
+    }
+
+    [data-name='Container'] {
+      gap: 24px;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    [data-name='Image Container'] {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    [data-name='gradient'] {
+      display: none;
+    }
+
+    [data-name='Header'] {
+      max-width: none;
+
+      > div,
+      > div > div {
+        max-width: none;
+        padding: 0;
+      }
+    }
+  }
+
+  .system-small,
+  .system-edge {
+    font-size: 10px;
+  }
+
+  .system-edge-left {
+    left: 8px;
+  }
+
+  .system-edge-right {
+    right: 8px;
+  }
+}
+
+@media (max-width: 719px) {
+  .system-small .system-value {
+    display: none;
+  }
+
+  /* Keeps this label clear of the one right below it. */
+  .portrait-note[data-note='glasses'] > span {
+    top: -14px;
+  }
+
+  .system-edge {
+    font-size: 9px;
+  }
+
+  .system-edge-left {
+    left: 0;
+  }
+
+  .system-edge-right {
+    right: 0;
   }
 }

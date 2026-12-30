@@ -8,7 +8,7 @@ import siteConfiguration from './.figma/make/site.json'
 import { portfolioOrigin, portfolioPageFor, portfolioPages } from './portfolio-seo'
 import { prerenderHome } from './prerender-home'
 import responsiveImages from './responsive-images.json'
-import { homepageCardSizes, homepageLeadImage, homepagePortraits } from './homepage-images'
+import { homepageCardSizes, homepageLeadImage, homepagePortrait } from './homepage-images'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -190,9 +190,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, publicSite: bool
       shareImage && meta('name', 'twitter:card', 'summary_large_image'),
       shareImage && meta('name', 'twitter:image', shareImage),
       imageAlt && meta('name', 'twitter:image:alt', imageAlt),
-      ...(route === '/' ? homepagePortraits.map(([media, href]) =>
-        `<link rel="preload" as="image" href="${href}" media="${escapeHtmlText(media)}" fetchpriority="high">`,
-      ) : []),
+      route === '/' && `<link rel="preload" as="image" href="${homepagePortrait}" fetchpriority="high">`,
       leadImageSet && `<link rel="preload" as="image" imagesrcset="${leadImageSet}" imagesizes="${homepageCardSizes}">`,
       end,
     ].filter(Boolean).join('\n    ')

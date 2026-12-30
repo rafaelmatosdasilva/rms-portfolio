@@ -1,23 +1,33 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { portfolioPages } from '../portfolio-seo';
 import { currentPage } from './current-page';
+import { usePageTransitions } from './page-transitions';
+import SystemDetails from './SystemDetails';
 
-const routes = {
-  '/': lazy(() => import('./site-pages/home')),
-  '/osm-the-art-of-engineering': lazy(() => import('./site-pages/osm-the-art-of-engineering')),
-  '/eco-economia-online': lazy(() => import('./site-pages/eco-economia-online')),
-  '/smartspanner': lazy(() => import('./site-pages/smartspanner')),
-  '/cpr-portuguese-resuscitation-council': lazy(() => import('./site-pages/cpr-portuguese-resuscitation-council')),
-  '/nebulae-software': lazy(() => import('./site-pages/nebulae-software')),
-  '/slagen-and-zonen': lazy(() => import('./site-pages/slagen-and-zonen')),
-  '/wisecrop': lazy(() => import('./site-pages/wisecrop')),
-  '/design-system-toolkit': lazy(() => import('./site-pages/design-system-toolkit')),
-  '/book-a-session': lazy(() => import('./site-pages/book-a-session')),
-} satisfies Record<keyof typeof portfolioPages, React.ComponentType>;
+const pages = {
+  '/': () => import('./site-pages/home'),
+  '/osm-the-art-of-engineering': () => import('./site-pages/osm-the-art-of-engineering'),
+  '/eco-economia-online': () => import('./site-pages/eco-economia-online'),
+  '/smartspanner': () => import('./site-pages/smartspanner'),
+  '/cpr-portuguese-resuscitation-council': () => import('./site-pages/cpr-portuguese-resuscitation-council'),
+  '/nebulae-software': () => import('./site-pages/nebulae-software'),
+  '/slagen-and-zonen': () => import('./site-pages/slagen-and-zonen'),
+  '/wisecrop': () => import('./site-pages/wisecrop'),
+  '/design-system-toolkit': () => import('./site-pages/design-system-toolkit'),
+  '/book-a-session': () => import('./site-pages/book-a-session'),
+} satisfies Record<keyof typeof portfolioPages, () => Promise<{ default: React.ComponentType }>>;
+
+type Path = keyof typeof pages;
+
+const routes = Object.fromEntries(
+  Object.entries(pages).map(([path, load]) => [path, lazy(load)]),
+) as unknown as Record<Path, React.ComponentType>;
 
 export default function App({ initialHome }: { initialHome?: React.ComponentType }) {
-  const path = currentPage();
-  const Page = path === '/' && initialHome ? initialHome : path ? routes[path] : null;
+  const { path, Page } = usePageTransitions(pages, () => {
+    const path = currentPage();
+    return { path, Page: path === '/' && initialHome ? initialHome : path ? routes[path] : null };
+  });
   const title = path ? portfolioPages[path][0] : 'Page not found | Rafael Matos da Silva';
   const isProject = Boolean(Page) && path !== '/' && path !== '/book-a-session';
 
@@ -52,7 +62,7 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
         }}
       >
         <Suspense fallback={null}>
-          {Page ? <Page /> : (
+          {Page ? <><Page />{isProject && <SystemDetails key={path} path={path!} />}</> : (
             <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-screen outline-none max-w-lg flex-col items-start justify-center gap-5 px-6">
               <h1 className="text-3xl font-bold">Page not found</h1>
               <a href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">Return home</a>
