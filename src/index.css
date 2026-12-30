@@ -895,6 +895,7 @@ a:is(:hover, :focus-visible) .system-type {
    circle cuts the photo and the bars at the bottom. */
 .portrait {
   --scale-width: calc(var(--photo) * .87);
+  --scale-gap: calc(var(--scale-width) * .018 + 1px);
 
   width: var(--photo);
   height: var(--photo);
@@ -924,9 +925,11 @@ a:is(:hover, :focus-visible) .system-type {
 .portrait-scale {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--scale-width) * .018 + 1px);
+  gap: var(--scale-gap);
   align-items: center;
   height: var(--scale-width);
+  /* Leaves out the first of eight bars, which would only show as two stubs beside the hair. */
+  padding-top: calc((var(--scale-width) + var(--scale-gap)) / 8);
 }
 
 .portrait-scale > span {
