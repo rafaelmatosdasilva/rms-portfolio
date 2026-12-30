@@ -714,6 +714,8 @@ a:is(:hover, :focus-visible) .system-type {
   inset: calc(var(--size) * var(--grow) * -1);
   border: 1px solid var(--ring);
   border-radius: 50%;
+  /* They dissolve before they reach the name below. */
+  mask: linear-gradient(#000 60%, transparent 88%);
 }
 
 .system-arcs i:nth-child(1) { --grow: .16; --ring: #ffffff4d; }
