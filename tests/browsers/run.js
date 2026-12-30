@@ -1,4 +1,5 @@
 /** node run.js <chromium|firefox|webkit|chrome|msedge|safari|ios|android> [folder of the built site] */
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { checkPage, paths } from './checks.js'
@@ -52,19 +53,82 @@ async function desktop() {
   await browser.close()
 }
 
+/** A tab of a running Chrome, through its debugging port. It opens a new connection when the old one closes. */
+function chromeTab(debugging, openChrome) {
+  const errors = []
+  let socket, loaded, id = 0
+  const waiting = new Map()
+  const connect = async () => {
+    if (socket?.readyState === WebSocket.OPEN) return
+    let tab
+    for (let tries = 0; !tab; tries++) {
+      if (tries % 10 === 0) await openChrome()
+      tab = await fetch(`${debugging}/json`).then(list => list.json()).then(list => list.find(({ type }) => type === 'page'), () => undefined)
+      if (!tab && tries === 40) throw new Error('Chrome did not open a tab')
+      if (!tab) await sleep(1000)
+    }
+    socket = new WebSocket(tab.webSocketDebuggerUrl)
+    socket.onmessage = ({ data }) => {
+      const message = JSON.parse(data)
+      if (message.id) waiting.get(message.id)?.(message)
+      if (message.method === 'Page.loadEventFired') loaded?.()
+      if (message.method === 'Runtime.exceptionThrown') {
+        const { text, exception } = message.params.exceptionDetails
+        errors.push(`script error: ${exception?.description?.split('\n')[0] ?? text}`)
+      }
+    }
+    socket.onclose = () => { for (const answer of waiting.values()) answer({ error: { message: 'Chrome closed the tab' } }) }
+    await new Promise((done, fail) => { socket.onopen = done; socket.onerror = () => fail(new Error('could not connect to Chrome')) })
+    await send('Page.enable')
+    await send('Runtime.enable')
+  }
+  const send = (method, params = {}) => new Promise((done, fail) => {
+    const call = ++id
+    const timer = setTimeout(() => waiting.get(call)?.({ error: { message: `${method} took too long` } }), 90_000)
+    waiting.set(call, ({ result, error }) => {
+      clearTimeout(timer)
+      waiting.delete(call)
+      if (error) fail(new Error(error.message))
+      else done(result)
+    })
+    socket.send(JSON.stringify({ id: call, method, params }))
+  })
+  return {
+    errors,
+    connect,
+    goto: async path => {
+      await connect()
+      const load = new Promise((done, fail) => {
+        const timer = setTimeout(() => fail(new Error('the page did not finish loading')), 60_000)
+        loaded = () => { clearTimeout(timer); done() }
+      })
+      load.catch(() => {})
+      const { errorText } = await send('Page.navigate', { url: site + path })
+      if (errorText) throw new Error(errorText)
+      await load
+    },
+    run: async (action, ...args) => {
+      const { result, exceptionDetails } = await send('Runtime.evaluate', { expression: `(${action}).apply(null, ${JSON.stringify(args)})`, awaitPromise: true, returnByValue: true })
+      if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
+      return result.value
+    },
+    wait: sleep,
+    screenshot: async name => writeFileSync(`${shots}/${name}.png`, (await send('Page.captureScreenshot')).data, 'base64'),
+  }
+}
+
 async function android() {
-  const { _android } = await import('playwright')
-  const [device] = await _android.devices()
-  const context = await device.launchBrowser()
-  // Chrome on Android opens with a tab of its own, and asking it for a second one can fail.
-  const tab = context.pages()[0] ?? await Promise.all([
-    context.waitForEvent('page'),
-    device.shell(`am start -a android.intent.action.VIEW -d ${site}/ com.android.chrome`),
-  ]).then(([page]) => page)
-  console.log('android', await tab.evaluate(() => navigator.userAgent))
-  await checkAll(playwrightPage(tab), 'android-phone')
-  await context.close()
-  await device.close()
+  const adb = (...command) => execFileSync('adb', command, { encoding: 'utf8' })
+  adb('shell', 'am set-debug-app --persistent com.android.chrome')
+  adb('shell', 'echo "_ --disable-fre --no-first-run --no-default-browser-check" > /data/local/tmp/chrome-command-line')
+  adb('shell', 'am force-stop com.android.chrome')
+  adb('forward', 'tcp:9222', 'localabstract:chrome_devtools_remote')
+  const tab = chromeTab('http://localhost:9222', () => adb('shell', 'am start -a android.intent.action.VIEW -d about:blank com.android.chrome'))
+  await tab.connect()
+  console.log('android', await tab.run(() => navigator.userAgent))
+  await checkAll(tab, 'android-phone')
+  // Tells a crash of Chrome apart from a problem on a page.
+  if (failures) console.log(adb('logcat', '-b', 'crash', '-d', '-t', '60'))
 }
 
 /** The real Safari, through the WebDriver that comes with macOS. */
