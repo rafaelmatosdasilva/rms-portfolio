@@ -539,7 +539,7 @@ a:is(:hover, :focus-visible) .system-type {
   position: relative;
   z-index: 4;
   display: grid;
-  gap: 22px;
+  gap: 6px;
   justify-items: center;
   width: 100%;
   /* The photo starts with 6% of empty space above the hair, so both margins look the same. */
