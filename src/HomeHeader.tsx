@@ -32,13 +32,14 @@ function ButtonArrow() {
   )
 }
 
-function LineButton({ href, children }: { href: string; children: string }) {
+/** Without its icon the button is also quieter, for secondary links beside a primary button. */
+function LineButton({ href, icon = true, children }: { href: string; icon?: boolean; children: string }) {
   return (
-    <a className="flex min-h-[40px] items-center text-[#ffffffe0] min-[1140px]:min-h-[48px]" href={href} target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary">
+    <a className={`flex min-h-[40px] items-center min-[1140px]:min-h-[48px] ${icon ? 'text-[#ffffffe0]' : 'text-[#ffffffa6] transition-colors duration-300 hover:text-[#ffffffe0]'}`} href={href} target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary">
       <span className="flex flex-col gap-[4px] mt-[7px]">
         <span className="flex gap-[8px] items-center min-[1140px]:gap-[12px]">
           <ButtonLabel>{children}</ButtonLabel>
-          <ButtonArrow />
+          {icon && <ButtonArrow />}
         </span>
         <span aria-hidden className="bg-[#ffffffe0] h-[3px] opacity-0" data-name="Line" />
       </span>
@@ -85,12 +86,12 @@ export default function HomeHeader() {
           <p>Freelance Design Systems Architect and Brand Identity Lead</p>
         </div>
         <div className="home-header-actions">
-          <LineButton href="https://www.linkedin.com/in/rafaelmatosdasilva">LinkedIn</LineButton>
+          <LineButton icon={false} href="https://www.linkedin.com/in/rafaelmatosdasilva">LinkedIn</LineButton>
           <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[16px] rounded-[24px] text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px] min-[1140px]:rounded-[32px]" href="/book-a-session" data-name="Button/Primary">
             <ButtonLabel>Book a Session</ButtonLabel>
             <ButtonArrow />
           </a>
-          <LineButton href="https://github.com/rafaelmatosdasilva">GitHub</LineButton>
+          <LineButton icon={false} href="https://github.com/rafaelmatosdasilva">GitHub</LineButton>
         </div>
       </div>
       <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>

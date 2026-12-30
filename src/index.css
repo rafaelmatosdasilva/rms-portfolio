@@ -731,14 +731,9 @@ a:is(:hover, :focus-visible) .system-type {
   order: -1;
 }
 
-/* The smallest phones have no room for the arrows of the two links. */
-@media (max-width: 389px) {
+@media (max-width: 359px) {
   .home-header-actions {
     gap: 6px;
-  }
-
-  .home-header-actions [data-name='Button/Tertiary'] [data-name='Icon'] {
-    display: none;
   }
 }
 
