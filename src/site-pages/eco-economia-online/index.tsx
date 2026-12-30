@@ -27,7 +27,7 @@ const imgImg14 = "/assets/09197db5b10466097e7dd3f4cc12a4e61cc60948.png";
 const imgImg15 = "/assets/a49cf2e904bae3a2455b8e94cbb7a2bc9c7dfdbb.png";
 const imgImg16 = "/assets/727c2d5e748dc1259df418b902c55af777f11a30.png";
 const imgAuthorPicture = "/assets/47a91fc428ad24db18a4288a2a71a1e8b06c3e10.png";
-const imgHeroImage1 = "/assets/8fe97a81355d0b6ca7073d9d8e1dfcd8d8b59413.png";
+const imgHeroImage1 = "/assets/a8dbb74a7e3cebff14b90a948a424db1e45e5594.png";
 
 function IconHashtag({ className }: { className?: string }) {
   return (

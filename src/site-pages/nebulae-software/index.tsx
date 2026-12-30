@@ -1,6 +1,6 @@
 import AnimatedGrid from '../../AnimatedGrid';
 import { useActiveBreakpoint } from "./breakpoint";
-const imgHeroImage = "/assets/a57fa69a2914c6cd0ac3ec55350e44957fec6ca0.png";
+const imgHeroImage = "/assets/92473e7d6da16195ba34a43a0e373942df150ee3.png";
 const imgImg = "/assets/78d40a351e9284680a18993cee76ccd972e4b822.png";
 const imgImg1 = "/assets/20ee741fdf84506b7d7740a3acfd9292fedc46df.png";
 const imgImg2 = "/assets/83f3542e02e9cc2a1011352e52063f8b003c17b7.png";
