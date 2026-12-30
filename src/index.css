@@ -709,43 +709,16 @@ a:is(:hover, :focus-visible) .system-type {
 .system-quote > div:first-child i:nth-child(3) { inset: -72px auto -28px -16px; }
 .system-quote > div:first-child i:nth-child(4) { inset: -24px -16px -96px auto; }
 
-/* The arcs only show beside the photo, never behind the text above and below it. */
-.system-arcs {
-  clip-path: inset(0 -100vw);
-}
-
+/* Three circles around the photo, fainter the further out they are. */
 .system-arcs i {
   inset: calc(var(--size) * var(--grow) * -1);
-  border: 1px solid #ffffff38;
+  border: 1px solid var(--ring);
   border-radius: 50%;
 }
 
-.system-arcs i:nth-child(1) { --grow: .2; }
-.system-arcs i:nth-child(2) { --grow: .55; border-style: dashed; border-color: #ffffff2e; }
-.system-arcs i:nth-child(3) { --grow: 1.05; border-color: #ffffff1f; }
-
-/* An echo from the photo: each ring leaves its edge, widens and fades, one after the other. */
-@property --grow {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 0;
-}
-
-@keyframes quote-echo {
-  0% { --grow: 0; opacity: 0; }
-  12% { opacity: 1; }
-  100% { --grow: 1.6; opacity: 0; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .system-arcs i:nth-child(-n + 3) {
-    border: 1px solid #ffffff70;
-    animation: quote-echo 4.8s cubic-bezier(.2, .6, .4, 1) infinite backwards;
-  }
-
-  .system-arcs i:nth-child(2) { animation-delay: 1.6s; }
-  .system-arcs i:nth-child(3) { animation-delay: 3.2s; }
-}
+.system-arcs i:nth-child(1) { --grow: .16; --ring: #ffffff4d; }
+.system-arcs i:nth-child(2) { --grow: .36; --ring: #ffffff29; }
+.system-arcs i:nth-child(3) { --grow: .6; --ring: #ffffff12; }
 
 .system-arcs i:nth-child(4) {
   inset: 50% auto auto 50%;
