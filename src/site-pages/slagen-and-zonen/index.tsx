@@ -2133,7 +2133,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6542">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
           <ContainerLaptop5 />
           <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6542;111:252952" />
         </div>
@@ -2844,7 +2844,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6541">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
           <ContainerDesktop5 />
           <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6541;111:252952" />
         </div>

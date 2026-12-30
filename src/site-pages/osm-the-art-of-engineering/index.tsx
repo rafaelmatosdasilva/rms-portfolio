@@ -2851,7 +2851,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6402">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
           <ContainerLaptop7 />
           <div className="absolute bg-[#171512] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6402;111:252952" />
         </div>
@@ -3801,7 +3801,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6401">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
           <ContainerDesktop7 />
           <div className="absolute bg-[#171512] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6401;111:252952" />
         </div>
