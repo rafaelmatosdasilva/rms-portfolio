@@ -1,7 +1,8 @@
 import { useId, type ReactNode } from 'react'
 
-/** The frame that the brand artwork is drawn on. It fills its box as a photo would. */
-export function LogoFrame({ color, children }: { color: string; children: ReactNode }) {
+/** The frame that the brand artwork is drawn on. It fills its box as a photo would.
+    Construction drawings keep the light grey, and only the finished logo takes the brand colour. */
+export function LogoFrame({ color = '#c8c8c8', children }: { color?: string; children: ReactNode }) {
   return <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style={{ color }}>{children}</svg>
 }
 

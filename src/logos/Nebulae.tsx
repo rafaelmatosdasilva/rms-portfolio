@@ -8,7 +8,7 @@ const mark = 'M1478.5 516L1470.5 516C1461.3 516 1458.1 512 1458.1 503L1458.1 496
 /** How the logo is drawn: its outline, and the circles that the symbol turns around. */
 export function NebulaeLogoConstruction() {
   return (
-    <LogoFrame color="var(--nebulae-1)">
+    <LogoFrame>
       <Grid
         x={[333.4, 658.4, 1118, 1445.6, 1586.3]}
         y={[378.7, 440.4, 485.9, 594.5, 638.7, 661.5, 701]}
