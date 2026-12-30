@@ -597,6 +597,13 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
+/* The marks around videos in project pages are larger, as they sit alone on a wide background. */
+.system-frame .system-crop i {
+  width: 14px;
+  height: 14px;
+  border-color: #ffffffb8;
+}
+
 /* Project pages: a row with the number and colours of the project, and lines where each section starts. */
 .system-row.system-project {
   top: -40px;

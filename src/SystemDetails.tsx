@@ -117,7 +117,7 @@ type Page = { header?: HTMLElement; intro?: HTMLElement; column: number; section
 /** The parts of a project page that carry details. Only media with its own rounded frame gets crop marks. */
 function measurePage(): Page {
   const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(element => element.offsetParent !== null)
-  const sections = all('#main-content section, #main-content [data-name="Detail Outcomes"]')
+  const sections = all('#main-content > :not([data-name="Detail Header"], [data-name="Case Study Card"])').filter(section => getComputedStyle(section).position !== 'static')
   const frames = sections.flatMap(host => Array.from(host.querySelectorAll<HTMLElement>('video')).flatMap(video => {
     const frame = video.parentElement!
     const box = boxOf(frame, host)
@@ -142,7 +142,7 @@ function PageDetails({ page, path }: { page: Page; path: string }) {
           <div className="system-row system-project" style={width}><span>{count(path)}</span><ColorSwatches href={path} /></div>
         </div>, intro)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
-      {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small"><CropMarks box={box} /></div>, host, String(index)))}
+      {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} /></div>, host, String(index)))}
     </>
   )
 }
