@@ -45,7 +45,7 @@ function measure(): Page {
       href: card.getAttribute('href')!,
       image: boxOf(card.querySelector('[data-name="Image Container"]')!, host),
       title: mainText(card.querySelector('[data-name="Header"]')!, host),
-      padding: parseFloat(getComputedStyle(host).paddingTop),
+      padding: parseFloat(getComputedStyle(host).paddingRight),
       frame: boxOf(card.querySelector('[data-name="Card"]') ?? container, host),
       left: host.getBoundingClientRect().left,
     }
@@ -62,11 +62,11 @@ function CropMarks({ box }: { box: Box }) {
   return <div className="system-crop" style={place(box)}><i /><i /><i /><i /></div>
 }
 
-/** The project colours as a strip along the image, each with its token name. */
-function ColorStrip({ href, style }: { href: string; style: CSSProperties }) {
+/** The project colours as small squares next to the image, each with its token name. */
+function ColorSwatches({ href, style }: { href: string; style: CSSProperties }) {
   const { token, colors } = projects[href]
   return (
-    <div className="system-strip" style={style}>
+    <div className="system-swatches" style={style}>
       {colors.map((color, i) => (
         <span key={color}>
           <i style={{ background: `var(${token}-${i + 1})` }} />
@@ -91,7 +91,7 @@ function SmallCardDetails({ card, index, total, width }: { card: Card; index: nu
         </div>
       ))}
       <span className="system-count" style={{ left: frame.x + frame.w / 2, top: frame.y - 24 }}>{count(index, total)}</span>
-      <ColorStrip href={card.href} style={{ left: image.x, width: image.w, bottom: `calc(100% - ${image.y}px)` }} />
+      <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, bottom: `calc(100% - ${image.y}px)` }} />
     </div>
   )
 }
@@ -113,7 +113,7 @@ function CardDetails({ card, index, total }: { card: Card; index: number; total:
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{count(index, total)}</span>
         </div>
-        <ColorStrip href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
+        <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
         <div className="system-type" style={{ ...place(title), '--project': `var(${token}-1)` } as CSSProperties} />
       </div>
     </>
