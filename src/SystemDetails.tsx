@@ -147,11 +147,11 @@ function measurePage(): Page {
   return { header: lines, column, intro: header?.querySelector<HTMLElement>(':scope [data-name="Top"] ~ [data-name="Container"]') ?? undefined, sections, frames, quotes }
 }
 
-/** Construction lines behind a quote: the edges of its text, and circles around the photo. */
+/** Construction lines behind a quote: above and below its text, and circles around the photo. */
 function QuoteDetails({ text, photo }: { text: Box; photo: Box }) {
   return (
     <div aria-hidden className="system-quote">
-      <div style={place(text)}><i /><i /><i /><i /></div>
+      <div style={place(text)}><i /><i /></div>
       <div className="system-arcs" style={{ ...place(photo), '--size': `${photo.w}px` } as CSSProperties}><i /><i /><i /><i /></div>
     </div>
   )

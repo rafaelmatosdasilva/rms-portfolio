@@ -679,7 +679,7 @@ a:is(:hover, :focus-visible) .system-type {
   margin-top: max(40px, var(--section-space) / 2);
 }
 
-/* Behind a quote. Lines follow the edges of its text and run past them by different lengths. */
+/* Behind a quote. A line above and below its text, across the page. */
 .system-quote {
   position: absolute;
   z-index: -1;
@@ -693,21 +693,14 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .system-quote > div:first-child i {
-  --line: #ffffff2e;
-}
-
-.system-quote > div:first-child i:nth-child(-n + 2) {
   left: 50%;
   width: 100vw;
   translate: -50% 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #ffffff2e;
 }
 
 .system-quote > div:first-child i:nth-child(1) { top: 0; }
 .system-quote > div:first-child i:nth-child(2) { bottom: 0; }
-.system-quote > div:first-child i:nth-child(n + 3) { border-left: 1px solid var(--line); }
-.system-quote > div:first-child i:nth-child(3) { inset: -72px auto -28px -16px; }
-.system-quote > div:first-child i:nth-child(4) { inset: -24px -16px -96px auto; }
 
 /* Three circles around the photo, fainter the further out they are. */
 .system-arcs i {
@@ -732,7 +725,7 @@ a:is(:hover, :focus-visible) .system-type {
   border-radius: 0;
 }
 
-/* The selected word in the title of each project section, followed by a cursor that blinks a few times. */
+/* The selected word in the title of each project section. */
 .selected-text {
   display: inline-block;
   position: relative;
