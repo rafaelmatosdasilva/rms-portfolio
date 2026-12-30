@@ -66,13 +66,13 @@ function CardDetails({ card, index, total }: { card: Card; index: number; total:
   const room = image.x < title.x ? card.host.offsetWidth - title.x - padding : image.x - title.x - 40
   return (
     <>
-      <div className="system-back" style={{ '--project': colors[0] } as CSSProperties}>
+      <div className="system-back">
         <b className="system-hex" style={{ left: title.x, fontSize: Math.min(220, room / 3.4) }}>{colors[0].slice(1).toUpperCase()}</b>
         <i className="system-guide" style={{ left: image.x }} />
         <i className="system-guide" style={{ left: image.x + image.w }} />
         <i className="system-guide" style={{ left: title.x }} />
       </div>
-      <div className="system-front" style={{ '--project': colors[0] } as CSSProperties}>
+      <div className="system-front">
         <CropMarks box={image} />
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{String(index + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}</span>
@@ -115,7 +115,7 @@ export default function SystemDetails() {
 
   if (view.width < 1140) {
     return cards.map((card, index) => createPortal(
-      <div aria-hidden className="system-compact" style={{ '--project': projects[card.href].colors[0] } as CSSProperties}>
+      <div aria-hidden className="system-compact">
         <span>{String(index + 1).padStart(2, '0')}</span>
         <span>{projects[card.href].colors[0].toUpperCase()}</span>
       </div>, card.host, card.href))

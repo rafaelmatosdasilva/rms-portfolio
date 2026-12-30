@@ -18,6 +18,13 @@
   font-display: swap;
 }
 
+/* Manrope ExtraBold hex digits with merged contours, so outlined text has no inner lines. */
+@font-face {
+  font-family: 'Manrope Outline';
+  src: url('/assets/fonts/ManropeOutline.woff2') format('woff2');
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
@@ -310,7 +317,8 @@
   to { transform: translateY(-10cqh); }
 }
 
-/* System details: the variables, guides and measurements behind the home page. */
+/* System details: the variables, guides and measurements behind the home page.
+   Always neutral, so that project colours stay on the images and buttons. */
 .system-layer,
 .system-intro {
   display: contents;
@@ -368,16 +376,11 @@
   position: absolute;
   bottom: -.14em;
   color: transparent;
-  font-family: 'Manrope:ExtraBold', sans-serif;
+  font-family: 'Manrope Outline', sans-serif;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.05em;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--project) 22%, transparent);
-  transition: -webkit-text-stroke-color 400ms ease-out;
-}
-
-a:hover .system-hex {
-  -webkit-text-stroke-color: color-mix(in srgb, var(--project) 48%, transparent);
+  -webkit-text-stroke: 1px #ffffff17;
 }
 
 .system-crop {
@@ -388,7 +391,7 @@ a:hover .system-hex {
   position: absolute;
   width: 10px;
   height: 10px;
-  border: 0 solid var(--project, #ffffff7a);
+  border: 0 solid #ffffff52;
 }
 
 .system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; }
@@ -414,7 +417,6 @@ a:hover .system-hex {
 
 /* Measurements drawn over the card on hover, like in a design file. */
 .system-spec {
-  color: var(--project);
   opacity: 0;
   transition: opacity 300ms ease-out;
 }
@@ -431,7 +433,7 @@ a:is(:hover, :focus-visible) .system-spec {
 
 .system-type {
   transition: translate 400ms cubic-bezier(.42, 0, .58, 1);
-  outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
+  outline: 1px dashed #ffffff33;
   outline-offset: 4px;
 }
 
@@ -446,19 +448,19 @@ a:is(:hover, :focus-visible) .system-type {
   right: 0;
   padding: 1px 5px;
   border-radius: 3px;
-  background: var(--project);
-  color: #050505;
+  background: #34363a;
+  color: #ffffffb8;
   white-space: nowrap;
 }
 
 .system-height {
-  border-left: 1px solid var(--project);
+  border-left: 1px solid #ffffff52;
 }
 
 .system-pad {
   top: 0;
   height: 0;
-  border-left: 1px solid var(--project);
+  border-left: 1px solid #ffffff52;
 }
 
 .system-height::before,
@@ -469,7 +471,7 @@ a:is(:hover, :focus-visible) .system-type {
   position: absolute;
   left: -4px;
   width: 7px;
-  border-top: 1px solid var(--project);
+  border-top: 1px solid #ffffff52;
 }
 
 .system-height::after,
@@ -485,8 +487,8 @@ a:is(:hover, :focus-visible) .system-type {
   translate: -50% -50%;
   padding: 1px 5px;
   border-radius: 3px;
-  background: var(--project);
-  color: #050505;
+  background: #34363a;
+  color: #ffffffb8;
 }
 
 .system-pad span {
@@ -532,8 +534,4 @@ a:is(:hover, :focus-visible) .system-type {
   display: flex;
   justify-content: space-between;
   font-size: 10px;
-}
-
-.system-compact span:last-child {
-  color: var(--project);
 }
