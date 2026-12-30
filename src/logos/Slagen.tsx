@@ -8,7 +8,7 @@ const mark = 'M1538.5 552.8C1528.9 554.7 1519.6 547.8 1517.8 538.5C1515.8 529 15
 /** How the logo is drawn: its outline, the lines the letters sit on, and the circles behind the needle. */
 export function SlagenLogoConstruction() {
   return (
-    <LogoFrame color="var(--slagen-zonen-1)">
+    <LogoFrame>
       <Grid
         x={[450.6, 613.7, 1480.8, 1499.3, 1517.2]}
         y={[311.2, 483.2, 517.1, 544, 552.9, 609.9, 689.8, 776.1]}

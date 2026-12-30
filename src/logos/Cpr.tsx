@@ -14,7 +14,7 @@ const blue = '#0096ff'
 /** Every part of the logo with its own edge, over the diagonals that they follow. */
 export function CprLogoConstruction() {
   return (
-    <LogoFrame color="var(--cpr-1)">
+    <LogoFrame>
       <Grid
         x={[772.5, 800.7, 960, 1119.3, 1147.5]}
         y={[224.9, 602.4]}
@@ -26,7 +26,7 @@ export function CprLogoConstruction() {
         </>}
       />
       <OutlinedStrokes lines={[heart]} width={38} edge={3.4} />
-      <g color={blue}>{lungs.map(line => <OutlinedStrokes key={line} lines={[line]} width={38} edge={3.4} />)}</g>
+      {lungs.map(line => <OutlinedStrokes key={line} lines={[line]} width={38} edge={3.4} />)}
       <Registered x={1131.5} y={831.4} />
     </LogoFrame>
   )

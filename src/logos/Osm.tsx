@@ -13,7 +13,7 @@ const lines = [
 /** How the logo is drawn: its outline, the grid it sits on and the circles behind its curves. */
 export function OsmLogoConstruction() {
   return (
-    <LogoFrame color="var(--osm-1)">
+    <LogoFrame>
       <Grid
         x={[412, 479, 583, 688, 755, 785.5, 873, 895, 972.5, 994.5, 1083, 1124, 1191, 1277, 1366, 1432]}
         y={[369.5, 371.5, 438.5, 506, 573.5, 640.5, 709.5, 711.5]}
