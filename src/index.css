@@ -1591,15 +1591,20 @@ nav[data-name='Navigation'] {
     line-height: 24px;
   }
 
+  .project-facts {
+    width: fit-content;
+  }
+
   .project-facts dl {
-    grid-template-columns: 176px 194px 1fr;
+    grid-template-columns: repeat(3, auto);
+    white-space: nowrap;
   }
 
   .project-facts dl > div,
   .project-facts dl > div:last-child {
     grid-column: auto;
     border: 0;
-    padding: 20px 0 20px 20px;
+    padding: 20px;
   }
 
   .project-facts dl > div:last-child::before {
