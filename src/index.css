@@ -572,15 +572,15 @@ a:is(:hover, :focus-visible) .system-type {
   margin-top: 16px;
   font-size: 16px;
   line-height: 24px;
-  color: #ffffffb8;
+  color: #ffffff85;
   text-wrap: balance;
 }
 
 .home-header-name p:first-child {
-  font-size: 22px;
+  font-size: 25px;
   font-weight: 700;
-  line-height: 30px;
-  color: #ffffffe0;
+  line-height: 32px;
+  color: #ffffffb8;
 }
 
 /* On small screens the button stays exactly in the middle, with one link on each side. */
@@ -824,7 +824,7 @@ a:is(:hover, :focus-visible) .system-type {
     --photo: clamp(255px, 20vw, 323px);
     --space: 60px;
 
-    gap: 32px;
+    gap: 16px;
   }
 
   .home-header h1 {
