@@ -3641,7 +3641,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315312">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
           <ContainerLaptop10 />
           <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I195:315312;111:252952" />
         </div>
@@ -4859,7 +4859,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315311">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
           <ContainerDesktop10 />
           <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I195:315311;111:252952" />
         </div>
