@@ -124,7 +124,7 @@ function CardDetails({ card }: { card: Card }) {
   )
 }
 
-type Page = { header?: HTMLElement; intro?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[] }
+type Page = { header?: HTMLElement; intro?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
 
 /** The parts of a project page that carry details. Only media with its own rounded frame gets crop marks. */
 function measurePage(): Page {
@@ -138,13 +138,27 @@ function measurePage(): Page {
   }))
   const header = all('[data-name="Detail Header"]')[0]
   const column = header?.querySelector('[data-name="List"]')?.getBoundingClientRect().width ?? 640
+  const quotes = all('[data-name="Citation"]').flatMap(host => {
+    const photo = host.querySelector('[data-name="Author Picture"]')
+    return photo ? [{ host, text: mainText(host, host), photo: boxOf(photo, host) }] : []
+  })
   // On phones the text fills the page, so the loose lines stay next to the title.
   const lines = innerWidth < 720 ? header?.querySelector<HTMLElement>('[data-name="Top"]') ?? undefined : header
-  return { header: lines, column, intro: header?.querySelector<HTMLElement>(':scope [data-name="Top"] ~ [data-name="Container"]') ?? undefined, sections, frames }
+  return { header: lines, column, intro: header?.querySelector<HTMLElement>(':scope [data-name="Top"] ~ [data-name="Container"]') ?? undefined, sections, frames, quotes }
+}
+
+/** Construction lines behind a quote: the edges of its text, and arcs on both sides of the photo. */
+function QuoteDetails({ text, photo }: { text: Box; photo: Box }) {
+  return (
+    <div aria-hidden className="system-quote">
+      <div style={place(text)}><i /><i /><i /><i /></div>
+      <div className="system-arcs" style={{ ...place(photo), '--size': `${photo.w}px` } as CSSProperties}><i /><i /><i /><i /></div>
+    </div>
+  )
 }
 
 function PageDetails({ page, path }: { page: Page; path: string }) {
-  const { header, intro, column, sections, frames } = page
+  const { header, intro, column, sections, frames, quotes } = page
   const width = { '--column-width': `${column}px` } as CSSProperties
   return (
     <>
@@ -155,6 +169,7 @@ function PageDetails({ page, path }: { page: Page; path: string }) {
         </div>, intro)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
       {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} /></div>, host, String(index)))}
+      {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}
     </>
   )
 }

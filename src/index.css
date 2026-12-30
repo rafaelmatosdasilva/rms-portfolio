@@ -651,6 +651,66 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
+/* Behind a quote. Lines follow the edges of its text and run past them by different lengths. */
+.system-quote {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.system-quote > div,
+.system-quote i {
+  position: absolute;
+}
+
+.system-quote > div:first-child i {
+  --line: #ffffff2e;
+}
+
+.system-quote > div:first-child i:nth-child(-n + 2) {
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  border-top: 1px solid var(--line);
+}
+
+.system-quote > div:first-child i:nth-child(1) { top: 0; }
+.system-quote > div:first-child i:nth-child(2) { bottom: 0; }
+.system-quote > div:first-child i:nth-child(n + 3) { border-left: 1px solid var(--line); }
+.system-quote > div:first-child i:nth-child(3) { inset: -72px auto -28px -16px; }
+.system-quote > div:first-child i:nth-child(4) { inset: -24px -16px -96px auto; }
+
+/* The arcs only show beside the photo, never behind the text above and below it. */
+.system-arcs {
+  clip-path: inset(0 -100vw);
+}
+
+.system-arcs i {
+  inset: calc(var(--size) * var(--grow) * -1);
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+}
+
+.system-arcs i:nth-child(1) { --grow: .2; }
+.system-arcs i:nth-child(2) { --grow: .55; border-style: dashed; border-color: #ffffff2e; }
+.system-arcs i:nth-child(3) { --grow: 1.05; border-color: #ffffff1f; }
+
+.system-arcs i:nth-child(4) {
+  inset: 50% auto auto 50%;
+  width: 100vw;
+  height: 0;
+  translate: -50% 0;
+  border: 0;
+  border-top: 1px solid #ffffff1f;
+  border-radius: 0;
+}
+
+/* The tones of the project behind the photo, like the portrait on the home page. */
+[data-name='Citation'] [data-name='Author Picture'] {
+  background-image: linear-gradient(#ffffff99 0 11.1%, #ffffff73 0 22.2%, #ffffff40 0 33.3%, #0000 0 44.4%, #0003 0 55.5%, #00000057 0 66.6%, #0000007a 0 77.7%, #00000099 0 88.8%, #000000b3 0);
+}
+
 /* Project pages: a row with the number and colours of the project, and lines where each section starts. */
 .system-row.system-project {
   top: -40px;
