@@ -17,7 +17,7 @@ const notes: { name: string; value: string; x: number; y: number; edge: number; 
   { name: 'shirt', value: 'dark mode', x: 29, y: 85, edge: 17.1, left: true },
 ]
 
-/* The label, arrow and sizes of Button/Primary and Button/Tertiary, as used on the project cards and pages. */
+/* The label, arrow and sizes of Button/Primary, as used on the project cards and pages. */
 function ButtonLabel({ children }: { children: string }) {
   return <span className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] text-[15px] whitespace-nowrap min-[1140px]:leading-[26px] min-[1140px]:text-[18px]">{children}</span>
 }
@@ -32,20 +32,20 @@ function ButtonArrow() {
   )
 }
 
-/** Without its icon the button is also quieter, for secondary links beside a primary button. */
-function LineButton({ href, icon = true, children }: { href: string; icon?: boolean; children: string }) {
+/** The compact Home button (Button/Secondary with only its icon), for the profiles beside the primary button. */
+function IconButton({ href, label, path }: { href: string; label: string; path: string }) {
   return (
-    <a className={`flex min-h-[40px] items-center min-[1140px]:min-h-[48px] ${icon ? 'text-[#ffffffe0]' : 'text-[var(--text-muted)] transition-colors duration-300 hover:text-[#ffffffe0]'}`} href={href} target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary">
-      <span className="flex flex-col gap-[4px] mt-[7px]">
-        <span className="flex gap-[8px] items-center min-[1140px]:gap-[12px]">
-          <ButtonLabel>{children}</ButtonLabel>
-          {icon && <ButtonArrow />}
-        </span>
-        <span aria-hidden className="bg-[#ffffffe0] h-[3px] opacity-0" data-name="Line" />
-      </span>
+    <a className="backdrop-blur-[12px] bg-[#242424cc] flex h-[40px] items-center justify-center relative rounded-[24px] text-[#ffffffe0] w-[48px] min-[1140px]:h-[48px] min-[1140px]:rounded-[32px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
+      <span aria-hidden="true" className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[inherit]" />
+      <svg aria-hidden className="relative size-[16px] min-[1140px]:size-[18px]" fill="currentColor" viewBox="0 0 16 16" data-name="Icon">
+        <path d={path} />
+      </svg>
     </a>
   )
 }
+
+const linkedInIcon = 'M2.1 .3a1.8 1.8 0 1 1 0 3.6a1.8 1.8 0 0 1 0-3.6ZM.6 5.3H3.6V15.5H.6ZM6 5.3H8.9V6.7C9.5 5.65 10.65 5 12 5C14.6 5 15.7 6.65 15.7 9.4V15.5H12.7V10.1C12.7 8.5 12.2 7.7 11 7.7C9.7 7.7 9 8.6 9 10.2V15.5H6Z'
+const gitHubIcon = 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'
 
 /** A word in the running colour, with the same crop marks as the project images. */
 function Marked({ children }: { children: string }) {
@@ -93,12 +93,12 @@ export default function HomeHeader() {
           <p>Freelance Design Systems and Brand Lead</p>
         </div>
         <div className="home-header-actions">
-          <LineButton icon={false} href="https://www.linkedin.com/in/rafaelmatosdasilva">LinkedIn</LineButton>
+          <IconButton href="https://www.linkedin.com/in/rafaelmatosdasilva" label="LinkedIn" path={linkedInIcon} />
           <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[16px] rounded-[24px] text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px] min-[1140px]:rounded-[32px]" href="/book-a-session" data-name="Button/Primary">
             <ButtonLabel>Book a Session</ButtonLabel>
             <ButtonArrow />
           </a>
-          <LineButton icon={false} href="https://github.com/rafaelmatosdasilva">GitHub</LineButton>
+          <IconButton href="https://github.com/rafaelmatosdasilva" label="GitHub" path={gitHubIcon} />
         </div>
       </div>
       <div className="portrait">
