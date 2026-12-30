@@ -934,7 +934,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 .portrait-scale > span {
   flex: 1;
-  border-radius: calc(var(--scale-width) * .024);
+  border-radius: 99px;
 }
 
 .portrait-photo {
