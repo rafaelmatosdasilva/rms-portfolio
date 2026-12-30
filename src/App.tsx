@@ -27,6 +27,12 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[24px] focus:bg-white focus:px-4 focus:py-2.5 focus:font-['Manrope:Bold',sans-serif] focus:text-[15px] focus:font-bold focus:leading-5 focus:text-[#050505]"
+      >
+        Skip to main content
+      </a>
       <div
         id="site-content"
         data-homepage={path === '/' || undefined}
@@ -47,7 +53,7 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
       >
         <Suspense fallback={null}>
           {Page ? <Page /> : (
-            <main className="mx-auto flex min-h-screen max-w-lg flex-col items-start justify-center gap-5 px-6">
+            <main id="main-content" tabIndex={-1} className="mx-auto flex min-h-screen outline-none max-w-lg flex-col items-start justify-center gap-5 px-6">
               <h1 className="text-3xl font-bold">Page not found</h1>
               <a href="/" className="inline-flex min-h-11 items-center underline underline-offset-4">Return home</a>
             </main>

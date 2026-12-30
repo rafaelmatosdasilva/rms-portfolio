@@ -13,7 +13,7 @@ function IconHashtag({ className }: { className?: string }) {
     <div className={className || "relative size-[16px]"} data-name="Icon/Hashtag" data-node-id="2138:17024">
       <div className="absolute inset-[2.57px_1.84px]" data-name="Union" data-node-id="2138:17025">
         <svg className="absolute block inset-0 size-full" fill="none" height="10.8672" preserveAspectRatio="none" viewBox="0 0 12.3184 10.8672" width="12.3184">
-          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" id="Union" />
+          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" />
         </svg>
       </div>
     </div>
@@ -698,7 +698,7 @@ function ContentMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42840;97:42721">
       <div className="relative rounded-[100px] shrink-0 size-[112px]" data-name="profilepicture" data-node-id="I97:42840;243:5600">
-        <div className="overflow-clip relative rounded-[inherit] size-full">
+        <div className="overflow-hidden relative rounded-[inherit] size-full">
           <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42840;243:5600;236:61850">
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42840;243:5600;236:61850;75:112914" />
           </div>
@@ -723,7 +723,7 @@ function ActionsMobile() {
             <div className="opacity-48 relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I97:42840;97:42729;29:284185">
               <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42840;97:42729;29:284185;2025:9745">
                 <svg className="absolute block inset-0 size-full" fill="none" height="12" preserveAspectRatio="none" viewBox="0 0 12.0007 12" width="12.0007">
-                  <g id="union">
+                  <g>
                     <path clipRule="evenodd" d="M12.0007 10.5C12.0007 11.3284 11.3292 12 10.5007 12H1.5C0.671573 12 0 11.3284 0 10.5V3.94702H12.0007V10.5ZM7.927 7.927V10.3469H10.3469V7.927H7.927Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
                     <path d="M10.5007 0C11.3292 0 12.0007 0.671573 12.0007 1.5V1.90137H0V1.5C0 0.671573 0.671573 0 1.5 0H10.5007Z" fill="white" fillOpacity="0.88" />
                   </g>
@@ -742,7 +742,7 @@ function ActionsMobile() {
           <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
             <div className="opacity-48 relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I97:42840;97:42730;29:284185">
               <svg className="absolute block inset-0 size-full" fill="none" height="12" preserveAspectRatio="none" viewBox="0 0 12 12" width="12">
-                <path clipRule="evenodd" d="M1.5 0C0.671573 0 0 0.671575 0 1.5V10.5C0 11.3285 0.671573 12 1.5 12H10.5C11.3284 12 12 11.3285 12 10.5V1.5C12 0.671575 11.3284 0 10.5 0H1.5ZM3.12143 3.83954C3.66479 3.83954 4.00307 3.48628 4.00307 3.04484C3.99286 2.59338 3.66479 2.25001 3.13178 2.25001C2.59835 2.25001 2.25 2.59338 2.25 3.04484C2.25 3.48628 2.58814 3.83954 3.11121 3.83954H3.12143ZM3.90045 9.06753V4.46739H2.34198V9.06753H3.90045ZM4.76328 9.06747H6.32161V6.49885C6.32161 6.3615 6.33182 6.22389 6.37295 6.12582C6.48557 5.85099 6.742 5.56653 7.17261 5.56653C7.7364 5.56653 7.96206 5.98834 7.96206 6.60681V9.06747H9.52039V6.42991C9.52039 5.017 8.75164 4.35952 7.72633 4.35952C6.89963 4.35952 6.52887 4.80529 6.32174 5.11869V4.46747H4.76342C4.78364 4.89761 4.76341 9.04034 4.76328 9.06747Z" fill="white" fillOpacity="0.88" fillRule="evenodd" id="Union" />
+                <path clipRule="evenodd" d="M1.5 0C0.671573 0 0 0.671575 0 1.5V10.5C0 11.3285 0.671573 12 1.5 12H10.5C11.3284 12 12 11.3285 12 10.5V1.5C12 0.671575 11.3284 0 10.5 0H1.5ZM3.12143 3.83954C3.66479 3.83954 4.00307 3.48628 4.00307 3.04484C3.99286 2.59338 3.66479 2.25001 3.13178 2.25001C2.59835 2.25001 2.25 2.59338 2.25 3.04484C2.25 3.48628 2.58814 3.83954 3.11121 3.83954H3.12143ZM3.90045 9.06753V4.46739H2.34198V9.06753H3.90045ZM4.76328 9.06747H6.32161V6.49885C6.32161 6.3615 6.33182 6.22389 6.37295 6.12582C6.48557 5.85099 6.742 5.56653 7.17261 5.56653C7.7364 5.56653 7.96206 5.98834 7.96206 6.60681V9.06747H9.52039V6.42991C9.52039 5.017 8.75164 4.35952 7.72633 4.35952C6.89963 4.35952 6.52887 4.80529 6.32174 5.11869V4.46747H4.76342C4.78364 4.89761 4.76341 9.04034 4.76328 9.06747Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
               </svg>
             </div>
             <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] min-w-px relative text-[#ffffffe0] text-[15px] text-center" data-node-id="I97:42840;97:42730;4:255">
@@ -758,7 +758,7 @@ function ActionsMobile() {
             <div className="opacity-48 relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I97:42840;2173:8372;29:284185">
               <div aria-hidden className="-translate-y-1/2 absolute h-[13.649px] left-[-8.71%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42840;2173:8372;29:284185;2173:8405">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.6492" preserveAspectRatio="none" viewBox="0 0 14.0908 13.6492" width="14.0908">
-                  <path d="M7.03125 0C10.9262 0.000152336 14.0908 3.17919 14.0908 7.07422C14.0907 10.1553 12.1367 12.6467 9.64648 13.5957C9.23382 13.7611 8.88965 13.5269 8.88965 13.1143V11.6836C8.88964 10.9274 8.57262 10.2673 8.10547 9.96387C9.94846 9.72937 11.2284 8.44989 11.2285 6.75781C11.2285 6.04333 10.9935 5.3417 10.5537 4.81836C10.732 4.34962 10.7044 3.38561 10.5117 3.01465C9.96115 2.94578 9.20533 3.23495 8.77832 3.62012C8.28378 3.46773 7.7328 3.38577 7.05859 3.38574C6.38437 3.38574 5.83481 3.46752 5.31152 3.63281C4.87154 3.23311 4.12783 2.94466 3.57715 3.01367C3.37171 3.41202 3.34435 4.37471 3.52246 4.8291C3.10985 5.3251 2.86237 6.06721 2.8623 6.75586C2.8623 8.4481 4.14218 9.75548 5.95801 9.97559H5.95996C5.79461 10.1136 5.6162 10.3193 5.38184 10.5537C5.0656 10.8699 4.84692 10.9931 4.50195 10.9932C4.15687 10.9932 3.8674 10.8148 3.59277 10.415C3.23485 9.90632 2.89082 9.65918 2.49121 9.65918C2.21531 9.65932 1.94141 9.78299 1.94141 9.94824C1.94145 10.0316 1.99585 10.0989 2.16113 10.1133C2.47739 10.1536 2.64299 10.3752 2.79395 10.7461C3.17929 11.6677 3.71533 12.1641 4.62402 12.1641C4.84401 12.1641 5.09151 12.1073 5.28418 12.0254V13.127C5.28418 13.4979 4.92565 13.7464 4.55469 13.6084C1.93947 12.6593 0 10.1275 0 7.07227C9.58119e-05 3.17867 3.13763 0 7.03125 0Z" fill="white" fillOpacity="0.88" id="Union" />
+                  <path d="M7.03125 0C10.9262 0.000152336 14.0908 3.17919 14.0908 7.07422C14.0907 10.1553 12.1367 12.6467 9.64648 13.5957C9.23382 13.7611 8.88965 13.5269 8.88965 13.1143V11.6836C8.88964 10.9274 8.57262 10.2673 8.10547 9.96387C9.94846 9.72937 11.2284 8.44989 11.2285 6.75781C11.2285 6.04333 10.9935 5.3417 10.5537 4.81836C10.732 4.34962 10.7044 3.38561 10.5117 3.01465C9.96115 2.94578 9.20533 3.23495 8.77832 3.62012C8.28378 3.46773 7.7328 3.38577 7.05859 3.38574C6.38437 3.38574 5.83481 3.46752 5.31152 3.63281C4.87154 3.23311 4.12783 2.94466 3.57715 3.01367C3.37171 3.41202 3.34435 4.37471 3.52246 4.8291C3.10985 5.3251 2.86237 6.06721 2.8623 6.75586C2.8623 8.4481 4.14218 9.75548 5.95801 9.97559H5.95996C5.79461 10.1136 5.6162 10.3193 5.38184 10.5537C5.0656 10.8699 4.84692 10.9931 4.50195 10.9932C4.15687 10.9932 3.8674 10.8148 3.59277 10.415C3.23485 9.90632 2.89082 9.65918 2.49121 9.65918C2.21531 9.65932 1.94141 9.78299 1.94141 9.94824C1.94145 10.0316 1.99585 10.0989 2.16113 10.1133C2.47739 10.1536 2.64299 10.3752 2.79395 10.7461C3.17929 11.6677 3.71533 12.1641 4.62402 12.1641C4.84401 12.1641 5.09151 12.1073 5.28418 12.0254V13.127C5.28418 13.4979 4.92565 13.7464 4.55469 13.6084C1.93947 12.6593 0 10.1275 0 7.07227C9.58119e-05 3.17867 3.13763 0 7.03125 0Z" fill="white" fillOpacity="0.88" />
                 </svg>
               </div>
             </div>
@@ -843,17 +843,16 @@ function HeaderMobile() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47407;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
+      <div className="bg-[#18d818] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#18d818] inset-0 rounded-[24px]" data-name="Background" data-node-id="I97:47407;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c09] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47407;13:7671;52:155568">
               See the product
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I97:47407;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47407;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#090C09" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#090C09" />
                 </svg>
               </div>
             </div>
@@ -957,17 +956,16 @@ function HeaderMobile1() {
 function ButtonMaskMobile1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47853;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[24px]" data-name="Background" data-node-id="I97:47853;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47853;13:7671;52:155568">
               Inside the rebrand
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I97:47853;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47853;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -1070,17 +1068,16 @@ function HeaderMobile2() {
 function ButtonMaskMobile2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583287;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
+      <div className="bg-[#ffb92e] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ffb92e] inset-0 rounded-[24px]" data-name="Background" data-node-id="I59:583287;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0e0d0b] text-[15px] text-center whitespace-nowrap" data-node-id="I59:583287;13:7671;52:155568">
               Explore the experience
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I59:583287;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:583287;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#0E0D0B" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#0E0D0B" />
                 </svg>
               </div>
             </div>
@@ -1184,17 +1181,16 @@ function HeaderMobile3() {
 function ButtonMaskMobile3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317799;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
+      <div className="bg-[#f02da1] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-[24px]" data-name="Background" data-node-id="I120:317799;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0a0b10] text-[15px] text-center whitespace-nowrap" data-node-id="I120:317799;13:7671;52:155568">
               Discover the vision
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I120:317799;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I120:317799;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#0A0B10" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#0A0B10" />
                 </svg>
               </div>
             </div>
@@ -1298,17 +1294,16 @@ function HeaderMobile4() {
 function ButtonMaskMobile4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771519;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[24px]" data-name="Background" data-node-id="I61:771519;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I61:771519;13:7671;52:155568">
               See the impact
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I61:771519;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:771519;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -1409,17 +1404,16 @@ function HeaderMobile5() {
 function ButtonMaskMobile5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24187;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
+      <div className="bg-[#5295ff] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#5295ff] inset-0 rounded-[24px]" data-name="Background" data-node-id="I159:24187;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c10] text-[15px] text-center whitespace-nowrap" data-node-id="I159:24187;13:7671;52:155568">
               Explore the brand
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I159:24187;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I159:24187;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#090C10" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#090C10" />
                 </svg>
               </div>
             </div>
@@ -1469,43 +1463,43 @@ function CardMobile5() {
 
 function ListMobile() {
   return (
-    <main className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2]" tabIndex={-1} data-name="List" data-node-id="17:47369">
-      <a aria-label="ECO case study" className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47407">
+    <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47369">
+      <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47407">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
             <CardMobile />
           </div>
         </div>
       </a>
-      <a aria-label="OSM The Art of Engineering case study" className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47853">
+      <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47853">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
             <CardMobile1 />
           </div>
         </div>
       </a>
-      <a aria-label="Smartspanner case study" className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583287">
+      <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583287">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
             <CardMobile2 />
           </div>
         </div>
       </a>
-      <a aria-label="Nebulae Software case study" className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317799">
+      <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317799">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
             <CardMobile3 />
           </div>
         </div>
       </a>
-      <a aria-label="Portuguese Resuscitation Council case study" className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771519">
+      <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771519">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
             <CardMobile4 />
           </div>
         </div>
       </a>
-      <a aria-label="Slägen & Zonen case study" className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24187">
+      <a className="max-w-[800px] relative rounded-[24px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24187">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
             <CardMobile5 />
@@ -2193,7 +2187,7 @@ function ContentTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42839;97:42721">
       <div className="relative rounded-[100px] shrink-0 size-[150px]" data-name="profilepicture" data-node-id="I97:42839;243:5600">
-        <div className="overflow-clip relative rounded-[inherit] size-full">
+        <div className="overflow-hidden relative rounded-[inherit] size-full">
           <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42839;243:5600;236:61850">
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42839;243:5600;236:61850;75:112914" />
           </div>
@@ -2218,7 +2212,7 @@ function ActionsTablet() {
             <div className="opacity-48 relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I97:42839;97:42729;29:284185">
               <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42839;97:42729;29:284185;2025:9745">
                 <svg className="absolute block inset-0 size-full" fill="none" height="14" preserveAspectRatio="none" viewBox="0 0 14.0009 14" width="14.0009">
-                  <g id="union">
+                  <g>
                     <path clipRule="evenodd" d="M14.0009 12.25C14.0009 13.2165 13.2174 14 12.2509 14H1.75C0.783502 14 0 13.2165 0 12.25V4.60486H14.0009V12.25ZM9.24817 9.24817V12.0714H12.0714V9.24817H9.24817Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
                     <path d="M12.2509 0C13.2174 0 14.0009 0.783502 14.0009 1.75V2.21826H0V1.75C0 0.783502 0.783502 0 1.75 0H12.2509Z" fill="white" fillOpacity="0.88" />
                   </g>
@@ -2237,7 +2231,7 @@ function ActionsTablet() {
           <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
             <div className="opacity-48 relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I97:42839;97:42730;29:284185">
               <svg className="absolute block inset-0 size-full" fill="none" height="14" preserveAspectRatio="none" viewBox="0 0 14 14" width="14">
-                <path clipRule="evenodd" d="M1.75 0C0.783502 0 0 0.783504 0 1.75001V12.25C0 13.2165 0.783502 14 1.75 14H12.25C13.2165 14 14 13.2165 14 12.25V1.75001C14 0.783504 13.2165 0 12.25 0H1.75ZM3.64167 4.47947C4.27559 4.47947 4.67025 4.06733 4.67025 3.55232C4.65833 3.02561 4.27559 2.62501 3.65374 2.62501C3.03141 2.62501 2.625 3.02561 2.625 3.55232C2.625 4.06733 3.0195 4.47947 3.62975 4.47947H3.64167ZM4.55052 10.5788V5.21196H2.73231V10.5788H4.55052ZM5.55716 10.5787H7.37521V7.582C7.37521 7.42175 7.38713 7.2612 7.43511 7.14679C7.5665 6.82615 7.86567 6.49429 8.36805 6.49429C9.0258 6.49429 9.28907 6.98639 9.28907 7.70794V10.5787H11.1071V7.50156C11.1071 5.85317 10.2102 5.0861 9.01405 5.0861C8.04957 5.0861 7.61702 5.60617 7.37537 5.97181V5.21205H5.55732C5.58091 5.71388 5.55731 10.5471 5.55716 10.5787Z" fill="white" fillOpacity="0.88" fillRule="evenodd" id="Union" />
+                <path clipRule="evenodd" d="M1.75 0C0.783502 0 0 0.783504 0 1.75001V12.25C0 13.2165 0.783502 14 1.75 14H12.25C13.2165 14 14 13.2165 14 12.25V1.75001C14 0.783504 13.2165 0 12.25 0H1.75ZM3.64167 4.47947C4.27559 4.47947 4.67025 4.06733 4.67025 3.55232C4.65833 3.02561 4.27559 2.62501 3.65374 2.62501C3.03141 2.62501 2.625 3.02561 2.625 3.55232C2.625 4.06733 3.0195 4.47947 3.62975 4.47947H3.64167ZM4.55052 10.5788V5.21196H2.73231V10.5788H4.55052ZM5.55716 10.5787H7.37521V7.582C7.37521 7.42175 7.38713 7.2612 7.43511 7.14679C7.5665 6.82615 7.86567 6.49429 8.36805 6.49429C9.0258 6.49429 9.28907 6.98639 9.28907 7.70794V10.5787H11.1071V7.50156C11.1071 5.85317 10.2102 5.0861 9.01405 5.0861C8.04957 5.0861 7.61702 5.60617 7.37537 5.97181V5.21205H5.55732C5.58091 5.71388 5.55731 10.5471 5.55716 10.5787Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
               </svg>
             </div>
             <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] min-w-px relative text-[#ffffffe0] text-[17px] text-center" data-node-id="I97:42839;97:42730;4:255">
@@ -2253,7 +2247,7 @@ function ActionsTablet() {
             <div className="opacity-48 relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I97:42839;2173:8372;29:284185">
               <div aria-hidden className="-translate-y-1/2 absolute h-[15.925px] left-[-8.72%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42839;2173:8372;29:284185;2173:8405">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.9246" preserveAspectRatio="none" viewBox="0 0 16.4395 15.9246" width="16.4395">
-                  <path d="M8.20312 0C12.7474 0 16.4393 3.70872 16.4395 8.25293C16.4395 11.8477 14.1602 14.7551 11.2549 15.8623C10.7734 16.0552 10.3721 15.7812 10.3721 15.2998V13.6309C10.372 12.7486 10.0012 11.9789 9.45605 11.625C11.6066 11.3516 13.0996 9.85819 13.0996 7.88379C13.0995 7.05022 12.8267 6.23162 12.3135 5.62109C12.5214 5.07419 12.4894 3.95034 12.2646 3.51758C11.6222 3.43706 10.7394 3.77407 10.2412 4.22363C9.66427 4.04589 9.02189 3.9502 8.23535 3.9502C7.44863 3.9502 6.80786 4.04636 6.19727 4.23926C5.68396 3.77292 4.8163 3.43511 4.17383 3.51562C3.93395 3.98029 3.90234 5.10468 4.11035 5.63477C3.62896 6.2135 3.34082 7.07934 3.34082 7.88281C3.34102 9.85702 4.83363 11.382 6.95215 11.6387H6.9541C6.76121 11.7997 6.55269 12.0391 6.2793 12.3125C5.91033 12.6815 5.65538 12.8261 5.25293 12.8262C4.85033 12.8262 4.51278 12.6177 4.19238 12.1514C3.77475 11.5577 3.37351 11.2695 2.90723 11.2695C2.58526 11.2696 2.26465 11.4136 2.26465 11.6064C2.26466 11.7037 2.32875 11.783 2.52148 11.7998C2.89045 11.8468 3.08366 12.1045 3.25977 12.5371C3.70933 13.6124 4.33534 14.1914 5.39551 14.1914C5.65206 14.1914 5.94034 14.1258 6.16504 14.0303V15.3154C6.16498 15.7482 5.74722 16.038 5.31445 15.877C2.2633 14.7697 0 11.8155 0 8.25098C0.000257918 3.70865 3.66078 0.000138815 8.20312 0Z" fill="white" fillOpacity="0.88" id="Union" />
+                  <path d="M8.20312 0C12.7474 0 16.4393 3.70872 16.4395 8.25293C16.4395 11.8477 14.1602 14.7551 11.2549 15.8623C10.7734 16.0552 10.3721 15.7812 10.3721 15.2998V13.6309C10.372 12.7486 10.0012 11.9789 9.45605 11.625C11.6066 11.3516 13.0996 9.85819 13.0996 7.88379C13.0995 7.05022 12.8267 6.23162 12.3135 5.62109C12.5214 5.07419 12.4894 3.95034 12.2646 3.51758C11.6222 3.43706 10.7394 3.77407 10.2412 4.22363C9.66427 4.04589 9.02189 3.9502 8.23535 3.9502C7.44863 3.9502 6.80786 4.04636 6.19727 4.23926C5.68396 3.77292 4.8163 3.43511 4.17383 3.51562C3.93395 3.98029 3.90234 5.10468 4.11035 5.63477C3.62896 6.2135 3.34082 7.07934 3.34082 7.88281C3.34102 9.85702 4.83363 11.382 6.95215 11.6387H6.9541C6.76121 11.7997 6.55269 12.0391 6.2793 12.3125C5.91033 12.6815 5.65538 12.8261 5.25293 12.8262C4.85033 12.8262 4.51278 12.6177 4.19238 12.1514C3.77475 11.5577 3.37351 11.2695 2.90723 11.2695C2.58526 11.2696 2.26465 11.4136 2.26465 11.6064C2.26466 11.7037 2.32875 11.783 2.52148 11.7998C2.89045 11.8468 3.08366 12.1045 3.25977 12.5371C3.70933 13.6124 4.33534 14.1914 5.39551 14.1914C5.65206 14.1914 5.94034 14.1258 6.16504 14.0303V15.3154C6.16498 15.7482 5.74722 16.038 5.31445 15.877C2.2633 14.7697 0 11.8155 0 8.25098C0.000257918 3.70865 3.66078 0.000138815 8.20312 0Z" fill="white" fillOpacity="0.88" />
                 </svg>
               </div>
             </div>
@@ -2348,17 +2342,16 @@ function HeaderTablet() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47406;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
+      <div className="bg-[#18d818] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#18d818] inset-0 rounded-[24px]" data-name="Background" data-node-id="I97:47406;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c09] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47406;13:7671;52:155568">
               See the product
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I97:47406;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47406;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#090C09" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#090C09" />
                 </svg>
               </div>
             </div>
@@ -2472,17 +2465,16 @@ function HeaderTablet1() {
 function ButtonMaskTablet1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47852;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[24px]" data-name="Background" data-node-id="I97:47852;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47852;13:7671;52:155568">
               Inside the rebrand
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I97:47852;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47852;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -2596,17 +2588,16 @@ function HeaderTablet2() {
 function ButtonMaskTablet2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583286;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
+      <div className="bg-[#ffb92e] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ffb92e] inset-0 rounded-[24px]" data-name="Background" data-node-id="I59:583286;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0e0d0b] text-[17px] text-center whitespace-nowrap" data-node-id="I59:583286;13:7671;52:155568">
               Explore the experience
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I59:583286;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:583286;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#0E0D0B" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#0E0D0B" />
                 </svg>
               </div>
             </div>
@@ -2720,17 +2711,16 @@ function HeaderTablet3() {
 function ButtonMaskTablet3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317798;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
+      <div className="bg-[#f02da1] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-[24px]" data-name="Background" data-node-id="I120:317798;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0a0b10] text-[17px] text-center whitespace-nowrap" data-node-id="I120:317798;13:7671;52:155568">
               Discover the vision
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I120:317798;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I120:317798;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#0A0B10" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#0A0B10" />
                 </svg>
               </div>
             </div>
@@ -2844,17 +2834,16 @@ function HeaderTablet4() {
 function ButtonMaskTablet4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771520;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[24px]" data-name="Background" data-node-id="I61:771520;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I61:771520;13:7671;52:155568">
               See the impact
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I61:771520;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:771520;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -2965,17 +2954,16 @@ function HeaderTablet5() {
 function ButtonMaskTablet5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24186;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
+      <div className="bg-[#5295ff] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#5295ff] inset-0 rounded-[24px]" data-name="Background" data-node-id="I159:24186;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c10] text-[17px] text-center whitespace-nowrap" data-node-id="I159:24186;13:7671;52:155568">
               Explore the brand
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I159:24186;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I159:24186;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#090C10" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#090C10" />
                 </svg>
               </div>
             </div>
@@ -3025,43 +3013,43 @@ function CardTablet5() {
 
 function ListTablet() {
   return (
-    <main className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2]" tabIndex={-1} data-name="List" data-node-id="17:47372">
-      <a aria-label="ECO case study" className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47406">
+    <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47372">
+      <a className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47406">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
             <CardTablet />
           </div>
         </div>
       </a>
-      <a aria-label="OSM The Art of Engineering case study" className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47852">
+      <a className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47852">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
             <CardTablet1 />
           </div>
         </div>
       </a>
-      <a aria-label="Smartspanner case study" className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583286">
+      <a className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583286">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
             <CardTablet2 />
           </div>
         </div>
       </a>
-      <a aria-label="Nebulae Software case study" className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317798">
+      <a className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317798">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
             <CardTablet3 />
           </div>
         </div>
       </a>
-      <a aria-label="Portuguese Resuscitation Council case study" className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771520">
+      <a className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771520">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
             <CardTablet4 />
           </div>
         </div>
       </a>
-      <a aria-label="Slägen & Zonen case study" className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24186">
+      <a className="max-w-[1000px] relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24186">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
             <CardTablet5 />
@@ -3749,7 +3737,7 @@ function ContentLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42841;97:42721">
       <div className="relative rounded-[100px] shrink-0 size-[168px]" data-name="profilepicture" data-node-id="I97:42841;243:5600">
-        <div className="overflow-clip relative rounded-[inherit] size-full">
+        <div className="overflow-hidden relative rounded-[inherit] size-full">
           <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42841;243:5600;236:61850">
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42841;243:5600;236:61850;75:112914" />
           </div>
@@ -3774,7 +3762,7 @@ function ActionsLaptop() {
             <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42841;97:42729;29:284185">
               <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42841;97:42729;29:284185;2025:9745">
                 <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16.001 16" width="16.001">
-                  <g id="union">
+                  <g>
                     <path clipRule="evenodd" d="M16.001 14C16.001 15.1046 15.1055 16 14.001 16H2C0.895431 16 0 15.1046 0 14V5.2627H16.001V14ZM10.5693 10.5693V13.7959H13.7959V10.5693H10.5693Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
                     <path d="M14.001 0C15.1055 0 16.001 0.895431 16.001 2V2.53516H0V2C0 0.895431 0.895431 0 2 0H14.001Z" fill="white" fillOpacity="0.88" />
                   </g>
@@ -3793,7 +3781,7 @@ function ActionsLaptop() {
           <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
             <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42841;97:42730;29:284185">
               <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16 16" width="16">
-                <path clipRule="evenodd" d="M2 0C0.895431 0 0 0.895433 0 2.00001V14C0 15.1046 0.895431 16 2 16H14C15.1046 16 16 15.1046 16 14V2.00001C16 0.895433 15.1046 0 14 0H2ZM4.1619 5.11939C4.88639 5.11939 5.33743 4.64838 5.33743 4.05979C5.32381 3.45784 4.88639 3.00001 4.1757 3.00001C3.46447 3.00001 3 3.45784 3 4.05979C3 4.64838 3.45085 5.11939 4.14829 5.11939H4.1619ZM5.2006 12.09V5.95653H3.12264V12.09H5.2006ZM6.35104 12.09H8.42881V8.66514C8.42881 8.48201 8.44243 8.29852 8.49727 8.16776C8.64743 7.80132 8.98934 7.42205 9.56348 7.42205C10.3152 7.42205 10.6161 7.98445 10.6161 8.80908V12.09H12.6938V8.57321C12.6938 6.68934 11.6689 5.81269 10.3018 5.81269C9.1995 5.81269 8.70516 6.40706 8.42899 6.82492V5.95663H6.35122C6.37819 6.53015 6.35122 12.0538 6.35104 12.09Z" fill="white" fillOpacity="0.88" fillRule="evenodd" id="Union" />
+                <path clipRule="evenodd" d="M2 0C0.895431 0 0 0.895433 0 2.00001V14C0 15.1046 0.895431 16 2 16H14C15.1046 16 16 15.1046 16 14V2.00001C16 0.895433 15.1046 0 14 0H2ZM4.1619 5.11939C4.88639 5.11939 5.33743 4.64838 5.33743 4.05979C5.32381 3.45784 4.88639 3.00001 4.1757 3.00001C3.46447 3.00001 3 3.45784 3 4.05979C3 4.64838 3.45085 5.11939 4.14829 5.11939H4.1619ZM5.2006 12.09V5.95653H3.12264V12.09H5.2006ZM6.35104 12.09H8.42881V8.66514C8.42881 8.48201 8.44243 8.29852 8.49727 8.16776C8.64743 7.80132 8.98934 7.42205 9.56348 7.42205C10.3152 7.42205 10.6161 7.98445 10.6161 8.80908V12.09H12.6938V8.57321C12.6938 6.68934 11.6689 5.81269 10.3018 5.81269C9.1995 5.81269 8.70516 6.40706 8.42899 6.82492V5.95663H6.35122C6.37819 6.53015 6.35122 12.0538 6.35104 12.09Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
               </svg>
             </div>
             <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42841;97:42730;4:255">
@@ -3809,7 +3797,7 @@ function ActionsLaptop() {
             <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42841;2173:8372;29:284185">
               <div aria-hidden className="-translate-y-1/2 absolute h-[18.2px] left-[-8.71%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42841;2173:8372;29:284185;2173:8405">
                 <svg className="absolute block inset-0 size-full" fill="none" height="18.2001" preserveAspectRatio="none" viewBox="0 0 18.7881 18.2001" width="18.7881">
-                  <path d="M9.375 0C14.5684 0.000101488 18.7881 4.23919 18.7881 9.43262C18.788 13.5409 16.1827 16.8636 12.8623 18.1289C12.3121 18.3494 11.8536 18.0365 11.8535 17.4863V15.5791C11.8535 14.5707 11.4297 13.6906 10.8066 13.2861C13.2643 12.9736 14.9706 11.2671 14.9707 9.01074C14.9707 8.05793 14.6579 7.12264 14.0713 6.4248C14.309 5.79995 14.2734 4.51535 14.0166 4.02051C13.2824 3.92849 12.2735 4.31342 11.7041 4.82715C11.0446 4.62395 10.3102 4.51465 9.41113 4.51465C8.51209 4.51466 7.77981 4.62428 7.08203 4.84473C6.49539 4.31177 5.50379 3.92653 4.76953 4.01855C4.49552 4.54969 4.45966 5.83366 4.69727 6.43945C4.14705 7.10086 3.81738 8.09049 3.81738 9.00879C3.81743 11.2651 5.52322 13.0073 7.94434 13.3008H7.94629C7.72582 13.4848 7.48827 13.7598 7.17578 14.0723C6.75426 14.4937 6.46275 14.6581 6.00293 14.6582C5.54282 14.6582 5.15719 14.4207 4.79102 13.8877C4.31366 13.2091 3.85522 12.8789 3.32227 12.8789C2.95428 12.879 2.58797 13.0443 2.58789 13.2646C2.58789 13.3758 2.66137 13.4662 2.88184 13.4854C3.30338 13.5391 3.52337 13.8346 3.72461 14.3291C4.23839 15.5579 4.95445 16.2188 6.16602 16.2188C6.45922 16.2187 6.78914 16.1444 7.0459 16.0352V17.5039C7.04563 17.9983 6.56772 18.3295 6.07324 18.1455C2.58621 16.8801 8.25799e-05 13.5043 0 9.43066C0 4.23909 4.18343 0 9.375 0Z" fill="white" fillOpacity="0.88" id="Union" />
+                  <path d="M9.375 0C14.5684 0.000101488 18.7881 4.23919 18.7881 9.43262C18.788 13.5409 16.1827 16.8636 12.8623 18.1289C12.3121 18.3494 11.8536 18.0365 11.8535 17.4863V15.5791C11.8535 14.5707 11.4297 13.6906 10.8066 13.2861C13.2643 12.9736 14.9706 11.2671 14.9707 9.01074C14.9707 8.05793 14.6579 7.12264 14.0713 6.4248C14.309 5.79995 14.2734 4.51535 14.0166 4.02051C13.2824 3.92849 12.2735 4.31342 11.7041 4.82715C11.0446 4.62395 10.3102 4.51465 9.41113 4.51465C8.51209 4.51466 7.77981 4.62428 7.08203 4.84473C6.49539 4.31177 5.50379 3.92653 4.76953 4.01855C4.49552 4.54969 4.45966 5.83366 4.69727 6.43945C4.14705 7.10086 3.81738 8.09049 3.81738 9.00879C3.81743 11.2651 5.52322 13.0073 7.94434 13.3008H7.94629C7.72582 13.4848 7.48827 13.7598 7.17578 14.0723C6.75426 14.4937 6.46275 14.6581 6.00293 14.6582C5.54282 14.6582 5.15719 14.4207 4.79102 13.8877C4.31366 13.2091 3.85522 12.8789 3.32227 12.8789C2.95428 12.879 2.58797 13.0443 2.58789 13.2646C2.58789 13.3758 2.66137 13.4662 2.88184 13.4854C3.30338 13.5391 3.52337 13.8346 3.72461 14.3291C4.23839 15.5579 4.95445 16.2188 6.16602 16.2188C6.45922 16.2187 6.78914 16.1444 7.0459 16.0352V17.5039C7.04563 17.9983 6.56772 18.3295 6.07324 18.1455C2.58621 16.8801 8.25799e-05 13.5043 0 9.43066C0 4.23909 4.18343 0 9.375 0Z" fill="white" fillOpacity="0.88" />
                 </svg>
               </div>
             </div>
@@ -3842,7 +3830,7 @@ function CardAboutLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47405;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47405;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47405;161:26522">
         <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
       </div>
@@ -3909,18 +3897,17 @@ function HeaderLaptop() {
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47405;163:51263">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I97:47405;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47405;163:51263">
+      <div className="bg-[#18d818] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I97:47405;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#18d818] inset-0 rounded-[32px]" data-name="Background" data-node-id="I97:47405;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47405;6:661;52:155568">
               See the product
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I97:47405;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47405;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C09" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C09" />
                 </svg>
               </div>
             </div>
@@ -4010,18 +3997,17 @@ function HeaderLaptop1() {
 
 function ButtonMaskLaptop1() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47851;432:79523">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I97:47851;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47851;432:79523">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I97:47851;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[32px]" data-name="Background" data-node-id="I97:47851;432:79524;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47851;432:79524;52:155568">
               Inside the rebrand
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I97:47851;432:79524;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47851;432:79524;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -4043,7 +4029,7 @@ function ContentLaptop2() {
 
 function ImageContainerLaptop1() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47851;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47851;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47851;432:79512">
         <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
@@ -4062,7 +4048,7 @@ function ContainerLaptop1() {
 
 function ImageContainerLaptop2() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583285;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583285;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583285;161:26522">
         <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
       </div>
@@ -4131,18 +4117,17 @@ function HeaderLaptop2() {
 
 function ButtonMaskLaptop2() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I59:583285;163:51263">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I59:583285;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I59:583285;163:51263">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I59:583285;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ffb92e] inset-0 rounded-[32px]" data-name="Background" data-node-id="I59:583285;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0e0d0b] text-[18px] text-center whitespace-nowrap" data-node-id="I59:583285;6:661;52:155568">
               Explore the experience
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I59:583285;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:583285;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0E0D0B" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0E0D0B" />
                 </svg>
               </div>
             </div>
@@ -4232,18 +4217,17 @@ function HeaderLaptop3() {
 
 function ButtonMaskLaptop3() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I120:317797;432:79523">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I120:317797;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I120:317797;432:79523">
+      <div className="bg-[#f02da1] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I120:317797;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-[32px]" data-name="Background" data-node-id="I120:317797;432:79524;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0a0b10] text-[18px] text-center whitespace-nowrap" data-node-id="I120:317797;432:79524;52:155568">
               Discover the vision
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I120:317797;432:79524;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I120:317797;432:79524;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0A0B10" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0A0B10" />
                 </svg>
               </div>
             </div>
@@ -4265,7 +4249,7 @@ function ContentLaptop4() {
 
 function ImageContainerLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317797;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317797;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317797;432:79512">
         <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
       </div>
@@ -4284,7 +4268,7 @@ function ContainerLaptop3() {
 
 function ImageContainerLaptop4() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771521;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771521;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771521;161:26522">
         <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
       </div>
@@ -4353,18 +4337,17 @@ function HeaderLaptop4() {
 
 function ButtonMaskLaptop4() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I61:771521;163:51263">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I61:771521;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I61:771521;163:51263">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I61:771521;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[32px]" data-name="Background" data-node-id="I61:771521;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771521;6:661;52:155568">
               See the impact
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I61:771521;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:771521;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -4452,18 +4435,17 @@ function HeaderLaptop5() {
 
 function ButtonMaskLaptop5() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I159:24185;432:79523">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I159:24185;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I159:24185;432:79523">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I159:24185;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#5295ff] inset-0 rounded-[32px]" data-name="Background" data-node-id="I159:24185;432:79524;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24185;432:79524;52:155568">
               Explore the brand
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I159:24185;432:79524;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I159:24185;432:79524;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C10" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C10" />
                 </svg>
               </div>
             </div>
@@ -4485,7 +4467,7 @@ function ContentLaptop6() {
 
 function ImageContainerLaptop5() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24185;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24185;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24185;432:79512">
         <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
       </div>
@@ -4504,8 +4486,8 @@ function ContainerLaptop5() {
 
 function ListLaptop() {
   return (
-    <main className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2]" tabIndex={-1} data-name="List" data-node-id="17:47373">
-      <a aria-label="ECO case study" className="relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47405">
+    <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47373">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47405">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
             <ContainerLaptop />
@@ -4513,7 +4495,7 @@ function ListLaptop() {
           </div>
         </div>
       </a>
-      <a aria-label="OSM The Art of Engineering case study" className="relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47851">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47851">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
             <ContainerLaptop1 />
@@ -4521,7 +4503,7 @@ function ListLaptop() {
           </div>
         </div>
       </a>
-      <a aria-label="Smartspanner case study" className="relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583285">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583285">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
             <ContainerLaptop2 />
@@ -4529,7 +4511,7 @@ function ListLaptop() {
           </div>
         </div>
       </a>
-      <a aria-label="Nebulae Software case study" className="relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317797">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317797">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
             <ContainerLaptop3 />
@@ -4537,7 +4519,7 @@ function ListLaptop() {
           </div>
         </div>
       </a>
-      <a aria-label="Portuguese Resuscitation Council case study" className="relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771521">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771521">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
             <ContainerLaptop4 />
@@ -4545,7 +4527,7 @@ function ListLaptop() {
           </div>
         </div>
       </a>
-      <a aria-label="Slägen & Zonen case study" className="relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24185">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24185">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
             <ContainerLaptop5 />
@@ -4600,7 +4582,7 @@ function ContentDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I97:42818;97:42721">
       <div className="relative rounded-[100px] shrink-0 size-[178px]" data-name="profilepicture" data-node-id="I97:42818;243:5600">
-        <div className="overflow-clip relative rounded-[inherit] size-full">
+        <div className="overflow-hidden relative rounded-[inherit] size-full">
           <div className="-translate-y-1/2 absolute aspect-[360/360] left-0 right-0 top-1/2" data-name="Colorshift" data-node-id="I97:42818;243:5600;236:61850">
             <div className="absolute bg-[#ff4747] inset-0" data-name="Background" data-node-id="I97:42818;243:5600;236:61850;75:112914" />
           </div>
@@ -4625,7 +4607,7 @@ function ActionsDesktop() {
             <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42818;97:42729;29:284185">
               <div className="absolute inset-[-0.43%_0.7%_0.43%_-0.7%]" data-name="union" data-node-id="I97:42818;97:42729;29:284185;2025:9745">
                 <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16.001 16" width="16.001">
-                  <g id="union">
+                  <g>
                     <path clipRule="evenodd" d="M16.001 14C16.001 15.1046 15.1055 16 14.001 16H2C0.895431 16 0 15.1046 0 14V5.2627H16.001V14ZM10.5693 10.5693V13.7959H13.7959V10.5693H10.5693Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
                     <path d="M14.001 0C15.1055 0 16.001 0.895431 16.001 2V2.53516H0V2C0 0.895431 0.895431 0 2 0H14.001Z" fill="white" fillOpacity="0.88" />
                   </g>
@@ -4644,7 +4626,7 @@ function ActionsDesktop() {
           <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
             <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42818;97:42730;29:284185">
               <svg className="absolute block inset-0 size-full" fill="none" height="16" preserveAspectRatio="none" viewBox="0 0 16 16" width="16">
-                <path clipRule="evenodd" d="M2 0C0.895431 0 0 0.895433 0 2.00001V14C0 15.1046 0.895431 16 2 16H14C15.1046 16 16 15.1046 16 14V2.00001C16 0.895433 15.1046 0 14 0H2ZM4.1619 5.11939C4.88639 5.11939 5.33743 4.64838 5.33743 4.05979C5.32381 3.45784 4.88639 3.00001 4.1757 3.00001C3.46447 3.00001 3 3.45784 3 4.05979C3 4.64838 3.45085 5.11939 4.14829 5.11939H4.1619ZM5.2006 12.09V5.95653H3.12264V12.09H5.2006ZM6.35104 12.09H8.42881V8.66514C8.42881 8.48201 8.44243 8.29852 8.49727 8.16776C8.64743 7.80132 8.98934 7.42205 9.56348 7.42205C10.3152 7.42205 10.6161 7.98445 10.6161 8.80908V12.09H12.6938V8.57321C12.6938 6.68934 11.6689 5.81269 10.3018 5.81269C9.1995 5.81269 8.70516 6.40706 8.42899 6.82492V5.95663H6.35122C6.37819 6.53015 6.35122 12.0538 6.35104 12.09Z" fill="white" fillOpacity="0.88" fillRule="evenodd" id="Union" />
+                <path clipRule="evenodd" d="M2 0C0.895431 0 0 0.895433 0 2.00001V14C0 15.1046 0.895431 16 2 16H14C15.1046 16 16 15.1046 16 14V2.00001C16 0.895433 15.1046 0 14 0H2ZM4.1619 5.11939C4.88639 5.11939 5.33743 4.64838 5.33743 4.05979C5.32381 3.45784 4.88639 3.00001 4.1757 3.00001C3.46447 3.00001 3 3.45784 3 4.05979C3 4.64838 3.45085 5.11939 4.14829 5.11939H4.1619ZM5.2006 12.09V5.95653H3.12264V12.09H5.2006ZM6.35104 12.09H8.42881V8.66514C8.42881 8.48201 8.44243 8.29852 8.49727 8.16776C8.64743 7.80132 8.98934 7.42205 9.56348 7.42205C10.3152 7.42205 10.6161 7.98445 10.6161 8.80908V12.09H12.6938V8.57321C12.6938 6.68934 11.6689 5.81269 10.3018 5.81269C9.1995 5.81269 8.70516 6.40706 8.42899 6.82492V5.95663H6.35122C6.37819 6.53015 6.35122 12.0538 6.35104 12.09Z" fill="white" fillOpacity="0.88" fillRule="evenodd" />
               </svg>
             </div>
             <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px] text-center" data-node-id="I97:42818;97:42730;4:255">
@@ -4660,7 +4642,7 @@ function ActionsDesktop() {
             <div className="opacity-48 relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I97:42818;2173:8372;29:284185">
               <div aria-hidden className="-translate-y-1/2 absolute h-[18.2px] left-[-8.71%] right-[-8.71%] top-[calc(50%-0.25px)]" role="presentation" data-name="Union" data-node-id="I97:42818;2173:8372;29:284185;2173:8405">
                 <svg className="absolute block inset-0 size-full" fill="none" height="18.2001" preserveAspectRatio="none" viewBox="0 0 18.7881 18.2001" width="18.7881">
-                  <path d="M9.375 0C14.5684 0.000101488 18.7881 4.23919 18.7881 9.43262C18.788 13.5409 16.1827 16.8636 12.8623 18.1289C12.3121 18.3494 11.8536 18.0365 11.8535 17.4863V15.5791C11.8535 14.5707 11.4297 13.6906 10.8066 13.2861C13.2643 12.9736 14.9706 11.2671 14.9707 9.01074C14.9707 8.05793 14.6579 7.12264 14.0713 6.4248C14.309 5.79995 14.2734 4.51535 14.0166 4.02051C13.2824 3.92849 12.2735 4.31342 11.7041 4.82715C11.0446 4.62395 10.3102 4.51465 9.41113 4.51465C8.51209 4.51466 7.77981 4.62428 7.08203 4.84473C6.49539 4.31177 5.50379 3.92653 4.76953 4.01855C4.49552 4.54969 4.45966 5.83366 4.69727 6.43945C4.14705 7.10086 3.81738 8.09049 3.81738 9.00879C3.81743 11.2651 5.52322 13.0073 7.94434 13.3008H7.94629C7.72582 13.4848 7.48827 13.7598 7.17578 14.0723C6.75426 14.4937 6.46275 14.6581 6.00293 14.6582C5.54282 14.6582 5.15719 14.4207 4.79102 13.8877C4.31366 13.2091 3.85522 12.8789 3.32227 12.8789C2.95428 12.879 2.58797 13.0443 2.58789 13.2646C2.58789 13.3758 2.66137 13.4662 2.88184 13.4854C3.30338 13.5391 3.52337 13.8346 3.72461 14.3291C4.23839 15.5579 4.95445 16.2188 6.16602 16.2188C6.45922 16.2187 6.78914 16.1444 7.0459 16.0352V17.5039C7.04563 17.9983 6.56772 18.3295 6.07324 18.1455C2.58621 16.8801 8.25799e-05 13.5043 0 9.43066C0 4.23909 4.18343 0 9.375 0Z" fill="white" fillOpacity="0.88" id="Union" />
+                  <path d="M9.375 0C14.5684 0.000101488 18.7881 4.23919 18.7881 9.43262C18.788 13.5409 16.1827 16.8636 12.8623 18.1289C12.3121 18.3494 11.8536 18.0365 11.8535 17.4863V15.5791C11.8535 14.5707 11.4297 13.6906 10.8066 13.2861C13.2643 12.9736 14.9706 11.2671 14.9707 9.01074C14.9707 8.05793 14.6579 7.12264 14.0713 6.4248C14.309 5.79995 14.2734 4.51535 14.0166 4.02051C13.2824 3.92849 12.2735 4.31342 11.7041 4.82715C11.0446 4.62395 10.3102 4.51465 9.41113 4.51465C8.51209 4.51466 7.77981 4.62428 7.08203 4.84473C6.49539 4.31177 5.50379 3.92653 4.76953 4.01855C4.49552 4.54969 4.45966 5.83366 4.69727 6.43945C4.14705 7.10086 3.81738 8.09049 3.81738 9.00879C3.81743 11.2651 5.52322 13.0073 7.94434 13.3008H7.94629C7.72582 13.4848 7.48827 13.7598 7.17578 14.0723C6.75426 14.4937 6.46275 14.6581 6.00293 14.6582C5.54282 14.6582 5.15719 14.4207 4.79102 13.8877C4.31366 13.2091 3.85522 12.8789 3.32227 12.8789C2.95428 12.879 2.58797 13.0443 2.58789 13.2646C2.58789 13.3758 2.66137 13.4662 2.88184 13.4854C3.30338 13.5391 3.52337 13.8346 3.72461 14.3291C4.23839 15.5579 4.95445 16.2188 6.16602 16.2188C6.45922 16.2187 6.78914 16.1444 7.0459 16.0352V17.5039C7.04563 17.9983 6.56772 18.3295 6.07324 18.1455C2.58621 16.8801 8.25799e-05 13.5043 0 9.43066C0 4.23909 4.18343 0 9.375 0Z" fill="white" fillOpacity="0.88" />
                 </svg>
               </div>
             </div>
@@ -5327,7 +5309,7 @@ function TimelineDefaultDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47404;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47404;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47404;161:26522">
         <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
       </div>
@@ -5394,18 +5376,17 @@ function HeaderDesktop() {
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47404;163:51263">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I97:47404;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47404;163:51263">
+      <div className="bg-[#18d818] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I97:47404;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#18d818] inset-0 rounded-[32px]" data-name="Background" data-node-id="I97:47404;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47404;6:661;52:155568">
               See the product
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I97:47404;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47404;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C09" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C09" />
                 </svg>
               </div>
             </div>
@@ -5495,18 +5476,17 @@ function HeaderDesktop1() {
 
 function ButtonMaskDesktop1() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47850;432:79523">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I97:47850;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I97:47850;432:79523">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I97:47850;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[32px]" data-name="Background" data-node-id="I97:47850;432:79524;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47850;432:79524;52:155568">
               Inside the rebrand
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I97:47850;432:79524;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I97:47850;432:79524;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -5528,7 +5508,7 @@ function ContentDesktop2() {
 
 function ImageContainerDesktop1() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47850;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47850;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47850;432:79512">
         <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
@@ -5547,7 +5527,7 @@ function ContainerDesktop1() {
 
 function ImageContainerDesktop2() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583284;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583284;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583284;161:26522">
         <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
       </div>
@@ -5616,18 +5596,17 @@ function HeaderDesktop2() {
 
 function ButtonMaskDesktop2() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I59:583284;163:51263">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I59:583284;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I59:583284;163:51263">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I59:583284;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ffb92e] inset-0 rounded-[32px]" data-name="Background" data-node-id="I59:583284;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0e0d0b] text-[18px] text-center whitespace-nowrap" data-node-id="I59:583284;6:661;52:155568">
               Explore the experience
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I59:583284;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:583284;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0E0D0B" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0E0D0B" />
                 </svg>
               </div>
             </div>
@@ -5717,18 +5696,17 @@ function HeaderDesktop3() {
 
 function ButtonMaskDesktop3() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I120:317796;432:79523">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I120:317796;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I120:317796;432:79523">
+      <div className="bg-[#f02da1] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I120:317796;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-[32px]" data-name="Background" data-node-id="I120:317796;432:79524;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0a0b10] text-[18px] text-center whitespace-nowrap" data-node-id="I120:317796;432:79524;52:155568">
               Discover the vision
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I120:317796;432:79524;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I120:317796;432:79524;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0A0B10" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#0A0B10" />
                 </svg>
               </div>
             </div>
@@ -5750,7 +5728,7 @@ function ContentDesktop4() {
 
 function ImageContainerDesktop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317796;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317796;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317796;432:79512">
         <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
       </div>
@@ -5769,7 +5747,7 @@ function ContainerDesktop3() {
 
 function ImageContainerDesktop4() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771518;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771518;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771518;161:26522">
         <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
       </div>
@@ -5838,18 +5816,17 @@ function HeaderDesktop4() {
 
 function ButtonMaskDesktop4() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I61:771518;163:51263">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I61:771518;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I61:771518;163:51263">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I61:771518;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-[32px]" data-name="Background" data-node-id="I61:771518;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771518;6:661;52:155568">
               See the impact
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I61:771518;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:771518;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -5937,18 +5914,17 @@ function HeaderDesktop5() {
 
 function ButtonMaskDesktop5() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I159:24184;432:79523">
-      <div className="h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I159:24184;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I159:24184;432:79523">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-[32px] shrink-0" data-name="Button/Primary" data-node-id="I159:24184;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#5295ff] inset-0 rounded-[32px]" data-name="Background" data-node-id="I159:24184;432:79524;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24184;432:79524;52:155568">
               Explore the brand
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I159:24184;432:79524;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I159:24184;432:79524;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C10" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#090C10" />
                 </svg>
               </div>
             </div>
@@ -5970,7 +5946,7 @@ function ContentDesktop6() {
 
 function ImageContainerDesktop5() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24184;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24184;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24184;432:79512">
         <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
       </div>
@@ -5989,8 +5965,8 @@ function ContainerDesktop5() {
 
 function ListDesktop() {
   return (
-    <main className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2]" tabIndex={-1} data-name="List" data-node-id="17:47370">
-      <a aria-label="ECO case study" className="relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47404">
+    <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47370">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47404">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
             <ContainerDesktop />
@@ -5998,7 +5974,7 @@ function ListDesktop() {
           </div>
         </div>
       </a>
-      <a aria-label="OSM The Art of Engineering case study" className="relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47850">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47850">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
             <ContainerDesktop1 />
@@ -6006,7 +5982,7 @@ function ListDesktop() {
           </div>
         </div>
       </a>
-      <a aria-label="Smartspanner case study" className="relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583284">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583284">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
             <ContainerDesktop2 />
@@ -6014,7 +5990,7 @@ function ListDesktop() {
           </div>
         </div>
       </a>
-      <a aria-label="Nebulae Software case study" className="relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317796">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317796">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
             <ContainerDesktop3 />
@@ -6022,7 +5998,7 @@ function ListDesktop() {
           </div>
         </div>
       </a>
-      <a aria-label="Portuguese Resuscitation Council case study" className="relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771518">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771518">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
             <ContainerDesktop4 />
@@ -6030,7 +6006,7 @@ function ListDesktop() {
           </div>
         </div>
       </a>
-      <a aria-label="Slägen & Zonen case study" className="relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24184">
+      <a className="relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24184">
         <div className="flex flex-row justify-center size-full">
           <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
             <ContainerDesktop5 />

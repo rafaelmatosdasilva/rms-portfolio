@@ -33,7 +33,7 @@ function IconHashtag({ className }: { className?: string }) {
     <div className={className || "relative size-[16px]"} data-name="Icon/Hashtag" data-node-id="2138:17024">
       <div className="absolute inset-[2.57px_1.84px]" data-name="Union" data-node-id="2138:17025">
         <svg className="absolute block inset-0 size-full" fill="none" height="10.8672" preserveAspectRatio="none" viewBox="0 0 12.3184 10.8672" width="12.3184">
-          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" id="Union" />
+          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" />
         </svg>
       </div>
     </div>
@@ -53,7 +53,7 @@ function NavigationMobile() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="9.1875" preserveAspectRatio="none" viewBox="0 0 11.1689 9.1875" width="11.1689">
-                        <path d="M2.375 5.47168C2.92728 5.47168 3.375 5.91939 3.375 6.47168V8.1875C3.375 8.73979 2.92728 9.1875 2.375 9.1875H1C0.447782 9.18742 -4.38441e-08 8.73974 0 8.1875V6.47168C4.38441e-08 5.91944 0.447782 5.47176 1 5.47168H2.375ZM10.1689 5.47168C10.721 5.47193 11.1689 5.91955 11.1689 6.47168V8.1875C11.1689 8.73963 10.721 9.18725 10.1689 9.1875H5.64355C5.09127 9.1875 4.64355 8.73979 4.64355 8.1875V6.47168C4.64355 5.91939 5.09127 5.47168 5.64355 5.47168H10.1689ZM5.52539 0C6.07753 0.000170657 6.52539 0.447824 6.52539 1V2.7168C6.52513 3.26876 6.07737 3.71663 5.52539 3.7168H1C0.447909 3.71676 0.000257331 3.26884 0 2.7168V1C4.92495e-06 0.447745 0.447753 4.09852e-05 1 0H5.52539ZM10.168 0C10.7203 0 11.168 0.447719 11.168 1V2.7168C11.1677 3.26886 10.7201 3.7168 10.168 3.7168H8.79297C8.24105 3.71656 7.79323 3.26872 7.79297 2.7168V1C7.79297 0.447867 8.24089 0.000239072 8.79297 0H10.168Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M2.375 5.47168C2.92728 5.47168 3.375 5.91939 3.375 6.47168V8.1875C3.375 8.73979 2.92728 9.1875 2.375 9.1875H1C0.447782 9.18742 -4.38441e-08 8.73974 0 8.1875V6.47168C4.38441e-08 5.91944 0.447782 5.47176 1 5.47168H2.375ZM10.1689 5.47168C10.721 5.47193 11.1689 5.91955 11.1689 6.47168V8.1875C11.1689 8.73963 10.721 9.18725 10.1689 9.1875H5.64355C5.09127 9.1875 4.64355 8.73979 4.64355 8.1875V6.47168C4.64355 5.91939 5.09127 5.47168 5.64355 5.47168H10.1689ZM5.52539 0C6.07753 0.000170657 6.52539 0.447824 6.52539 1V2.7168C6.52513 3.26876 6.07737 3.71663 5.52539 3.7168H1C0.447909 3.71676 0.000257331 3.26884 0 2.7168V1C4.92495e-06 0.447745 0.447753 4.09852e-05 1 0H5.52539ZM10.168 0C10.7203 0 11.168 0.447719 11.168 1V2.7168C11.1677 3.26886 10.7201 3.7168 10.168 3.7168H8.79297C8.24105 3.71656 7.79323 3.26872 7.79297 2.7168V1C7.79297 0.447867 8.24089 0.000239072 8.79297 0H10.168Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -123,14 +123,14 @@ function TagsMobile() {
 
 function HeadlinesMobile() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I61:770285;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I61:770285;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -343,7 +343,7 @@ function ContainerMobile4() {
       <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I61:770299;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:770299;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -537,7 +537,7 @@ function TextMobile1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[1030px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267747;67:1270106;48:42580">
       <div aria-hidden className="h-[11px] relative shrink-0 w-[16px]" data-name="Symbol" data-node-id="I67:1267747;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="11" preserveAspectRatio="none" viewBox="0 0 16 11" width="16">
-          <path d="M7.24933 0L3.86059 4.97895C4.7471 5.05614 5.47632 5.37778 6.04826 5.94386C6.6202 6.50994 6.90616 7.19181 6.90616 7.98947C6.90616 8.86433 6.5773 9.5848 5.91957 10.1509C5.26184 10.717 4.46113 11 3.51743 11C2.51653 11 1.67292 10.717 0.986596 10.1509C0.328866 9.5848 0 8.82573 0 7.87368C0 7.02456 0.343163 6.07252 1.02949 5.01754C1.71582 3.93684 2.8454 2.39298 4.41823 0.385964L4.76139 0H7.24933ZM16 0L12.6113 4.97895C13.4978 5.05614 14.227 5.37778 14.7989 5.94386C15.3995 6.50994 15.6997 7.19181 15.6997 7.98947C15.6997 8.86433 15.3709 9.5848 14.7131 10.1509C14.0554 10.717 13.2404 11 12.2681 11C11.2958 11 10.4665 10.717 9.78016 10.1509C9.09383 9.5848 8.75067 8.82573 8.75067 7.87368C8.75067 7.02456 9.09383 6.07252 9.78016 5.01754C10.4951 3.93684 11.639 2.39298 13.2118 0.385964L13.5121 0H16Z" fill="#FF4747" id="Symbol" />
+          <path d="M7.24933 0L3.86059 4.97895C4.7471 5.05614 5.47632 5.37778 6.04826 5.94386C6.6202 6.50994 6.90616 7.19181 6.90616 7.98947C6.90616 8.86433 6.5773 9.5848 5.91957 10.1509C5.26184 10.717 4.46113 11 3.51743 11C2.51653 11 1.67292 10.717 0.986596 10.1509C0.328866 9.5848 0 8.82573 0 7.87368C0 7.02456 0.343163 6.07252 1.02949 5.01754C1.71582 3.93684 2.8454 2.39298 4.41823 0.385964L4.76139 0H7.24933ZM16 0L12.6113 4.97895C13.4978 5.05614 14.227 5.37778 14.7989 5.94386C15.3995 6.50994 15.6997 7.19181 15.6997 7.98947C15.6997 8.86433 15.3709 9.5848 14.7131 10.1509C14.0554 10.717 13.2404 11 12.2681 11C11.2958 11 10.4665 10.717 9.78016 10.1509C9.09383 9.5848 8.75067 8.82573 8.75067 7.87368C8.75067 7.02456 9.09383 6.07252 9.78016 5.01754C10.4951 3.93684 11.639 2.39298 13.2118 0.385964L13.5121 0H16Z" fill="#FF4747" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[33px] min-w-full relative shrink-0 text-[#ffffffe0] text-[28px] text-center w-[min-content]" data-node-id="I67:1267747;67:1270106;48:42585">
@@ -685,17 +685,16 @@ function HeaderMobile3() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315459;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315459;13:7671">
+      <div className="bg-[#f02da1] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315459;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-[24px]" data-name="Background" data-node-id="I195:315459;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0a0b10] text-[15px] text-center whitespace-nowrap" data-node-id="I195:315459;13:7671;52:155568">
               Discover the vision
             </p>
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I195:315459;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315459;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#0A0B10" id="Union" />
+                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#0A0B10" />
                 </svg>
               </div>
             </div>
@@ -745,7 +744,7 @@ function CardMobile() {
 
 function CaseStudyCardMobile() {
   return (
-    <a aria-label="Nebulae Software case study" className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315459">
+    <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315459">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
           <CardMobile />
@@ -759,11 +758,13 @@ function MobileMobile() {
   return (
     <div className="bg-[#120d0d] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-61_770283" data-height="7768.57861328125" data-name="Mobile" data-node-id="61:770283" data-width="360">
       <NavigationMobile />
-      <DetailHeaderMobile />
-      <IdentityMobile />
-      <WebsiteMobile />
-      <DetailOutcomesMobile />
-      <CaseStudyCardMobile />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderMobile />
+        <IdentityMobile />
+        <WebsiteMobile />
+        <DetailOutcomesMobile />
+        <CaseStudyCardMobile />
+      </main>
     </div>
   );
 }
@@ -781,7 +782,7 @@ function NavigationTablet() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="10.7188" preserveAspectRatio="none" viewBox="0 0 13.0303 10.7188" width="13.0303">
-                        <path d="M2.9375 6.38281C3.48968 6.38281 3.93734 6.83067 3.9375 7.38281V9.71875C3.9375 10.271 3.48978 10.7188 2.9375 10.7188H1C0.447748 10.7187 -4.3846e-08 10.271 0 9.71875V7.38281C0.000164462 6.83069 0.44785 6.38285 1 6.38281H2.9375ZM12.0303 6.38281C12.5822 6.38307 13.0301 6.83083 13.0303 7.38281V9.71875C13.0303 10.2709 12.5823 10.7185 12.0303 10.7188H6.41699C5.86485 10.7186 5.41699 10.2709 5.41699 9.71875V7.38281C5.41716 6.83077 5.86495 6.38298 6.41699 6.38281H12.0303ZM6.6123 0C7.16459 0 7.6123 0.447718 7.6123 1V3.33594C7.61218 3.88812 7.16451 4.33594 6.6123 4.33594H1C0.447793 4.33594 0.00012597 3.88812 0 3.33594V1C3.64613e-06 0.447718 0.447718 0 1 0H6.6123ZM12.0293 0C12.5816 0 13.0293 0.447718 13.0293 1V3.33594C13.0292 3.88811 12.5815 4.33594 12.0293 4.33594H10.0918C9.53978 4.33571 9.09192 3.88798 9.0918 3.33594V1C9.0918 0.447858 9.53971 0.000226738 10.0918 0H12.0293Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M2.9375 6.38281C3.48968 6.38281 3.93734 6.83067 3.9375 7.38281V9.71875C3.9375 10.271 3.48978 10.7188 2.9375 10.7188H1C0.447748 10.7187 -4.3846e-08 10.271 0 9.71875V7.38281C0.000164462 6.83069 0.44785 6.38285 1 6.38281H2.9375ZM12.0303 6.38281C12.5822 6.38307 13.0301 6.83083 13.0303 7.38281V9.71875C13.0303 10.2709 12.5823 10.7185 12.0303 10.7188H6.41699C5.86485 10.7186 5.41699 10.2709 5.41699 9.71875V7.38281C5.41716 6.83077 5.86495 6.38298 6.41699 6.38281H12.0303ZM6.6123 0C7.16459 0 7.6123 0.447718 7.6123 1V3.33594C7.61218 3.88812 7.16451 4.33594 6.6123 4.33594H1C0.447793 4.33594 0.00012597 3.88812 0 3.33594V1C3.64613e-06 0.447718 0.447718 0 1 0H6.6123ZM12.0293 0C12.5816 0 13.0293 0.447718 13.0293 1V3.33594C13.0292 3.88811 12.5815 4.33594 12.0293 4.33594H10.0918C9.53978 4.33571 9.09192 3.88798 9.0918 3.33594V1C9.0918 0.447858 9.53971 0.000226738 10.0918 0H12.0293Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -861,14 +862,14 @@ function TagsTablet() {
 
 function HeadlinesTablet() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I61:770254;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I61:770254;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
           <TextTablet />
           <TagsTablet />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -1081,7 +1082,7 @@ function ContainerTablet4() {
       <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I61:770268;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:770268;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -1255,7 +1256,7 @@ function TextTablet1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[1030px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267746;67:1270106;48:42580">
       <div aria-hidden className="h-[19px] relative shrink-0 w-[24px]" data-name="Symbol" data-node-id="I67:1267746;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="19" preserveAspectRatio="none" viewBox="0 0 24 19" width="24">
-          <path d="M10.874 0L5.79088 8.6C7.12064 8.73333 8.21448 9.28889 9.07239 10.2667C9.93029 11.2444 10.3592 12.4222 10.3592 13.8C10.3592 15.3111 9.86595 16.5556 8.87935 17.5333C7.89276 18.5111 6.69169 19 5.27614 19C3.7748 19 2.50938 18.5111 1.47989 17.5333C0.493298 16.5556 0 15.2444 0 13.6C0 12.1333 0.514745 10.4889 1.54424 8.66667C2.57373 6.8 4.2681 4.13333 6.62735 0.666666L7.14209 0H10.874ZM24 0L18.9169 8.6C20.2466 8.73333 21.3405 9.28889 22.1984 10.2667C23.0992 11.2444 23.5496 12.4222 23.5496 13.8C23.5496 15.3111 23.0563 16.5556 22.0697 17.5333C21.0831 18.5111 19.8606 19 18.4021 19C16.9437 19 15.6997 18.5111 14.6702 17.5333C13.6407 16.5556 13.126 15.2444 13.126 13.6C13.126 12.1333 13.6407 10.4889 14.6702 8.66667C15.7426 6.8 17.4584 4.13333 19.8177 0.666666L20.2681 0H24Z" fill="#FF4747" id="Symbol" />
+          <path d="M10.874 0L5.79088 8.6C7.12064 8.73333 8.21448 9.28889 9.07239 10.2667C9.93029 11.2444 10.3592 12.4222 10.3592 13.8C10.3592 15.3111 9.86595 16.5556 8.87935 17.5333C7.89276 18.5111 6.69169 19 5.27614 19C3.7748 19 2.50938 18.5111 1.47989 17.5333C0.493298 16.5556 0 15.2444 0 13.6C0 12.1333 0.514745 10.4889 1.54424 8.66667C2.57373 6.8 4.2681 4.13333 6.62735 0.666666L7.14209 0H10.874ZM24 0L18.9169 8.6C20.2466 8.73333 21.3405 9.28889 22.1984 10.2667C23.0992 11.2444 23.5496 12.4222 23.5496 13.8C23.5496 15.3111 23.0563 16.5556 22.0697 17.5333C21.0831 18.5111 19.8606 19 18.4021 19C16.9437 19 15.6997 18.5111 14.6702 17.5333C13.6407 16.5556 13.126 15.2444 13.126 13.6C13.126 12.1333 13.6407 10.4889 14.6702 8.66667C15.7426 6.8 17.4584 4.13333 19.8177 0.666666L20.2681 0H24Z" fill="#FF4747" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[52px] min-w-full relative shrink-0 text-[#ffffffe0] text-[48px] text-center w-[min-content]" data-node-id="I67:1267746;67:1270106;48:42585">
@@ -1413,17 +1414,16 @@ function HeaderTablet3() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315458;201:19996">
-      <div className="h-[40px] relative shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315458;13:7671">
+      <div className="bg-[#f02da1] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315458;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-[24px]" data-name="Background" data-node-id="I195:315458;13:7671;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0a0b10] text-[17px] text-center whitespace-nowrap" data-node-id="I195:315458;13:7671;52:155568">
               Discover the vision
             </p>
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I195:315458;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315458;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#0A0B10" id="Union" />
+                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#0A0B10" />
                 </svg>
               </div>
             </div>
@@ -1473,7 +1473,7 @@ function CardTablet() {
 
 function CaseStudyCardTablet() {
   return (
-    <a aria-label="Nebulae Software case study" className="cursor-pointer max-w-[1000px] relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315458">
+    <a className="cursor-pointer max-w-[1000px] relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315458">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
           <CardTablet />
@@ -1487,11 +1487,13 @@ function TabletTablet() {
   return (
     <div className="bg-[#120d0d] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-61_770252" data-height="11287.857421875" data-name="Tablet" data-node-id="61:770252" data-width="720">
       <NavigationTablet />
-      <DetailHeaderTablet />
-      <IdentityTablet />
-      <WebsiteTablet />
-      <DetailOutcomesTablet />
-      <CaseStudyCardTablet />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderTablet />
+        <IdentityTablet />
+        <WebsiteTablet />
+        <DetailOutcomesTablet />
+        <CaseStudyCardTablet />
+      </main>
     </div>
   );
 }
@@ -1509,7 +1511,7 @@ function NavigationLaptop() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="12.25" preserveAspectRatio="none" viewBox="0 0 14.8916 12.25" width="14.8916">
-                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -1589,14 +1591,14 @@ function TagsLaptop() {
 
 function HeadlinesLaptop() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I61:770223;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I61:770223;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[40px] relative size-full">
           <TextLaptop />
           <TagsLaptop />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -1809,7 +1811,7 @@ function ContainerLaptop3() {
       <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I61:770237;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:770237;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -2002,7 +2004,7 @@ function TextLaptop1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[894px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267745;67:1270106;48:42580">
       <div aria-hidden className="h-[30px] relative shrink-0 w-[40px]" data-name="Symbol" data-node-id="I67:1267745;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="30" preserveAspectRatio="none" viewBox="0 0 40 30" width="40">
-          <path d="M18.1233 0L9.65147 13.5789C11.8677 13.7895 13.6908 14.6667 15.1206 16.2105C16.5505 17.7544 17.2654 19.614 17.2654 21.7895C17.2654 24.1754 16.4433 26.1404 14.7989 27.6842C13.1546 29.2281 11.1528 30 8.79357 30C6.29133 30 4.18231 29.2281 2.46649 27.6842C0.822164 26.1404 0 24.0702 0 21.4737C0 19.1579 0.857908 16.5614 2.57373 13.6842C4.28954 10.7368 7.11349 6.52632 11.0456 1.05263L11.9035 0H18.1233ZM40 0L31.5281 13.5789C33.7444 13.7895 35.5675 14.6667 36.9973 16.2105C38.4987 17.7544 39.2493 19.614 39.2493 21.7895C39.2493 24.1754 38.4272 26.1404 36.7828 27.6842C35.1385 29.2281 33.101 30 30.6702 30C28.2395 30 26.1662 29.2281 24.4504 27.6842C22.7346 26.1404 21.8767 24.0702 21.8767 21.4737C21.8767 19.1579 22.7346 16.5614 24.4504 13.6842C26.2377 10.7368 29.0974 6.52632 33.0295 1.05263L33.7802 0H40Z" fill="#FF4747" id="Symbol" />
+          <path d="M18.1233 0L9.65147 13.5789C11.8677 13.7895 13.6908 14.6667 15.1206 16.2105C16.5505 17.7544 17.2654 19.614 17.2654 21.7895C17.2654 24.1754 16.4433 26.1404 14.7989 27.6842C13.1546 29.2281 11.1528 30 8.79357 30C6.29133 30 4.18231 29.2281 2.46649 27.6842C0.822164 26.1404 0 24.0702 0 21.4737C0 19.1579 0.857908 16.5614 2.57373 13.6842C4.28954 10.7368 7.11349 6.52632 11.0456 1.05263L11.9035 0H18.1233ZM40 0L31.5281 13.5789C33.7444 13.7895 35.5675 14.6667 36.9973 16.2105C38.4987 17.7544 39.2493 19.614 39.2493 21.7895C39.2493 24.1754 38.4272 26.1404 36.7828 27.6842C35.1385 29.2281 33.101 30 30.6702 30C28.2395 30 26.1662 29.2281 24.4504 27.6842C22.7346 26.1404 21.8767 24.0702 21.8767 21.4737C21.8767 19.1579 22.7346 16.5614 24.4504 13.6842C26.2377 10.7368 29.0974 6.52632 33.0295 1.05263L33.7802 0H40Z" fill="#FF4747" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[64px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] text-center w-[min-content]" data-node-id="I67:1267745;67:1270106;48:42585">
@@ -2096,7 +2098,7 @@ function DetailOutcomesLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-clip pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315457;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315457;161:24720">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315457;161:26522">
         <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
@@ -2165,7 +2167,7 @@ function HeaderLaptop3() {
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315457;163:51263">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315457;163:51263">
       <div className="bg-[#f02da1] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315457;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
@@ -2176,7 +2178,7 @@ function ButtonMaskLaptop() {
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315457;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315457;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#131320" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#131320" />
                 </svg>
               </div>
             </div>
@@ -2207,7 +2209,7 @@ function ContainerLaptop4() {
 
 function CaseStudyCardLaptop() {
   return (
-    <a aria-label="Nebulae Software case study" className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315457">
+    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315457">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
           <ContainerLaptop4 />
@@ -2222,11 +2224,13 @@ function LaptopLaptop() {
   return (
     <div className="bg-[#120d0d] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-61_770221" data-height="15619.9169921875" data-name="Laptop" data-node-id="61:770221" data-width="1140">
       <NavigationLaptop />
-      <DetailHeaderLaptop />
-      <IdentityLaptop />
-      <WebsiteLaptop />
-      <DetailOutcomesLaptop />
-      <CaseStudyCardLaptop />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderLaptop />
+        <IdentityLaptop />
+        <WebsiteLaptop />
+        <DetailOutcomesLaptop />
+        <CaseStudyCardLaptop />
+      </main>
     </div>
   );
 }
@@ -2244,7 +2248,7 @@ function NavigationDesktop() {
                   <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
                     <div className="relative size-full" data-name="Union">
                       <svg className="absolute block inset-0 size-full" fill="none" height="12.25" preserveAspectRatio="none" viewBox="0 0 14.8916 12.25" width="14.8916">
-                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" id="Union" />
+                        <path d="M3.5 7.29492C4.05226 7.29492 4.49996 7.74267 4.5 8.29492V11.25C4.5 11.8023 4.05228 12.25 3.5 12.25H1C0.447715 12.25 -4.38479e-08 11.8023 0 11.25V8.29492C3.67058e-05 7.74267 0.447738 7.29492 1 7.29492H3.5ZM13.8916 7.29492C14.4436 7.29519 14.8916 7.74283 14.8916 8.29492V11.25C14.8916 11.8023 14.4429 12.25 13.8906 12.25H7.19141C6.63912 12.25 6.19141 11.8023 6.19141 11.25V8.29492C6.19144 7.74267 6.63914 7.29492 7.19141 7.29492H13.8916ZM7.7002 0C8.25235 0.000155085 8.70019 0.447813 8.7002 1V3.95508C8.7002 4.50727 8.25235 4.95492 7.7002 4.95508H1C0.447715 4.95508 0 4.50736 0 3.95508V1C3.46142e-06 0.447718 0.447717 0 1 0H7.7002ZM13.8906 0C14.4429 0 14.8906 0.447718 14.8906 1V3.95508C14.8906 4.50736 14.4429 4.95508 13.8906 4.95508H11.3906C10.8385 4.95486 10.3906 4.50723 10.3906 3.95508V1C10.3906 0.44785 10.8385 0.000214349 11.3906 0H13.8906Z" fill="white" fillOpacity="0.88" />
                       </svg>
                     </div>
                   </div>
@@ -2324,14 +2328,14 @@ function TagsDesktop() {
 
 function HeadlinesDesktop() {
   return (
-    <main className="relative shrink-0 w-full" tabIndex={-1} data-name="Headlines" data-node-id="I61:770192;24:82739">
+    <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I61:770192;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
           <TextDesktop />
           <TagsDesktop />
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -2540,7 +2544,7 @@ function ContainerDesktop4() {
       <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I61:770206;172:66103;65:875334">
         <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I61:770206;172:66103;65:875334;90:39911">
           <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" id="Union" />
+            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
           </svg>
         </div>
       </div>
@@ -2733,7 +2737,7 @@ function TextDesktop1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[920px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267744;67:1270106;48:42580">
       <div aria-hidden className="h-[31px] relative shrink-0 w-[40px]" data-name="Symbol" data-node-id="I67:1267744;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="31" preserveAspectRatio="none" viewBox="0 0 40 31" width="40">
-          <path d="M18.1233 0L9.65147 14.0316C11.8677 14.2491 13.6908 15.1556 15.1206 16.7509C16.5505 18.3462 17.2654 20.2678 17.2654 22.5158C17.2654 24.9813 16.4433 27.0117 14.7989 28.607C13.1546 30.2023 11.1528 31 8.79357 31C6.29133 31 4.18231 30.2023 2.46649 28.607C0.822164 27.0117 0 24.8725 0 22.1895C0 19.7965 0.857908 17.1135 2.57373 14.1404C4.28954 11.0947 7.11349 6.74386 11.0456 1.08772L11.9035 0H18.1233ZM40 0L31.5281 14.0316C33.7444 14.2491 35.5675 15.1556 36.9973 16.7509C38.4987 18.3462 39.2493 20.2678 39.2493 22.5158C39.2493 24.9813 38.4272 27.0117 36.7828 28.607C35.1385 30.2023 33.101 31 30.6702 31C28.2395 31 26.1662 30.2023 24.4504 28.607C22.7346 27.0117 21.8767 24.8725 21.8767 22.1895C21.8767 19.7965 22.7346 17.1135 24.4504 14.1404C26.2377 11.0947 29.0974 6.74386 33.0295 1.08772L33.7802 0H40Z" fill="#FF4747" id="Symbol" />
+          <path d="M18.1233 0L9.65147 14.0316C11.8677 14.2491 13.6908 15.1556 15.1206 16.7509C16.5505 18.3462 17.2654 20.2678 17.2654 22.5158C17.2654 24.9813 16.4433 27.0117 14.7989 28.607C13.1546 30.2023 11.1528 31 8.79357 31C6.29133 31 4.18231 30.2023 2.46649 28.607C0.822164 27.0117 0 24.8725 0 22.1895C0 19.7965 0.857908 17.1135 2.57373 14.1404C4.28954 11.0947 7.11349 6.74386 11.0456 1.08772L11.9035 0H18.1233ZM40 0L31.5281 14.0316C33.7444 14.2491 35.5675 15.1556 36.9973 16.7509C38.4987 18.3462 39.2493 20.2678 39.2493 22.5158C39.2493 24.9813 38.4272 27.0117 36.7828 28.607C35.1385 30.2023 33.101 31 30.6702 31C28.2395 31 26.1662 30.2023 24.4504 28.607C22.7346 27.0117 21.8767 24.8725 21.8767 22.1895C21.8767 19.7965 22.7346 17.1135 24.4504 14.1404C26.2377 11.0947 29.0974 6.74386 33.0295 1.08772L33.7802 0H40Z" fill="#FF4747" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[70px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] text-center w-[min-content]" data-node-id="I67:1267744;67:1270106;48:42585">
@@ -2827,7 +2831,7 @@ function DetailOutcomesDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-clip pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315456;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315456;161:24720">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315456;161:26522">
         <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
       </div>
@@ -2896,7 +2900,7 @@ function HeaderDesktop3() {
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-clip relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315456;163:51263">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315456;163:51263">
       <div className="bg-[#f02da1] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315456;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
@@ -2907,7 +2911,7 @@ function ButtonMaskDesktop() {
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315456;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315456;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#131320" id="Union" />
+                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#131320" />
                 </svg>
               </div>
             </div>
@@ -2938,7 +2942,7 @@ function ContainerDesktop5() {
 
 function CaseStudyCardDesktop() {
   return (
-    <a aria-label="Nebulae Software case study" className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315456">
+    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315456">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
           <ContainerDesktop5 />
@@ -2953,11 +2957,13 @@ function DesktopDesktop() {
   return (
     <div className="bg-[#120d0d] content-stretch flex flex-col isolate items-center relative size-full" data-breakpoint="true" data-breakpoint-id="node-61_770190" data-height="20780.87890625" data-name="Desktop" data-node-id="61:770190" data-width="1680">
       <NavigationDesktop />
-      <DetailHeaderDesktop />
-      <IdentityDesktop />
-      <WebsiteDesktop />
-      <DetailOutcomesDesktop />
-      <CaseStudyCardDesktop />
+      <main id="main-content" className="content-stretch flex flex-col items-center outline-none shrink-0 w-full" tabIndex={-1}>
+        <DetailHeaderDesktop />
+        <IdentityDesktop />
+        <WebsiteDesktop />
+        <DetailOutcomesDesktop />
+        <CaseStudyCardDesktop />
+      </main>
     </div>
   );
 }
