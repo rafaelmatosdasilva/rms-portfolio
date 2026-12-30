@@ -11,6 +11,7 @@ export function NebulaeLogoConstruction() {
   return (
     <LogoFrame>
       <Grid
+        zoom={1.22}
         x={[333.4, 658.4, 1118, 1445.6, 1586.3]}
         y={[378.7, 440.4, 485.9, 594.5, 638.7, 661.5, 701]}
         circles={<>

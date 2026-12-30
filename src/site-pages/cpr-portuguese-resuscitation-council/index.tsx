@@ -590,7 +590,7 @@ function AuthorMobile() {
 function FinalMarkerMobile() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267747;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267747;201:22774" />
+      <div className="bg-[#ff4747] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267747;201:22774" />
     </div>
   );
 }
@@ -1318,7 +1318,7 @@ function AuthorTablet() {
 function FinalMarkerTablet() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267746;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267746;201:22774" />
+      <div className="bg-[#ff4747] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267746;201:22774" />
     </div>
   );
 }
@@ -2075,7 +2075,7 @@ function AuthorLaptop() {
 function FinalMarkerLaptop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[720px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267745;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267745;201:22774" />
+      <div className="bg-[#ff4747] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267745;201:22774" />
     </div>
   );
 }
@@ -2817,7 +2817,7 @@ function AuthorDesktop() {
 function FinalMarkerDesktop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[764px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267744;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267744;201:22774" />
+      <div className="bg-[#ff4747] h-[3px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267744;201:22774" />
     </div>
   );
 }

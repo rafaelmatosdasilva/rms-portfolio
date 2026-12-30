@@ -43,11 +43,19 @@ export function OutlinedShape({ d, edge }: { d: string; edge: number }) {
     `zoom` is the one given to Compare, and `width` is how much of the drawing its frame shows. */
 export const edgeAt = (zoom: number, width = 1920) => .0018 * width / zoom
 
-/** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css). */
-export function Grid({ x = [], y = [], diagonals, circles }: { x?: number[]; y?: number[]; diagonals?: ReactNode; circles?: ReactNode }) {
+/** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css).
+    The vertical lines fade out at the top and bottom of the part that shows, which depends on the `zoom` given to Compare. */
+export function Grid({ x = [], y = [], zoom, raise = 0, diagonals, circles }: { x?: number[]; y?: number[]; zoom: number; raise?: number; diagonals?: ReactNode; circles?: ReactNode }) {
+  const id = useId()
+  const middle = 540 + raise
+  const reach = 540 / zoom
   return (
     <g className="logo-grid">
-      {[...x.map(value => `M${value} 0V1200`), ...y.map(value => `M0 ${value}H1920`)].map(d => <path key={d} d={d} />)}
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={middle - reach} y2={middle + reach}>
+        {[[0, 0], [.35, 1], [.65, 1], [1, 0]].map(([offset, opacity]) => <stop key={offset} offset={offset} stopColor="#fff" stopOpacity={opacity * .22} />)}
+      </linearGradient>
+      {x.map(value => <path key={`x${value}`} d={`M${value} 0V1200`} style={{ stroke: `url(#${id})` }} />)}
+      {y.map(value => <path key={`y${value}`} d={`M0 ${value}H1920`} />)}
       {diagonals}
       {circles && <g strokeDasharray="8 8">{circles}</g>}
     </g>

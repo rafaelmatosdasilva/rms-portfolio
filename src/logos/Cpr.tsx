@@ -17,6 +17,8 @@ export function CprLogoConstruction() {
   return (
     <LogoFrame raise={44}>
       <Grid
+        zoom={1.22}
+        raise={44}
         x={[772.5, 800.7, 960, 1119.3, 1147.5]}
         y={[224.9, 602.4]}
         diagonals={<path d="M518 0L1598 1080M1402 0L322 1080M198.3 0L1278.3 1080M1721.7 0L641.7 1080" />}
