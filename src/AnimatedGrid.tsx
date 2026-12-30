@@ -23,8 +23,9 @@ const percent = (part: number, whole: number) => `${(part / whole) * 100}%`
 type ImageElement = ReactElement<{ alt?: string; className?: string; style?: CSSProperties }>
 
 /**
- * Shows a project image as its separate tiles. On hover, the columns slide up or
- * down (see index.css). Columns that share a wide tile move the same way, so the
+ * Shows a project image as its separate tiles. In project cards, the columns slide
+ * up or down on hover and while scrolling (see index.css). The grid is 10% taller
+ * than its frame, so sliding never uncovers an edge. Columns that share a wide tile move the same way, so the
  * gaps between tiles never get shorter.
  */
 export default function AnimatedGrid({ grid, children }: { grid: keyof typeof grids; children: ImageElement }) {
@@ -32,7 +33,7 @@ export default function AnimatedGrid({ grid, children }: { grid: keyof typeof gr
 
   return (
     <div role="img" aria-label={children.props.alt} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ background: gap, containerType: 'size' }}>
-      <div className="absolute left-1/2 top-1/2" style={{ width: 'max(100cqw, 177.7778cqh)', aspectRatio: '16 / 9', translate: '-50% -50%' }}>
+      <div className="absolute left-1/2 top-1/2" style={{ width: 'max(100cqw, 195.5556cqh)', aspectRatio: '16 / 9', translate: '-50% -50%' }}>
         {tiles.map(([x, y, w, h]) => (
           <div key={`${x}-${y}`} data-grid-tile={hover[Math.round((x + w - 462) / 486)]} className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(y, height), width: percent(w, width), height: percent(h, height), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` }}>
             {cloneElement(children, {

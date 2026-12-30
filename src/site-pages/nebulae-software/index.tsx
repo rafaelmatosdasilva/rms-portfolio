@@ -1,3 +1,4 @@
+import AnimatedGrid from '../../AnimatedGrid';
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/40901ab79f221b9b42fdaf93de11ecf7ec277950.png";
 const imgImg = "/assets/78d40a351e9284680a18993cee76ccd972e4b822.png";
@@ -58,7 +59,9 @@ function BackgroundImageMobile() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I118:316215;429:19880">
       <div className="bg-[#0a0b10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I118:316215;59:592321">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="nebulae">
+          <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I118:316215;59:592321;417:37389" />
       </div>
     </div>
@@ -638,7 +641,9 @@ function ImageContainerMobile() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile />
           <div className="absolute bg-[#090c10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I195:315764;60:726019">
-            <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="slagen">
+              <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I195:315764;60:726019;417:37403" />
           </div>
         </div>
@@ -728,7 +733,9 @@ function BackgroundImageTablet() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I118:316179;429:19880">
       <div className="bg-[#0a0b10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I118:316179;59:592321">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="nebulae">
+          <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I118:316179;59:592321;417:37389" />
       </div>
     </div>
@@ -1324,7 +1331,9 @@ function ImageContainerTablet() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet />
           <div className="absolute bg-[#090c10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I195:315763;60:726019">
-            <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="slagen">
+              <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I195:315763;60:726019;417:37403" />
           </div>
         </div>
@@ -1414,7 +1423,9 @@ function BackgroundImageLaptop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I118:316143;429:19880">
       <div className="bg-[#0a0b10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I118:316143;59:592321">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="nebulae">
+          <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I118:316143;59:592321;417:37389" />
       </div>
     </div>
@@ -1923,7 +1934,9 @@ function ImageContainerLaptop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315762;161:24720">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315762;161:26522">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="slagen">
+          <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -2089,7 +2102,9 @@ function BackgroundImageDesktop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I118:316107;429:19880">
       <div className="bg-[#0a0b10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I118:316107;59:592321">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="nebulae">
+          <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I118:316107;59:592321;417:37389" />
       </div>
     </div>
@@ -2598,7 +2613,9 @@ function ImageContainerDesktop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315761;161:24720">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315761;161:26522">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="slagen">
+          <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
