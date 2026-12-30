@@ -28,7 +28,7 @@ export function OsmLogoConstruction() {
         </>}
       />
       <OutlinedStrokes lines={lines} width={22} edge={4.8} />
-      <Registered x={1510.4} y={421.2} />
+      <Registered x={1510.4} y={421.2} thin />
     </LogoFrame>
   )
 }

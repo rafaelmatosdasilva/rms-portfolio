@@ -22,11 +22,11 @@ export function NebulaeLogoConstruction() {
       <OutlinedShape d={symbol} edge={2.6} />
       <OutlinedShape d={name} edge={2.6} />
       <OutlinedShape d={software} edge={1} />
-      <Mark d={mark} width={2} />
+      <Mark d={mark} thin />
     </LogoFrame>
   )
 }
 
 export function NebulaeLogoFinished() {
-  return <LogoFrame color="var(--nebulae-1)"><path d={symbol + name + software} fill="currentColor" /><Mark d={mark} width={2} /></LogoFrame>
+  return <LogoFrame color="var(--nebulae-1)"><path d={symbol + name + software} fill="currentColor" /><Mark d={mark} /></LogoFrame>
 }
