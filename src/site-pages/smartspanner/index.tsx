@@ -1,8 +1,9 @@
+import Compare from "../../Compare";
+import CountUp from "../../CountUp";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
-import { imgFill, imgFill1, imgFill2, imgFill3 } from "./svg-yyq0k";
 const imgHeroImage = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 const imgImg = "/assets/5a2eb4d86072478f70e9c3ff5c39f427c23e005f.png";
 const imgImg1 = "/assets/34ca2c8a27238b84760fe2b7b6a1b8ec322622a5.png";
@@ -616,7 +617,7 @@ function GridExpandedMobile() {
 function RightMobile() {
   return (
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204544;111:289695">
-      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[48.715px_-56.808px] mask-size-[256px_288px]" role="presentation" style={{ maskImage: `url("${imgFill}")` }} data-name="Fill" data-node-id="I109:204544;109:204362">
+      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%]" role="presentation" data-name="Fill" data-node-id="I109:204544;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="178.396" preserveAspectRatio="none" viewBox="0 0 97.5049 178.396" width="97.5049">
           <path d="M32.5273 138.391V157.335L48.8447 163.608L64.9922 157.273V150.783L79.2393 156.207V166.452L49.0146 178.396L18.2646 166.452V132.951L32.5273 138.391ZM79.2393 128.053V142.347L18.2646 119.137V104.519L79.2393 128.053ZM97.5049 18.5117V83.7354L79.2393 90.8896V113.93L63.0146 107.779V77.8018L79.2246 71.2969V30.7959L63.0146 24.4297V58.6875L48.8447 63.6943L34.5361 58.3633V24.1055L18.2949 30.7959V71.2969L34.5361 77.3076V96.8701L0 83.5498V18.5117L48.8447 0L97.5049 18.5117Z" fill="#FFB92E" />
         </svg>
@@ -655,15 +656,22 @@ function BrandMobile() {
         </div>
       </div>
       <ContextMobile />
-      <div aria-label="Smartspanner symbol against a backdrop of intersecting grid lines." className="aspect-[1680/945] bg-[#171512] min-h-[288px] min-w-[512px] overflow-clip relative shrink-0 w-full" role="img" data-name="Smartspanner/BrandGrid" data-node-id="109:204544">
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Smartspanner symbol against a backdrop of intersecting grid lines."
+        className="aspect-[1680/945] bg-[#171512] min-h-[288px] min-w-[512px] relative shrink-0 w-full"
+        before={
+          <>
         <GridExpandedMobile />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204544;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="178.382" preserveAspectRatio="none" viewBox="0 0 97.5049 178.382" width="97.5049">
             <path d="M18.2646 132.968L32.5273 138.406V157.336L48.8447 163.609L65.0078 157.273V150.784L79.2402 156.208V166.438L49.0146 178.382L18.2646 166.438V132.968ZM19.7939 165.417L48.999 176.759L77.6787 165.417V157.289L66.5381 153.04V158.34L65.5645 158.727L49.4014 165.062L48.8447 165.278L48.2891 165.062L31.9707 158.788L30.9814 158.402V139.473L19.7939 135.224V165.417ZM79.2402 128.054V142.348L18.2646 119.138V104.535L79.2402 128.054ZM19.8096 118.071L77.6943 140.106V129.104L19.8096 106.775V118.071ZM97.5049 18.5127V83.7363L79.2402 90.8906V113.931L63.0146 107.78V77.8184L79.2402 71.2969V30.7969L63.0146 24.4307V58.7041L48.8447 63.71L34.5361 58.3789V24.1064L18.2959 30.7969V71.2969L34.5361 77.3086V96.8711L0 83.5508V18.5127L48.8447 0L97.5049 18.5127ZM1.51465 19.5938V82.5L32.96 94.6299V78.4053L17.7393 72.7656L16.7354 72.3945V29.792L17.6934 29.3906L33.9336 22.7002L36.0654 21.8193V57.3281L48.8447 62.0879L61.4541 57.6377V22.1895L63.5713 23.0244L79.7959 29.3906L80.7695 29.7773V72.3633L79.7959 72.75L64.5449 78.8848V106.745L77.6797 111.721V89.8555L78.668 89.4688L95.959 82.6855V19.5781L48.8145 1.66895L1.51465 19.5938Z" fill="#FFB92E" />
           </svg>
         </div>
-        <RightMobile />
-      </div>
+          </>
+        }
+        after={<RightMobile />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589421">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -913,7 +921,7 @@ function TextContainerMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87136;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I83:87136;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87136;67:1270101;17:9101">
         on-time execution
@@ -926,7 +934,7 @@ function TextContainerMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87136;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I83:87136;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87136;67:1270102;17:9101">
         faster data access
@@ -939,7 +947,7 @@ function TextContainerMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87136;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I83:87136;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87136;67:1270103;17:9101">
         workflow completion
@@ -1836,7 +1844,7 @@ function GridExpandedTablet() {
 function RightTablet() {
   return (
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204543;111:289695">
-      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[77.258px_-90.093px] mask-size-[406px_456.75px]" role="presentation" style={{ maskImage: `url("${imgFill1}")` }} data-name="Fill" data-node-id="I109:204543;109:204362">
+      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%]" role="presentation" data-name="Fill" data-node-id="I109:204543;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="282.926" preserveAspectRatio="none" viewBox="0 0 154.636 282.926" width="154.636">
           <path d="M51.5859 219.479V249.524L77.4648 259.474L103.074 249.426V239.133L125.669 247.735V263.982L77.7344 282.926L28.9658 263.982V210.853L51.5859 219.479ZM125.669 203.085V225.753L28.9658 188.944V165.761L125.669 203.085ZM154.636 29.3584V132.8L125.669 144.146V180.686L99.9375 170.932V123.39L125.645 113.072V48.8408L99.9375 38.7441V93.0752L77.4648 101.016L54.7715 92.5605V38.2295L29.0156 48.8408V113.072L54.7715 122.605V153.631L0 132.506V29.3584L77.4648 0L154.636 29.3584Z" fill="#FFB92E" />
         </svg>
@@ -1875,15 +1883,22 @@ function BrandTablet() {
         </div>
       </div>
       <ContextTablet />
-      <div aria-label="Smartspanner symbol against a backdrop of intersecting grid lines." className="aspect-[1680/945] bg-[#171512] min-h-[456.75px] min-w-[812px] overflow-clip relative shrink-0 w-full" role="img" data-name="Smartspanner/BrandGrid" data-node-id="109:204543">
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Smartspanner symbol against a backdrop of intersecting grid lines."
+        className="aspect-[1680/945] bg-[#171512] min-h-[456.75px] min-w-[812px] relative shrink-0 w-full"
+        before={
+          <>
         <GridExpandedTablet />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204543;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="282.901" preserveAspectRatio="none" viewBox="0 0 154.636 282.901" width="154.636">
             <path d="M28.9658 210.877L51.5859 219.504V249.523L77.4648 259.474L103.099 249.426V239.133L125.669 247.734V263.958L77.7344 282.901L28.9658 263.958V210.877ZM31.3926 262.341L77.71 280.328L123.193 262.341V249.45L105.524 242.711V251.116L103.98 251.729L78.3467 261.777L77.4648 262.12L76.582 261.777L50.7031 251.827L49.1348 251.215V221.194L31.3926 214.455V262.341ZM125.669 203.084V225.753L28.9658 188.944V165.785L125.669 203.084ZM31.417 187.253L123.219 222.199V204.751L31.417 169.339V187.253ZM154.636 29.3584V132.8L125.669 144.146V180.686L99.9375 170.932V123.414L125.669 113.072V48.8408L99.9375 38.7441V93.0996L77.4648 101.04L54.7715 92.585V38.2295L29.0156 48.8408V113.072L54.7715 122.605V153.63L0 132.506V29.3584L77.4648 0L154.636 29.3584ZM2.40137 31.0742V130.84L52.2725 150.077V124.345L28.1328 115.4L26.54 114.812V47.248L28.0596 46.6113L53.8164 36L57.1982 34.6025V90.9189L77.4648 98.4668L97.4619 91.4082V35.1914L100.819 36.5146L126.552 46.6113L128.096 47.2236V114.763L126.552 115.376L102.363 125.104V169.29L123.194 177.181V142.505L124.763 141.892L152.186 131.134V31.0498L77.416 2.64648L2.40137 31.0742Z" fill="#FFB92E" />
           </svg>
         </div>
-        <RightTablet />
-      </div>
+          </>
+        }
+        after={<RightTablet />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589398">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -2113,7 +2128,7 @@ function TextContainerTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87135;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I83:87135;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87135;67:1270101;17:9101">
         on-time execution
@@ -2126,7 +2141,7 @@ function TextContainerTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87135;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I83:87135;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87135;67:1270102;17:9101">
         faster data access
@@ -2139,7 +2154,7 @@ function TextContainerTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87135;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I83:87135;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87135;67:1270103;17:9101">
         workflow completion
@@ -3042,7 +3057,7 @@ function GridExpandedLaptop() {
 function RightLaptop() {
   return (
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204542;111:289695">
-      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[121.027px_-141.131px] mask-size-[636px_715.5px]" role="presentation" style={{ maskImage: `url("${imgFill2}")` }} data-name="Fill" data-node-id="I109:204542;109:204362">
+      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%]" role="presentation" data-name="Fill" data-node-id="I109:204542;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="443.204" preserveAspectRatio="none" viewBox="0 0 242.238 443.204" width="242.238">
           <path d="M80.8096 343.814V390.88L121.349 406.466L161.466 390.727V374.603L196.861 388.077V413.529L121.771 443.204L45.376 413.529V330.302L80.8096 343.814ZM196.861 318.133V353.643L45.376 295.981V259.665L196.861 318.133ZM242.238 45.9902V208.031L196.861 225.806V283.044L156.553 267.766V193.29L196.823 177.128V76.5098L156.553 60.6934V145.803L121.35 158.24L85.8008 144.996V59.8867L45.4531 76.5098V177.128L85.8008 192.062V240.662L0 207.571V45.9902L121.35 0L242.238 45.9902Z" fill="#FFB92E" />
         </svg>
@@ -3081,15 +3096,22 @@ function BrandLaptop() {
         </div>
       </div>
       <ContextLaptop />
-      <div aria-label="Smartspanner symbol against a backdrop of intersecting grid lines." className="aspect-[1680/945] bg-[#171512] min-h-[715.5px] min-w-[1272px] overflow-clip relative shrink-0 w-full" role="img" data-name="Smartspanner/BrandGrid" data-node-id="109:204542">
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Smartspanner symbol against a backdrop of intersecting grid lines."
+        className="aspect-[1680/945] bg-[#171512] min-h-[715.5px] min-w-[1272px] relative shrink-0 w-full"
+        before={
+          <>
         <GridExpandedLaptop />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204542;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="443.166" preserveAspectRatio="none" viewBox="0 0 242.238 443.166" width="242.238">
             <path d="M45.376 330.34L80.8096 343.854V390.88L121.35 406.466L161.505 390.727V374.604L196.861 388.078V413.491L121.771 443.166L45.376 413.491V330.34ZM49.1768 410.958L121.733 439.136L192.984 410.958V390.765L165.306 380.208V393.376L162.887 394.335L122.731 410.075L121.35 410.612L119.968 410.075L79.4277 394.488L76.9707 393.529V346.502L49.1768 335.945V410.958ZM196.861 318.133V353.644L45.376 295.982V259.704L196.861 318.133ZM49.2148 293.333L193.022 348.076V320.743L49.2148 265.271V293.333ZM242.238 45.9902V208.032L196.862 225.807V283.045L156.553 267.766V193.329L196.862 177.129V76.5098L156.553 60.6934V145.841L121.35 158.279L85.8008 145.035V59.8877L45.4531 76.5098V177.129L85.8008 192.062V240.663L0 207.571V45.9902L121.35 0L242.238 45.9902ZM3.7627 48.6777V204.961L81.8848 235.097V194.788L44.0713 180.775L41.5762 179.854V74.0146L43.9561 73.0166L84.3037 56.3945L89.6016 54.2061V142.425L121.35 154.248L152.676 143.192V55.127L157.935 57.2002L198.244 73.0166L200.662 73.9766V179.777L198.244 180.737L160.354 195.978V265.193L192.984 277.555V223.234L195.441 222.274L238.399 205.422V48.6396L121.272 4.14648L3.7627 48.6777Z" fill="#FFB92E" />
           </svg>
         </div>
-        <RightLaptop />
-      </div>
+          </>
+        }
+        after={<RightLaptop />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589375">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -3338,7 +3360,7 @@ function TextContainerLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87134;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I83:87134;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87134;67:1270101;17:9101">
         on-time execution
@@ -3351,7 +3373,7 @@ function TextContainerLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87134;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I83:87134;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87134;67:1270102;17:9101">
         faster data access
@@ -3364,7 +3386,7 @@ function TextContainerLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87134;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I83:87134;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87134;67:1270103;17:9101">
         workflow completion
@@ -4260,7 +4282,7 @@ function GridExpandedDesktop() {
 function RightDesktop() {
   return (
     <div className="absolute bottom-0 contents left-1/2 right-0 top-0" data-name="Right" data-node-id="I109:204545;111:289695">
-      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%] mask-alpha mask-intersect mask-no-clip mask-no-repeat mask-position-[159.847px_-186.4px] mask-size-[840px_945px]" role="presentation" style={{ maskImage: `url("${imgFill3}")` }} data-name="Fill" data-node-id="I109:204545;109:204362">
+      <div aria-hidden className="absolute inset-[19.72%_40.47%_18.33%_40.49%]" role="presentation" data-name="Fill" data-node-id="I109:204545;109:204362">
         <svg className="absolute block inset-0 size-full" fill="none" height="585.364" preserveAspectRatio="none" viewBox="0 0 319.938 585.364" width="319.938">
           <path d="M106.729 454.095V516.256L160.272 536.842L213.258 516.054V494.758L260.006 512.555V546.171L160.83 585.364L59.9307 546.171V436.247L106.729 454.095ZM260.006 420.175V467.075L59.9307 390.919V342.954L260.006 420.175ZM319.938 60.7422V274.759L260.006 298.234V373.832L206.768 353.652V255.289L259.955 233.942V101.051L206.768 80.1611V192.569L160.273 208.997L113.322 191.505V79.0967L60.0332 101.051V233.942L113.322 253.666V317.856L0 274.15V60.7422L160.273 0L319.938 60.7422Z" fill="#FFB92E" />
         </svg>
@@ -4299,15 +4321,22 @@ function BrandDesktop() {
         </div>
       </div>
       <ContextDesktop />
-      <div aria-label="Smartspanner symbol against a backdrop of intersecting grid lines." className="aspect-[1680/945] bg-[#171512] min-h-[945px] min-w-[1680px] overflow-clip relative shrink-0 w-full" role="img" data-name="Smartspanner/BrandGrid" data-node-id="109:204545">
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Smartspanner symbol against a backdrop of intersecting grid lines."
+        className="aspect-[1680/945] bg-[#171512] min-h-[945px] min-w-[1680px] relative shrink-0 w-full"
+        before={
+          <>
         <GridExpandedDesktop />
         <div aria-hidden className="absolute inset-[19.71%_40.48%_18.35%_40.48%]" role="presentation" data-name="Stroke" data-node-id="I109:204545;109:204361">
           <svg className="absolute block inset-0 size-full" fill="none" height="585.313" preserveAspectRatio="none" viewBox="0 0 319.938 585.313" width="319.938">
             <path d="M59.9316 436.298L106.73 454.146V516.256L160.272 536.842L213.309 516.054V494.758L260.006 512.555V546.12L160.831 585.313L59.9316 546.12V436.298ZM64.9512 542.773L160.78 579.989L254.885 542.773V516.104L218.328 502.161V519.552L215.134 520.819L162.099 541.607L160.272 542.317L158.447 541.607L104.905 521.022L101.66 519.755V457.644L64.9512 443.7V542.773ZM260.006 420.175V467.075L59.9316 390.919V343.005L260.006 420.175ZM65.002 387.421L254.936 459.724V423.622L65.002 350.356V387.421ZM319.938 60.7422V274.759L260.007 298.234V373.832L206.769 353.652V255.339L260.007 233.942V101.051L206.769 80.1611V192.62L160.273 209.048L113.322 191.555V79.0957L60.0332 101.051V233.942L113.322 253.666V317.855L0.000976562 274.15V60.7422L160.273 0L319.938 60.7422ZM4.96973 64.291V270.702L108.15 310.504V257.266L58.208 238.76L54.9121 237.543V97.7549L58.0557 96.4365L111.345 74.4824L118.342 71.5918V188.107L160.273 203.724L201.647 189.121V72.8086L208.594 75.5469L261.832 96.4365L265.026 97.7041V237.441L261.832 238.709L211.788 258.838V350.255L254.886 366.581V294.837L258.131 293.569L314.867 271.311V64.2402L160.172 5.47559L4.96973 64.291Z" fill="#FFB92E" />
           </svg>
         </div>
-        <RightDesktop />
-      </div>
+          </>
+        }
+        after={<RightDesktop />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589352">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -4556,7 +4585,7 @@ function TextContainerDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87133;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I83:87133;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87133;67:1270101;17:9101">
         on-time execution
@@ -4569,7 +4598,7 @@ function TextContainerDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87133;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I83:87133;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87133;67:1270102;17:9101">
         faster data access
@@ -4582,7 +4611,7 @@ function TextContainerDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87133;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I83:87133;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87133;67:1270103;17:9101">
         workflow completion

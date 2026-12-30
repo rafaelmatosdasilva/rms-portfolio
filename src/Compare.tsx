@@ -1,0 +1,105 @@
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+
+type CompareProps = {
+  /** What is on the left of the line: an image, a video or any other content that fills the frame. */
+  before: ReactNode
+  /** What is on the right of the line. */
+  after: ReactNode
+  /** What the line does, read out by screen readers. */
+  action: string
+  /** One description for both sides together. Leave it out when the content has its own, such as an image with alt text. */
+  label?: string
+  /** The size and look of the frame, for example `aspect-video w-full`. */
+  className?: string
+}
+
+/** Two versions of the same thing in one frame, with a line between them to drag. */
+export default function Compare({ before, after, action, label, className = '' }: CompareProps) {
+  const stage = useRef<HTMLDivElement>(null)
+  const start = useRef<number | null>(null)
+  const dragged = useRef(false)
+  /** Empty until the visitor moves the line. Until then index.css sweeps it into place whenever the frame scrolls into view. */
+  const [split, setSplit] = useState<number>()
+  const touched = split !== undefined
+
+  useEffect(() => {
+    const element = stage.current!
+    if (touched) return
+    element.dataset.hint = 'waiting'
+    const arrive = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) element.dataset.hint = 'playing' }, { rootMargin: '-40% 0px' })
+    const leave = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) element.dataset.hint = 'waiting' })
+    arrive.observe(element)
+    leave.observe(element)
+    return () => {
+      arrive.disconnect()
+      leave.disconnect()
+      delete element.dataset.hint
+    }
+  }, [touched])
+
+  const move = (value: number) => {
+    // The frame can be wider than the screen on phones, and the line has to stay in view.
+    const { left, width } = stage.current!.getBoundingClientRect()
+    const edge = 28
+    const min = (Math.max(left, 0) + edge - left) / width * 100
+    const max = (Math.min(left + width, document.documentElement.clientWidth) - edge - left) / width * 100
+    setSplit(Math.min(Math.max(value, min), max))
+  }
+
+  const moveTo = (x: number) => {
+    const { left, width } = stage.current!.getBoundingClientRect()
+    move((x - left) / width * 100)
+  }
+
+  const down = (event: PointerEvent) => {
+    if (event.button) return
+    start.current = event.clientX
+    dragged.current = false
+  }
+
+  const follow = (event: PointerEvent) => {
+    const element = stage.current!
+    const { top, height } = element.getBoundingClientRect()
+    if (event.pointerType === 'mouse' || dragged.current) {
+      element.style.setProperty('--handle', `${Math.min(Math.max(event.clientY - top, 32), height - 32)}px`)
+    }
+    if (start.current === null) return
+    if (!dragged.current && Math.abs(event.clientX - start.current) > 3) {
+      dragged.current = true
+      element.dataset.dragging = 'true'
+      element.setPointerCapture(event.pointerId)
+    }
+    if (dragged.current) moveTo(event.clientX)
+  }
+
+  const release = () => {
+    start.current = null
+    delete stage.current!.dataset.dragging
+  }
+
+  const leave = () => {
+    release()
+    stage.current!.style.removeProperty('--handle')
+  }
+
+  const press = (event: KeyboardEvent) => {
+    const step = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2, PageDown: -10, PageUp: 10, Home: -100, End: 100 }[event.key]
+    if (!step) return
+    event.preventDefault()
+    move((split ?? 50) + step)
+  }
+
+  return (
+    <div ref={stage} className={`compare ${className}`} style={(touched ? { '--split': `${split}%` } : {}) as CSSProperties} onPointerDown={down} onPointerMove={follow} onPointerUp={release} onPointerCancel={leave} onPointerLeave={leave} onClick={event => { if (!dragged.current) moveTo(event.clientX) }} data-name="Compare">
+      <div role={label && 'img'} aria-label={label}>
+        <div className="compare-before">{before}</div>
+        <div className="compare-after">{after}</div>
+      </div>
+      <div className="compare-line">
+        <div role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(split ?? 50)} aria-valuetext={`${Math.round(split ?? 50)}%`} onKeyDown={press}>
+          <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5.6 2.6V13.4L.2 8Z" /><path d="M10.4 2.6V13.4L15.8 8Z" /></svg>
+        </div>
+      </div>
+    </div>
+  )
+}
