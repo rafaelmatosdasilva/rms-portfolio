@@ -655,6 +655,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 .portrait-scale {
   display: flex;
+  flex-direction: column;
   height: var(--scale-width);
   border-radius: 50%;
 }
