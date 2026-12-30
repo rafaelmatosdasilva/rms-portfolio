@@ -55,7 +55,6 @@ const inPage = {
   triedVideo: () => {
     const video = document.getElementById('tried-video')
     const result = { ready: video.readyState, network: video.networkState, error: video.error ? video.error.message || video.error.code : video.dataset.problem || '' }
-    video.remove()
     return result
   },
   compare: position => {
@@ -141,8 +140,10 @@ export async function checkPage(page, path, name) {
   if (media.count && !Math.max(videos, media.ready)) {
     const still = await page.run(inPage.still)
     await page.run(inPage.tryVideo)
-    await page.wait(4000)
-    const tried = await page.run(inPage.triedVideo)
+    const began = Date.now()
+    const tried = await settle(page, () => page.run(inPage.triedVideo), video => video.ready > 1 || video.error, 75)
+    const seconds = Math.round((Date.now() - began) / 1000)
+    console.log(`note ${name} ${path} no video had started on the way down; one tried directly has ready state ${tried.ready} after ${seconds}s`)
     expect(still && tried.ready > 1, `none of the ${media.count} videos play (${still || 'nothing holds them back'}), and one tried directly gives ${JSON.stringify(tried)}`)
   }
   if (['/smartspanner', '/osm-the-art-of-engineering', '/cpr-portuguese-resuscitation-council', '/nebulae-software', '/slagen-and-zonen'].includes(path)) {
