@@ -10,6 +10,10 @@ type Entry = { page?: Path; from?: Path | null; scrollY?: number } | null
 const heroSelector = '[data-name="Hero Image"]'
 const gradientSelector = ':scope > [data-name="gradient"]'
 const flight = { duration: 650, easing: 'cubic-bezier(.5, 0, .1, 1)', fill: 'both' } as const
+/** The gradient melts the lower edge from the first moment, and has settled when the grid lands. */
+const melt = { ...flight, easing: 'cubic-bezier(.25, .1, .4, 1)' } as const
+/** The light changes more slowly than the grid travels, and carries on after it has landed. */
+const fade = { duration: 1050, easing: 'cubic-bezier(.35, 0, .45, 1)', fill: 'backwards' } as const
 const steps = 40
 
 function firstOnScreen(selector: string) {
@@ -133,18 +137,19 @@ function liftGrid(hero: HTMLElement) {
       })
       const endGradient = target.querySelector(gradientSelector)
       const copiedGradient = layer.querySelector(gradientSelector)
-      if (copiedGradient && !endGradient) copiedGradient.animate({ opacity: [1, 0] }, flight)
-      if (!copiedGradient && endGradient) {
+      copiedGradient?.animate({ opacity: [1, 0] }, flight)
+      if (endGradient) {
         const gradient = endGradient.cloneNode(true) as HTMLElement
         layer.append(gradient)
-        gradient.animate({ opacity: [0, 1] }, flight)
+        gradient.animate({ opacity: [0, 1] }, melt)
       }
       tiles.forEach((tile, index) => {
         tile.animate({ transform: [slide(index, start, base), slide(index, end, base)] }, flight)
       })
       copy.animate({ transform: path.map(([, transform]) => transform) }, flight)
       layer.animate({ borderRadius: [corners(start, base), corners(end, base)] }, flight)
-      layer.animate({ opacity: [start.opacity, end.opacity] }, flight)
+      // The copy and the original dim in step, so that nothing changes when one replaces the other.
+      for (const element of [layer, target]) element.animate({ opacity: [start.opacity, end.opacity] }, fade)
       const landing = layer.animate({ transform: path.map(([transform]) => transform) }, flight)
 
       target.style.visibility = 'hidden'
@@ -171,7 +176,7 @@ function revealAround(target: HTMLElement) {
   for (let node = target; node.id !== 'site-content' && node.parentElement; node = node.parentElement) {
     const { backgroundColor } = getComputedStyle(node.parentElement)
     if (!backgroundColor.endsWith(', 0)')) {
-      node.parentElement.animate({ backgroundColor: [backdrop, backgroundColor] }, { duration: flight.duration, easing: 'ease-in-out' })
+      node.parentElement.animate({ backgroundColor: [backdrop, backgroundColor] }, fade)
     }
     for (const other of node.parentElement.children) {
       if (other !== node) other.animate([{ opacity: 0 }, {}], timing)
