@@ -1,7 +1,9 @@
+import SelectedText from "../../SelectedText";
+import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
-const imgHeroImage = "/assets/efee3d4b353eb8d08faa5db76237d1cd47f8d742.png";
+const imgHeroImage = "/assets/16f26df0308041e2bb2414b4f8f6a16c117bf1bf.png";
 const imgImg = "/assets/0516df08ae326782092723fa6923d4e8dfdb6207.png";
 const imgImg1 = "/assets/a9132624bd4ec17122321922114b90d53e3f056a.png";
 const imgImg2 = "/assets/81a03ccc452346a1c793d13ca6018db7176f8b94.png";
@@ -71,7 +73,9 @@ function BackgroundImageMobile() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I139:3346;429:19880">
       <div className="bg-[#090c10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I139:3346;59:592321">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="slagen">
+          <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I139:3346;59:592321;417:37403" />
       </div>
     </div>
@@ -264,7 +268,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I139:3348;50:48283">
-        A timeless identity for contemporary gentlemen
+        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
       </h3>
     </div>
   );
@@ -317,7 +321,7 @@ function HeaderMobile1() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I160:3645;50:48283">
-        The digital tailoring experience
+        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
       </h3>
     </div>
   );
@@ -449,7 +453,7 @@ function HeaderMobile2() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I139:3362;67:1270184;50:48283">
-        From bespoke shirts to a trusted style partner
+        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
       </h3>
     </div>
   );
@@ -678,9 +682,10 @@ function ImageContainerMobile() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6544;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile />
           <div className="absolute bg-[#090c09] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6544;60:726019">
-            <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="eco">
+              <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c09] to-[90%]" data-name="gradient" data-node-id="I486:6544;60:726019;417:31229" />
           </div>
         </div>
@@ -692,8 +697,9 @@ function ImageContainerMobile() {
 function ContainerMobile5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6544;190:81801">
-      <HeaderMobile3 />
       <ImageContainerMobile />
+      <HeaderMobile3 />
+      <ButtonMaskMobile />
     </div>
   );
 }
@@ -771,7 +777,9 @@ function BackgroundImageTablet() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I139:3325;429:19880">
       <div className="bg-[#090c10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I139:3325;59:592321">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="slagen">
+          <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I139:3325;59:592321;417:37403" />
       </div>
     </div>
@@ -974,7 +982,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I139:3327;50:48283">
-        A timeless identity for contemporary gentlemen
+        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
       </h3>
     </div>
   );
@@ -1027,7 +1035,7 @@ function HeaderTablet1() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I160:3640;50:48283">
-        The digital tailoring experience
+        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
       </h3>
     </div>
   );
@@ -1139,7 +1147,7 @@ function HeaderTablet2() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I139:3341;67:1270184;50:48283">
-        From bespoke shirts to a trusted style partner
+        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
       </h3>
     </div>
   );
@@ -1378,9 +1386,10 @@ function ImageContainerTablet() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6543;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet />
           <div className="absolute bg-[#090c09] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6543;60:726019">
-            <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="eco">
+              <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c09] to-[90%]" data-name="gradient" data-node-id="I486:6543;60:726019;417:31229" />
           </div>
         </div>
@@ -1392,8 +1401,9 @@ function ImageContainerTablet() {
 function ContainerTablet5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6543;190:81801">
-      <HeaderTablet3 />
       <ImageContainerTablet />
+      <HeaderTablet3 />
+      <ButtonMaskTablet />
     </div>
   );
 }
@@ -1471,7 +1481,9 @@ function BackgroundImageLaptop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I139:3304;429:19880">
       <div className="bg-[#090c10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I139:3304;59:592321">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="slagen">
+          <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I139:3304;59:592321;417:37403" />
       </div>
     </div>
@@ -1674,7 +1686,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I139:3306;50:48283">
-        A timeless identity for contemporary gentlemen
+        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
       </h3>
     </div>
   );
@@ -1727,7 +1739,7 @@ function HeaderLaptop1() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I160:3635;50:48283">
-        The digital tailoring experience
+        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
       </h3>
     </div>
   );
@@ -1858,7 +1870,7 @@ function HeaderLaptop2() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I139:3320;67:1270184;50:48283">
-        From bespoke shirts to a trusted style partner
+        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
       </h3>
     </div>
   );
@@ -2012,7 +2024,9 @@ function ImageContainerLaptop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I486:6542;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6542;161:26522">
-        <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="eco">
+          <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -2100,7 +2114,7 @@ function ButtonMaskLaptop() {
 
 function ContentLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I486:6542;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I486:6542;1:59">
       <HeaderLaptop3 />
       <ButtonMaskLaptop />
     </div>
@@ -2120,7 +2134,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6542">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop5 />
           <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6542;111:252952" />
         </div>
@@ -2178,7 +2192,9 @@ function BackgroundImageDesktop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I139:3283;429:19880">
       <div className="bg-[#090c10] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I139:3283;59:592321">
-        <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="slagen">
+          <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I139:3283;59:592321;417:37403" />
       </div>
     </div>
@@ -2381,7 +2397,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I139:3285;50:48283">
-        A timeless identity for contemporary gentlemen
+        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
       </h3>
     </div>
   );
@@ -2434,7 +2450,7 @@ function HeaderDesktop1() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I160:3630;50:48283">
-        The digital tailoring experience
+        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
       </h3>
     </div>
   );
@@ -2565,7 +2581,7 @@ function HeaderDesktop2() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I139:3299;67:1270184;50:48283">
-        From bespoke shirts to a trusted style partner
+        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
       </h3>
     </div>
   );
@@ -2719,7 +2735,9 @@ function ImageContainerDesktop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I486:6541;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6541;161:26522">
-        <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="eco">
+          <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -2827,7 +2845,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6541">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop5 />
           <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6541;111:252952" />
         </div>

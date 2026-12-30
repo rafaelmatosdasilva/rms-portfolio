@@ -1,7 +1,9 @@
+import SelectedText from "../../SelectedText";
+import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
-const imgHeroImage = "/assets/77633a2f32d6ff413ec376130d38c32cfe8720e7.png";
+const imgHeroImage = "/assets/dd86fd4a84476903cc2bbd746f5172637a001661.png";
 const imgImg = "/assets/899fef5d3d62b0de746011fabcf3e24ed4dcb14e.png";
 const imgImg1 = "/assets/b6c9b2ac0e8d0eefa23dc6344a9e32ec762a1d97.png";
 const imgImg2 = "/assets/2a0bec3811ee6d57fe42eb6d970fcbc99dcc2b32.png";
@@ -26,7 +28,7 @@ const imgImg20 = "/assets/b82175260c25eddb4e45e441d8c366d5f19ff03d.png";
 const imgImg21 = "/assets/a8423edb4a9611209a6e034442ad16d22c71f8fb.png";
 const imgImg22 = "/assets/3e2d609dbe404f43ba92f84e95576ab486ee5ca8.png";
 const imgAuthorPicture = "/assets/a3c5744ac0e04f206f2e0dd4b32a1067a1d16482.png";
-const imgHeroImage1 = "/assets/40901ab79f221b9b42fdaf93de11ecf7ec277950.png";
+const imgHeroImage1 = "/assets/92473e7d6da16195ba34a43a0e373942df150ee3.png";
 
 function IconHashtag({ className }: { className?: string }) {
   return (
@@ -74,7 +76,9 @@ function BackgroundImageMobile() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I61:770285;429:19880">
       <div className="bg-[#120d0d] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I61:770285;59:592321">
-        <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="cpr">
+          <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" data-node-id="I61:770285;59:592321;417:37375" />
       </div>
     </div>
@@ -271,7 +275,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I61:770287;50:48283">
-        Where breath and heart unite in care
+        Where <SelectedText color="#ff4747">breath and heart</SelectedText> unite in care
       </h3>
     </div>
   );
@@ -328,7 +332,7 @@ function HeaderMobile1() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I61:770299;50:48283">
-        Clear access to life-saving knowledge
+        Clear access to <SelectedText color="#ff4747">life-saving</SelectedText> knowledge
       </h3>
     </div>
   );
@@ -473,7 +477,7 @@ function HeaderMobile2() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I67:1267747;67:1270184;50:48283">
-        The brand that moves people to act
+        The brand that moves people to <SelectedText color="#ff4747">act</SelectedText>
       </h3>
     </div>
   );
@@ -710,9 +714,10 @@ function ImageContainerMobile() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I195:315459;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskMobile />
           <div className="absolute bg-[#0a0b10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I195:315459;60:726019">
-            <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="nebulae">
+              <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I195:315459;60:726019;417:37389" />
           </div>
         </div>
@@ -724,8 +729,9 @@ function ImageContainerMobile() {
 function ContainerMobile5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I195:315459;190:81801">
-      <HeaderMobile3 />
       <ImageContainerMobile />
+      <HeaderMobile3 />
+      <ButtonMaskMobile />
     </div>
   );
 }
@@ -803,7 +809,9 @@ function BackgroundImageTablet() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I61:770254;429:19880">
       <div className="bg-[#120d0d] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I61:770254;59:592321">
-        <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="cpr">
+          <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" data-node-id="I61:770254;59:592321;417:37375" />
       </div>
     </div>
@@ -1010,7 +1018,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I61:770256;50:48283">
-        Where breath and heart unite in care
+        Where <SelectedText color="#ff4747">breath and heart</SelectedText> unite in care
       </h3>
     </div>
   );
@@ -1067,7 +1075,7 @@ function HeaderTablet1() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I61:770268;50:48283">
-        Clear access to life-saving knowledge
+        Clear access to <SelectedText color="#ff4747">life-saving</SelectedText> knowledge
       </h3>
     </div>
   );
@@ -1192,7 +1200,7 @@ function HeaderTablet2() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I67:1267746;67:1270184;50:48283">
-        The brand that moves people to act
+        The brand that moves people to <SelectedText color="#ff4747">act</SelectedText>
       </h3>
     </div>
   );
@@ -1439,9 +1447,10 @@ function ImageContainerTablet() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I195:315458;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <ButtonMaskTablet />
           <div className="absolute bg-[#0a0b10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I195:315458;60:726019">
-            <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="nebulae">
+              <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I195:315458;60:726019;417:37389" />
           </div>
         </div>
@@ -1453,8 +1462,9 @@ function ImageContainerTablet() {
 function ContainerTablet5() {
   return (
     <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I195:315458;190:81801">
-      <HeaderTablet3 />
       <ImageContainerTablet />
+      <HeaderTablet3 />
+      <ButtonMaskTablet />
     </div>
   );
 }
@@ -1532,7 +1542,9 @@ function BackgroundImageLaptop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I61:770223;429:19880">
       <div className="bg-[#120d0d] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I61:770223;59:592321">
-        <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="cpr">
+          <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" data-node-id="I61:770223;59:592321;417:37375" />
       </div>
     </div>
@@ -1739,7 +1751,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I61:770225;50:48283">
-        Where breath and heart unite in care
+        Where <SelectedText color="#ff4747">breath and heart</SelectedText> unite in care
       </h3>
     </div>
   );
@@ -1796,7 +1808,7 @@ function HeaderLaptop1() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I61:770237;50:48283">
-        Clear access to life-saving knowledge
+        Clear access to <SelectedText color="#ff4747">life-saving</SelectedText> knowledge
       </h3>
     </div>
   );
@@ -1940,7 +1952,7 @@ function HeaderLaptop2() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I67:1267745;67:1270184;50:48283">
-        The brand that moves people to act
+        The brand that moves people to <SelectedText color="#ff4747">act</SelectedText>
       </h3>
     </div>
   );
@@ -2100,7 +2112,9 @@ function ImageContainerLaptop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315457;161:24720">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315457;161:26522">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="nebulae">
+          <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -2191,7 +2205,7 @@ function ButtonMaskLaptop() {
 
 function ContentLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I195:315457;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I195:315457;1:59">
       <HeaderLaptop3 />
       <ButtonMaskLaptop />
     </div>
@@ -2211,7 +2225,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315457">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[72px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop4 />
           <div className="absolute bg-[#131320] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I195:315457;111:252952" />
         </div>
@@ -2269,7 +2283,9 @@ function BackgroundImageDesktop() {
   return (
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I61:770192;429:19880">
       <div className="bg-[#120d0d] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I61:770192;59:592321">
-        <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="cpr">
+          <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" data-node-id="I61:770192;59:592321;417:37375" />
       </div>
     </div>
@@ -2472,7 +2488,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I61:770194;50:48283">
-        Where breath and heart unite in care
+        Where <SelectedText color="#ff4747">breath and heart</SelectedText> unite in care
       </h3>
     </div>
   );
@@ -2529,7 +2545,7 @@ function HeaderDesktop1() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I61:770206;50:48283">
-        Clear access to life-saving knowledge
+        Clear access to <SelectedText color="#ff4747">life-saving</SelectedText> knowledge
       </h3>
     </div>
   );
@@ -2673,7 +2689,7 @@ function HeaderDesktop2() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I67:1267744;67:1270184;50:48283">
-        The brand that moves people to act
+        The brand that moves people to <SelectedText color="#ff4747">act</SelectedText>
       </h3>
     </div>
   );
@@ -2833,7 +2849,9 @@ function ImageContainerDesktop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315456;161:24720">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315456;161:26522">
-        <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="nebulae">
+          <img alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -2944,7 +2962,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315456">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center p-[96px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop5 />
           <div className="absolute bg-[#131320] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I195:315456;111:252952" />
         </div>
