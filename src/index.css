@@ -597,58 +597,86 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
-/* The marks around videos in project pages are larger, as they sit alone on a wide background. */
-.system-frame .system-crop i {
-  width: 14px;
-  height: 14px;
-  border-color: #ffffffb8;
-}
-
-/* Construction lines behind the image galleries. Vertical lines travel with the edges of each image
-   and overshoot by different lengths, away from the other row. Horizontal ones trace each row. */
-[data-marquee-frame] {
-  --reach: 40px;
-}
-
-[data-marquee-frame]::before {
-  content: '';
+/* Videos in project pages also have a small cross halfway along each side. */
+.system-frame .system-crop b {
   position: absolute;
-  z-index: -1;
-  inset: -1px 0;
-  border-block: 1px solid #ffffff26;
+  width: 7px;
+  height: 7px;
+  background:
+    linear-gradient(var(--line-mark) 0 0) center / 100% 1px no-repeat,
+    linear-gradient(var(--line-mark) 0 0) center / 1px 100% no-repeat;
+}
+
+.system-frame .system-crop b:nth-of-type(1) { top: -15px; left: calc(50% - 3.5px); }
+.system-frame .system-crop b:nth-of-type(2) { right: -15px; top: calc(50% - 3.5px); }
+.system-frame .system-crop b:nth-of-type(3) { bottom: -15px; left: calc(50% - 3.5px); }
+.system-frame .system-crop b:nth-of-type(4) { left: -15px; top: calc(50% - 3.5px); }
+
+/* A dimension line along each gallery row, above the first and below the second, with the real size,
+   corner radius and spacing of its images. It travels with them. */
+.marquee-notes {
+  position: absolute;
+  inset: auto 0 calc(100% + 12px);
+  height: 9px;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--text-note);
   pointer-events: none;
 }
 
-[data-marquee-track] [data-name='Img']::before {
-  --up: 1;
-  --down: 1;
-
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: calc(var(--reach) * var(--up) * -1) -1px calc(var(--reach) * var(--down) * -1);
-  border-inline: 1px solid #ffffff3d;
-  pointer-events: none;
+[data-marquee-direction='right'] .marquee-notes {
+  inset: calc(100% + 12px) 0 auto;
 }
 
-/* The two sides of an image reach different heights. */
-[data-marquee-track] [data-name='Img']:nth-child(4n + 1)::before { --up: 1.75; --down: .3; }
-[data-marquee-track] [data-name='Img']:nth-child(4n + 2)::before { --up: .55; --down: .3; }
-[data-marquee-track] [data-name='Img']:nth-child(4n + 3)::before { --up: 1.2; --down: .3; }
-[data-marquee-track] [data-name='Img']:nth-child(4n)::before { --up: .25; --down: .3; }
-[data-marquee-direction='right'] [data-name='Img']:nth-child(4n + 1)::before { --up: .3; --down: .5; }
-[data-marquee-direction='right'] [data-name='Img']:nth-child(4n + 2)::before { --up: .3; --down: 1.5; }
-[data-marquee-direction='right'] [data-name='Img']:nth-child(4n + 3)::before { --up: .3; --down: .25; }
-[data-marquee-direction='right'] [data-name='Img']:nth-child(4n)::before { --up: .3; --down: 1; }
+.marquee-notes::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0 auto;
+  border-top: 1px solid #ffffff2e;
+}
+
+.marquee-notes span {
+  position: absolute;
+  bottom: 13px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+[data-marquee-direction='right'] .marquee-notes span {
+  top: 13px;
+  bottom: auto;
+}
+
+.marquee-notes i {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid var(--line-mark);
+}
+
+/* The square corners that the radius cuts away. */
+.marquee-notes b {
+  position: absolute;
+  background:
+    linear-gradient(#ffffff52 0 0) 0 0 / var(--r) 1px, linear-gradient(#ffffff52 0 0) 0 0 / 1px var(--r),
+    linear-gradient(#ffffff52 0 0) 100% 0 / var(--r) 1px, linear-gradient(#ffffff52 0 0) 100% 0 / 1px var(--r),
+    linear-gradient(#ffffff52 0 0) 0 100% / var(--r) 1px, linear-gradient(#ffffff52 0 0) 0 100% / 1px var(--r),
+    linear-gradient(#ffffff52 0 0) 100% 100% / var(--r) 1px, linear-gradient(#ffffff52 0 0) 100% 100% / 1px var(--r);
+  background-repeat: no-repeat;
+  top: 21px;
+}
+
+[data-marquee-direction='right'] .marquee-notes b {
+  top: auto;
+  bottom: 21px;
+}
+
+@media (max-width: 719px) {
+  [data-name='Marquee'] {
+    margin-top: 20px;
+  }
+}
 
 [data-name='Marquee'] [data-name='Image Caption'] {
-  margin-top: calc(var(--section-space) / 2);
-}
-
-@media (max-width: 1139px) {
-  [data-marquee-frame] {
-    --reach: 24px;
-  }
+  margin-top: max(40px, var(--section-space) / 2);
 }
 
 /* Behind a quote. Lines follow the edges of its text and run past them by different lengths. */
@@ -706,12 +734,7 @@ a:is(:hover, :focus-visible) .system-type {
   border-radius: 0;
 }
 
-/* The tones of the project behind the photo, like the portrait on the home page. */
-[data-name='Citation'] [data-name='Author Picture'] {
-  background-image: linear-gradient(#ffffff99 0 11.1%, #ffffff73 0 22.2%, #ffffff40 0 33.3%, #0000 0 44.4%, #0003 0 55.5%, #00000057 0 66.6%, #0000007a 0 77.7%, #00000099 0 88.8%, #000000b3 0);
-}
-
-/* Project pages: a row with the number and colours of the project. */
+/* Project pages: a row with the number and colours of the project, and lines where each section starts. */
 .system-row.system-project {
   top: -40px;
   left: 50%;
@@ -719,61 +742,26 @@ a:is(:hover, :focus-visible) .system-type {
   translate: -50% 0;
 }
 
-/* Each section opens with the nine tones of the project, from light to dark. They grow as the section comes in. */
-.system-tones {
+.system-section {
   position: absolute;
   inset: 0 0 auto;
-  display: flex;
-  height: 24px;
-  opacity: .88;
+  border-top: 1px solid #ffffff12;
   pointer-events: none;
 }
 
-.system-tones i {
-  flex: 1;
-  background: color-mix(in oklab, var(--tone), var(--mix));
-  transform-origin: top;
+.system-section i {
+  position: absolute;
+  top: -9px;
+  left: calc(50% - var(--column-width) / 2);
+  translate: -50% 0;
+  font: normal 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--line-mark);
 }
 
-.system-tones i:nth-child(1) { --mix: white 60%; }
-.system-tones i:nth-child(2) { --mix: white 40%; }
-.system-tones i:nth-child(3) { --mix: white 20%; }
-.system-tones i:nth-child(4) { --mix: black 0%; }
-.system-tones i:nth-child(5) { --mix: black 18%; }
-.system-tones i:nth-child(6) { --mix: black 34%; }
-.system-tones i:nth-child(7) { --mix: black 48%; }
-.system-tones i:nth-child(8) { --mix: black 60%; }
-.system-tones i:nth-child(9) { --mix: black 70%; }
-.system-tones i:nth-child(even) { --from: .15; }
-
-@keyframes tones-grow {
-  from { transform: scaleY(var(--from, .4)); }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .system-tones {
-      view-timeline: --tones block;
-    }
-
-    .system-tones i {
-      animation: tones-grow linear both;
-      animation-timeline: --tones;
-      animation-range: entry 0% cover 45%;
-    }
-  }
-}
-
-@media (min-width: 720px) {
-  .system-tones {
-    height: 40px;
-  }
-}
-
-@media (min-width: 1140px) {
-  .system-tones {
-    height: 56px;
-  }
+.system-section i + i {
+  right: calc(50% - var(--column-width) / 2);
+  left: auto;
+  translate: 50% 0;
 }
 
 .home-header-line {
