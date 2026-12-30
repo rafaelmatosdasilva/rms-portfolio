@@ -203,8 +203,8 @@ export default function SystemDetails({ path }: { path?: string }) {
           ? <SmallCardDetails card={card} />
           : <div aria-hidden className="system-layer"><CardDetails card={card} /></div>, card.host, card.href))}
       {page && path && <PageDetails page={page} path={path} />}
-      <div aria-hidden className="system-edge system-edge-left">{breakpoint} {view.width} × {view.height}</div>
-      <div aria-hidden className="system-edge system-edge-right">{path ? pageNames[path] : 'Homepage'}</div>
+      <div aria-hidden className="system-edge system-edge-right">{breakpoint} {view.width} × {view.height}</div>
+      <div aria-hidden className="system-edge system-edge-left">{path ? pageNames[path] : 'Homepage'}</div>
     </>
   )
 }

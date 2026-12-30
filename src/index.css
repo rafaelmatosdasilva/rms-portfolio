@@ -1128,7 +1128,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* Vertical notes in the page margins, clear of the content: screen size top left, breakpoint bottom right. */
+/* Vertical notes in the page margins, clear of the content: breakpoint and screen size top right, page name bottom left. */
 .system-edge {
   font-size: 12px;
   color: #8f8f8f;
@@ -1140,14 +1140,14 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .system-edge-left {
-  top: 24px;
+  bottom: 24px;
   left: 16px;
   rotate: 180deg;
 }
 
 .system-edge-right {
+  top: 24px;
   right: 16px;
-  bottom: 24px;
 }
 
 /* Phones and tablets: each card is the desktop strip in one column, with the image first and the text centred.
