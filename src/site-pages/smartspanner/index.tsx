@@ -1,3 +1,4 @@
+import CountUp from "../../CountUp";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
@@ -913,7 +914,7 @@ function TextContainerMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87136;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I83:87136;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87136;67:1270101;17:9101">
         on-time execution
@@ -926,7 +927,7 @@ function TextContainerMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87136;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I83:87136;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87136;67:1270102;17:9101">
         faster data access
@@ -939,7 +940,7 @@ function TextContainerMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87136;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I83:87136;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87136;67:1270103;17:9101">
         workflow completion
@@ -2113,7 +2114,7 @@ function TextContainerTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87135;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I83:87135;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87135;67:1270101;17:9101">
         on-time execution
@@ -2126,7 +2127,7 @@ function TextContainerTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87135;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I83:87135;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87135;67:1270102;17:9101">
         faster data access
@@ -2139,7 +2140,7 @@ function TextContainerTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87135;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I83:87135;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I83:87135;67:1270103;17:9101">
         workflow completion
@@ -3338,7 +3339,7 @@ function TextContainerLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87134;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I83:87134;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87134;67:1270101;17:9101">
         on-time execution
@@ -3351,7 +3352,7 @@ function TextContainerLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87134;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I83:87134;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87134;67:1270102;17:9101">
         faster data access
@@ -3364,7 +3365,7 @@ function TextContainerLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87134;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I83:87134;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87134;67:1270103;17:9101">
         workflow completion
@@ -4556,7 +4557,7 @@ function TextContainerDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87133;67:1270101;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I83:87133;67:1270101;17:9093">
-        +15%
+        <CountUp>+15%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87133;67:1270101;17:9101">
         on-time execution
@@ -4569,7 +4570,7 @@ function TextContainerDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87133;67:1270102;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I83:87133;67:1270102;17:9093">
-        3x
+        <CountUp>3x</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87133;67:1270102;17:9101">
         faster data access
@@ -4582,7 +4583,7 @@ function TextContainerDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I83:87133;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I83:87133;67:1270103;17:9093">
-        +30%
+        <CountUp>+30%</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I83:87133;67:1270103;17:9101">
         workflow completion
