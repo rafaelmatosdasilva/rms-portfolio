@@ -22,21 +22,21 @@ export default function Compare({ before, after, action, label, zoom, raise, cla
   const stage = useRef<HTMLDivElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
-  /** Empty until the visitor moves the line. Until then index.css sweeps it into place whenever the frame scrolls into view. */
+  /** Empty until the visitor moves the line. Until then index.css moves it to both sides once, when the frame first comes into view. */
   const [split, setSplit] = useState<number>()
   const touched = split !== undefined
 
   useEffect(() => {
     const element = stage.current!
     if (touched) return
-    element.dataset.hint = 'waiting'
-    const arrive = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) element.dataset.hint = 'playing' }, { rootMargin: '-40% 0px' })
-    const leave = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) element.dataset.hint = 'waiting' })
+    const arrive = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      element.dataset.hint = 'true'
+      arrive.disconnect()
+    }, { rootMargin: '-40% 0px' })
     arrive.observe(element)
-    leave.observe(element)
     return () => {
       arrive.disconnect()
-      leave.disconnect()
       delete element.dataset.hint
     }
   }, [touched])

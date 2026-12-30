@@ -113,7 +113,7 @@ function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I2024:16381;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
@@ -147,7 +147,7 @@ function CustomCalMobile() {
   return (
     <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17582">
       <div className="flex flex-col items-center justify-center size-full">
-        <div className="content-stretch flex flex-col items-center justify-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] relative size-full">
           <BookingCalendar initialHeight={406} data-node-id="2027:17551" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
@@ -211,7 +211,7 @@ function MetricsMobile() {
   return (
     <div className="relative shrink-0 w-full z-[4]" data-name="Metrics" data-node-id="I2024:16388;67:1270100">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[16px] relative size-full">
+        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[var(--page-margin)] relative size-full">
           <div className="flex-[1_0_0] max-w-[200px] min-w-px relative" data-name="Metric" data-node-id="I2024:16388;67:1270101">
             <div className="flex flex-col items-center justify-center max-w-[inherit] size-full">
               <div className="content-stretch flex flex-col gap-[7px] items-center justify-center max-w-[inherit] py-[24px] relative size-full">
@@ -593,7 +593,7 @@ function DetailOutcomesMobile() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[16px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I2024:16388;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[16px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile />
                 <div className="font-['Manrope:Regular',sans-serif] font-[650] leading-[0] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full whitespace-pre-wrap" data-node-id="I2024:16388;67:1270184;172:65781">
                   <p className="leading-[27px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>

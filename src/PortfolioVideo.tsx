@@ -77,6 +77,7 @@ export default function PortfolioVideo({ assetId, decorative = false }: { assetI
         preload={loaded ? 'metadata' : 'none'}
         src={loaded ? videoSrc : undefined}
         poster={`${baseUrl}.webp`}
+        onCanPlay={event => { if (autoplay && event.currentTarget.paused) void event.currentTarget.play().catch(() => {}); }}
         onError={() => optimized ? setUseOriginal(true) : setFailed(true)}
       />
       {failed && !decorative && <p className="site-video-note" role="status">Video couldn’t load</p>}

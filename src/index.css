@@ -338,6 +338,8 @@
 /* Space above and below the content of the home header and, on desktop, of every project strip. */
 :root {
   --section-space: 48px;
+  /* Space at both sides of the content on phones. */
+  --page-margin: 20px;
 
   /* The four whites used for text, and the shared colour of the crop marks. */
   --text-title: #ffffffe0;
@@ -350,6 +352,7 @@
 @media (min-width: 720px) {
   :root {
     --section-space: 64px;
+    --page-margin: 16px;
   }
 }
 
@@ -479,7 +482,8 @@
   gap: 6px;
 }
 
-.system-swatches i {
+.system-swatches i,
+.marquee-notes b {
   width: 8px;
   height: 8px;
   border-radius: 2px;
@@ -534,7 +538,7 @@ a:is(:hover, :focus-visible) .system-type {
   justify-items: center;
   width: 100%;
   /* The top margin counts from the circle, which starts 13% down the photo, so the hair rises into it. */
-  padding: calc(var(--header-space) - var(--photo) * .13) 16px var(--header-space);
+  padding: calc(var(--header-space) - var(--photo) * .13) var(--page-margin) var(--header-space);
   text-align: center;
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
@@ -612,14 +616,12 @@ a:is(:hover, :focus-visible) .system-type {
 .system-frame .system-crop span:nth-of-type(3) { bottom: -9px; left: calc(50% - 2.5px); }
 .system-frame .system-crop span:nth-of-type(4) { left: -9px; top: calc(50% - 2.5px); }
 
-/* A dimension line along each gallery row, above the first and below the second, with the real size,
-   corner radius and spacing of its images. It travels with them. */
+/* A line along each gallery row, above the first and below the second, with colours taken from each
+   picture. It travels with the images. */
 .marquee-notes {
   position: absolute;
   inset: auto 0 calc(100% + 12px);
   height: 9px;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
-  color: var(--text-note);
   pointer-events: none;
 }
 
@@ -636,13 +638,14 @@ a:is(:hover, :focus-visible) .system-type {
 
 .marquee-notes span {
   position: absolute;
-  bottom: 13px;
+  bottom: 17px;
+  display: flex;
+  gap: 6px;
   translate: -50% 0;
-  white-space: nowrap;
 }
 
 [data-marquee-direction='right'] .marquee-notes span {
-  top: 13px;
+  top: 17px;
   bottom: auto;
 }
 
@@ -891,9 +894,11 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
-   The tonal scale fills the circle behind it, and the same circle cuts the photo at the sides and the bottom. */
+   The tonal scale behind it is a stack of rounded bars, as wide as a circle is at their height. The same
+   circle cuts the photo and the bars at the bottom. */
 .portrait {
   --scale-width: calc(var(--photo) * .87);
+  --scale-gap: calc(var(--scale-width) * .018 + 1px);
 
   width: var(--photo);
   height: var(--photo);
@@ -923,12 +928,16 @@ a:is(:hover, :focus-visible) .system-type {
 .portrait-scale {
   display: flex;
   flex-direction: column;
+  gap: var(--scale-gap);
+  align-items: center;
   height: var(--scale-width);
-  border-radius: 50%;
+  /* Leaves out the first of eight bars, which would only show as two stubs beside the hair. */
+  padding-top: calc((var(--scale-width) + var(--scale-gap)) / 8);
 }
 
 .portrait-scale > span {
   flex: 1;
+  border-radius: 99px;
 }
 
 .portrait-photo {
@@ -973,14 +982,53 @@ a:is(:hover, :focus-visible) .system-type {
   display: none;
 }
 
-/* These labels sit in the free space beside the circle. */
+/* Mirrors the notes on the left, with their text turned back. */
 .portrait-note[data-side='left'] {
   translate: -100%;
+  scale: -1 1;
 }
 
 .portrait-note[data-side='left'] > span {
-  right: calc(100% + 6px);
-  left: auto;
+  text-align: right;
+  scale: -1 1;
+}
+
+/* These lines turn up once they are outside the circle, so their labels stay clear of the smile and the headline. */
+.portrait-note:is([data-note='glasses'], [data-note='shirt']) {
+  --rise: 24px;
+  --turn: calc(var(--note-reach) * .4);
+
+  border-top: 0;
+
+  &::before,
+  &::after {
+    position: absolute;
+    box-sizing: border-box;
+    height: calc(var(--rise) / 2 + 1px);
+    border: 0 solid #ffffff80;
+    content: '';
+  }
+
+  &::before {
+    right: var(--turn);
+    bottom: -1px;
+    left: 0;
+    border-width: 0 1px 1px 0;
+    border-bottom-right-radius: 4px;
+  }
+
+  &::after {
+    top: calc(var(--rise) * -1);
+    right: 0;
+    width: calc(var(--turn) + 1px);
+    height: calc(var(--rise) / 2);
+    border-width: 1px 0 0 1px;
+    border-top-left-radius: 4px;
+  }
+
+  > span {
+    margin-top: calc(var(--rise) * -1);
+  }
 }
 
 /* The portrait comes first, then the headline. */
@@ -1029,6 +1077,10 @@ a:is(:hover, :focus-visible) .system-type {
     top: -8px;
   }
 
+  .portrait-note:is([data-note='glasses'], [data-note='shirt']) {
+    --rise: 34px;
+  }
+
   .portrait-note-long {
     display: inline;
   }
@@ -1057,10 +1109,6 @@ a:is(:hover, :focus-visible) .system-type {
 
       animation-name: note-leave;
       animation-range: 0 calc(var(--photo) * .25);
-    }
-
-    .portrait-note[data-side='left'] {
-      --out: -100%;
     }
   }
 }
@@ -1199,11 +1247,6 @@ a:is(:hover, :focus-visible) .system-type {
 @media (max-width: 719px) {
   .system-small .system-value {
     display: none;
-  }
-
-  /* Keeps this label clear of the one right below it. */
-  .portrait-note[data-note='glasses'] > span {
-    top: -14px;
   }
 
   .system-edge {
@@ -1365,34 +1408,13 @@ a:is(:hover, :focus-visible) .system-type {
     scale: .95;
   }
 
-  /* Until someone moves it, the line sweeps across each time the frame scrolls into view, and the arrows spread apart. */
+  /* The first time the frame is in view, the line goes to each side once and stops in the middle. */
   .compare[data-hint] {
-    transition: none;
-  }
-
-  .compare[data-hint='waiting'] {
-    --split: 72%;
-  }
-
-  .compare[data-hint='playing'] {
-    animation: compare-sweep 2200ms cubic-bezier(.45, 0, .2, 1) 200ms backwards;
-
-    path {
-      animation: compare-arrows 700ms cubic-bezier(.45, 0, .2, 1) 2300ms 2;
-    }
-
-    path:last-child {
-      --spread: 3px;
-    }
+    animation: compare-sides 2200ms ease-in-out;
   }
 }
 
-@keyframes compare-sweep {
-  from { --split: 72%; }
-  55% { --split: 36%; }
-  to { --split: 50%; }
-}
-
-@keyframes compare-arrows {
-  50% { transform: translateX(var(--spread, -3px)); }
+@keyframes compare-sides {
+  30% { --split: 36%; }
+  70% { --split: 64%; }
 }

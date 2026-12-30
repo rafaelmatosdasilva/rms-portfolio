@@ -121,7 +121,7 @@ function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I59:589416;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[21px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
           <TagsMobile />
         </div>
@@ -236,7 +236,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589416;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[8px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589416;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
           <ListMobile />
         </div>
@@ -274,10 +274,10 @@ function HeaderMobile() {
 function ContainerMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Container" data-node-id="I80:63095;80:63008">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] w-full" data-node-id="I80:63095;80:63009">
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I80:63095;80:63009">
         Bright
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I80:63095;80:63010">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I80:63095;80:63010">
         Sharp and clear
       </p>
     </div>
@@ -316,10 +316,10 @@ function AddContainerMobile() {
 function ContainerMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Container" data-node-id="I80:63095;80:63015">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] w-full" data-node-id="I80:63095;80:63016">
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I80:63095;80:63016">
         Alert
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I80:63095;80:63017">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I80:63095;80:63017">
         Vigilant and critical
       </p>
     </div>
@@ -358,10 +358,10 @@ function AddContainerMobile1() {
 function ContainerMobile3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Container" data-node-id="I80:63095;80:63022">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] w-full" data-node-id="I80:63095;80:63023">
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I80:63095;80:63023">
         Technical
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I80:63095;80:63024">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I80:63095;80:63024">
         Mechanical and industrial
       </p>
     </div>
@@ -389,7 +389,7 @@ function ContextMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20807">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[32px] px-[var(--page-margin)] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63095">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[24px] relative size-full">
@@ -647,7 +647,7 @@ function BrandMobile() {
     <section className="bg-[#171512] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[5]" data-name="Brand" data-node-id="59:589417">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="59:589418">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589418;172:65781">
               Built around a screwdriver-shaped symbol inside a geometric light bulb, the identity communicates vision and vigilance. The yellow and black palette reinforces safety awareness and urgency, while sharp angles create a strong, masculine, and industrial look.
@@ -743,7 +743,7 @@ function WebsiteMobile() {
     <section className="bg-[#171512] content-stretch flex flex-col items-start relative shrink-0 w-full z-[4]" data-name="Website" data-node-id="60:706686">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="59:589434">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589434;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
@@ -754,7 +754,7 @@ function WebsiteMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="59:589419">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
             <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I59:589419;52:165087"><PortfolioVideo assetId="df644304faebd220b61843f8952ab9331384bfbc" /></div>
           </div>
         </div>
@@ -852,7 +852,7 @@ function ContainerMobile9() {
     <div className="bg-[#171512] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="98:88715">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709957">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -876,7 +876,7 @@ function ProductDesignMobile() {
     <section className="bg-[#171512] content-stretch flex flex-col items-start relative shrink-0 w-full z-[3]" data-name="Product Design" data-node-id="60:709951">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="60:709952">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[16px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I60:709952;172:65781">
               The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
@@ -887,7 +887,7 @@ function ProductDesignMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709953">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[16px] py-[40px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
             <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I60:709953;52:165087"><PortfolioVideo assetId="3263ed4fa357f4f5630e06ba5f095c3ca62b170b" /></div>
           </div>
         </div>
@@ -962,7 +962,7 @@ function MetricsMobile() {
   return (
     <div className="relative shrink-0 w-full z-[4]" data-name="Metrics" data-node-id="I83:87136;67:1270100">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[16px] relative size-full">
+        <div className="content-start flex flex-wrap gap-0 items-start justify-center px-[var(--page-margin)] relative size-full">
           <div className="flex-[1_0_0] max-w-[200px] min-w-px relative" data-name="Metric" data-node-id="I83:87136;67:1270101">
             <div className="flex flex-col items-center justify-center max-w-[inherit] size-full">
               <div className="content-stretch flex flex-col gap-[7px] items-center justify-center max-w-[inherit] py-[24px] relative size-full">
@@ -1068,7 +1068,7 @@ function EndMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I83:87136;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I83:87136;70:83132">
             Smartspanner shows how thoughtful branding and digital design shape real outcomes. By reducing complexity and guiding critical workflows, it supports confident decisions, smoother operations, and long-term reliability where it matters most.
           </p>
@@ -1086,7 +1086,7 @@ function DetailOutcomesMobile() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[88px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I83:87136;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[16px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile3 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I83:87136;67:1270184;172:65781">
                   Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
@@ -1097,7 +1097,7 @@ function DetailOutcomesMobile() {
           <MetricsMobile />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I83:87136;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[24px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--page-margin)] py-[24px] relative size-full">
                 <TextMobile1 />
                 <AuthorMobile />
               </div>
@@ -1229,7 +1229,7 @@ function CaseStudyCardMobile() {
   return (
     <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="195:315314">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[16px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
         </div>
       </div>
