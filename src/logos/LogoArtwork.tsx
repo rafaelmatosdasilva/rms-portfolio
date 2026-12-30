@@ -1,10 +1,10 @@
 import { useId, type ReactNode } from 'react'
 
-/** The frame that the brand artwork is drawn on. It fills its box as a photo would.
-    Construction drawings keep the light grey, and only the finished logo takes the brand colour.
-    `raise` moves a tall logo up, clear of the handle of Compare. */
-export function LogoFrame({ color = '#c8c8c8', raise = 0, children }: { color?: string; raise?: number; children: ReactNode }) {
-  return <svg aria-hidden className="absolute inset-0 size-full" viewBox={`0 ${raise} 1920 1080`} preserveAspectRatio="xMidYMid slice" style={{ color }}>{children}</svg>
+/** The frame that the brand artwork is drawn on. All of it stays in view, and on a wide and low frame the lines run on to the sides.
+    `width` is the part of the drawing to show, around its centre.
+    Construction drawings keep the light grey, and only the finished logo takes the brand colour. */
+export function LogoFrame({ color = '#c8c8c8', width = 1920, children }: { color?: string; width?: number; children: ReactNode }) {
+  return <svg aria-hidden className="absolute inset-0 size-full overflow-visible" viewBox={`${960 - width / 2} 0 ${width} 1080`} style={{ color }}>{children}</svg>
 }
 
 const round = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -40,15 +40,25 @@ export function OutlinedShape({ d, edge }: { d: string; edge: number }) {
 }
 
 /** How thick an outline is on the drawing, so that every logo ends up with the same outline on the page.
-    `zoom` is the one given to Compare, and `width` is how much of the drawing its frame shows. */
-export const edgeAt = (zoom: number, width = 1920) => .0018 * width / zoom
+    `zoom` is the one given to Compare. */
+export const edgeAt = (zoom: number) => 3.456 / zoom
 
-/** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css). */
-export function Grid({ x = [], y = [], diagonals, circles }: { x?: number[]; y?: number[]; diagonals?: ReactNode; circles?: ReactNode }) {
+/** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css).
+    The vertical and diagonal lines fade out at the top and bottom of the part that shows, which depends on the `zoom` given to Compare.
+    Diagonals that stay inside the frame fade at their own ends instead: `across` is where they start and stop. */
+export function Grid({ x = [], y = [], zoom, diagonals, dashedDiagonals, across, circles }: { x?: number[]; y?: number[]; zoom: number; diagonals?: string; dashedDiagonals?: string; across?: [number, number]; circles?: ReactNode }) {
+  const id = useId()
+  const reach = 540 / zoom
+  const fade = { stroke: `url(#${id})` }
+  const stops = [[0, 0], [.35, 1], [.65, 1], [1, 0]].map(([offset, opacity]) => <stop key={offset} offset={offset} stopColor="#fff" stopOpacity={opacity * .22} />)
   return (
     <g className="logo-grid">
-      {[...x.map(value => `M${value} 0V1200`), ...y.map(value => `M0 ${value}H1920`)].map(d => <path key={d} d={d} />)}
-      {diagonals}
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={540 - reach} y2={540 + reach}>{stops}</linearGradient>
+      {across && <linearGradient id={`${id}across`} gradientUnits="userSpaceOnUse" x1={across[0]} x2={across[1]} y1="0" y2="0">{stops}</linearGradient>}
+      {x.map(value => <path key={`x${value}`} d={`M${value} 0V1200`} style={fade} />)}
+      {y.map(value => <path key={`y${value}`} d={`M-1920 ${value}H3840`} />)}
+      {diagonals && <path d={diagonals} style={across ? { stroke: `url(#${id}across)` } : fade} />}
+      {dashedDiagonals && <path d={dashedDiagonals} style={fade} strokeDasharray="8 8" />}
       {circles && <g strokeDasharray="8 8">{circles}</g>}
     </g>
   )

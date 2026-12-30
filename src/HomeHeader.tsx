@@ -39,7 +39,7 @@ function ButtonArrow() {
 function IconButton({ href, label, path }: { href: string; label: string; path: string }) {
   return (
     <a className="backdrop-blur-[12px] bg-[#242424cc] flex items-center justify-center relative rounded-full size-[40px] text-[#ffffffe0] min-[1140px]:size-[48px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
-      <span aria-hidden="true" className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[inherit]" />
+      <span aria-hidden="true" className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[inherit]" />
       <svg aria-hidden className="relative size-[16px] min-[1140px]:size-[18px]" fill="currentColor" viewBox="0 0 16 16" data-name="Icon">
         <path d={path} />
       </svg>
@@ -97,7 +97,7 @@ export default function HomeHeader() {
         </div>
         <div className="home-header-actions">
           <IconButton href="https://www.linkedin.com/in/rafaelmatosdasilva" label="LinkedIn" path={linkedInIcon} />
-          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[16px] rounded-xl text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px] min-[1140px]:rounded-xl" href="/book-a-session" data-name="Button/Primary">
+          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[16px] rounded-xl text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px] min-[1140px]:px-[48px] min-[1140px]:rounded-xl" href="/book-a-session" data-name="Button/Primary">
             <ButtonLabel>Book a Session</ButtonLabel>
             <ButtonArrow />
           </a>

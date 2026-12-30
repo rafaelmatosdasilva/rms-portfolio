@@ -1,5 +1,6 @@
 import Compare from "../../Compare";
 import { SlagenLogoConstruction, SlagenLogoFinished } from "../../logos/Slagen";
+import ProjectFacts from "../../ProjectFacts";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
@@ -45,7 +46,7 @@ function NavigationMobile() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54036">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54036;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:54036;51:175550;29:284185">
@@ -94,40 +95,13 @@ function TextMobile() {
   );
 }
 
-function TagsMobile() {
-  return (
-    <div className="content-center flex flex-wrap gap-[2px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I139:3346;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3346;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I139:3346;65:865417;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3346;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I139:3346;65:865469;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I139:3346;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
-          <TagsMobile />
+          <ProjectFacts project="slagen" />
         </div>
       </div>
     </div>
@@ -213,7 +187,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3346;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3346;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -221,7 +195,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3346;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3346;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -562,7 +536,7 @@ function AuthorMobile() {
 function FinalMarkerMobile() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I139:3362;201:22803">
-      <div className="bg-[#5295ff] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3362;201:22774" />
+      <div className="bg-[#5295ff] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3362;201:22774" />
     </div>
   );
 }
@@ -715,7 +689,7 @@ function CardMobile() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6544;231:27304">
       <ContainerMobile5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6544;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6544;111:255026" />
     </div>
@@ -754,7 +728,7 @@ function NavigationTablet() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54035">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54035;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:54035;51:175550;29:284185">
@@ -803,50 +777,13 @@ function TextTablet() {
   );
 }
 
-function TagsTablet() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I139:3325;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3325;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I139:3325;65:865417;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3325;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I139:3325;65:865469;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3325;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I139:3325;65:865520;26:121536">
-              Fashion
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I139:3325;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
           <TextTablet />
-          <TagsTablet />
+          <ProjectFacts project="slagen" />
         </div>
       </div>
     </div>
@@ -932,7 +869,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3325;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3325;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -940,7 +877,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3325;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3325;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -1261,7 +1198,7 @@ function AuthorTablet() {
 function FinalMarkerTablet() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I139:3341;201:22803">
-      <div className="bg-[#5295ff] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3341;201:22774" />
+      <div className="bg-[#5295ff] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3341;201:22774" />
     </div>
   );
 }
@@ -1424,7 +1361,7 @@ function CardTablet() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6543;231:27304">
       <ContainerTablet5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6543;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6543;111:255026" />
     </div>
@@ -1463,7 +1400,7 @@ function NavigationLaptop() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54034">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54034;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54034;51:175550;29:284185">
@@ -1512,50 +1449,13 @@ function TextLaptop() {
   );
 }
 
-function TagsLaptop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I139:3304;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3304;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I139:3304;65:865417;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3304;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I139:3304;65:865469;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3304;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I139:3304;65:865520;26:121536">
-              Fashion
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesLaptop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I139:3304;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[40px] relative size-full">
           <TextLaptop />
-          <TagsLaptop />
+          <ProjectFacts project="slagen" />
         </div>
       </div>
     </div>
@@ -1641,7 +1541,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3304;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3304;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -1649,7 +1549,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3304;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3304;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -1989,7 +1889,7 @@ function AuthorLaptop() {
 function FinalMarkerLaptop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[720px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I139:3320;201:22803">
-      <div className="bg-[#5295ff] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3320;201:22774" />
+      <div className="bg-[#5295ff] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3320;201:22774" />
     </div>
   );
 }
@@ -2179,7 +2079,7 @@ function NavigationDesktop() {
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54033">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54033;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54033;51:175550;29:284185">
@@ -2228,50 +2128,13 @@ function TextDesktop() {
   );
 }
 
-function TagsDesktop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I139:3283;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3283;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I139:3283;65:865417;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3283;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I139:3283;65:865469;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I139:3283;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I139:3283;65:865520;26:121536">
-              Fashion
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesDesktop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I139:3283;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
           <TextDesktop />
-          <TagsDesktop />
+          <ProjectFacts project="slagen" />
         </div>
       </div>
     </div>
@@ -2357,7 +2220,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3283;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3283;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -2365,7 +2228,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3283;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I139:3283;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -2705,7 +2568,7 @@ function AuthorDesktop() {
 function FinalMarkerDesktop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[764px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I139:3299;201:22803">
-      <div className="bg-[#5295ff] h-[4px] relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3299;201:22774" />
+      <div className="bg-[#5295ff] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I139:3299;201:22774" />
     </div>
   );
 }

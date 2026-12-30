@@ -24,7 +24,9 @@ const pageNames: Record<string, string> = {
 }
 
 type Box = { x: number; y: number; w: number; h: number }
-type Text = Box & { label: string }
+/** One line of text, by the edges of its drawn letters. */
+type Line = { left: number; right: number; top: number; baseline: number; bottom: number }
+type Text = Box & { host: HTMLElement; size: number; lines: Line[] }
 type Card = { host: HTMLElement; href: string; image: Box; title: Text }
 
 function boxOf(element: Element, host: HTMLElement): Box {
@@ -33,17 +35,38 @@ function boxOf(element: Element, host: HTMLElement): Box {
   return { x: box.left - origin.left, y: box.top - origin.top, w: box.width, h: box.height }
 }
 
-/** The largest text in an element, with its real type settings. */
-function mainText(root: Element, host: HTMLElement): Text {
+/** The largest text in an element, line by line. Its lines are counted from the corner of the element that holds the text, and the box from the card. */
+function mainText(root: Element, card: HTMLElement): Text {
   const size = (element: Element) => parseFloat(getComputedStyle(element).fontSize)
   const text = Array.from(root.querySelectorAll('*'))
     .filter(element => Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()))
     .reduce((a, b) => (size(b) > size(a) ? b : a))
-  const { fontSize, fontWeight, lineHeight } = getComputedStyle(text)
+  const host = text.parentElement!
+  const origin = host.getBoundingClientRect()
+  const node = Array.from(text.childNodes).find(child => child.textContent!.trim())!
   const range = document.createRange()
-  range.selectNodeContents(text)
-  const lines = range.getBoundingClientRect()
-  return { ...boxOf(text, host), w: lines.width, x: lines.left - host.getBoundingClientRect().left, label: `Manrope ${fontWeight} ${parseFloat(fontSize)}/${parseFloat(lineHeight)}` }
+  const rows: { words: string; x: number; y: number }[] = []
+  for (const { 0: word, index } of node.textContent!.matchAll(/\S+/g)) {
+    range.setStart(node, index)
+    range.setEnd(node, index + word.length)
+    const box = range.getBoundingClientRect()
+    const row = rows.at(-1)
+    if (row && Math.abs(row.y - box.top) < box.height / 2) row.words += ` ${word}`
+    else rows.push({ words: word, x: box.left, y: box.top })
+  }
+  const style = getComputedStyle(text)
+  const pen = document.createElement('canvas').getContext('2d')!
+  pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+  pen.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing
+  const lines = rows.map(({ words, x, y }) => {
+    const ink = pen.measureText(words)
+    const left = x - origin.left
+    const baseline = y - origin.top + ink.fontBoundingBoxAscent
+    return { left: left - ink.actualBoundingBoxLeft, right: left + ink.actualBoundingBoxRight, top: baseline - ink.actualBoundingBoxAscent, baseline, bottom: baseline + ink.actualBoundingBoxDescent }
+  })
+  range.selectNodeContents(node)
+  const { left, width } = range.getBoundingClientRect()
+  return { ...boxOf(text, card), x: left - card.getBoundingClientRect().left, w: width, host, size: size(text), lines }
 }
 
 function measure(): Card[] {
@@ -102,6 +125,38 @@ function SmallCardDetails({ card }: { card: Card }) {
   )
 }
 
+/** A dashed box around each line of a title, with the same margin to the letters on every side. Lines share the edge between them. */
+function LineBoxes({ title, token }: { title: Text; token: string }) {
+  const { size, lines } = title
+  const margin = 12
+  const left = Math.round(Math.min(...lines.map(line => line.left))) - margin
+  const rights = lines.map(line => Math.round(line.right) + margin)
+  // Lines of almost the same length end together, so no step is smaller than its corners.
+  for (let i = 1; i < rights.length; i++) if (Math.abs(rights[i] - rights[i - 1]) < 10) rights[i] = rights[i - 1]
+  // Between two lines, the edge runs halfway from the descenders of one to the ascenders of the next.
+  const edges = [
+    Math.round(lines[0].top) - margin,
+    ...lines.slice(1).map((line, i) => Math.round((lines[i].baseline + line.baseline - size * 0.53) / 2)),
+    Math.round(lines[lines.length - 1].bottom) + margin,
+  ]
+  const bottom = edges[lines.length]
+  let outline = `M${left} ${bottom - 4}V${edges[0] + 4}q0-4 4-4H${rights[0] - 4}q4 0 4 4`
+  rights.slice(1).forEach((right, i) => {
+    if (right === rights[i]) return
+    const turn = right > rights[i] ? 4 : -4
+    outline += `V${edges[i + 1] - 4}q0 4 ${turn} 4H${right - turn}q${turn} 0 ${turn} 4`
+  })
+  outline += `V${bottom - 4}q0 4-4 4H${left + 4}q-4 0-4-4`
+  const shared = rights.slice(1).map((right, i) => `M${left} ${edges[i + 1]}H${Math.min(right, rights[i]) - (right === rights[i] ? 0 : 4)}`).join('')
+  const width = Math.max(...rights) - left
+  return (
+    <svg aria-hidden className="system-type" style={{ left, top: edges[0], width, height: bottom - edges[0], '--project': `var(${token}-1)` } as CSSProperties} viewBox={`${left} ${edges[0]} ${width} ${bottom - edges[0]}`}>
+      <path d={outline} />
+      <path d={shared} />
+    </svg>
+  )
+}
+
 function CardDetails({ card }: { card: Card }) {
   const { token } = projects[card.href]
   const { image, title } = card
@@ -118,13 +173,13 @@ function CardDetails({ card }: { card: Card }) {
           <span>{count(card.href)}</span>
         </div>
         <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
-        <div className="system-type" style={{ ...place(title), '--project': `var(${token}-1)` } as CSSProperties} />
+        {createPortal(<LineBoxes title={title} token={token} />, title.host)}
       </div>
     </>
   )
 }
 
-type Page = { header?: HTMLElement; intro?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
+type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
 
 /** The parts of a project page that carry details. Only media with its own rounded frame gets crop marks. */
 function measurePage(): Page {
@@ -144,7 +199,7 @@ function measurePage(): Page {
   })
   // On phones the text fills the page, so the loose lines stay next to the title.
   const lines = innerWidth < 720 ? header?.querySelector<HTMLElement>('[data-name="Top"]') ?? undefined : header
-  return { header: lines, column, intro: header?.querySelector<HTMLElement>(':scope [data-name="Top"] ~ [data-name="Container"]') ?? undefined, sections, frames, quotes }
+  return { header: lines, column, sections, frames, quotes }
 }
 
 /** Construction lines behind a quote: above and below its text, and circles around the photo. */
@@ -158,15 +213,11 @@ function QuoteDetails({ text, photo }: { text: Box; photo: Box }) {
 }
 
 function PageDetails({ page, path }: { page: Page; path: string }) {
-  const { header, intro, column, sections, frames, quotes } = page
+  const { header, column, sections, frames, quotes } = page
   const width = { '--column-width': `${column}px` } as CSSProperties
   return (
     <>
       {header && createPortal(<><i aria-hidden className="home-header-line" /><i aria-hidden className="home-header-line" /></>, header)}
-      {intro && path in projects && createPortal(
-        <div aria-hidden className="system-small">
-          <div className="system-row system-project" style={width}><span>{count(path)}</span><ColorSwatches href={path} /></div>
-        </div>, intro)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
       {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} middle /></div>, host, String(index)))}
       {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}

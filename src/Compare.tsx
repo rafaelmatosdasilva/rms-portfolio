@@ -11,17 +11,16 @@ type CompareProps = {
   label?: string
   /** How much larger to show both sides, from the centre of the frame. */
   zoom?: number
-  /** How far to move both sides up, as a part of the height, to keep a tall picture clear of the handle. */
-  raise?: string
   /** The size and look of the frame, for example `aspect-video w-full`. */
   className?: string
 }
 
 /** Two versions of the same thing in one frame, with a line between them to drag. */
-export default function Compare({ before, after, action, label, zoom, raise, className = '' }: CompareProps) {
+export default function Compare({ before, after, action, label, zoom, className = '' }: CompareProps) {
   const stage = useRef<HTMLDivElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
+  const entered = useRef(0)
   /** Empty until the visitor moves the line. Until then index.css moves it to both sides once, when the frame first comes into view. */
   const [split, setSplit] = useState<number>()
   const touched = split !== undefined
@@ -65,6 +64,8 @@ export default function Compare({ before, after, action, label, zoom, raise, cla
     const element = stage.current!
     const { top, height } = element.getBoundingClientRect()
     if (event.pointerType === 'mouse' || dragged.current) {
+      // The handle glides to the pointer as it comes in, and from then on stays right on it.
+      if (event.timeStamp - entered.current > 150) element.dataset.following = 'true'
       element.style.setProperty('--handle', `${Math.min(Math.max(event.clientY - top, 32), height - 32)}px`)
     }
     if (start.current === null) return
@@ -91,6 +92,7 @@ export default function Compare({ before, after, action, label, zoom, raise, cla
   const leave = () => {
     release()
     stage.current!.style.removeProperty('--handle')
+    delete stage.current!.dataset.following
   }
 
   const press = (event: KeyboardEvent) => {
@@ -100,10 +102,10 @@ export default function Compare({ before, after, action, label, zoom, raise, cla
     move((split ?? 50) + step)
   }
 
-  const enlarged = { '--zoom': zoom, scale: zoom, translate: raise && `0 -${raise}` } as CSSProperties
+  const enlarged = { '--zoom': zoom, scale: zoom } as CSSProperties
 
   return (
-    <div ref={stage} className={`compare ${className}`} style={(touched ? { '--split': `${split}%` } : {}) as CSSProperties} onPointerDown={down} onPointerMove={follow} onPointerUp={release} onPointerCancel={leave} onPointerLeave={leave} onClick={event => { if (!dragged.current) moveTo(event.clientX) }} data-name="Compare">
+    <div ref={stage} className={`compare ${className}`} style={(touched ? { '--split': `${split}%` } : {}) as CSSProperties} onPointerEnter={event => { entered.current = event.timeStamp }} onPointerDown={down} onPointerMove={follow} onPointerUp={release} onPointerCancel={leave} onPointerLeave={leave} onClick={event => { if (!dragged.current) moveTo(event.clientX) }} data-name="Compare">
       <div role={label && 'img'} aria-label={label}>
         <div className="compare-before"><div style={enlarged}>{before}</div></div>
         <div className="compare-after"><div style={enlarged}>{after}</div></div>
