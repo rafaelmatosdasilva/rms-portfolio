@@ -743,7 +743,7 @@ function CardMobile() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47407;231:27304">
       <ContainerMobile />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47407;111:255027">
-        <div aria-hidden className="absolute border border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47407;111:255026" />
     </div>
@@ -831,7 +831,7 @@ function CardMobile1() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47853;231:27304">
       <ContainerMobile1 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47853;111:255027">
-        <div aria-hidden className="absolute border border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47853;111:255026" />
     </div>
@@ -919,7 +919,7 @@ function CardMobile2() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I59:583287;231:27304">
       <ContainerMobile2 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I59:583287;111:255027">
-        <div aria-hidden className="absolute border border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#171512] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I59:583287;111:255026" />
     </div>
@@ -1007,7 +1007,7 @@ function CardMobile3() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I120:317799;231:27304">
       <ContainerMobile3 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I120:317799;111:255027">
-        <div aria-hidden className="absolute border border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131320] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I120:317799;111:255026" />
     </div>
@@ -1095,7 +1095,7 @@ function CardMobile4() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I61:771519;231:27304">
       <ContainerMobile4 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I61:771519;111:255027">
-        <div aria-hidden className="absolute border border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I61:771519;111:255026" />
     </div>
@@ -1181,7 +1181,7 @@ function CardMobile5() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I159:24187;231:27304">
       <ContainerMobile5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I159:24187;111:255027">
-        <div aria-hidden className="absolute border border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131820] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I159:24187;111:255026" />
     </div>
@@ -1968,7 +1968,7 @@ function CardTablet() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47406;231:27304">
       <ContainerTablet />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47406;111:255027">
-        <div aria-hidden className="absolute border border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47406;111:255026" />
     </div>
@@ -2056,7 +2056,7 @@ function CardTablet1() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47852;231:27304">
       <ContainerTablet1 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47852;111:255027">
-        <div aria-hidden className="absolute border border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47852;111:255026" />
     </div>
@@ -2144,7 +2144,7 @@ function CardTablet2() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I59:583286;231:27304">
       <ContainerTablet2 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I59:583286;111:255027">
-        <div aria-hidden className="absolute border border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#171512] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I59:583286;111:255026" />
     </div>
@@ -2232,7 +2232,7 @@ function CardTablet3() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I120:317798;231:27304">
       <ContainerTablet3 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I120:317798;111:255027">
-        <div aria-hidden className="absolute border border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131320] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I120:317798;111:255026" />
     </div>
@@ -2320,7 +2320,7 @@ function CardTablet4() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I61:771520;231:27304">
       <ContainerTablet4 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I61:771520;111:255027">
-        <div aria-hidden className="absolute border border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I61:771520;111:255026" />
     </div>
@@ -2406,7 +2406,7 @@ function CardTablet5() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I159:24186;231:27304">
       <ContainerTablet5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I159:24186;111:255027">
-        <div aria-hidden className="absolute border border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131820] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I159:24186;111:255026" />
     </div>

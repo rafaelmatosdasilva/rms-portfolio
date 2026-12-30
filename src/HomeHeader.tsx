@@ -39,7 +39,7 @@ function ButtonArrow() {
 function IconButton({ href, label, path }: { href: string; label: string; path: string }) {
   return (
     <a className="backdrop-blur-[12px] bg-[#242424cc] flex items-center justify-center relative rounded-full size-[40px] text-[#ffffffe0] min-[1140px]:size-[48px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
-      <span aria-hidden="true" className="absolute border border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[inherit]" />
+      <span aria-hidden="true" className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[inherit]" />
       <svg aria-hidden className="relative size-[16px] min-[1140px]:size-[18px]" fill="currentColor" viewBox="0 0 16 16" data-name="Icon">
         <path d={path} />
       </svg>
