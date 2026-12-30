@@ -11,12 +11,14 @@ type CompareProps = {
   label?: string
   /** How much larger to show both sides, from the centre of the frame. */
   zoom?: number
+  /** How far to move both sides up, as a part of the height, to keep a tall picture clear of the handle. */
+  raise?: string
   /** The size and look of the frame, for example `aspect-video w-full`. */
   className?: string
 }
 
 /** Two versions of the same thing in one frame, with a line between them to drag. */
-export default function Compare({ before, after, action, label, zoom, className = '' }: CompareProps) {
+export default function Compare({ before, after, action, label, zoom, raise, className = '' }: CompareProps) {
   const stage = useRef<HTMLDivElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
@@ -101,8 +103,8 @@ export default function Compare({ before, after, action, label, zoom, className 
   return (
     <div ref={stage} className={`compare ${className}`} style={(touched ? { '--split': `${split}%` } : {}) as CSSProperties} onPointerDown={down} onPointerMove={follow} onPointerUp={release} onPointerCancel={leave} onPointerLeave={leave} onClick={event => { if (!dragged.current) moveTo(event.clientX) }} data-name="Compare">
       <div role={label && 'img'} aria-label={label}>
-        <div className="compare-before"><div style={{ scale: zoom }}>{before}</div></div>
-        <div className="compare-after"><div style={{ scale: zoom }}>{after}</div></div>
+        <div className="compare-before"><div style={{ scale: zoom, translate: raise && `0 -${raise}` }}>{before}</div></div>
+        <div className="compare-after"><div style={{ scale: zoom, translate: raise && `0 -${raise}` }}>{after}</div></div>
       </div>
       <div className="compare-line">
         <div role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(split ?? 50)} aria-valuetext={`${Math.round(split ?? 50)}%`} onKeyDown={press}>

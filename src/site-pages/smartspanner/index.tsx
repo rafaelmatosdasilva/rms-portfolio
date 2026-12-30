@@ -658,6 +658,7 @@ function BrandMobile() {
       <ContextMobile />
       <Compare
         zoom={1.15}
+        raise="5%"
         action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[288px] min-w-[512px] relative shrink-0 w-full"
@@ -1886,6 +1887,7 @@ function BrandTablet() {
       <ContextTablet />
       <Compare
         zoom={1.15}
+        raise="5%"
         action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[456.75px] min-w-[812px] relative shrink-0 w-full"
@@ -3100,6 +3102,7 @@ function BrandLaptop() {
       <ContextLaptop />
       <Compare
         zoom={1.15}
+        raise="5%"
         action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[715.5px] min-w-[1272px] relative shrink-0 w-full"
@@ -4326,6 +4329,7 @@ function BrandDesktop() {
       <ContextDesktop />
       <Compare
         zoom={1.15}
+        raise="5%"
         action="Compare how the logo is built with the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[945px] min-w-[1680px] relative shrink-0 w-full"
