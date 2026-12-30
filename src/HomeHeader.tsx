@@ -6,8 +6,11 @@ const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebula
 
 const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900]
 
-/** Space above and below each column, in % of the tallest one. Together they draw a rounded shape. */
-const insets = [[27, 27], [12.5, 20], [5, 10], [1.5, 4], [0, 1], [1.5, 4], [5, 10], [12.5, 20], [27, 27]]
+/** Space above each column, in % of the tallest one. */
+const insets = [27, 12.5, 5, 1.5, 0, 1.5, 5, 12.5, 27]
+
+/** Bars on each side of the portrait, from the inside out: height in % of the photo, and opacity. */
+const echoes = [[25, .5], [12, .36], [19, .26], [8, .18], [13, .13], [6, .1], [9, .07], [4, .05], [6, .04], [3, .03]]
 
 /** Colours sampled from the photo, at a point given in % of its size. */
 const samples = [
@@ -69,8 +72,7 @@ export default function HomeHeader() {
               key={tone}
               style={{
                 background: `var(--brand-${tone})`,
-                '--top': `calc(var(--scale-height) * ${insets[index][0] / 100})`,
-                '--bottom': `calc(var(--scale-height) * ${insets[index][1] / 100})`,
+                '--top': `calc(var(--scale-height) * ${insets[index] / 100})`,
               } as CSSProperties}
             >
               {/* The hair covers the numbers in between. */}
@@ -78,6 +80,13 @@ export default function HomeHeader() {
             </span>
           ))}
         </span>
+        {['left', 'right'].map(side => (
+          <span key={side} aria-hidden className="portrait-echo" data-side={side}>
+            {echoes.map(([size, opacity], index) => (
+              <i key={index} style={{ '--size': size / 100, opacity } as CSSProperties} />
+            ))}
+          </span>
+        ))}
         <span className="portrait-photo">
           <img alt="" data-name="Picture" src={homepagePortrait} width="372" height="372" />
         </span>

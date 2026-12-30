@@ -441,7 +441,7 @@
 .system-swatches {
   position: absolute;
   display: flex;
-  gap: 16px;
+  gap: 10px;
   container-type: inline-size;
   white-space: nowrap;
 }
@@ -459,7 +459,13 @@
   box-shadow: inset 0 0 0 1px #ffffff3d;
 }
 
-@container (max-width: 350px) {
+@media (min-width: 720px) {
+  .system-swatches {
+    gap: 16px;
+  }
+}
+
+@container (max-width: 356px) {
   .system-value {
     display: none;
   }
@@ -499,7 +505,7 @@ a:is(:hover, :focus-visible) .system-type {
   gap: 44px;
   justify-items: center;
   width: 100%;
-  padding: 56px 16px 32px;
+  padding: 40px 16px 32px;
   text-align: center;
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
@@ -574,7 +580,7 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .home-header-name {
-  margin-top: 16px;
+  margin-top: 8px;
   font-size: 16px;
   line-height: 24px;
   color: #ffffffb8;
@@ -635,10 +641,12 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
-   The tonal scale stands behind it as separate columns, spaced like the tiles of the project grids. */
+   The tonal scale stands behind it as separate columns, spaced like the tiles of the project grids.
+   One circle cuts both the columns and the photo at the sides and the bottom. */
 .portrait {
   --scale-width: calc(var(--photo) * .9);
   --scale-height: calc(var(--photo) * .83);
+  --gap: 5px;
 
   width: var(--photo);
   height: var(--photo);
@@ -655,11 +663,13 @@ a:is(:hover, :focus-visible) .system-type {
   bottom: 0;
   left: calc(50% - var(--scale-width) / 2);
   width: var(--scale-width);
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--scale-width) / 2) calc(var(--scale-width) / 2);
 }
 
 .portrait-scale {
   display: flex;
-  gap: 5px;
+  gap: var(--gap);
   height: var(--scale-height);
   font: 600 9px / 12px 'JetBrains Mono', monospace;
   color: #050505c7;
@@ -667,19 +677,46 @@ a:is(:hover, :focus-visible) .system-type {
 
 .portrait-scale > span {
   flex: 1;
-  margin-block: var(--top) var(--bottom);
+  margin-top: var(--top);
   padding-top: 8px;
-  border-radius: 6px;
+  border-radius: 6px 6px 0 0;
 }
 
 .portrait-scale > span:nth-child(n + 7) {
   color: #ffffffc7;
 }
 
+/* The scale carries on past the portrait in smaller, fainter bars. The header clips them,
+   so wider screens show more of them. */
+.portrait-echo {
+  position: absolute;
+  bottom: calc(var(--photo) * .425);
+  left: calc(50% + var(--scale-width) / 2 + var(--gap));
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  translate: 0 50%;
+}
+
+.portrait-echo[data-side='left'] {
+  right: calc(50% + var(--scale-width) / 2 + var(--gap));
+  left: auto;
+  flex-direction: row-reverse;
+}
+
+.portrait-echo i {
+  width: calc((var(--scale-width) - 8 * var(--gap)) / 9);
+  height: calc(var(--photo) * var(--size));
+  border-radius: min(8px, var(--photo) * .02);
+  background: var(--brand-600);
+}
+
+.portrait-echo[data-side='left'] i {
+  background: var(--brand-100);
+}
+
 .portrait-photo {
   height: 104%;
-  overflow: hidden;
-  border-radius: 0 0 50% 50% / 0 0 calc(var(--scale-height) / 2) calc(var(--scale-height) / 2);
 }
 
 .portrait-photo img {
@@ -737,7 +774,9 @@ a:is(:hover, :focus-visible) .system-type {
   grid-column: 2;
 }
 
+/* This label sits in the free space above the first column. */
 .portrait-sample[data-side='left'] {
+  width: calc(var(--photo) * .175);
   translate: -100%;
 }
 
@@ -759,10 +798,6 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 @media (max-width: 379px) {
-  .home-header {
-    padding-top: 72px;
-  }
-
   .home-header-actions {
     gap: 10px;
     font-size: 14px;
@@ -784,7 +819,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .home-header-name {
-    margin-top: 24px;
+    margin-top: 10px;
   }
 
   .home-header-actions {
@@ -792,14 +827,17 @@ a:is(:hover, :focus-visible) .system-type {
     margin-top: 22px;
   }
 
+  .portrait {
+    --gap: 9px;
+  }
+
   .portrait-scale {
-    gap: 9px;
     font-size: 11px;
   }
 
   .portrait-scale > span {
     padding-top: 18px;
-    border-radius: 8px;
+    border-radius: 8px 8px 0 0;
   }
 
   .portrait-sample > span > span {
@@ -807,26 +845,27 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* From here on the text shares its left margin with the project cards, and the portrait sits outside their grid. */
+/* From here on the headline and the portrait form one centred group, off the margins of the project cards. */
 @media (min-width: 1140px) {
   .home-header {
-    --photo: clamp(404px, 35.4vw, 510px);
-    --side: max(64px, 50% - 600px);
+    --photo: clamp(404px, 36vw, 580px);
 
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto auto;
+    gap: 12px;
     align-items: center;
+    justify-content: center;
     min-height: 576px;
-    padding: 33px max(88px, var(--side) - 28px) 33px var(--side);
+    padding: 30px 0;
     text-align: left;
   }
 
   .home-header-copy {
     justify-items: start;
-    justify-self: start;
   }
 
   .home-header h1 {
-    font-size: clamp(54px, 5vw, 72px);
+    width: 8.7em;
+    font-size: clamp(54px, 4.85vw, 84px);
   }
 
   .home-header-actions {
@@ -837,32 +876,35 @@ a:is(:hover, :focus-visible) .system-type {
   .home-header-actions .home-header-book {
     order: -1;
   }
-}
 
-@media (min-width: 1680px) {
-  .home-header {
-    --side: max(72px, 50% - 720px);
+  /* Any further left they would reach the headline. */
+  .portrait-echo[data-side='left'] i:nth-child(n + 3) {
+    display: none;
   }
 }
 
-/* Vertical notes in the page margins, clear of the content. */
+@media (min-width: 1140px) and (max-width: 1279px) {
+  .portrait-echo[data-side='left'] i:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Vertical notes in the page margins, clear of the content: screen size top left, breakpoint bottom right. */
 .system-edge {
   position: fixed;
   z-index: 5;
-  top: 24px;
-  bottom: 24px;
-  display: flex;
-  justify-content: space-between;
   writing-mode: vertical-rl;
 }
 
 .system-edge-left {
+  top: 24px;
   left: 16px;
   rotate: 180deg;
 }
 
 .system-edge-right {
   right: 16px;
+  bottom: 24px;
 }
 
 /* Phones and tablets: the colours sit on top of the image, and lines run through the gaps between cards. */

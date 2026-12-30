@@ -1,14 +1,14 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 
-/** The colour tokens of each project in index.css, such as --osm-1 to --osm-3, and their values. */
+/** The colour tokens of each project in index.css, such as --osm-1 and --osm-2, and their values. */
 const projects: Record<string, { token: string; colors: string[] }> = {
-  '/eco-economia-online': { token: '--eco', colors: ['#18d818', '#0f150f', '#090c09'] },
-  '/osm-the-art-of-engineering': { token: '--osm', colors: ['#ff4747', '#1d1616', '#120d0d'] },
-  '/smartspanner': { token: '--smartspanner', colors: ['#ffb92e', '#171512', '#0e0d0b'] },
-  '/nebulae-software': { token: '--nebulae', colors: ['#f02da1', '#131320', '#0a0b10'] },
-  '/cpr-portuguese-resuscitation-council': { token: '--cpr', colors: ['#ff4747', '#1d1616', '#120d0d'] },
-  '/slagen-and-zonen': { token: '--slagen-zonen', colors: ['#5295ff', '#131820', '#090c10'] },
+  '/eco-economia-online': { token: '--eco', colors: ['#18d818', '#0f150f'] },
+  '/osm-the-art-of-engineering': { token: '--osm', colors: ['#ff4747', '#1d1616'] },
+  '/smartspanner': { token: '--smartspanner', colors: ['#ffb92e', '#171512'] },
+  '/nebulae-software': { token: '--nebulae', colors: ['#f02da1', '#131320'] },
+  '/cpr-portuguese-resuscitation-council': { token: '--cpr', colors: ['#ff4747', '#1d1616'] },
+  '/slagen-and-zonen': { token: '--slagen-zonen', colors: ['#5295ff', '#131820'] },
 }
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -66,7 +66,7 @@ function ColorSwatches({ href, style }: { href: string; style: CSSProperties }) 
       {colors.map((color, i) => (
         <span key={color}>
           <i style={{ background: `var(${token}-${i + 1})` }} />
-          <span>{i === 0 ? `${token}-1` : `-${i + 1}`}<span className="system-value"> {color}</span></span>
+          <span>{`${token}-${i + 1}`}<span className="system-value"> {color}</span></span>
         </span>
       ))}
     </div>
@@ -144,8 +144,8 @@ export default function SystemDetails() {
         small
           ? <SmallCardDetails card={card} index={index} total={cards.length} width={document.documentElement.clientWidth} />
           : <div aria-hidden className="system-layer"><CardDetails card={card} index={index} total={cards.length} /></div>, card.host, card.href))}
-      <div aria-hidden className="system-edge system-edge-left"><span>{breakpoint}</span><span>{view.width} × {view.height}</span></div>
-      <div aria-hidden className="system-edge system-edge-right"><span>font-family: Manrope</span><span>--background #050505</span></div>
+      <div aria-hidden className="system-edge system-edge-left">{view.width} × {view.height}</div>
+      <div aria-hidden className="system-edge system-edge-right">{breakpoint}</div>
     </>
   )
 }
