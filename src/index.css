@@ -632,6 +632,7 @@ a:is(:hover, :focus-visible) .system-type {
 /* The two words that carry the running colour have the same crop marks as the project images. */
 .home-header em {
   position: relative;
+  display: inline-block;
   font-style: normal;
   color: var(--brand-500);
 }
