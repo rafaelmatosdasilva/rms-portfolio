@@ -241,6 +241,29 @@
       a[data-name='Case Study Card'] [data-grid-tile='down'] {
         animation-direction: reverse;
       }
+
+      /* Project headers start still, so the grid lands in place when a project opens. */
+      [data-name='Detail Header'] [data-grid-tile] {
+        --header-drift: -10cqh;
+
+        animation: header-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+
+      [data-name='Detail Header'] [data-grid-tile='down'] {
+        --header-drift: 10cqh;
+      }
+
+      @media (min-width: 1140px) {
+        [data-name='Detail Header'] [data-grid-tile] {
+          --header-drift: -24cqh;
+        }
+
+        [data-name='Detail Header'] [data-grid-tile='down'] {
+          --header-drift: 24cqh;
+        }
+      }
     }
   }
 
@@ -270,6 +293,10 @@
   img[data-image-unavailable='true'][alt=''] {
     visibility: hidden;
   }
+}
+
+@keyframes header-drift {
+  to { transform: translateY(var(--header-drift)); }
 }
 
 @keyframes grid-drift {
