@@ -130,7 +130,7 @@
   }
 
   [data-name='Video Background'] video {
-    filter: blur(12px);
+    filter: blur(6px);
     scale: 1.06;
   }
 
@@ -481,7 +481,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
-  --photo: min(67vw - 10px, 285px);
+  --photo: min(57vw - 9px, 242px);
   --space: 64px;
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
@@ -751,7 +751,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 @media (min-width: 720px) {
   .home-header {
-    --photo: 390px;
+    --photo: 332px;
 
     gap: 56px;
     --space: 80px;
@@ -821,8 +821,8 @@ a:is(:hover, :focus-visible) .system-type {
 
 @media (min-width: 1140px) {
   .home-header {
-    --photo: clamp(300px, 23.5vw, 380px);
-    --space: 72px;
+    --photo: clamp(255px, 20vw, 323px);
+    --space: 60px;
 
     gap: 32px;
   }
