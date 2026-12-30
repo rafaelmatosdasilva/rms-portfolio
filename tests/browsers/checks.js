@@ -40,6 +40,31 @@ const inPage = {
       count: shown('video').length,
     }
   },
+  /** The site keeps videos still when motion is reduced or the tab is hidden, so a video is then tried directly. */
+  still: () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'motion is reduced' : document.hidden ? 'the tab is hidden' : '',
+  tryVideo: () => {
+    const video = document.createElement('video')
+    video.id = 'tried-video'
+    video.muted = true
+    video.playsInline = true
+    video.preload = 'auto'
+    video.src = `/videos/${document.querySelector('[data-portfolio-video]').dataset.portfolioVideo}.mp4`
+    document.body.append(video)
+    video.play().catch(error => { video.dataset.problem = error.message })
+  },
+  triedVideo: () => {
+    const video = document.getElementById('tried-video')
+    const result = { ready: video.readyState, network: video.networkState, error: video.error ? video.error.message || video.error.code : video.dataset.problem || '' }
+    video.remove()
+    return result
+  },
+  compare: position => {
+    const frame = Array.from(document.querySelectorAll('.compare')).find(element => element.getClientRects().length)
+    if (!frame) return null
+    const { left, top, width, height } = frame.getBoundingClientRect()
+    if (position) frame.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: left + width * position, clientY: top + height / 2 }))
+    return (frame.querySelector('.compare-line').getBoundingClientRect().left - left) / width
+  },
   selection: () => {
     const words = Array.from(document.querySelectorAll('.selected-text')).filter(element => element.offsetParent)
     return [words.length, words.filter(word => word.dataset.selected).length]
@@ -97,7 +122,19 @@ export async function checkPage(page, path, name) {
   const media = await page.run(inPage.media)
   expect(!media.images.length, `images that did not load: ${media.images.join(', ')}`)
   expect(!media.videos.length, `videos with errors: ${media.videos.join(', ')}`)
-  expect(!media.count || Math.max(videos, media.ready), `none of the ${media.count} videos can play`)
+  if (media.count && !Math.max(videos, media.ready)) {
+    const still = await page.run(inPage.still)
+    await page.run(inPage.tryVideo)
+    await page.wait(4000)
+    const tried = await page.run(inPage.triedVideo)
+    expect(still && tried.ready > 1, `none of the ${media.count} videos play (${still || 'nothing holds them back'}), and one tried directly gives ${JSON.stringify(tried)}`)
+  }
+  if (path === '/smartspanner') {
+    await page.run(inPage.compare, .6)
+    await page.wait(1000)
+    const split = await page.run(inPage.compare)
+    expect(split !== null && Math.abs(split - .6) < .02, `the comparison line is at ${split} after a click at 0.6`)
+  }
   const [words, selected] = await page.run(inPage.selection)
   expect(words === selected, `${words - selected} of ${words} highlighted words were not selected`)
   const overflow = await page.run(inPage.overflow)
