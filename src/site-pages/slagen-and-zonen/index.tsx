@@ -1,10 +1,11 @@
+import Compare from "../../Compare";
+import { SlagenLogoConstruction, SlagenLogoFinished } from "../../logos/Slagen";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/16f26df0308041e2bb2414b4f8f6a16c117bf1bf.png";
-const imgImg = "/assets/0516df08ae326782092723fa6923d4e8dfdb6207.png";
 const imgImg1 = "/assets/a9132624bd4ec17122321922114b90d53e3f056a.png";
 const imgImg2 = "/assets/81a03ccc452346a1c793d13ca6018db7176f8b94.png";
 const imgImg3 = "/assets/bafebfe0c0389078e7014f5c72a815f42f46497d.png";
@@ -303,9 +304,13 @@ function IdentityMobile() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3352">
-        <img alt="'Slägen & Zonen' logo on a grid background, emphasizing craftsmanship." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<SlagenLogoConstruction />}
+        after={<SlagenLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3353">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1017,9 +1022,13 @@ function IdentityTablet() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3331">
-        <img alt="'Slägen & Zonen' logo on a grid background, emphasizing craftsmanship." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<SlagenLogoConstruction />}
+        after={<SlagenLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3332">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1721,9 +1730,13 @@ function IdentityLaptop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3310">
-        <img alt="'Slägen & Zonen' logo on a grid background, emphasizing craftsmanship." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<SlagenLogoConstruction />}
+        after={<SlagenLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3311">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2432,9 +2445,13 @@ function IdentityDesktop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3289">
-        <img alt="'Slägen & Zonen' logo on a grid background, emphasizing craftsmanship." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<SlagenLogoConstruction />}
+        after={<SlagenLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3290">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>

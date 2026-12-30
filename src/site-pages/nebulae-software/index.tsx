@@ -1,8 +1,9 @@
+import Compare from "../../Compare";
+import { NebulaeLogoConstruction, NebulaeLogoFinished } from "../../logos/Nebulae";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/92473e7d6da16195ba34a43a0e373942df150ee3.png";
-const imgImg = "/assets/78d40a351e9284680a18993cee76ccd972e4b822.png";
 const imgImg1 = "/assets/20ee741fdf84506b7d7740a3acfd9292fedc46df.png";
 const imgImg2 = "/assets/83f3542e02e9cc2a1011352e52063f8b003c17b7.png";
 const imgImg3 = "/assets/707377a44ba337711e415d93969d0cfe0f8b3dae.png";
@@ -426,9 +427,13 @@ function IdentityMobile() {
         </div>
       </div>
       <ContextMobile />
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316220">
-        <img alt="Logo of Nebulae Software, with a stylized symbol and the company name in bold typography." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<NebulaeLogoConstruction />}
+        after={<NebulaeLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316221">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1106,9 +1111,13 @@ function IdentityTablet() {
         </div>
       </div>
       <ContextTablet />
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316184">
-        <img alt="Logo of Nebulae Software, with a stylized symbol and the company name in bold typography." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<NebulaeLogoConstruction />}
+        after={<NebulaeLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316185">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1796,9 +1805,13 @@ function IdentityLaptop() {
         </div>
       </div>
       <ContextLaptop />
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316148">
-        <img alt="Logo of Nebulae Software, with a stylized symbol and the company name in bold typography." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<NebulaeLogoConstruction />}
+        after={<NebulaeLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316149">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2475,9 +2488,13 @@ function IdentityDesktop() {
         </div>
       </div>
       <ContextDesktop />
-      <div className="aspect-[1680/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316112">
-        <img alt="Logo of Nebulae Software, with a stylized symbol and the company name in bold typography." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
-      </div>
+      <Compare
+        action="Compare how the logo is built with the finished logo"
+        label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
+        className="aspect-[1680/1080] relative shrink-0 w-full"
+        before={<NebulaeLogoConstruction />}
+        after={<NebulaeLogoFinished />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316113">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
