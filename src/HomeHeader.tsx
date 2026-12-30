@@ -6,9 +6,6 @@ const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebula
 
 const tones = [100, 200, 300, 400, 500, 600, 700, 800, 900]
 
-/** Where the number of each outer tone sits inside the circle, in % of its height. The hair covers the ones in between. */
-const numbers: Record<number, number> = { 100: 35, 200: 19, 800: 19, 900: 35 }
-
 /**
  * Notes that describe the photo as if it were a component, at a point given in % of its size.
  * The lines on the right end at the same place. Colours are sampled from the photo. Phones leave out the wide ones.
@@ -73,15 +70,7 @@ export default function HomeHeader() {
       <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <span aria-hidden className="portrait-scale">
           {tones.map(tone => (
-            <span
-              key={tone}
-              style={{
-                background: `var(--brand-${tone})`,
-                '--top': `calc(var(--scale-width) * ${(numbers[tone] ?? 0) / 100})`,
-              } as CSSProperties}
-            >
-              {tone in numbers ? tone : null}
-            </span>
+            <span key={tone} style={{ background: `var(--brand-${tone})` }} />
           ))}
         </span>
         <span className="portrait-photo">

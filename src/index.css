@@ -489,6 +489,7 @@ a:is(:hover, :focus-visible) .system-type {
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
   --photo: min(65vw - 10px, 276px);
+  --space: 64px;
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
   --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
@@ -505,7 +506,8 @@ a:is(:hover, :focus-visible) .system-type {
   gap: 44px;
   justify-items: center;
   width: 100%;
-  padding: 40px 16px 32px;
+  /* The photo starts with 6% of empty space above the hair, so both margins look the same. */
+  padding: calc(var(--space) - var(--photo) * .06) 16px var(--space);
   text-align: center;
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
@@ -668,17 +670,10 @@ a:is(:hover, :focus-visible) .system-type {
   display: flex;
   height: var(--scale-width);
   border-radius: 50%;
-  font: 600 9px / 12px 'JetBrains Mono', monospace;
-  color: #050505c7;
 }
 
 .portrait-scale > span {
   flex: 1;
-  padding-top: var(--top);
-}
-
-.portrait-scale > span:nth-child(n + 7) {
-  color: #ffffffc7;
 }
 
 .portrait-photo {
@@ -786,7 +781,7 @@ a:is(:hover, :focus-visible) .system-type {
     --photo: 380px;
 
     gap: 56px;
-    padding: 48px 48px 44px;
+    --space: 80px;
   }
 
   .home-header-name {
@@ -796,10 +791,6 @@ a:is(:hover, :focus-visible) .system-type {
   .home-header-actions {
     gap: 28px;
     margin-top: 28px;
-  }
-
-  .portrait-scale {
-    font-size: 11px;
   }
 
   .portrait-note {
@@ -826,13 +817,13 @@ a:is(:hover, :focus-visible) .system-type {
 @media (min-width: 1140px) {
   .home-header {
     --photo: clamp(404px, 36vw, 580px);
+    --space: 108px;
 
     grid-template-columns: auto auto;
     gap: 12px;
     align-items: center;
     justify-content: center;
-    min-height: 576px;
-    padding: 30px 0;
+    padding-inline: 0;
     text-align: left;
   }
 
