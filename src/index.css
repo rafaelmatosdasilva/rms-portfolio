@@ -134,13 +134,8 @@
   }
 
   /* The header text sits on top of this video, so its own text is blurred. */
-  [data-name='Video Background'] {
-    overflow: clip;
-  }
-
   [data-name='Video Background'] video {
     filter: blur(3px);
-    scale: 1.06;
   }
 
   [data-name='Colorshift'] > [data-name='Background'] {
@@ -359,7 +354,7 @@
   --text-title: #ffffffe0;
   --text-body: #ffffffb8;
   --text-muted: #ffffff8f;
-  --text-note: #ffffff7a;
+  --text-note: #ffffff80;
   --line-mark: #ffffff66;
 }
 
@@ -598,7 +593,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 /* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
 /* Videos in project pages also have a small cross halfway along each side. */
-.system-frame .system-crop b {
+.system-frame .system-crop span {
   position: absolute;
   width: 7px;
   height: 7px;
@@ -607,10 +602,10 @@ a:is(:hover, :focus-visible) .system-type {
     linear-gradient(var(--line-mark) 0 0) center / 1px 100% no-repeat;
 }
 
-.system-frame .system-crop b:nth-of-type(1) { top: -15px; left: calc(50% - 3.5px); }
-.system-frame .system-crop b:nth-of-type(2) { right: -15px; top: calc(50% - 3.5px); }
-.system-frame .system-crop b:nth-of-type(3) { bottom: -15px; left: calc(50% - 3.5px); }
-.system-frame .system-crop b:nth-of-type(4) { left: -15px; top: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(1) { top: -15px; left: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(2) { right: -15px; top: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(3) { bottom: -15px; left: calc(50% - 3.5px); }
+.system-frame .system-crop span:nth-of-type(4) { left: -15px; top: calc(50% - 3.5px); }
 
 /* A dimension line along each gallery row, above the first and below the second, with the real size,
    corner radius and spacing of its images. It travels with them. */
@@ -653,7 +648,7 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* The square corners that the radius cuts away. */
-.marquee-notes b {
+.marquee-notes em {
   position: absolute;
   background:
     linear-gradient(#ffffff52 0 0) 0 0 / var(--r) 1px, linear-gradient(#ffffff52 0 0) 0 0 / 1px var(--r),
@@ -664,7 +659,7 @@ a:is(:hover, :focus-visible) .system-type {
   top: 21px;
 }
 
-[data-marquee-direction='right'] .marquee-notes b {
+[data-marquee-direction='right'] .marquee-notes em {
   top: auto;
   bottom: 21px;
 }
@@ -912,10 +907,16 @@ a:is(:hover, :focus-visible) .system-type {
 
   width: var(--photo);
   height: var(--photo);
+}
+
+.portrait button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   cursor: pointer;
 }
 
-.portrait:focus-visible {
+.portrait button:focus-visible {
   border-radius: 16px;
 }
 
@@ -959,8 +960,7 @@ a:is(:hover, :focus-visible) .system-type {
   --note-reach: 24px;
 
   position: absolute;
-  height: 1px;
-  background: #ffffff80;
+  border-top: 1px solid #ffffff80;
   font: 600 10px / 14px 'JetBrains Mono', monospace;
   color: var(--text-muted);
 }
@@ -974,7 +974,7 @@ a:is(:hover, :focus-visible) .system-type {
   text-align: left;
 }
 
-.portrait-note b {
+.portrait-note strong {
   font-weight: inherit;
   color: var(--text-body);
 }
@@ -1106,7 +1106,9 @@ a:is(:hover, :focus-visible) .system-type {
 /* Vertical notes in the page margins, clear of the content: screen size top left, breakpoint bottom right. */
 .system-edge {
   font-size: 12px;
-  color: var(--text-muted);
+  color: #8f8f8f;
+  /* Turns dark over light images, so it can always be read. */
+  mix-blend-mode: difference;
   position: fixed;
   z-index: 5;
   writing-mode: vertical-rl;

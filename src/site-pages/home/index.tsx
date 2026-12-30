@@ -678,10 +678,10 @@ function TimelineDefaultMobile() {
 function TitleMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47407;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I97:47407;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I97:47407;13:7656">
         ECO - Economia Online
-      </h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47407;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      </h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47407;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -791,12 +791,12 @@ function CardMobile() {
 function TitleMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47853;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I97:47853;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I97:47853;13:7656">
         OSM - The Art of Engineering
-      </h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47853;13:7657">
+      </h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47853;13:7657">
         Engineering heritage redesigned into an industrial reference
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -906,12 +906,12 @@ function CardMobile1() {
 function TitleMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I59:583287;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#ffb92e] text-[15px] w-full" data-node-id="I59:583287;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#ffb92e] text-[15px] w-full" data-node-id="I59:583287;13:7656">
         Smartspanner
-      </h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I59:583287;13:7657">
+      </h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I59:583287;13:7657">
         Proactive maintenance tools designed for global operations
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -1021,12 +1021,12 @@ function CardMobile2() {
 function TitleMobile3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I120:317799;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#f02da1] text-[15px] w-full" data-node-id="I120:317799;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f02da1] text-[15px] w-full" data-node-id="I120:317799;13:7656">
         Nebulae Software
-      </h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I120:317799;13:7657">
+      </h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I120:317799;13:7657">
         Cloud software partner branded for startup transformation
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -1136,12 +1136,12 @@ function CardMobile3() {
 function TitleMobile4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I61:771519;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I61:771519;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I61:771519;13:7656">
         Portuguese Resuscitation Council
-      </h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I61:771519;13:7657">
+      </h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I61:771519;13:7657">
         A life-saving mission evolved into trusted public identity
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -1251,10 +1251,10 @@ function CardMobile4() {
 function TitleMobile5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I159:24187;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#5295ff] text-[15px] w-full" data-node-id="I159:24187;13:7656">{`Slägen & Zonen`}</h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I159:24187;13:7657">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#5295ff] text-[15px] w-full" data-node-id="I159:24187;13:7656">{`Slägen & Zonen`}</h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I159:24187;13:7657">
         Bespoke tailoring reborn as modern executive menswear
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -2065,10 +2065,10 @@ function TimelineDefaultTablet() {
 function TitleTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47406;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I97:47406;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I97:47406;13:7656">
         ECO - Economia Online
-      </h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47406;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      </h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47406;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -2188,12 +2188,12 @@ function CardTablet() {
 function TitleTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47852;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I97:47852;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I97:47852;13:7656">
         OSM - The Art of Engineering
-      </h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47852;13:7657">
+      </h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47852;13:7657">
         Engineering heritage redesigned into an industrial reference
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -2313,12 +2313,12 @@ function CardTablet1() {
 function TitleTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I59:583286;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#ffb92e] text-[17px] w-full" data-node-id="I59:583286;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#ffb92e] text-[17px] w-full" data-node-id="I59:583286;13:7656">
         Smartspanner
-      </h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I59:583286;13:7657">
+      </h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I59:583286;13:7657">
         Proactive maintenance tools designed for global operations
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -2438,12 +2438,12 @@ function CardTablet2() {
 function TitleTablet3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I120:317798;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#f02da1] text-[17px] w-full" data-node-id="I120:317798;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#f02da1] text-[17px] w-full" data-node-id="I120:317798;13:7656">
         Nebulae Software
-      </h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I120:317798;13:7657">
+      </h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I120:317798;13:7657">
         Cloud software partner branded for startup transformation
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -2563,12 +2563,12 @@ function CardTablet3() {
 function TitleTablet4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I61:771520;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I61:771520;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I61:771520;13:7656">
         Portuguese Resuscitation Council
-      </h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I61:771520;13:7657">
+      </h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I61:771520;13:7657">
         A life-saving mission evolved into trusted public identity
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -2688,10 +2688,10 @@ function CardTablet4() {
 function TitleTablet5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I159:24186;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#5295ff] text-[17px] w-full" data-node-id="I159:24186;13:7656">{`Slägen & Zonen`}</h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I159:24186;13:7657">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#5295ff] text-[17px] w-full" data-node-id="I159:24186;13:7656">{`Slägen & Zonen`}</h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I159:24186;13:7657">
         Bespoke tailoring reborn as modern executive menswear
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -3524,10 +3524,10 @@ function ImageContainerLaptop() {
 function TitleLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47405;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47405;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47405;23:3011">
         ECO - Economia Online
-      </h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47405;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      </h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47405;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -3622,12 +3622,12 @@ function ContainerLaptop() {
 function TitleLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47851;432:79515">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I97:47851;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I97:47851;432:79516">
         OSM - The Art of Engineering
-      </h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47851;432:79517">
+      </h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47851;432:79517">
         Engineering heritage redesigned into an industrial reference
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -3746,12 +3746,12 @@ function ImageContainerLaptop2() {
 function TitleLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I59:583285;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#ffb92e] text-[18px] whitespace-nowrap" data-node-id="I59:583285;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#ffb92e] text-[18px] whitespace-nowrap" data-node-id="I59:583285;23:3011">
         Smartspanner
-      </h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I59:583285;1:61">
+      </h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I59:583285;1:61">
         Proactive maintenance tools designed for global operations
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -3846,12 +3846,12 @@ function ContainerLaptop2() {
 function TitleLaptop3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I120:317797;432:79515">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I120:317797;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I120:317797;432:79516">
         Nebulae Software
-      </h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I120:317797;432:79517">
+      </h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I120:317797;432:79517">
         Cloud software partner branded for startup transformation
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -3970,12 +3970,12 @@ function ImageContainerLaptop4() {
 function TitleLaptop4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I61:771521;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I61:771521;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I61:771521;23:3011">
         Portuguese Resuscitation Council
-      </h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I61:771521;1:61">
+      </h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I61:771521;1:61">
         A life-saving mission evolved into trusted public identity
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -4070,10 +4070,10 @@ function ContainerLaptop4() {
 function TitleLaptop5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I159:24185;432:79515">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#5295ff] text-[18px] whitespace-nowrap" data-node-id="I159:24185;432:79516">{`Slägen & Zonen`}</h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I159:24185;432:79517">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#5295ff] text-[18px] whitespace-nowrap" data-node-id="I159:24185;432:79516">{`Slägen & Zonen`}</h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I159:24185;432:79517">
         Bespoke tailoring reborn as modern executive menswear
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -4899,10 +4899,10 @@ function ImageContainerDesktop() {
 function TitleDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47404;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47404;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47404;23:3011">
         ECO - Economia Online
-      </h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47404;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      </h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47404;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -4997,12 +4997,12 @@ function ContainerDesktop() {
 function TitleDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47850;432:79515">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I97:47850;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I97:47850;432:79516">
         OSM - The Art of Engineering
-      </h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47850;432:79517">
+      </h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47850;432:79517">
         Engineering heritage redesigned into an industrial reference
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -5121,12 +5121,12 @@ function ImageContainerDesktop2() {
 function TitleDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I59:583284;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#ffb92e] text-[18px] whitespace-nowrap" data-node-id="I59:583284;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#ffb92e] text-[18px] whitespace-nowrap" data-node-id="I59:583284;23:3011">
         Smartspanner
-      </h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I59:583284;1:61">
+      </h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I59:583284;1:61">
         Proactive maintenance tools designed for global operations
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -5221,12 +5221,12 @@ function ContainerDesktop2() {
 function TitleDesktop3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I120:317796;432:79515">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I120:317796;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I120:317796;432:79516">
         Nebulae Software
-      </h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I120:317796;432:79517">
+      </h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I120:317796;432:79517">
         Cloud software partner branded for startup transformation
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -5345,12 +5345,12 @@ function ImageContainerDesktop4() {
 function TitleDesktop4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I61:771518;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I61:771518;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I61:771518;23:3011">
         Portuguese Resuscitation Council
-      </h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I61:771518;1:61">
+      </h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I61:771518;1:61">
         A life-saving mission evolved into trusted public identity
-      </h4>
+      </h3>
     </div>
   );
 }
@@ -5445,10 +5445,10 @@ function ContainerDesktop4() {
 function TitleDesktop5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I159:24184;432:79515">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#5295ff] text-[18px] whitespace-nowrap" data-node-id="I159:24184;432:79516">{`Slägen & Zonen`}</h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I159:24184;432:79517">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#5295ff] text-[18px] whitespace-nowrap" data-node-id="I159:24184;432:79516">{`Slägen & Zonen`}</h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I159:24184;432:79517">
         Bespoke tailoring reborn as modern executive menswear
-      </h4>
+      </h3>
     </div>
   );
 }

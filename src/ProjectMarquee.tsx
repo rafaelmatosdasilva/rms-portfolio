@@ -32,7 +32,7 @@ function MarqueeNotes({ items, length }: { items: Item[]; length: number }) {
             <i style={{ left: x + width - 1 }} />
             <span style={{ left: (end + x) / 2 }}>{Math.round(x - end)}</span>
             <span style={{ left: x + width / 2 }}>{width > height * 1.2 ? `${Math.round(width)} × ${Math.round(height)}` : `radius ${radius}`}</span>
-            <b style={{ left: x, width, height, '--r': `${radius}px` } as CSSProperties} />
+            <em style={{ left: x, width, height, '--r': `${radius}px` } as CSSProperties} />
           </Fragment>
         );
       })}

@@ -101,7 +101,8 @@ export default function HomeHeader() {
           <LineButton icon={false} href="https://github.com/rafaelmatosdasilva">GitHub</LineButton>
         </div>
       </div>
-      <button className="portrait" type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
+      <div className="portrait">
+        <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <span aria-hidden className="portrait-scale">
           {tones.map(tone => (
             <span key={tone} style={{ background: `var(--brand-${tone})` }} />
@@ -110,6 +111,7 @@ export default function HomeHeader() {
         <span className="portrait-photo">
           <img alt="" data-name="Picture" src={homepagePortrait} width="720" height="720" />
         </span>
+        </button>
         {notes.map(({ name, value, short, x, y, edge, left }) => (
           <span
             key={name}
@@ -120,12 +122,12 @@ export default function HomeHeader() {
             style={{ left: `${x}%`, top: `${y}%`, width: `calc(${Math.abs(edge - x).toFixed(1)}% + var(--note-reach))` }}
           >
             <span>
-              <b>{name}</b>
+              <strong>{name}</strong>
               {short ? <><span className="portrait-note-long">{value}</span><span className="portrait-note-short">{short}</span></> : value}
             </span>
           </span>
         ))}
-      </button>
+      </div>
     </header>
   )
 }

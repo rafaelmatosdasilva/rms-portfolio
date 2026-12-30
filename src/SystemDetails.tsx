@@ -64,7 +64,7 @@ const place = ({ x, y, w, h }: Box): CSSProperties => ({ left: x, top: y, width:
 const px = (value: number) => Math.round(value)
 
 function CropMarks({ box, middle = false }: { box: Box; middle?: boolean }) {
-  return <div className="system-crop" style={place(box)}><i /><i /><i /><i />{middle && <><b /><b /><b /><b /></>}</div>
+  return <div className="system-crop" style={place(box)}><i /><i /><i /><i />{middle && <><span /><span /><span /><span /></>}</div>
 }
 
 /** The project colours as small squares next to the image, each with its token name. */
