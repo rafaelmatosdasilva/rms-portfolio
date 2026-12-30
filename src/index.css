@@ -205,9 +205,8 @@
     }
 
     a[data-name='Case Study Card'] > div > div > [data-name='Background'],
-    a[data-name='Case Study Card'] [data-name='ButtonMask'],
-    a[data-name='Case Study Card'] [data-name='Image Container'] [data-name='Hero Image'] {
-      transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), margin-block-start 400ms cubic-bezier(.42, 0, .58, 1), scale 400ms cubic-bezier(.42, 0, .58, 1);
+    a[data-name='Case Study Card'] [data-name='ButtonMask'] {
+      transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), margin-block-start 400ms cubic-bezier(.42, 0, .58, 1);
     }
 
     a[data-name='Case Study Card']:is(:hover, :focus-visible) > div > div > [data-name='Background'] {
@@ -220,21 +219,17 @@
       opacity: 1;
     }
 
-    a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-name='Image Container'] [data-name='Hero Image'] {
-      scale: 1.031;
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       a[data-name='Case Study Card'] [data-grid-tile] {
-        transition: translate 600ms cubic-bezier(.2, .8, .2, 1);
+        transition: translate 900ms cubic-bezier(.22, 1, .36, 1);
       }
 
       a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='up'] {
-        translate: 0 -6px;
+        translate: 0 -16px;
       }
 
       a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='down'] {
-        translate: 0 6px;
+        translate: 0 16px;
       }
     }
   }
