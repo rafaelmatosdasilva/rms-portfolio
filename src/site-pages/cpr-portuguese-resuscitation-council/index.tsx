@@ -2204,7 +2204,7 @@ function ButtonMaskLaptop() {
 
 function ContentLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I195:315457;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I195:315457;1:59">
       <HeaderLaptop3 />
       <ButtonMaskLaptop />
     </div>
@@ -2224,7 +2224,7 @@ function CaseStudyCardLaptop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315457">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop4 />
           <div className="absolute bg-[#131320] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I195:315457;111:252952" />
         </div>
@@ -2961,7 +2961,7 @@ function CaseStudyCardDesktop() {
   return (
     <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315456">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+        <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop5 />
           <div className="absolute bg-[#131320] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I195:315456;111:252952" />
         </div>

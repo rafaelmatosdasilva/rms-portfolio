@@ -130,7 +130,7 @@
   }
 
   [data-name='Video Background'] video {
-    filter: blur(6px);
+    filter: blur(3px);
     scale: 1.06;
   }
 
@@ -331,6 +331,29 @@
   to { transform: translateY(-10cqh); }
 }
 
+/* Space above and below the content of the home header and, on desktop, of every project strip. */
+:root {
+  --section-space: 48px;
+}
+
+@media (min-width: 720px) {
+  :root {
+    --section-space: 64px;
+  }
+}
+
+@media (min-width: 1140px) {
+  :root {
+    --section-space: 76px;
+  }
+}
+
+@media (min-width: 1680px) {
+  :root {
+    --section-space: 106px;
+  }
+}
+
 /* Project colours, matching the Figma variables of the same name (OSM/1 is --osm-1). */
 :root {
   --background: #050505;
@@ -482,7 +505,6 @@ a:is(:hover, :focus-visible) .system-type {
 /* Home header: the video shows through from behind, tinted by the running colour. */
 .home-header {
   --photo: min(49vw - 8px, 206px);
-  --space: 64px;
   --brand-500: var(--header-color);
   --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
   --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
@@ -500,7 +522,7 @@ a:is(:hover, :focus-visible) .system-type {
   justify-items: center;
   width: 100%;
   /* The photo starts with 6% of empty space above the hair, so both margins look the same. */
-  padding: calc(var(--space) - var(--photo) * .06) 16px var(--space);
+  padding: calc(var(--section-space) - var(--photo) * .06) 16px var(--section-space);
   text-align: center;
   overflow: clip;
   font-family: 'Manrope:Bold', sans-serif;
@@ -756,7 +778,6 @@ a:is(:hover, :focus-visible) .system-type {
     --photo: 332px;
 
     gap: 56px;
-    --space: 80px;
   }
 
   .home-header-name {
@@ -795,7 +816,7 @@ a:is(:hover, :focus-visible) .system-type {
     .portrait-note {
       animation: head-grow linear both;
       animation-timeline: scroll(root);
-      animation-range: 0 calc(var(--photo) + var(--space));
+      animation-range: 0 calc(var(--photo) + var(--section-space));
     }
 
     .portrait-photo img {
@@ -826,7 +847,6 @@ a:is(:hover, :focus-visible) .system-type {
 @media (min-width: 1140px) {
   .home-header {
     --photo: clamp(255px, 20vw, 323px);
-    --space: 60px;
 
     gap: 16px;
   }

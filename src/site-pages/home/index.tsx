@@ -3600,7 +3600,7 @@ function ButtonMaskLaptop() {
 
 function ContentLaptop1() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I97:47405;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I97:47405;1:59">
       <HeaderLaptop />
       <ButtonMaskLaptop />
     </div>
@@ -3700,7 +3700,7 @@ function ButtonMaskLaptop1() {
 
 function ContentLaptop2() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I97:47851;432:79513">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I97:47851;432:79513">
       <HeaderLaptop1 />
       <ButtonMaskLaptop1 />
     </div>
@@ -3824,7 +3824,7 @@ function ButtonMaskLaptop2() {
 
 function ContentLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I59:583285;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I59:583285;1:59">
       <HeaderLaptop2 />
       <ButtonMaskLaptop2 />
     </div>
@@ -3924,7 +3924,7 @@ function ButtonMaskLaptop3() {
 
 function ContentLaptop4() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I120:317797;432:79513">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I120:317797;432:79513">
       <HeaderLaptop3 />
       <ButtonMaskLaptop3 />
     </div>
@@ -4048,7 +4048,7 @@ function ButtonMaskLaptop4() {
 
 function ContentLaptop5() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I61:771521;1:59">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I61:771521;1:59">
       <HeaderLaptop4 />
       <ButtonMaskLaptop4 />
     </div>
@@ -4146,7 +4146,7 @@ function ButtonMaskLaptop5() {
 
 function ContentLaptop6() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[440px] min-w-[640px] relative" data-name="Content" data-node-id="I159:24185;432:79513">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content" data-node-id="I159:24185;432:79513">
       <HeaderLaptop5 />
       <ButtonMaskLaptop5 />
     </div>
@@ -4179,7 +4179,7 @@ function ListLaptop() {
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47373">
       <a className="relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47405">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop />
             <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I97:47405;111:252952" />
           </div>
@@ -4187,7 +4187,7 @@ function ListLaptop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47851">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop1 />
             <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I97:47851;432:79525" />
           </div>
@@ -4195,7 +4195,7 @@ function ListLaptop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583285">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop2 />
             <div className="absolute bg-[#171512] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I59:583285;111:252952" />
           </div>
@@ -4203,7 +4203,7 @@ function ListLaptop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317797">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop3 />
             <div className="absolute bg-[#131320] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I120:317797;432:79525" />
           </div>
@@ -4211,7 +4211,7 @@ function ListLaptop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771521">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop4 />
             <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I61:771521;111:252952" />
           </div>
@@ -4219,7 +4219,7 @@ function ListLaptop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24185">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[92px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop5 />
             <div className="absolute bg-[#131820] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I159:24185;432:79525" />
           </div>
@@ -5554,7 +5554,7 @@ function ListDesktop() {
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47370">
       <a className="relative rounded-[32px] shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47404">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop />
             <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I97:47404;111:252952" />
           </div>
@@ -5562,7 +5562,7 @@ function ListDesktop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47850">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop1 />
             <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I97:47850;432:79525" />
           </div>
@@ -5570,7 +5570,7 @@ function ListDesktop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583284">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop2 />
             <div className="absolute bg-[#171512] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I59:583284;111:252952" />
           </div>
@@ -5578,7 +5578,7 @@ function ListDesktop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317796">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop3 />
             <div className="absolute bg-[#131320] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I120:317796;432:79525" />
           </div>
@@ -5586,7 +5586,7 @@ function ListDesktop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771518">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop4 />
             <div className="absolute bg-[#1d1616] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I61:771518;111:252952" />
           </div>
@@ -5594,7 +5594,7 @@ function ListDesktop() {
       </a>
       <a className="relative rounded-[32px] shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24184">
         <div className="flex flex-row justify-center size-full">
-          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[122px] relative size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop5 />
             <div className="absolute bg-[#131820] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I159:24184;432:79525" />
           </div>
