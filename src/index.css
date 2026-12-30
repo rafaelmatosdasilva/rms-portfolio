@@ -479,7 +479,8 @@
   gap: 6px;
 }
 
-.system-swatches i {
+.system-swatches i,
+.marquee-notes b {
   width: 8px;
   height: 8px;
   border-radius: 2px;
@@ -612,14 +613,12 @@ a:is(:hover, :focus-visible) .system-type {
 .system-frame .system-crop span:nth-of-type(3) { bottom: -9px; left: calc(50% - 2.5px); }
 .system-frame .system-crop span:nth-of-type(4) { left: -9px; top: calc(50% - 2.5px); }
 
-/* A dimension line along each gallery row, above the first and below the second, with the real size,
-   corner radius and spacing of its images. It travels with them. */
+/* A line along each gallery row, above the first and below the second, with colours taken from each
+   picture. It travels with the images. */
 .marquee-notes {
   position: absolute;
   inset: auto 0 calc(100% + 12px);
   height: 9px;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
-  color: var(--text-note);
   pointer-events: none;
 }
 
@@ -636,13 +635,14 @@ a:is(:hover, :focus-visible) .system-type {
 
 .marquee-notes span {
   position: absolute;
-  bottom: 13px;
+  bottom: 17px;
+  display: flex;
+  gap: 6px;
   translate: -50% 0;
-  white-space: nowrap;
 }
 
 [data-marquee-direction='right'] .marquee-notes span {
-  top: 13px;
+  top: 17px;
   bottom: auto;
 }
 
