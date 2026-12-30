@@ -210,6 +210,20 @@
     a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-name='Image Container'] [data-name='Hero Image'] {
       scale: 1.031;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      a[data-name='Case Study Card'] [data-grid-tile] {
+        transition: translate 600ms cubic-bezier(.2, .8, .2, 1);
+      }
+
+      a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='up'] {
+        translate: 0 -6px;
+      }
+
+      a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='down'] {
+        translate: 0 6px;
+      }
+    }
   }
 
   @media (min-width: 1680px) {

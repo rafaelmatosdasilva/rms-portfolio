@@ -1,3 +1,4 @@
+import AnimatedGrid from "../../AnimatedGrid";
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
 import { homepageLeadImage as imgHeroImage, homepagePortraits } from "../../../homepage-images";
@@ -870,7 +871,9 @@ function ImageContainerMobile() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile />
           <div className="absolute bg-[#090c09] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47407;60:726019">
-            <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+            <AnimatedGrid grid="eco">
+              <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c09] to-[90%]" data-name="gradient" data-node-id="I97:47407;60:726019;417:31229" />
           </div>
         </div>
@@ -983,7 +986,9 @@ function ImageContainerMobile1() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile1 />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47853;60:726019">
-            <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="osm">
+              <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
           </div>
         </div>
       </div>
@@ -1095,7 +1100,9 @@ function ImageContainerMobile2() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile2 />
           <div className="absolute bg-[#0e0d0b] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I59:583287;60:726019">
-            <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+            <AnimatedGrid grid="smartspanner">
+              <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I59:583287;60:726019;417:37361" />
           </div>
         </div>
@@ -1208,7 +1215,9 @@ function ImageContainerMobile3() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile3 />
           <div className="absolute bg-[#0a0b10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I120:317799;60:726019">
-            <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+            <AnimatedGrid grid="nebulae">
+              <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I120:317799;60:726019;417:37389" />
           </div>
         </div>
@@ -1321,7 +1330,9 @@ function ImageContainerMobile4() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile4 />
           <div className="absolute bg-[#120d0d] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I61:771519;60:726019">
-            <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+            <AnimatedGrid grid="cpr">
+              <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+            </AnimatedGrid>
           </div>
         </div>
       </div>
@@ -1431,7 +1442,9 @@ function ImageContainerMobile5() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskMobile5 />
           <div className="absolute bg-[#090c10] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I159:24187;60:726019">
-            <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+            <AnimatedGrid grid="slagen">
+              <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I159:24187;60:726019;417:37403" />
           </div>
         </div>
@@ -2369,7 +2382,9 @@ function ImageContainerTablet() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet />
           <div className="absolute bg-[#090c09] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47406;60:726019">
-            <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+            <AnimatedGrid grid="eco">
+              <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c09] to-[90%]" data-name="gradient" data-node-id="I97:47406;60:726019;417:31229" />
           </div>
         </div>
@@ -2492,7 +2507,9 @@ function ImageContainerTablet1() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet1 />
           <div className="absolute bg-[#120d0d] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I97:47852;60:726019">
-            <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            <AnimatedGrid grid="osm">
+              <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#120d0d] to-[90%]" data-name="gradient" data-node-id="I97:47852;60:726019;417:21630" />
           </div>
         </div>
@@ -2615,7 +2632,9 @@ function ImageContainerTablet2() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet2 />
           <div className="absolute bg-[#0e0d0b] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I59:583286;60:726019">
-            <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+            <AnimatedGrid grid="smartspanner">
+              <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0e0d0b] to-[90%]" data-name="gradient" data-node-id="I59:583286;60:726019;417:37361" />
           </div>
         </div>
@@ -2738,7 +2757,9 @@ function ImageContainerTablet3() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet3 />
           <div className="absolute bg-[#0a0b10] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I120:317798;60:726019">
-            <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+            <AnimatedGrid grid="nebulae">
+              <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#0a0b10] to-[90%]" data-name="gradient" data-node-id="I120:317798;60:726019;417:37389" />
           </div>
         </div>
@@ -2861,7 +2882,9 @@ function ImageContainerTablet4() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet4 />
           <div className="absolute bg-[#120d0d] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I61:771520;60:726019">
-            <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+            <AnimatedGrid grid="cpr">
+              <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+            </AnimatedGrid>
           </div>
         </div>
       </div>
@@ -2981,7 +3004,9 @@ function ImageContainerTablet5() {
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
           <ButtonMaskTablet5 />
           <div className="absolute bg-[#090c10] inset-0 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I159:24186;60:726019">
-            <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+            <AnimatedGrid grid="slagen">
+              <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+            </AnimatedGrid>
             <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c10] to-[90%]" data-name="gradient" data-node-id="I159:24186;60:726019;417:37403" />
           </div>
         </div>
@@ -3832,7 +3857,9 @@ function ImageContainerLaptop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47405;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47405;161:26522">
-        <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="eco">
+          <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -4031,7 +4058,9 @@ function ImageContainerLaptop1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47851;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47851;432:79512">
-        <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="osm">
+          <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -4050,7 +4079,9 @@ function ImageContainerLaptop2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583285;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583285;161:26522">
-        <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+        <AnimatedGrid grid="smartspanner">
+          <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -4251,7 +4282,9 @@ function ImageContainerLaptop3() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317797;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317797;432:79512">
-        <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+        <AnimatedGrid grid="nebulae">
+          <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -4270,7 +4303,9 @@ function ImageContainerLaptop4() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771521;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771521;161:26522">
-        <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+        <AnimatedGrid grid="cpr">
+          <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -4469,7 +4504,9 @@ function ImageContainerLaptop5() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24185;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24185;432:79512">
-        <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+        <AnimatedGrid grid="slagen">
+          <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -5311,7 +5348,9 @@ function ImageContainerDesktop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47404;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47404;161:26522">
-        <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        <AnimatedGrid grid="eco">
+          <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -5510,7 +5549,9 @@ function ImageContainerDesktop1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I97:47850;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47850;432:79512">
-        <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        <AnimatedGrid grid="osm">
+          <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -5529,7 +5570,9 @@ function ImageContainerDesktop2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I59:583284;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583284;161:26522">
-        <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+        <AnimatedGrid grid="smartspanner">
+          <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -5730,7 +5773,9 @@ function ImageContainerDesktop3() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I120:317796;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317796;432:79512">
-        <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+        <AnimatedGrid grid="nebulae">
+          <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -5749,7 +5794,9 @@ function ImageContainerDesktop4() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I61:771518;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771518;161:26522">
-        <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+        <AnimatedGrid grid="cpr">
+          <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
+        </AnimatedGrid>
       </div>
     </div>
   );
@@ -5948,7 +5995,9 @@ function ImageContainerDesktop5() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I159:24184;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24184;432:79512">
-        <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+        <AnimatedGrid grid="slagen">
+          <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
+        </AnimatedGrid>
       </div>
     </div>
   );
