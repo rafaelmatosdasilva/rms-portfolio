@@ -737,7 +737,7 @@ function CustomCalTablet() {
     <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17583">
       <div className="flex flex-col items-center justify-center size-full">
         <div className="content-stretch flex flex-col items-center justify-center px-[32px] relative size-full">
-          <BookingCalendar initialHeight={543} data-node-id="2027:17546" data-node-name="Embed" data-node-type="WIDGET" />
+          <BookingCalendar initialHeight={591} data-node-id="2027:17546" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
     </div>
@@ -1327,7 +1327,7 @@ function CustomCalLaptop() {
     <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17584">
       <div className="flex flex-col items-center justify-center size-full">
         <div className="content-stretch flex flex-col items-center justify-center px-[40px] relative size-full">
-          <BookingCalendar initialHeight={423} data-node-id="2027:17541" data-node-name="Embed" data-node-type="WIDGET" />
+          <BookingCalendar initialHeight={562} data-node-id="2027:17541" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
     </div>
@@ -1917,7 +1917,7 @@ function CustomCalDesktop() {
     <div className="relative shrink-0 w-full z-[2]" data-name="CustomCal" data-node-id="2030:17585">
       <div className="flex flex-col items-center justify-center size-full">
         <div className="content-stretch flex flex-col items-center justify-center px-[48px] relative size-full">
-          <BookingCalendar initialHeight={423} data-node-id="2027:17556" data-node-name="Embed" data-node-type="WIDGET" />
+          <BookingCalendar initialHeight={562} data-node-id="2027:17556" data-node-name="Embed" data-node-type="WIDGET" />
         </div>
       </div>
     </div>
