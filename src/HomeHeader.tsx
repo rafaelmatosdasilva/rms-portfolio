@@ -16,7 +16,7 @@ const notes: { name: string; value: string; x: number; y: number; left?: boolean
   { name: 'smile', value: 'aria-expanded: true', short: 'expanded', x: 59.5, y: 54 },
   { name: 'shirt', value: 'dark mode', x: 29, y: 85, left: true },
 ]
-const rightEnd = 96
+const rightEnd = 94
 
 /**
  * The home page header. One colour, --header-color, runs through the background, the tonal scale

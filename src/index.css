@@ -831,7 +831,7 @@ a:is(:hover, :focus-visible) .system-type {
     gap: 12px;
     align-items: center;
     justify-content: center;
-    padding: var(--space) 0;
+    padding: var(--space) 48px var(--space) 0;
     text-align: left;
   }
 
@@ -845,7 +845,7 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .home-header h1 {
-    width: 10em;
+    width: 9.4em;
     max-width: none;
     font-size: clamp(54px, 4.85vw, 84px);
   }
