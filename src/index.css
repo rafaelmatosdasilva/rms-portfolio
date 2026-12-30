@@ -516,18 +516,22 @@
   }
 }
 
-/* Outlines the title on hover, and moves up with it as the card button opens below. */
+/* Outlines each line of the title on hover. */
 .system-type {
   position: absolute;
-  outline: var(--line) dashed color-mix(in srgb, var(--project) 56%, transparent);
-  outline-offset: 4px;
-  border-radius: var(--radius-xs);
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--project) 56%, transparent);
+  stroke-width: var(--line);
+  stroke-dasharray: 6 4;
+  clip-path: inset(-2px 100% -2px -2px);
   opacity: 0;
-  transition: opacity 300ms ease-out, translate 400ms cubic-bezier(.42, 0, .58, 1);
+  transition: opacity 200ms ease-out, clip-path 600ms cubic-bezier(.5, 0, .1, 1);
 }
 
 a:is(:hover, :focus-visible) .system-type {
-  translate: 0 calc((47px + var(--case-study-button-gap, 32px)) / -2);
+  clip-path: inset(-2px);
   opacity: 1;
 }
 
@@ -1128,7 +1132,7 @@ a:is(:hover, :focus-visible) .system-type {
 
 @media (min-width: 1140px) {
   .home-header {
-    --photo: clamp(255px, 20vw, 323px);
+    --photo: calc(clamp(255px, 20vw, 323px) - 8px);
 
     gap: 8px;
   }
@@ -1643,6 +1647,7 @@ nav[data-name='Navigation'] {
   }
 
   @media (min-width: 1140px) {
+    margin-top: 12px;
     margin-left: 0;
 
     /* The guide of the strip already runs along this side. */
