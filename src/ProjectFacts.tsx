@@ -43,7 +43,7 @@ export function ProjectScope({ project }: { project: Project }) {
   return (
     <div className="project-facts project-scope">
       <dl>
-        <div><dt>Scope</dt><dd>{projects[project].scope}</dd></div>
+        <div><dt className="sr-only">Scope</dt><dd>{projects[project].scope}</dd></div>
       </dl>
     </div>
   )
