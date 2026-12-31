@@ -400,7 +400,8 @@ function Frame12Mobile() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95954">
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
-      <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95960">
+      {/* The top of this picture is empty, so it moves up to leave the same room below the logo as above it. */}
+      <div className="aspect-[360/360] mt-[-13%] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95960">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="54:411976">
@@ -1177,7 +1178,8 @@ function Frame12Tablet() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95953">
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
-      <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95959">
+      {/* The top of this picture is empty, so it moves up to leave the same room below the logo as above it. */}
+      <div className="aspect-[768/768] mt-[-13%] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95959">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="54:411975">
@@ -1971,7 +1973,8 @@ function Frame12Laptop() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95952">
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
-      <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95958">
+      {/* The top of this picture is empty, so it moves up to leave the same room below the logo as above it. */}
+      <div className="aspect-[1140/1140] mt-[-13%] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95958">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="54:411974">
@@ -2756,7 +2759,8 @@ function Frame12Desktop() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95951">
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
-      <div className="aspect-[1680/1680] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95957">
+      {/* The top of this picture is empty, so it moves up to leave the same room below the logo as above it. */}
+      <div className="aspect-[1680/1680] mt-[-13%] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95957">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="54:411973">
