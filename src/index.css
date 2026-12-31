@@ -2429,8 +2429,11 @@ nav[data-name='Navigation'] {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: clamp(40px, 6vw, 112px);
-  padding-block: clamp(48px, 5vw, 96px);
+  align-items: center;
+  gap: 7vw;
+  /* As tall as the images of the project. */
+  aspect-ratio: 16 / 9;
+  padding-block: 3vw;
 }
 
 .guide-iconography svg {
@@ -2443,12 +2446,12 @@ nav[data-name='Navigation'] {
 
 .guide-construction .guide-fine {
   stroke-width: .06;
-  opacity: .28;
+  opacity: .14;
 }
 
 .guide-construction .guide-keys {
-  stroke-width: .14;
-  opacity: .5;
+  stroke-width: .1;
+  opacity: .28;
 }
 
 .guide-construction .guide-center {
@@ -2458,42 +2461,28 @@ nav[data-name='Navigation'] {
 }
 
 .guide-construction dl {
-  display: grid;
-  gap: 16px;
-  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2vw;
   font: var(--font-label);
 }
 
-.guide-construction dl div {
-  display: grid;
-  grid-template-columns: 1.1fr repeat(3, 1fr);
-  align-items: center;
-  gap: 12px;
+.guide-construction dt svg {
+  width: 36px;
+  margin: 0 0 8px -4px;
+  stroke-width: 2;
 }
 
 .guide-construction dd {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  opacity: .5;
-}
-
-.guide-construction dd[data-chosen] {
-  opacity: 1;
   font-weight: 700;
-}
-
-.guide-construction dd svg {
-  width: 40px;
-  flex-shrink: 0;
-  stroke-width: 2;
 }
 
 .guide-icons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-content: space-between;
-  gap: 32px 20px;
+  gap: 2.4vw 20px;
 }
 
 .guide-icons li {
@@ -2501,9 +2490,8 @@ nav[data-name='Navigation'] {
 }
 
 .guide-icons svg {
-  width: 82%;
-  max-width: 176px;
-  margin: 0 auto 12px;
+  width: 7.2vw;
+  margin: 0 auto 1vw;
 }
 
 .guide-icons [data-signal] {
@@ -3062,14 +3050,9 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 1139px) {
-  .guide-iconography,
   .guide-feature,
   .guide-kit {
     grid-column: 1 / -1;
-  }
-
-  .guide-iconography {
-    grid-template-columns: 1fr;
   }
 
   .guide-shape[data-span='6'] {
@@ -3124,20 +3107,33 @@ nav[data-name='Navigation'] {
     gap: 24px 12px;
   }
 
-  .guide-construction dl div {
-    grid-template-columns: 64px repeat(3, 1fr);
-    align-items: start;
-    gap: 8px;
+  .guide-iconography {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    aspect-ratio: auto;
+    padding-block: 24px 32px;
   }
 
-  .guide-construction dd {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+  .guide-construction dl {
+    margin-top: 16px;
+  }
+
+  .guide-icons svg {
+    width: 58px;
+    margin-bottom: 10px;
   }
 
   .guide-card {
     width: calc(100% - 118px);
+  }
+
+  .guide-token {
+    max-width: 110px;
+    white-space: normal;
+  }
+
+  .guide-token::before {
+    flex-shrink: 0;
   }
 
   .smart-card {

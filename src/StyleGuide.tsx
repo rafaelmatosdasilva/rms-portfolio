@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit from './ComponentKit'
 import CountUp from './CountUp'
 
@@ -15,7 +15,7 @@ export type Guide = {
   /** The project, for screen readers. */
   project: string
   /** The brand's own character, used by the panels themselves: how round and how far apart they are. */
-  look: { corner: string; gap: string }
+  look: { corner: string; gap: string; /** The corner of the brand on a shape 48 high, for the squares under the icon. */ radius: number }
   /** The primary, secondary and tertiary colours. */
   colors: [Color, Color, Color]
   /** Two scales of five colours. */
@@ -90,6 +90,8 @@ const Shape = ({ drawing, names, background, bleed, span }: Tile & { span: numbe
 export default function StyleGuide({ guide }: { guide: Guide }) {
   const { project, look, colors, scales, type, icon, ring = '', iconBackground, icons, shapes, feature } = guide
   const { title, text } = type
+  const chosen = guide.traits
+  const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
   return (
@@ -123,20 +125,18 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       } as CSSProperties}>
         <div className="guide-construction">
           <svg viewBox="-3 -3 54 54" role="img" aria-label={`The ${icon} icon over its construction, on a grid of 48 by 48`}>
-            <path className="guide-fine" d={Array.from({ length: 25 }, (_, index) => `M${index * 2} 0V48M0 ${index * 2}H48`).join('')} />
-            <path className="guide-keys" d="M0 0H48V48H0ZM0 0L48 48M48 0L0 48M24 -3V51M-3 24H51M8 8H40V40H8Z" />
+            <clipPath id={frame}><rect width="48" height="48" rx={look.radius} /></clipPath>
+            <path className="guide-fine" clipPath={`url(#${frame})`} d={Array.from({ length: 25 }, (_, index) => `M${index * 2} 0V48M0 ${index * 2}H48`).join('')} />
+            <path className="guide-keys" d="M24 -3V51M-3 24H51" />
+            <path className="guide-keys" clipPath={`url(#${frame})`} d="M0 0L48 48M48 0L0 48" />
+            {[48, 32].map(size => <rect key={size} className="guide-keys" x={24 - size / 2} y={24 - size / 2} width={size} height={size} rx={look.radius * size / 48} />)}
             {[4, 8, 12, 16, 20].map(radius => <circle key={radius} className="guide-keys" cx="24" cy="24" r={radius} />)}
             <path d={ring + large.path} />
             <path className="guide-center" d={ring + large.path} />
           </svg>
           <dl>
-            {Object.entries(guide.traits).map(([trait, choice]) => (
-              <div key={trait}>
-                <dt>{trait}</dt>
-                {Object.entries(traits[trait as keyof typeof traits]).map(([name, drawing]) => (
-                  <dd key={name} aria-hidden={name !== choice} data-chosen={name === choice || undefined}><svg viewBox="0 0 48 32" aria-hidden>{drawing}</svg>{name}</dd>
-                ))}
-              </div>
+            {([['stroke', traits.stroke[chosen.stroke], chosen.stroke], ['outline', traits.outline[chosen.outline], chosen.outline], ['ends', traits.ends[chosen.ends], chosen.ends], ['corners', traits.corners[chosen.corners], chosen.corners]] as const).map(([trait, drawing, choice]) => (
+              <div key={trait}><dt><svg viewBox="0 0 48 32" aria-hidden>{drawing}</svg>{trait}</dt><dd>{choice}</dd></div>
             ))}
           </dl>
         </div>

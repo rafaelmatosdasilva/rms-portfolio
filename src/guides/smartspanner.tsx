@@ -96,7 +96,7 @@ const feature = (
 export const smartspannerGuide: Guide = {
   project: 'Smartspanner',
   // Straight corners and close together, like the panels of the product.
-  look: { corner: '0px', gap: '4px' },
+  look: { corner: '0px', gap: '4px', radius: 0 },
   // Named after their use until the names from the brand are known. CMYK is worked out from the screen colour.
   colors: [
     { name: 'Signal Yellow', token: 'smartspanner-primary', light: yellow, dark: '#ffb92e', cmyk: '0 29 100 4' },

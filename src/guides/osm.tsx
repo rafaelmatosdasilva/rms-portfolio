@@ -85,8 +85,8 @@ const feature = (
 
 export const osmGuide: Guide = {
   project: 'OSM',
-  // Almost square and close together, like the panels of the machine app.
-  look: { corner: '3px', gap: '4px' },
+  // Close together, with the corner of the flags on the company history, 7 on a height of 48.
+  look: { corner: '7px', gap: '4px', radius: 7 },
   colors: [
     { name: 'Vital Red', token: 'osm-primary', light: red, dark: '#ff4747', pantone: '485', cmyk: '0 100 100 0' },
     { name: 'Metal Black', token: 'osm-secondary', light: black, dark: '#1d1616', pantone: 'Black 6', cmyk: '60 30 30 100' },
