@@ -1652,33 +1652,96 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The tertiary button is only its label between two corners, which get lighter on hover. */
-.button-corners {
-  --corner: linear-gradient(#000 0 0) no-repeat;
+/* PartnerCredits.tsx: the name and role of each company, above a line that leaves the device below. */
+/* The line goes over the section of the device. */
+[data-name='Section Header']:has(.credits) {
+  z-index: 1;
 
-  position: relative;
+  > div {
+    overflow: visible;
+  }
+}
+
+.credits {
   display: flex;
-  align-items: center;
-  height: 40px;
-  margin-top: 6px;
-  padding: 0 20px;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
 
-  @media (min-width: 1140px) {
-    height: 48px;
+  > * {
+    position: relative;
+    flex: 0 1 200px;
+    text-align: center;
+    white-space: nowrap;
   }
 
-  &::before {
-    content: '';
+  strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: 700 16px / 24px 'Manrope:Bold', sans-serif;
+    color: #ffffffe0;
+  }
+
+  span {
+    display: block;
+    margin-top: 2px;
+    font: 600 11px / 16px 'JetBrains Mono', monospace;
+    text-transform: lowercase;
+    color: #ffffff99;
+  }
+
+  svg:not([data-name]) {
     position: absolute;
     inset: 0;
-    border: var(--line) solid #ffffff38;
-    border-radius: var(--radius-button);
-    mask: var(--corner) 0 0 / 18px 18px, var(--corner) 100% 100% / 18px 18px;
-    transition: border-color 200ms ease-out;
+    overflow: visible;
+    fill: none;
+    stroke: #ffffff66;
+    stroke-width: var(--line);
+    pointer-events: none;
+    transition: stroke 200ms ease-out;
   }
 
-  [data-name='Button/Tertiary']:is(:hover, :focus-visible) &::before {
-    border-color: #ffffff8f;
+  path[pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  &[data-drawn] path[pathLength] {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 600ms cubic-bezier(.5, 0, .1, 1) 900ms;
+  }
+
+  a:is(:hover, :focus-visible) {
+    strong {
+      color: #fff;
+    }
+
+    svg:not([data-name]) {
+      stroke: #ffffffe0;
+    }
+  }
+
+  /* The device comes closer than the text above, so the line stays short. */
+  @media (min-width: 720px) {
+    margin-bottom: -24px;
+  }
+
+  @media (min-width: 1140px) {
+    gap: 40px;
+    margin-bottom: -48px;
+
+    strong {
+      font-size: 18px;
+      line-height: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    path[pathLength] {
+      stroke-dashoffset: 0;
+    }
   }
 }
 

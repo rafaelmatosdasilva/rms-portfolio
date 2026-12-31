@@ -5,6 +5,7 @@ import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
+import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
@@ -429,39 +430,8 @@ function HeaderMobile1() {
   );
 }
 
-function ContainerMobile6() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589434;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I59:589434;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerMobile5() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I59:589434;172:66103;65:972405">
-      <ContainerMobile6 />
-    </div>
-  );
-}
-
 function LinksMobile() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589434;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589434;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I59:589434;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerMobile5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteMobile() {
@@ -511,39 +481,8 @@ function HeaderMobile2() {
   );
 }
 
-function ContainerMobile8() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709952;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I60:709952;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerMobile7() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I60:709952;172:66103;65:972405">
-      <ContainerMobile8 />
-    </div>
-  );
-}
-
 function LinksMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709952;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709952;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I60:709952;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerMobile7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgMobile() {
@@ -1342,39 +1281,8 @@ function HeaderTablet1() {
   );
 }
 
-function ContainerTablet6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589411;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I59:589411;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerTablet5() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I59:589411;172:66103;65:972405">
-      <ContainerTablet6 />
-    </div>
-  );
-}
-
 function LinksTablet() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589411;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589411;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I59:589411;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerTablet5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteTablet() {
@@ -1424,39 +1332,8 @@ function HeaderTablet2() {
   );
 }
 
-function ContainerTablet8() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709937;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I60:709937;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerTablet7() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I60:709937;172:66103;65:972405">
-      <ContainerTablet8 />
-    </div>
-  );
-}
-
 function LinksTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709937;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709937;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I60:709937;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerTablet7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ContainerTablet9() {
@@ -2231,39 +2108,8 @@ function HeaderLaptop1() {
   );
 }
 
-function ContainerLaptop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589388;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I59:589388;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerLaptop5() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I59:589388;172:66103;65:972405">
-      <ContainerLaptop6 />
-    </div>
-  );
-}
-
 function LinksLaptop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589388;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589388;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I59:589388;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerLaptop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteLaptop() {
@@ -2313,39 +2159,8 @@ function HeaderLaptop2() {
   );
 }
 
-function ContainerLaptop8() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709922;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I60:709922;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerLaptop7() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I60:709922;172:66103;65:972405">
-      <ContainerLaptop8 />
-    </div>
-  );
-}
-
 function LinksLaptop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709922;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709922;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I60:709922;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerLaptop7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgLaptop() {
@@ -3132,39 +2947,8 @@ function HeaderDesktop1() {
   );
 }
 
-function ContainerDesktop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589365;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I59:589365;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerDesktop5() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I59:589365;172:66103;65:972405">
-      <ContainerDesktop6 />
-    </div>
-  );
-}
-
 function LinksDesktop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589365;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589365;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I59:589365;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerDesktop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteDesktop() {
@@ -3214,39 +2998,8 @@ function HeaderDesktop2() {
   );
 }
 
-function ContainerDesktop8() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709967;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I60:709967;172:66103;65:875331">
-        Waterdog
-      </p>
-    </div>
-  );
-}
-
-function ContainerDesktop7() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I60:709967;172:66103;65:972405">
-      <ContainerDesktop8 />
-    </div>
-  );
-}
-
 function LinksDesktop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709967;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709967;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I60:709967;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerDesktop7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgDesktop() {

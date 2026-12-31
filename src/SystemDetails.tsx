@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import DeviceOutline, { type Device } from './DeviceOutline'
+import DeviceOutline, { deviceOf, type Device } from './DeviceOutline'
 
 /** What each project colour is for, as in the names of its tokens. */
 const levels = ['primary', 'secondary']
@@ -186,20 +186,17 @@ function CardDetails({ card }: { card: Card }) {
   )
 }
 
-/** The one video of an app on a tablet, for OSM. It has the shape of the desktop ones. */
-const tabletApp = 'b15898048839cce2c1284779402702101f34e167'
-
 type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box; radius: number; device: Device }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
 
 /** The parts of a project page that carry details. Only videos with their own rounded frame show a device. */
 function measurePage(): Page {
   const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(element => element.offsetParent !== null)
   const sections = all('#main-content > :not([data-name="Detail Header"], [data-name="Case Study Card"])').filter(section => getComputedStyle(section).position !== 'static')
-  const frames = sections.flatMap(host => Array.from(host.querySelectorAll<HTMLElement>('video')).flatMap(video => {
+  const frames = sections.flatMap(host => Array.from(host.querySelectorAll('video')).flatMap(video => {
     const frame = video.parentElement!
     const box = boxOf(frame, host)
     const radius = parseFloat(getComputedStyle(frame).borderRadius)
-    const device: Device = box.h > box.w ? 'phone' : video.dataset.portfolioVideo === tabletApp ? 'tablet' : 'laptop'
+    const device = deviceOf(video, box.w, box.h)
     const framed = radius > 0 && box.w > 120 && box.x > 14 && box.x + box.w < host.clientWidth - 14
     return framed && !frame.closest('[data-name="Marquee"]') ? [{ host, box, radius, device }] : []
   }))

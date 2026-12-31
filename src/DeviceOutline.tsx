@@ -2,10 +2,21 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 
 export type Device = 'phone' | 'tablet' | 'laptop'
 
+/** The one video of an app on a tablet, for OSM. It has the shape of the desktop ones. */
+const tabletApp = 'b15898048839cce2c1284779402702101f34e167'
+
+/** The device that a video was made for. */
+export const deviceOf = (video: HTMLVideoElement, w: number, h: number): Device =>
+  h > w ? 'phone' : video.dataset.portfolioVideo === tabletApp ? 'tablet' : 'laptop'
+
+const isSmall = (device: Device, w: number) => w < 200 || (device !== 'phone' && w < 400)
+
+/** The space between a screen and its device. */
+export const outlineGap = (device: Device, w: number) => isSmall(device, w) ? 12 : device === 'tablet' ? 24 : 18
+
 /** Every line of a device around a screen of the given size. The corners follow those of the screen. */
 function linesOf(device: Device, w: number, h: number, radius: number) {
-  const small = w < 200 || (device !== 'phone' && w < 400)
-  const gap = small ? 12 : device === 'tablet' ? 24 : 18
+  const gap = outlineGap(device, w)
   const r = radius + gap
   const [left, right, top, bottom, middle] = [-gap, w + gap, -gap, h + gap, w / 2]
   const camera = `M${middle - 1.5} ${top / 2}a1.5 1.5 0 0 1 3 0a1.5 1.5 0 0 1 -3 0`

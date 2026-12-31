@@ -4,6 +4,7 @@ import { CprLogoConstruction, CprLogoFinished } from "../../logos/Cpr";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
+import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
@@ -306,39 +307,8 @@ function HeaderMobile1() {
   );
 }
 
-function ContainerMobile4() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I61:770299;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I61:770299;172:66103;65:875331">
-        Widgilabs
-      </p>
-    </div>
-  );
-}
-
-function ContainerMobile3() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I61:770299;172:66103;65:972405">
-      <ContainerMobile4 />
-    </div>
-  );
-}
-
 function LinksMobile() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I61:770299;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.widgilabs.com/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I61:770299;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I61:770299;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerMobile3 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />;
 }
 
 function ContainerMobile2() {
@@ -975,39 +945,8 @@ function HeaderTablet1() {
   );
 }
 
-function ContainerTablet4() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I61:770268;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I61:770268;172:66103;65:875331">
-        Widgilabs
-      </p>
-    </div>
-  );
-}
-
-function ContainerTablet3() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I61:770268;172:66103;65:972405">
-      <ContainerTablet4 />
-    </div>
-  );
-}
-
 function LinksTablet() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I61:770268;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.widgilabs.com/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I61:770268;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I61:770268;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerTablet3 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />;
 }
 
 function ContainerTablet2() {
@@ -1624,39 +1563,8 @@ function HeaderLaptop1() {
   );
 }
 
-function ContainerLaptop3() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I61:770237;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I61:770237;172:66103;65:875331">
-        Widgilabs
-      </p>
-    </div>
-  );
-}
-
-function ContainerLaptop2() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I61:770237;172:66103;65:972405">
-      <ContainerLaptop3 />
-    </div>
-  );
-}
-
 function LinksLaptop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I61:770237;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.widgilabs.com/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I61:770237;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I61:770237;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerLaptop2 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />;
 }
 
 function MainContainerLaptop() {
@@ -2277,39 +2185,8 @@ function HeaderDesktop1() {
   );
 }
 
-function ContainerDesktop4() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I61:770206;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I61:770206;172:66103;65:875331">
-        Widgilabs
-      </p>
-    </div>
-  );
-}
-
-function ContainerDesktop3() {
-  return (
-    <div className="button-corners" data-name="Container" data-node-id="I61:770206;172:66103;65:972405">
-      <ContainerDesktop4 />
-    </div>
-  );
-}
-
 function LinksDesktop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I61:770206;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.widgilabs.com/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I61:770206;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I61:770206;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerDesktop3 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />;
 }
 
 function ContainerDesktop2() {
