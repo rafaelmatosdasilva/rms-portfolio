@@ -2339,6 +2339,12 @@ nav[data-name='Navigation'] {
   color: var(--icon, currentColor);
 }
 
+/* Grids are always neutral greys. The colours are for what is drawn on them. */
+.guide-iconography .guide-fine,
+.guide-iconography .guide-keys {
+  stroke: var(--grid);
+}
+
 /* Typography as a mosaic that reaches the edges of the screen. */
 .guide-mosaic {
   grid-column: 1 / -1;

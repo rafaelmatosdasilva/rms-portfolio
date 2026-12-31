@@ -116,7 +116,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
-      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 4.5 ? light : colors[2].dark, '--signal': main.dark, '--behind': type.background, '--low': colors[2].dark, '--light': colors[2].light } as CSSProperties}>
+      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 4.5 ? light : colors[2].dark, '--signal': main.dark, '--behind': type.background, '--low': colors[2].dark } as CSSProperties}>
         {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} credit={title.credit} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
       </div>
       <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>
@@ -129,7 +129,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-iconography" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--weight': strokeWidth[guide.traits.stroke],
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--grid': labelOn(iconBackground), '--weight': strokeWidth[guide.traits.stroke],
         '--cap': guide.traits.ends === 'round' ? 'round' : 'butt', '--join': guide.traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">

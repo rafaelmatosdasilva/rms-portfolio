@@ -135,14 +135,14 @@ export default function TypeMosaic({ mosaic, credit, styles, layout, label }: { 
   const plain = Math.max(first, 300)
   const sign = used[used.length - 1][1]
   const seed = mosaic.name.length + mosaic.brand.length
-  /** Some cells are darker and some lighter, without a pattern, always in colours of the project. */
+  /** Some cells are darker and some lighter, without a pattern, in neutral greys. */
   const field = (characters: Cell[], columns: number, rows: number, [left, top]: Place) => scatter(characters, columns, rows, seed).map(({ x, y, span, character }, index) => {
     const tone = noise(index, seed + 7)
     const bright = !character?.mark && character && tone > .95
     const size = span === 2 ? 60 : layout === 'wide' ? 20 : 24
     return (
-      <Tile key={`${x} ${y}`} x={left + x} y={top + y} width={span} height={span} fill={character?.mark ? 'var(--main)' : bright ? 'var(--light)' : tone < .36 ? 'var(--low)' : undefined}>
-        {!character?.mark && !bright && tone > .6 && <rect width="100%" height="100%" fill="var(--light)" fillOpacity={tone > .8 ? .15 : .07} />}
+      <Tile key={`${x} ${y}`} x={left + x} y={top + y} width={span} height={span} fill={character?.mark ? 'var(--main)' : bright ? '#fff' : tone < .36 ? 'var(--low)' : undefined}>
+        {!character?.mark && !bright && tone > .6 && <rect width="100%" height="100%" fill="#fff" fillOpacity={tone > .8 ? .15 : .07} />}
         {character && <text className={character.mark ? 'mosaic-on' : bright ? 'mosaic-dark' : undefined} x={span * cell / 2} y={span * cell / 2 + size * .355} fontSize={size} fontWeight={character.weight} textAnchor="middle">{character.text}</text>}
       </Tile>
     )
