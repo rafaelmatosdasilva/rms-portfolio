@@ -29,5 +29,5 @@ export function SlagenLogoConstruction() {
 }
 
 export function SlagenLogoFinished() {
-  return <LogoFrame width={1680} color="var(--slagen-zonen-1)"><path d={needle + name + tailors} fill="currentColor" /><Mark d={mark} /></LogoFrame>
+  return <LogoFrame width={1680} color="var(--slagen-zonen-primary)"><path d={needle + name + tailors} fill="currentColor" /><Mark d={mark} /></LogoFrame>
 }

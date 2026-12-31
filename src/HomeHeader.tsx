@@ -3,7 +3,7 @@ import Highlight from './Highlight'
 import { homepagePortrait, homepagePortraitSet, homepagePortraitSizes } from '../homepage-images'
 
 /** Colour tokens from index.css. The first variant keeps the colours changing by themselves. */
-const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebulae-1', '--slagen-zonen-1'] as const
+const variants = [undefined, '--eco-primary', '--osm-primary', '--smartspanner-primary', '--nebulae-primary', '--slagen-zonen-primary'] as const
 
 
 /**

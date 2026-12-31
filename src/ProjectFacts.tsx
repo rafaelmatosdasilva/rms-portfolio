@@ -32,7 +32,7 @@ export default function ProjectFacts({ project }: { project: Project }) {
         <dl>
           {facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
         </dl>
-        <div aria-hidden className="project-ruler" style={{ '--project': `var(${token}-1)`, '--track': `var(${token}-2)`, '--filled': months / scale } as CSSProperties} />
+        <div aria-hidden className="project-ruler" style={{ '--project': `var(${token}-primary)`, '--track': `var(${token}-secondary)`, '--filled': months / scale } as CSSProperties} />
       </div>
     </div>
   )

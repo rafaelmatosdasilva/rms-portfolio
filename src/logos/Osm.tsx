@@ -37,7 +37,7 @@ export function OsmLogoConstruction() {
 
 export function OsmLogoFinished() {
   return (
-    <LogoFrame color="var(--osm-1)">
+    <LogoFrame color="var(--osm-primary)">
       <Strokes lines={lines} width={22} />
       <Registered x={1510.4} y={421.2} />
     </LogoFrame>

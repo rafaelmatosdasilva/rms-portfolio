@@ -31,5 +31,5 @@ export function NebulaeLogoConstruction() {
 }
 
 export function NebulaeLogoFinished() {
-  return <LogoFrame width={1680} color="var(--nebulae-1)"><path d={symbol + name + software} fill="currentColor" /><Mark d={mark} /></LogoFrame>
+  return <LogoFrame width={1680} color="var(--nebulae-primary)"><path d={symbol + name + software} fill="currentColor" /><Mark d={mark} /></LogoFrame>
 }

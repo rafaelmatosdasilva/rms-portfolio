@@ -1,7 +1,10 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 
-/** The colour tokens of each project in index.css, such as --osm-1 and --osm-2, and their values, in the order of the home page. */
+/** What each project colour is for, as in the names of its tokens. */
+const levels = ['primary', 'secondary']
+
+/** The colour tokens of each project in index.css, such as --osm-primary and --osm-secondary, and their values, in the order of the home page. */
 const projects: Record<string, { token: string; colors: string[] }> = {
   '/eco-economia-online': { token: '--eco', colors: ['#18d818', '#0f150f'] },
   '/osm-the-art-of-engineering': { token: '--osm', colors: ['#ff4747', '#1d1616'] },
@@ -98,8 +101,8 @@ function ColorSwatches({ href, style }: { href: string; style?: CSSProperties })
     <div className="system-swatches" style={style}>
       {colors.map((color, i) => (
         <span key={color}>
-          <i style={{ background: `var(${token}-${i + 1})` }} />
-          <span>{`${token}-${i + 1}`}<span className="system-value"> {color}</span></span>
+          <i style={{ background: `var(${token}-${levels[i]})` }} />
+          <span>{`${token}-${levels[i]}`}<span className="system-value"> {color}</span></span>
         </span>
       ))}
     </div>
@@ -140,7 +143,7 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
     Math.round(lines[lines.length - 1].bottom) + margin,
   ]
   return (
-    <div aria-hidden className="system-type" style={{ '--project': `var(${token}-1)` } as CSSProperties}>
+    <div aria-hidden className="system-type" style={{ '--project': `var(${token}-primary)` } as CSSProperties}>
       {rights.map((right, i) => {
         const [top, bottom] = [edges[i], edges[i + 1]]
         const last = i === rights.length - 1
@@ -173,7 +176,7 @@ function CardDetails({ card }: { card: Card }) {
         <i className="system-guide" style={{ left: title.x }} />
       </div>
       <div className="system-front">
-        <div className="system-crop system-card-crop" style={{ ...place(image), '--project': `var(${token}-1)` } as CSSProperties}><i /><i /><i /><i /></div>
+        <div className="system-crop system-card-crop" style={{ ...place(image), '--project': `var(${token}-primary)` } as CSSProperties}><i /><i /><i /><i /></div>
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{count(card.href)}</span>
         </div>

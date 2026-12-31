@@ -463,27 +463,27 @@
   }
 }
 
-/* Project colours, matching the Figma variables of the same name (OSM/1 is --osm-1). */
+/* Project colours, matching the Figma variables of the same name (OSM/Primary is --osm-primary). */
 :root {
   --background: #050505;
-  --eco-1: #18d818;
-  --eco-2: #0f150f;
-  --eco-3: #090c09;
-  --osm-1: #ff4747;
-  --osm-2: #1d1616;
-  --osm-3: #120d0d;
-  --smartspanner-1: #ffb92e;
-  --smartspanner-2: #171512;
-  --smartspanner-3: #0e0d0b;
-  --nebulae-1: #f02da1;
-  --nebulae-2: #131320;
-  --nebulae-3: #0a0b10;
-  --cpr-1: var(--osm-1);
-  --cpr-2: var(--osm-2);
-  --cpr-3: var(--osm-3);
-  --slagen-zonen-1: #5295ff;
-  --slagen-zonen-2: #131820;
-  --slagen-zonen-3: #090c10;
+  --eco-primary: #18d818;
+  --eco-secondary: #0f150f;
+  --eco-tertiary: #090c09;
+  --osm-primary: #ff4747;
+  --osm-secondary: #1d1616;
+  --osm-tertiary: #120d0d;
+  --smartspanner-primary: #ffb92e;
+  --smartspanner-secondary: #171512;
+  --smartspanner-tertiary: #0e0d0b;
+  --nebulae-primary: #f02da1;
+  --nebulae-secondary: #131320;
+  --nebulae-tertiary: #0a0b10;
+  --cpr-primary: var(--osm-primary);
+  --cpr-secondary: var(--osm-secondary);
+  --cpr-tertiary: var(--osm-tertiary);
+  --slagen-zonen-primary: #5295ff;
+  --slagen-zonen-secondary: #131820;
+  --slagen-zonen-tertiary: #090c10;
 }
 
 /* System details: the tokens and guides behind the home page.
@@ -634,7 +634,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* The loading animation of the ECO logo. */
 .loading-logo {
   fill: none;
-  stroke: var(--eco-1);
+  stroke: var(--eco-primary);
   stroke-width: 33px;
   stroke-linecap: round;
 }
