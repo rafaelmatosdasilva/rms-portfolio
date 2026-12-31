@@ -99,7 +99,7 @@ const feature = (
 export const osmGuide: Guide = {
   project: 'OSM',
   // The corner of the flags on the company history, 7 on a height of 48.
-  look: { radius: 7, rounding: 'some' },
+  look: { radius: 7 },
   colors: [
     { token: '--osm-vital-red', light: '#f50000', dark: red, pantone: '485', cmyk: '0 100 100 0' },
     { token: '--osm-metal-black', light: black, dark: raised, pantone: 'Black 6', cmyk: '60 30 30 100' },

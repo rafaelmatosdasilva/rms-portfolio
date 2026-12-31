@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react'
 
 export type Mosaic = {
   /** Where the blocks go, so that the projects do not all look the same. */
@@ -109,30 +109,31 @@ function scatter<T>(characters: T[], columns: number, rows: number, seed: number
 
 const cell = 50
 
-/** How the boxes take the corner of the brand: all of them, with a gap in between, or one corner of some. */
-export type Rounding = 'all' | 'some'
-type Corner = 'top-left' | 'top-right' | 'bottom-right' | 'bottom-left'
-const Shape = createContext<{ rounding?: Rounding; ratio: number }>({ ratio: 0 })
+/** The corner and the gap of round boxes, in units of the drawing. Without them the tiles are square and touch each other. */
+const Shape = createContext<{ radius: number; gap: number } | undefined>(undefined)
 
-/** The corner of the large boxes, which is the one of the square under the large icon. That square is 480 wide at the scale of the mosaic. */
-const radiusOf = (side: number, ratio: number) => side < 150 ? side * ratio : Math.min(480 * ratio, side * .35)
+/** The same corner and gap as in the CSS of the sheet, where they are parts of the screen. The drawing is as wide as the screen without one gap. */
+const shapeOf = (layout: keyof typeof sizes, ratio: number) => ({
+  wide: { gap: 1600 / 59, radius: 29.6 * ratio * 1600 * .6 / 59 },
+  tablet: { gap: 1600 / 49, radius: 29.6 * ratio * 1600 / 98 },
+  phone: { gap: 800 / 24, radius: 59.7 * ratio * 800 / 96 },
+})[layout]
 
-function box(x: number, y: number, width: number, height: number, radius: number, corner?: Corner) {
-  const [a, b, c, d] = (['top-left', 'top-right', 'bottom-right', 'bottom-left'] as const).map(name => !corner || corner === name ? radius : 0)
-  const arc = (r: number, dx: number, dy: number) => r ? `a${r} ${r} 0 0 1 ${dx * r} ${dy * r}` : ''
-  return `M${x + a} ${y}H${x + width - b}${arc(b, 1, 1)}V${y + height - c}${arc(c, -1, 1)}H${x + d}${arc(d, -1, -1)}V${y + a}${arc(a, 1, -1)}Z`
-}
-
-function Tile({ x, y, width, height, fill, tint, corner, children }: { x: number; y: number; width: number; height: number; fill?: string; /** How much of the light colour goes over it. */ tint?: number; /** The one that is round when only some are. */ corner?: Corner; children?: ReactNode }) {
-  const { rounding, ratio } = useContext(Shape)
+function Tile({ x, y, width, height, fill, children }: { x: number; y: number; width: number; height: number; fill?: string; children?: ReactNode }) {
+  const shape = useContext(Shape)
   const [left, top, w, h] = [x * cell, y * cell, width * cell, height * cell]
-  const radius = radiusOf(Math.min(w, h), ratio)
-  /** Tiles without a gap are one unit larger, so that no hairline shows between two of them. */
-  const d = rounding === 'all' ? box(left + 4, top + 4, w - 8, h - 8, radius) : rounding === 'some' && corner ? box(left, top, w + 1, h + 1, radius, corner) : `M${left} ${top}h${w + 1}v${h + 1}h${-w - 1}Z`
-  const smooth = rounding === 'all' || rounding === 'some' && corner ? '' : undefined
+  if (shape) {
+    const { gap, radius } = shape
+    /** What is inside gets as much smaller as the box, from its middle. */
+    const scale = 1 - gap / Math.min(w, h)
+    return <>
+      <rect className="mosaic-box" x={left + gap / 2} y={top + gap / 2} width={w - gap} height={h - gap} rx={Math.min(radius, (w - gap) / 2, (h - gap) / 2)} style={{ fill }} />
+      <g transform={`translate(${left + w * (1 - scale) / 2} ${top + h * (1 - scale) / 2}) scale(${scale})`}>{children}</g>
+    </>
+  }
   return <>
-    <path className="mosaic-tile" data-smooth={smooth} d={d} style={{ fill }} />
-    {tint && <path className="mosaic-tile" data-smooth={smooth} d={d} style={{ fill: 'var(--light)' }} fillOpacity={tint} />}
+    {/* One unit larger than the tile, so that no hairline shows between two of them. */}
+    <rect className="mosaic-tile" x={left} y={top} width={w + 1} height={h + 1} style={{ fill }} />
     <svg x={left} y={top} width={w} height={h}>{children}</svg>
   </>
 }
@@ -142,12 +143,18 @@ const Large = ({ letter, x, y, size }: { letter: Letter; x: number; y: number; s
 )
 
 /** The typeface of a brand as a mosaic from edge to edge, with letters from very large to very small. */
-export default function TypeMosaic({ mosaic, ratio, rounding, credit, styles, layout, label }: { mosaic: Mosaic; /** The corner of the brand, as a part of the side of a square. */ ratio: number; rounding?: Rounding; /** Who drew the typeface, and the foundry. */ credit: string; /** Six text styles, from the largest. */ styles: Style[]; layout: keyof typeof sizes; label: string }) {
+export default function TypeMosaic({ mosaic, ratio, credit, styles, layout, label }: { mosaic: Mosaic; /** The corner of the brand, as a part of the side of a square, for round boxes. */ ratio: number; /** Who drew the typeface, and the foundry. */ credit: string; /** Six text styles, from the largest. */ styles: Style[]; layout: keyof typeof sizes; label: string }) {
   const { name, outline, large, weights, sample, brand, letters, accents, signs } = mosaic
   const { nameOn, bright, nameRows, columns: characters, ...places } = arrangements[mosaic.arrangement]
-  const place = places[layout]
-  const { size } = sizes[layout]
-  const length = layout === 'wide' ? nameRows : sizes[layout].name
+  const shape = ratio ? shapeOf(layout, ratio) : undefined
+  const place: Record<keyof (typeof places)['wide'], Place> = { ...places[layout] }
+  const { size: [columns, height] } = sizes[layout]
+  /** In a round box the three rows of characters need the height of four, so what is below them or next to them goes down or gets taller. */
+  const taller = shape && layout === 'wide' ? 1 : 0
+  const rows = height + taller
+  const end = place.table[1] + 3
+  if (taller) for (const [key, [x, y]] of Object.entries(place)) if (y >= end) place[key as keyof typeof place] = [x, y + 1]
+  const length = layout === 'wide' ? nameRows + (nameRows > place.table[1] ? taller : 0) : sizes[layout].name
   /** On phones both letters sit next to the outline, so neither is bright, unless there is room between them. */
   const brightLetter = layout === 'phone' && place.first[1] === 12 ? undefined : bright
   const used = weights.flatMap(weight => weight ? [weight] : [])
@@ -156,21 +163,37 @@ export default function TypeMosaic({ mosaic, ratio, rounding, credit, styles, la
   const plain = Math.max(first, 300)
   const sign = used[used.length - 1][1]
   const seed = mosaic.name.length + mosaic.brand.length
+  /** The margin inside a round box with characters. */
+  const inset = layout === 'wide' ? 20 : 14
   /** Some cells are darker and some lighter, without a pattern, always in the neutral colours of the project. */
-  const field = (characters: Cell[], columns: number, rows: number, [left, top]: Place) => scatter(characters, columns, rows, seed).map(({ x, y, span, character }, index) => {
+  const field = (characters: Cell[], columns: number, rows: number, [left, top]: Place, panelRows = rows) => scatter(characters, columns, rows, seed).map(({ x, y, span, character }, index) => {
     const tone = noise(index, seed + 7)
     const bright = !character?.mark && character && tone > .95
     const size = span === 2 ? 60 : layout === 'wide' ? 20 : 24
+    const fill = character?.mark ? 'var(--main)' : bright ? 'var(--light)' : tone < .36 ? 'var(--low)' : undefined
+    const tint = !character?.mark && !bright && tone > .6 ? tone > .8 ? .15 : .07 : undefined
+    const label = character && <text className={character.mark ? 'mosaic-on' : bright ? 'mosaic-dark' : undefined} x={span * cell / 2} y={span * cell / 2 + size * .355} fontSize={size} fontWeight={character.weight} textAnchor="middle">{character.text}</text>
+    if (shape) {
+      /** The corner is larger than half of a cell, so the coloured ones are circles. */
+      const [pitchX, pitchY] = [(columns * cell - shape.gap - 2 * inset) / columns, (panelRows * cell - shape.gap - 2 * inset) / rows]
+      const scale = Math.min(pitchX, pitchY) / cell
+      return (
+        <g key={`${x} ${y}`} transform={`translate(${left * cell + shape.gap / 2 + inset + pitchX * (x + span / 2)} ${top * cell + shape.gap / 2 + inset + pitchY * (y + span / 2)}) scale(${scale}) translate(${-span * cell / 2} ${-span * cell / 2})`}>
+          {(character?.mark || bright || tint) && <circle cx={span * cell / 2} cy={span * cell / 2} r={span * cell / 2 - 3} style={{ fill: tint ? 'var(--light)' : fill }} fillOpacity={tint} />}
+          {label}
+        </g>
+      )
+    }
     return (
-      <Tile key={`${x} ${y}`} x={left + x} y={top + y} width={span} height={span} fill={character?.mark ? 'var(--main)' : bright ? 'var(--light)' : tone < .36 ? 'var(--low)' : undefined} tint={!character?.mark && !bright && tone > .6 ? tone > .8 ? .15 : .07 : undefined} corner={(['top-left', 'top-right', 'bottom-right', 'bottom-left'] as const)[index % 4]}>
-        {character && <text className={character.mark ? 'mosaic-on' : bright ? 'mosaic-dark' : undefined} x={span * cell / 2} y={span * cell / 2 + size * .355} fontSize={size} fontWeight={character.weight} textAnchor="middle">{character.text}</text>}
+      <Tile key={`${x} ${y}`} x={left + x} y={top + y} width={span} height={span} fill={fill}>
+        {tint && <rect width="100%" height="100%" fill="var(--light)" fillOpacity={tint} />}
+        {label}
       </Tile>
     )
   })
   /** Wide screens leave 18 cells free, which make room for six large characters. */
   const cells = (text: string, weight: number): Cell[] => [...text].map(letter => ({ text: letter, weight }))
   const alphabet = [...cells(letters, plain).map(cell => ({ ...cell, mark: brand.includes(cell.text) })), ...cells(accents, accented)]
-  const [columns, rows] = size
   /** Tablets have one row more than the weights and the fourth letter need, so it is shared between them. */
   const extra = layout === 'tablet' ? 1 : 0
   const row = (9 + extra) / used.length
@@ -178,43 +201,48 @@ export default function TypeMosaic({ mosaic, ratio, rounding, credit, styles, la
   /** The largest that fits the side margin and lets the whole name in. */
   const nameSize = Math.min(170, (length * cell - 56) / (name.length * .75))
   return (
-    <Shape.Provider value={{ ratio, rounding }}>
-    <svg className="mosaic" data-layout={layout} viewBox={`0 0 ${columns * cell} ${rows * cell}`} role="img" aria-label={label}>
-      <Tile x={place.name[0]} y={place.name[1]} width={4} height={length} corner="top-left" fill={nameOn === 'main' ? 'var(--main)' : undefined}>
+    <Shape.Provider value={shape}>
+    <svg className="mosaic" data-layout={layout} style={shape && { '--behind': 'var(--low)' } as CSSProperties} viewBox={`0 0 ${columns * cell} ${rows * cell}`} role="img" aria-label={label}>
+      <Tile x={place.name[0]} y={place.name[1]} width={4} height={length} fill={nameOn === 'main' ? 'var(--main)' : undefined}>
         <text className={nameOn === 'main' ? 'mosaic-on' : undefined} data-color={nameOn === 'main' ? undefined : 'signal'} transform={`translate(${106 + nameSize * .365} ${length * cell - 28}) rotate(-90)`} fontSize={nameSize} fontWeight={weights[0][1]} textLength={length * cell - 56}>{name}</text>
       </Tile>
-      <Tile x={place.outline[0]} y={place.outline[1]} width={12} height={12} fill="var(--main)" corner="bottom-right">
+      <Tile x={place.outline[0]} y={place.outline[1]} width={12} height={12} fill="var(--main)">
         <path className="mosaic-outline" d={outline.path} />
         {outline.points.map(([x, y]) => <rect key={`${x} ${y}`} className="mosaic-point" x={x - 7} y={y - 7} width="14" height="14" />)}
-        <text className="mosaic-on mosaic-credit" x={rounding === 'all' ? 56 : 24} y={rounding === 'all' ? 584 : 582}>Design by {credit}</text>
+        <text className="mosaic-on mosaic-credit" x={shape ? 56 : 24} y={shape ? 584 : 582}>Design by {credit}</text>
       </Tile>
-      <Tile x={place.first[0]} y={place.first[1]} width={8} height={8} corner="top-left" fill={brightLetter === 'first' ? 'var(--main)' : undefined}><g className={brightLetter === 'first' ? 'mosaic-on' : undefined}><Large letter={large[0]} x={200} y={332} size={362} /></g></Tile>
-      <Tile x={place.second[0]} y={place.second[1]} width={8} height={8} corner="bottom-left" fill={brightLetter === 'second' ? 'var(--main)' : 'var(--low)'}><g className={brightLetter === 'second' ? 'mosaic-on' : undefined}><Large letter={large[1]} x={200} y={340} size={400} /></g></Tile>
-      <Tile x={place.third[0]} y={place.third[1]} width={layout !== 'phone' ? 6 : 10} height={6} corner="top-right" fill="var(--low)"><Large letter={large[2]} x={layout !== 'phone' ? 150 : 250} y={254} size={284} /></Tile>
-      <Tile x={place.fourth[0]} y={place.fourth[1]} width={layout === 'wide' ? 6 : 8} height={layout === 'phone' ? 5 : 6}><g transform={layout === 'wide' ? 'translate(6 60) scale(.72)' : `translate(0 ${extra * 25})`}><Large letter={large[3]} x={200} y={236} size={300} /></g></Tile>
+      <Tile x={place.first[0]} y={place.first[1]} width={8} height={8} fill={brightLetter === 'first' ? 'var(--main)' : undefined}><g className={brightLetter === 'first' ? 'mosaic-on' : undefined}><Large letter={large[0]} x={200} y={332} size={362} /></g></Tile>
+      <Tile x={place.second[0]} y={place.second[1]} width={8} height={8} fill={brightLetter === 'second' ? 'var(--main)' : 'var(--low)'}><g className={brightLetter === 'second' ? 'mosaic-on' : undefined}><Large letter={large[1]} x={200} y={340} size={400} /></g></Tile>
+      <Tile x={place.third[0]} y={place.third[1]} width={layout !== 'phone' ? 6 : 10} height={6} fill="var(--low)"><Large letter={large[2]} x={layout !== 'phone' ? 150 : 250} y={254} size={284} /></Tile>
+      <Tile x={place.fourth[0]} y={place.fourth[1]} width={layout === 'wide' ? 6 : 8} height={layout === 'phone' ? 5 : 6}><g transform={layout === 'wide' ? 'translate(6 60) scale(.72)' : shape && layout === 'phone' ? 'translate(36 22.5) scale(.82)' : `translate(0 ${extra * 25})`}><Large letter={large[3]} x={200} y={236} size={300} /></g></Tile>
       {layout !== 'wide' && used.map(([title, weight], index) => (
         <g key={title} fontWeight={weight}>
-          <Tile x={place.weights[0]} y={place.weights[1] + index * row} width={3} height={row} fill="var(--low)"><text x="75" y={102 + drop} fontSize="116" textAnchor="middle">{sample}</text></Tile>
-          <Tile x={place.weights[0] + 3} y={place.weights[1] + index * row} width={5} height={row} fill="var(--low)"><text x="24" y={76 + drop} fontSize="50">{title}</text><text x="24" y={116 + drop} fontSize="31">0123456789</text></Tile>
+          <Tile x={place.weights[0]} y={place.weights[1] + index * row} width={8} height={row} fill="var(--low)">
+            <text x="75" y={102 + drop} fontSize="116" textAnchor="middle">{sample}</text>
+            <text x="174" y={76 + drop} fontSize="50">{title}</text>
+            <text x="174" y={116 + drop} fontSize="31">0123456789</text>
+          </Tile>
         </g>
       ))}
       {layout === 'wide' && (
-        <Tile x={place.weights[0]} y={place.weights[1]} width={16} height={10} corner="bottom-right" fill="var(--low)">
+        <Tile x={place.weights[0]} y={place.weights[1]} width={16} height={10} fill="var(--low)">
           {styles.map(({ name: title, size, weight, tokens, short, family }, index) => {
             const middle = margin + heights.slice(0, index).reduce((sum, value) => sum + value, 0) + heights[index] / 2
             return (
               <g key={title}>
                 <text className="mosaic-label" x={margin} y={middle} dy=".35em" data-name>{title}</text>
                 {tokens.map((words, line) => <text key={words} className="mosaic-label" x={margin + 48} y={middle} dy={line ? '1.1em' : '-.4em'}>{words}</text>)}
-                <text x="390" y={middle + size * .35} fontSize={size} fontWeight={weight} style={{ fontFamily: family }}>{short}</text>
+                <text x={shape ? 356 : 390} y={middle + size * .35} fontSize={size} fontWeight={weight} style={{ fontFamily: family }}>{short}</text>
               </g>
             )
           })}
         </Tile>
       )}
+      {shape && layout === 'wide' && <Tile x={place.table[0]} y={place.table[1]} width={characters} height={3 + taller} />}
+      {shape && layout !== 'wide' && <><Tile x={place.table[0]} y={place.table[1]} width={6} height={6} /><Tile x={place.signs[0]} y={place.signs[1]} width={8} height={4} /></>}
       {layout === 'wide'
-        ? field([...alphabet, ...cells('0123456789', plain), ...cells(signs, sign)].slice(0, characters * 3 - 18), characters, 3, place.table as Place)
-        : <>{field(alphabet.slice(0, 30), 6, 6, place.table as Place)}{field(cells(signs, sign).slice(0, 26), 8, 4, place.signs as Place)}</>}
+        ? field([...alphabet, ...cells('0123456789', plain), ...cells(signs, sign)].slice(0, characters * 3 - 18), characters, 3, place.table, 3 + taller)
+        : <>{field(alphabet.slice(0, 30), 6, 6, place.table)}{field(cells(signs, sign).slice(0, 26), 8, 4, place.signs)}</>}
     </svg>
     </Shape.Provider>
   )

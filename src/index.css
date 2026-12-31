@@ -2333,76 +2333,6 @@ nav[data-name='Navigation'] {
 .guide-wall > .guide-others > div {
   flex: 1;
   padding: 0;
-  background: var(--swatch);
-}
-
-/* The corner of the brand on the boxes. It is the one of the square under the large icon, and smaller boxes take the same part of their side. */
-.guide[data-rounding] {
-  --corner: clamp(34px, calc(29.6vw * var(--ratio)), calc(570px * var(--ratio)));
-}
-
-.guide[data-rounding='all'] {
-  gap: 8px;
-  padding: 8px;
-  background: var(--background);
-
-  .guide-wall,
-  .guide-wall > div {
-    gap: 8px;
-  }
-
-  .guide-wall,
-  .guide-mosaic {
-    background: none !important;
-  }
-
-  .guide-wall > :not(.guide-others) > div,
-  .guide-scale,
-  .guide-iconography,
-  .guide-components {
-    border-radius: var(--corner);
-  }
-
-  .guide-others > div {
-    border-radius: calc(clamp(84px, 6vw, 114px) * var(--ratio));
-  }
-
-  /* The boxes in the drawing keep 4 units free around them, which go outside of the sheet. */
-  .guide-mosaic {
-    overflow: visible;
-  }
-
-  .mosaic {
-    --free: calc(100% * 4 / 1592);
-    width: calc(100% + 2 * var(--free));
-    margin: calc(-1 * var(--free));
-  }
-
-  .mosaic[data-layout='phone'] {
-    --free: calc(100% * 4 / 792);
-  }
-}
-
-.guide[data-rounding='some'] {
-  background: var(--sheet);
-
-  .guide-wall > :nth-child(odd) > [data-mode] {
-    border-bottom-right-radius: var(--corner);
-  }
-
-  .guide-wall > :nth-child(2) > [data-mode] {
-    border-bottom-left-radius: var(--corner);
-  }
-
-  /* Behind the round corner of a colour is the next one. */
-  .guide-wall > .guide-others > div {
-    margin-right: -1px;
-    background: linear-gradient(var(--swatch), var(--swatch)) 0 0 / calc(100% - var(--corner)) 100% no-repeat, radial-gradient(circle at 0 100%, var(--swatch) calc(var(--corner) - .5px), var(--next) calc(var(--corner) + .5px)) 100% 0 / calc(var(--corner) + 1px) var(--corner) no-repeat, var(--swatch);
-  }
-
-  .guide-iconography {
-    border-bottom-right-radius: var(--corner);
-  }
 }
 
 .guide-iconography svg {
@@ -2472,8 +2402,8 @@ nav[data-name='Navigation'] {
   shape-rendering: crispEdges;
 }
 
-.mosaic-tile[data-smooth] {
-  shape-rendering: auto;
+.mosaic-box {
+  fill: var(--behind);
 }
 
 .mosaic-outline,
@@ -3714,5 +3644,95 @@ nav[data-name='Navigation'] {
   .osm-card-icons,
   .osm-card-actions {
     gap: 6px;
+  }
+}
+
+/* Brands with round corners. Every box takes the corner of the square under the large icon, and all are apart on the colour that is behind the logo. */
+.guide[data-round] {
+  --gap: calc(100vw / 60);
+  --corner: calc(29.6vw * var(--ratio));
+
+  gap: var(--gap);
+  padding: var(--gap) var(--gap) 0;
+  background: var(--sheet);
+
+  @media (max-width: 1279px) {
+    --gap: 2vw;
+  }
+
+  @media (max-width: 719px) {
+    --gap: 4vw;
+    --corner: calc(59.7vw * var(--ratio));
+  }
+
+  .guide-wall {
+    grid-template-rows: 1fr 9.2vw;
+    gap: var(--gap);
+    height: calc(clamp(600px, 44vw, 820px) + 10vw);
+    background: none;
+  }
+
+  .guide-wall > div {
+    gap: var(--gap);
+  }
+
+  .guide-wall > div > div,
+  .guide-scale,
+  .guide-iconography {
+    border-radius: var(--corner);
+  }
+
+  .guide-scale {
+    background: var(--box) !important;
+  }
+
+  /* The box of the colour that is also behind everything. */
+  .guide-wall [data-same] {
+    box-shadow: inset 0 0 0 var(--line) #ffffff24;
+  }
+
+  /* The drawing keeps half of a gap free around it, which goes outside. */
+  .guide-mosaic {
+    overflow: visible;
+    background: none !important;
+  }
+
+  .mosaic {
+    width: calc(100% + var(--gap));
+    margin: calc(var(--gap) / -2);
+  }
+
+  /* The labels keep their size in the smaller boxes. */
+  .mosaic-label,
+  .mosaic-credit {
+    font-size: 14.6px;
+
+    @media (min-width: 1440px) {
+      font-size: 13.4px;
+    }
+  }
+
+  .guide-components {
+    margin-inline: calc(-1 * var(--gap));
+  }
+
+  @media (min-width: 720px) and (max-width: 1139px) {
+    .guide-wall {
+      grid-template-rows: 1.4fr 1fr 1fr .6fr;
+      height: 780px;
+    }
+  }
+
+  @media (max-width: 719px) {
+    .guide-wall {
+      display: grid;
+      grid-template: none / 1fr;
+      height: auto;
+    }
+
+    .guide-others {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
   }
 }
