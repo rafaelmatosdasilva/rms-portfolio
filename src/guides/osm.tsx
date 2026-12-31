@@ -2,7 +2,6 @@ import { osmLines } from '../logos/Osm'
 import { Token, type Guide } from '../StyleGuide'
 
 const red = '#f50000'
-const deep = '#a30000'
 const black = '#120d0d'
 const white = '#fafafa'
 
@@ -68,7 +67,7 @@ const brand = (
 /** How the site presents a family of products. */
 const feature = (
   <div className="guide-card osm-card" style={{ fontFamily: text }}>
-    <div className="osm-card-image"><img src="/assets/optimized/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.webp" alt="Two OSM hammers on red" loading="lazy" decoding="async" /><Token>surface-hammer</Token></div>
+    <div className="osm-card-image"><img src="/assets/optimized/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.webp" alt="Two OSM hammers on red" loading="lazy" decoding="async" /><Token>osm-primary</Token></div>
     <p className="osm-card-title" style={{ fontFamily: title }}>Hammers<Token>type-display</Token></p>
     <p>High quality and performance.</p>
     <div className="osm-card-icons">
@@ -84,22 +83,18 @@ const feature = (
   </div>
 )
 
-/** CMYK is worked out from the screen colour. The Pantone references have to come from the original brand manual. */
-const pantone = 'to confirm'
-
 export const osmGuide: Guide = {
   project: 'OSM',
   // Almost square and close together, like the panels of the machine app.
   look: { corner: '3px', gap: '4px' },
   colors: [
-    { name: 'signal-red', use: 'critical information', light: red, dark: '#ff4747', print: { cmyk: '0 100 100 4', pantone } },
-    { name: 'surface-hammer', use: 'hammers', light: deep, dark: deep, print: { cmyk: '0 100 100 36', pantone } },
-    { name: 'surface-base', use: 'pages', light: white, dark: black, print: { cmyk: '0 0 0 2', pantone } },
-    { name: 'surface-raised', use: 'sections', light: '#ececea', dark: '#1d1616', print: { cmyk: '0 0 1 7', pantone } },
+    { name: 'Vital Red', token: 'osm-primary', light: red, dark: '#ff4747', pantone: '485', cmyk: '0 100 100 0' },
+    { name: 'Metal Black', token: 'osm-secondary', light: black, dark: '#1d1616', pantone: 'Black 6', cmyk: '60 30 30 100' },
+    { token: 'osm-tertiary', light: white, dark: '#120d0d' },
   ],
   scales: [
-    { name: 'heat', values: heat },
-    { name: 'condition', values: [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'] },
+    heat,
+    [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   ],
   type: {
     background: white,

@@ -2,7 +2,8 @@ import type { CSSProperties, ReactNode } from 'react'
 import ComponentKit from './ComponentKit'
 import CountUp from './CountUp'
 
-type Color = { name: string; use: string; /** On light. */ light: string; /** On dark. Where this portfolio uses the colour, it is the value that is seen here. */ dark: string; /** Only for projects with print. */ print?: { cmyk: string; pantone: string } }
+/** A colour of the brand, by the name it has in the brand and the name of its token in index.css. The dark value is the one this portfolio uses. */
+type Color = { name?: string; token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
 /** A word, a line or a figure of the project, set as large as it deserves. The size is a share of the width, 100 being all of it. */
 type Phrase = { text: string; size: number; weight: number; color?: 'signal' | 'note'; font?: 'text'; /** Counts up when it comes into view. */ counts?: boolean }
@@ -15,10 +16,10 @@ export type Guide = {
   project: string
   /** The brand's own character, used by the panels themselves: how round and how far apart they are. */
   look: { corner: string; gap: string }
-  /** Its four main colours, by importance. */
-  colors: [Color, Color, Color, Color]
+  /** The primary, secondary and tertiary colours. */
+  colors: [Color, Color, Color]
   /** Two scales of five colours. */
-  scales: { name: string; values: string[] }[]
+  scales: string[][]
   type: {
     /** The font for titles. The CSS family has to be in index.css. */
     title: { name: string; family: string; credit: string }
@@ -85,8 +86,6 @@ const Shape = ({ drawing, names, background, bleed, span }: Tile & { span: numbe
   <div className="guide-tile guide-shape" data-span={span} data-bleed={bleed} style={{ background, color: labelOn(background) }}><div>{drawing}</div><Names names={names} /></div>
 )
 
-const rgb = (hex: string) => [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16)).join(' ')
-
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography, shapes and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
   const { project, look, colors, scales, type, icon, ring = '', iconBackground, icons, shapes, feature } = guide
@@ -96,27 +95,16 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide" style={{ '--corner': look.corner, '--gap': look.gap } as CSSProperties}>
       <div className="guide-tile guide-wall">
-        {colors.map(({ name, light, dark, use, print }) => {
-          const modes = light === dark ? [{ mode: 'light and dark', value: light, print }] : [{ mode: 'light', value: light, print }, { mode: 'dark', value: dark, print: undefined }]
-          return (
-            <div key={name}>
-              {modes.map(({ mode, value, print }, index) => (
-                <div key={mode} style={{ background: value, color: labelOn(value) }}>
-                  <p>{index === 0 && <b>{name}</b>}<span>{index === 0 && <>{use}<br /></>}{mode}</span></p>
-                  <dl>
-                    <div><dt>HEX</dt><dd>{value}</dd></div>
-                    <div><dt>RGB</dt><dd>{rgb(value)}</dd></div>
-                    {print && <div><dt>CMYK</dt><dd>{print.cmyk}</dd></div>}
-                    {print && <div><dt>Pantone</dt><dd>{print.pantone}</dd></div>}
-                  </dl>
-                </div>
-              ))}
+        {colors.map(({ name, token, light, dark, pantone, cmyk }) => (
+          <div key={token}>
+            <div style={{ background: light, color: labelOn(light) }}>
+              {name && <b style={{ fontFamily: type.title.family }}>{name}</b>}
+              <p>{token}{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
             </div>
-          )
-        })}
-        {scales.flatMap(({ name, values }) => values.map((value, index) => (
-          <div key={name + index} style={{ background: value, color: labelOn(value) }}><b>{name}-{index + 1}</b><span>{value}</span></div>
-        )))}
+            <div style={{ background: dark, color: labelOn(dark) }}><p>dark<span>{dark}</span></p></div>
+          </div>
+        ))}
+        {scales.flat().map((value, index) => <div key={index} style={{ background: value }} />)}
       </div>
       <div className="guide-tile guide-type" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--signal': labelOn(type.background) === dark ? main.light : main.dark } as CSSProperties}>
         <p className="guide-fonts"><span>{title.name}, {title.credit}</span>{text && <span>{text.name}</span>}</p>

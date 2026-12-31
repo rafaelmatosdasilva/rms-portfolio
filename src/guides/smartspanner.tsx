@@ -84,7 +84,7 @@ const feature = (
         ))}
         <g fontFamily={font} fontWeight="500" fontSize="13" fill={black} textAnchor="middle">{['27/05', '28/05', '29/05', '30/05', '31/05', '01/06', '02/06'].map((day, index) => <text key={day} x={days[index]} y="200">{day}</text>)}</g>
       </svg>
-      <Token>signal-yellow</Token>
+      <Token>smartspanner-primary</Token>
     </div>
     <div className="smart-card-rows">
       {[['Fix Gearbox', 'Normal', '#1b7f1b', '↓'], ['Repair Drive Belt', 'Urgent', '#d80000', '↑'], ['Oil Change', 'Normal', '#1b7f1b', '↓']].map(([task, priority, color, arrow]) => <p key={task}>{task}<span><i style={{ color }}>{arrow}</i> {priority}</span></p>)}
@@ -93,22 +93,19 @@ const feature = (
   </div>
 )
 
-/** CMYK is worked out from the screen colour. The Pantone references have to come from the original brand manual. */
-const pantone = 'to confirm'
-
 export const smartspannerGuide: Guide = {
   project: 'Smartspanner',
   // Straight corners and close together, like the panels of the product.
   look: { corner: '0px', gap: '4px' },
+  // Named after their use until the names from the brand are known. CMYK is worked out from the screen colour.
   colors: [
-    { name: 'signal-yellow', use: 'safety and urgency', light: yellow, dark: '#ffb92e', print: { cmyk: '0 29 100 4', pantone } },
-    { name: 'surface-menu', use: 'menus and cards', light: black, dark: black, print: { cmyk: '0 9 41 91', pantone } },
-    { name: 'surface-base', use: 'pages', light: '#ffffff', dark: '#0e0d0b', print: { cmyk: '0 0 0 0', pantone } },
-    { name: 'surface-raised', use: 'lists and forms', light: cream, dark: '#171512', print: { cmyk: '0 2 7 0', pantone } },
+    { name: 'Signal Yellow', token: 'smartspanner-primary', light: yellow, dark: '#ffb92e', cmyk: '0 29 100 4' },
+    { name: 'Menu Black', token: 'smartspanner-secondary', light: black, dark: '#171512', cmyk: '0 9 41 91' },
+    { token: 'smartspanner-tertiary', light: cream, dark: '#0e0d0b' },
   ],
   scales: [
-    { name: 'yellow', values: [cream, '#fdf1d4', '#f8bd00', yellow, '#f4a500'] },
-    { name: 'status', values: ['#fa0201', '#8c4600', grey, bright, '#31c22f'] },
+    [cream, '#fdf1d4', '#f8bd00', yellow, '#f4a500'],
+    ['#fa0201', '#8c4600', grey, bright, '#31c22f'],
   ],
   type: {
     background: black,

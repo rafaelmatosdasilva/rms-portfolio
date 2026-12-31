@@ -2293,8 +2293,7 @@ nav[data-name='Navigation'] {
 }
 
 .guide-tile span,
-.guide-wall b,
-.guide-wall dl {
+.guide-wall {
   display: block;
   font: var(--font-label);
   letter-spacing: -.02em;
@@ -2304,58 +2303,49 @@ nav[data-name='Navigation'] {
   filter: drop-shadow(0 2px 4px #0000004d);
 }
 
+/* The three colours of the brand, and the scales. */
 .guide-wall {
   grid-column: 1 / -1;
   display: grid;
-  grid-template: repeat(3, 1fr) .5fr / repeat(10, 1fr);
-  height: clamp(660px, 46vw, 860px);
+  grid-template: 1fr .18fr / repeat(30, 1fr);
+  height: clamp(600px, 44vw, 820px);
   padding: 0;
 }
 
 .guide-wall > div {
+  grid-column: span 3;
+}
+
+.guide-wall > :nth-child(-n + 3) {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 14px;
+  grid-column: span 8;
 }
 
-.guide-wall > :nth-child(-n + 4) {
+.guide-wall > :first-child {
   flex-direction: row;
-  justify-content: stretch;
-  grid-column: span 4;
-  padding: 0;
+  grid-column: span 14;
 }
 
-.guide-wall > :nth-child(1) { grid-area: 1 / 1 / 4 / 7; }
-
-/* A colour on light, and next to it the same colour on dark. */
 .guide-wall > div > div {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 24px;
+  justify-content: flex-end;
+  padding: clamp(14px, 1.7vw, 32px);
 }
 
-.guide-wall > div > div + div > p {
-  padding-top: 40px;
+/* On light first, and on dark next to it. */
+.guide-wall > div > :first-child {
+  flex: 2;
 }
 
 .guide-wall b {
-  font-weight: 700;
-}
-
-.guide-wall p b {
-  margin-bottom: 4px;
-  font-size: 15px;
-  line-height: 20px;
-  letter-spacing: -.05em;
-}
-
-.guide-wall dl div {
-  display: grid;
-  grid-template-columns: 64px 1fr;
+  margin-bottom: auto;
+  font-weight: 500;
+  font-size: clamp(32px, 3.6vw, 68px);
+  line-height: 1;
+  letter-spacing: -.02em;
 }
 
 /* Typography, one open composition with the words and figures of the project. */
@@ -3082,22 +3072,6 @@ nav[data-name='Navigation'] {
     grid-template-columns: 1fr;
   }
 
-  .guide-wall > div > div {
-    padding: 16px;
-  }
-
-  .guide-wall > div {
-    padding: 14px 8px;
-  }
-
-  .guide-wall b {
-    letter-spacing: -.08em;
-  }
-
-  .guide-wall dl div {
-    grid-template-columns: 54px 1fr;
-  }
-
   .guide-shape[data-span='6'] {
     grid-column: 1 / -1;
   }
@@ -3114,20 +3088,18 @@ nav[data-name='Navigation'] {
   }
 
   .guide-wall {
-    grid-template: 260px repeat(3, 190px) 72px 72px / repeat(10, 1fr);
+    grid-template: 280px 200px 200px 48px 48px / repeat(30, 1fr);
     height: auto;
     padding: 0;
   }
 
-  .guide-wall > :nth-child(-n + 4) { grid-area: auto / 1 / auto / -1; }
-  .guide-wall > :nth-child(n + 5) { grid-column: span 2; }
-
-  .guide-wall > :nth-child(n + 5) b {
-    font-size: 0;
+  .guide-wall > :nth-child(-n + 3) {
+    flex-direction: row;
+    grid-column: 1 / -1;
   }
 
-  .guide-wall dl div {
-    grid-template-columns: 56px 1fr;
+  .guide-wall > :nth-child(n + 4) {
+    grid-column: span 6;
   }
 
   .guide-type {
