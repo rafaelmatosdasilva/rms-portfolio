@@ -1445,7 +1445,13 @@ nav[data-name='Navigation'] {
 
 /* Compare.tsx: the same thing from its construction to its finished form, with a ruler below it to drag through the steps. */
 .compare {
-  --ruler-space: 88px;
+  /* The room below the ruler, up to what comes next on the page. */
+  --ruler-end: 32px;
+  --ruler-space: calc(76px + var(--ruler-end));
+
+  @media (min-width: 720px) {
+    --ruler-end: 56px;
+  }
 
   overflow: clip;
 }
@@ -1509,7 +1515,7 @@ nav[data-name='Navigation'] {
 /* The ruler. One section for each step, and a plain line as the marker. */
 .compare-ruler {
   position: absolute;
-  bottom: 12px;
+  bottom: var(--ruler-end);
   left: 50%;
   width: min(720px, 100vw - 2 * var(--page-margin, 20px));
   height: 68px;
@@ -1567,6 +1573,8 @@ nav[data-name='Navigation'] {
   content: '\203a' / '';
 }
 
+.compare-marker output[data-start]::before,
+.compare-marker output[data-end]::after,
 .compare[data-taken] .compare-marker output::before,
 .compare[data-taken] .compare-marker output::after {
   visibility: hidden;

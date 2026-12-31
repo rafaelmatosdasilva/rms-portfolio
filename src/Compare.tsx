@@ -97,6 +97,8 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       const step = Math.min(Math.floor(value / 100 * list.length + .001), list.length - 1)
       labels.forEach((name, index) => name.toggleAttribute('data-current', index === step))
       output.value = String(Math.round(value))
+      output.toggleAttribute('data-start', value === 0)
+      output.toggleAttribute('data-end', value === 100)
       ruler.style.setProperty('--at', String(value))
       ruler.setAttribute('aria-valuenow', output.value)
       ruler.setAttribute('aria-valuetext', `${list[step]}, ${output.value}`)
@@ -106,7 +108,13 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       if (!drawing) return
       const box = layers.getBoundingClientRect()
       if (!box.height) return
-      const shapes = [...finished.querySelectorAll(':is(path, circle, ellipse, line):not(clipPath *, mask *)')].map(shape => shape.getBoundingClientRect())
+      const shapes = [...finished.querySelectorAll(':is(path, circle, ellipse, line):not(clipPath *, mask *)')].map(shape => {
+        const { top, bottom } = shape.getBoundingClientRect()
+        // The box leaves out the thickness of the line.
+        const { stroke, strokeWidth } = getComputedStyle(shape)
+        const line = stroke === 'none' ? 0 : parseFloat(strokeWidth) / 2 * ((shape as SVGGraphicsElement).getScreenCTM()?.d ?? 1)
+        return { top: top - line, bottom: bottom + line }
+      })
       top = clamp((Math.min(...shapes.map(shape => shape.top)) - box.top) / box.height * 100 - 2, 100)
       bottom = clamp((Math.max(...shapes.map(shape => shape.bottom)) - box.top) / box.height * 100 + 2, 100)
       if (value >= 0) draw(value)
