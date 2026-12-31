@@ -2169,6 +2169,10 @@ nav[data-name='Navigation'] {
 
   @media (max-width: 719px) {
     margin-top: -4px;
+
+    dd {
+      font-size: min(14px, 4.1vw);
+    }
   }
 
   @media (min-width: 1140px) {
