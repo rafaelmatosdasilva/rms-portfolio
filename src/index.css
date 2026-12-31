@@ -2360,7 +2360,7 @@ nav[data-name='Navigation'] {
 
   grid-column: 1 / -1;
   display: grid;
-  grid-template: 'main pairs' calc(7 * var(--cell)) 'letter scale' calc(10 * var(--cell)) 'others others' calc(2 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
+  grid-template: 'main pairs' calc(7 * var(--cell) + 64px) 'letter scale' calc(11 * var(--cell)) 'others others' calc(2 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
   padding: 0;
 
   &[data-arrangement='right'] { grid-template-areas: 'pairs main' 'scale letter' 'others others'; }
@@ -2420,7 +2420,7 @@ nav[data-name='Navigation'] {
 }
 
 .guide-pairs > div {
-  grid-template-rows: calc(4 * var(--cell)) calc(3 * var(--cell));
+  grid-template-rows: calc(4 * var(--cell) + 32px) calc(3 * var(--cell) + 32px);
   min-width: 0;
 }
 
@@ -2459,7 +2459,7 @@ nav[data-name='Navigation'] {
 
 .mosaic-characters {
   display: grid;
-  grid-template: repeat(10, var(--cell)) / repeat(4, minmax(0, 1fr));
+  grid-template: repeat(11, var(--cell)) / repeat(4, minmax(0, 1fr));
   grid-auto-flow: dense;
   flex: none;
   width: calc(4 * var(--cell));
@@ -2535,7 +2535,8 @@ nav[data-name='Navigation'] {
   }
 
   .guide-pairs .guide-box {
-    min-height: 88px;
+    min-height: 104px;
+    padding-block: calc(clamp(16px, 1.7vw, 32px) + 8px);
   }
 
   .guide-letter {
@@ -2544,13 +2545,17 @@ nav[data-name='Navigation'] {
 
   .guide-letter > .guide-box {
     flex: none;
-    aspect-ratio: 1;
+    height: calc(8 * var(--cell) + 128px);
   }
 
   .mosaic-characters {
     grid-template: repeat(5, var(--cell)) / repeat(8, minmax(0, 1fr));
     width: 100%;
     font-size: 2.2vw;
+  }
+
+  .mosaic-characters > [data-extra] {
+    display: none;
   }
 
   .guide-scale {
@@ -2618,7 +2623,6 @@ nav[data-name='Navigation'] {
   }
 
   .guide-letter > .guide-box {
-    aspect-ratio: auto;
     height: calc(6 * var(--cell) + 48px);
     gap: calc(1vw + 24px);
     padding-top: 40px;
@@ -2663,12 +2667,18 @@ nav[data-name='Navigation'] {
 .guide-iconography {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 5fr 7fr;
+  --size: calc(5.6vw - 8px);
+  --side: max(var(--site-margin), 7.5vw);
+  --between: calc(7vw - 32px);
+  /* The width of the construction. */
+  --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12);
+
+  grid-template-columns: var(--column) minmax(0, 1fr);
   align-content: center;
-  gap: calc(7vw - 32px);
+  gap: var(--between);
   /* As tall as the images of the project. */
   aspect-ratio: 16 / 9;
-  padding: 3vw max(var(--site-margin), 7.5vw);
+  padding: 3vw var(--side);
 }
 
 .guide-iconography svg {
@@ -2732,23 +2742,32 @@ nav[data-name='Navigation'] {
 
 .guide-icons {
   display: grid;
+  /* The first row starts at the top of the square around the construction and the last one ends at its bottom. The icons have some room around them on their own grid. */
+  --inset: calc(var(--size) * -.1);
+
   grid-template-columns: repeat(4, 1fr);
-  align-content: center;
-  gap: calc(3vw + 11px) 20px;
+  align-content: space-between;
+  align-self: start;
+  height: calc(var(--frame) * var(--column) - 2 * var(--inset));
+  margin-top: calc(var(--frame-top) * var(--column) + var(--inset));
+  gap: 20px;
 }
 
-/* 18 icons, in three rows. */
-.guide-icons[data-wide] {
-  grid-template-columns: repeat(6, 1fr);
-  column-gap: 8px;
-}
-
+/* Four rows of four. Any other icons take turns in them. */
 .guide-icons li {
   position: relative;
+  order: var(--place);
+  transition: opacity 300ms ease;
+
+  @starting-style { opacity: 0; }
+
+  &[data-leaving] { opacity: 0; }
+
+  &[data-waiting] { display: none; }
 }
 
 .guide-icons svg {
-  width: calc(5.6vw - 8px);
+  width: var(--size);
   margin-inline: auto;
 }
 
@@ -4077,25 +4096,9 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons {
-    grid-template-columns: repeat(4, 1fr);
     gap: 28px 12px;
-  }
-
-  .guide-icons[data-wide] {
-    grid-template-columns: repeat(4, 1fr);
-    column-gap: 12px;
-  }
-
-  /* Four rows of four. Any other icons take turns in them. */
-  .guide-icons li {
-    order: var(--place);
-    transition: opacity 300ms ease;
-
-    @starting-style { opacity: 0; }
-
-    &[data-leaving] { opacity: 0; }
-
-    &[data-waiting] { display: none; }
+    height: auto;
+    margin-top: 0;
   }
 
   .guide-iconography {

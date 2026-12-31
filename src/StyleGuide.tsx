@@ -118,10 +118,10 @@ function leader({ at: [x, y], to: [labelX, labelY] }: Detail) {
 /** The label colour that reads best on a background. */
 const labelOn = (background: string) => contrast(background, light) >= 4.5 || contrast(background, light) > contrast(background, dark) ? light : dark
 
-/** How many icons phones show at a time, in four rows of four. */
+/** How many icons are there at a time, in four rows of four. */
 const shown = 16
 
-/** The icons. When there are more than phones show, those take turns there, one place at a time. */
+/** The icons. When there are more than fit, they take turns, one place at a time. */
 function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
   const list = useRef<HTMLUListElement>(null)
   /** The icon in every place. The ones after the last place shown are waiting. */
@@ -129,7 +129,7 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
   const [leaving, setLeaving] = useState<number>()
 
   useEffect(() => {
-    if (icons.length <= shown || !matchMedia('(max-width: 719px) and (prefers-reduced-motion: no-preference)').matches) return
+    if (icons.length <= shown || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let place = 5
     let turn = 0
     let swap = 0
@@ -159,7 +159,7 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
   }, [icons.length])
 
   return (
-    <ul ref={list} className="guide-icons" data-wide={icons.length > shown ? '' : undefined}>
+    <ul ref={list} className="guide-icons">
       {icons.map(({ name, path, signal, accent }, index) => {
         const place = order.indexOf(index)
         return (
@@ -246,7 +246,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-iconography" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': colors[2].light, '--weight': strokeWidth[traits.stroke],
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': colors[2].light, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">
