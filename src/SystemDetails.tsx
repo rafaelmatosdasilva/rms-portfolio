@@ -111,13 +111,13 @@ const count = (href: string) => {
   return [paths.indexOf(href) + 1, paths.length].map(number => String(number).padStart(2, '0')).join('/')
 }
 
-/** Cards on phones and tablets: a row with the number and the colours below the image, and the same crop marks. */
+/** Cards on phones and tablets: a row with the number and the colours, below the image or at the top of the card on phones, and the same crop marks. */
 function SmallCardDetails({ card }: { card: Card }) {
   const { image } = card
   return (
     <div aria-hidden className="system-small">
       <CropMarks box={image} />
-      <div className="system-row" style={{ left: image.x, width: image.w, top: image.y + image.h + 12 }}>
+      <div className="system-row" style={{ left: image.x, width: image.w, top: `var(--row-top, ${image.y + image.h + 12}px)` }}>
         <span>{count(card.href)}</span>
         <ColorSwatches href={card.href} />
       </div>

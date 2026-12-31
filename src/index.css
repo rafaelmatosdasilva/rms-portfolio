@@ -1212,9 +1212,6 @@ a:is(:hover, :focus-visible) .system-type svg {
       border-radius: var(--radius-lg);
       overflow: hidden;
 
-      @media (max-width: 719px) {
-        margin-bottom: 4px;
-      }
     }
 
     [data-name='gradient'] {
@@ -1246,7 +1243,40 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 }
 
+/* Phones: the title comes first, and the button sits on the lower part of the image. */
 @media (max-width: 719px) {
+  .system-small {
+    --row-top: 16px;
+  }
+
+  #main-content a[data-name='Case Study Card'] {
+    [data-name='Container'] {
+      padding-top: 26px;
+    }
+
+    [data-name='Image Container'] {
+      order: 1;
+      height: 244px;
+      margin-bottom: 0;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        background: linear-gradient(#0000 55%, #000a);
+        pointer-events: none;
+      }
+    }
+
+    [data-name='ButtonMask'] {
+      z-index: 5;
+      order: 2;
+      margin-top: -80px;
+      padding: 0 16px 16px;
+    }
+  }
+
   .system-small .system-value {
     display: none;
   }
