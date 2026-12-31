@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
@@ -109,52 +109,66 @@ function leader({ at: [x, y], to: [labelX, labelY] }: Detail) {
 /** The label colour that reads best on a background. */
 const labelOn = (background: string) => contrast(background, light) >= 4.5 || contrast(background, light) > contrast(background, dark) ? light : dark
 
-/** How many icons are there at a time, in four rows of four. */
-const shown = 16
+/** How many icons are there at a time, in four columns of four. */
+const [columns, shown] = [4, 16]
 
-/** The icons. When there are more than fit, they take turns, one place at a time. */
+/** The icons. When there are more than fit they move like a queue, one column at a time. One comes in at the top, pushes the others down and the last one goes out. */
 function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
   const list = useRef<HTMLUListElement>(null)
-  /** The icon in every place. The ones after the last place shown are waiting. */
+  /** The icon in every place, row by row. The ones after the last place are waiting for their turn. */
   const [order, setOrder] = useState(() => icons.map((_, index) => index))
-  const [leaving, setLeaving] = useState<number>()
+  /** The column that has just moved, and the icon that goes out of it. */
+  const [moved, setMoved] = useState<{ column: number; out: number }>()
 
   useEffect(() => {
     if (icons.length <= shown || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let place = 5
     let turn = 0
-    let swap = 0
+    let column = 0
+    let next = icons.map((_, index) => index)
     const observer = new IntersectionObserver(([{ isIntersecting }]) => {
       clearInterval(turn)
       if (isIntersecting) turn = window.setInterval(() => {
-        const current = place
-        /* Seven further each time, so it gets to all places without a visible order. */
-        place = (place + 7) % shown
-        setLeaving(current)
-        swap = window.setTimeout(() => {
-          setOrder(([...next]) => {
-            next.push(next[current])
-            next[current] = next.splice(shown, 1)[0]
-            return next
-          })
-          setLeaving(undefined)
-        }, 300)
-      }, 1600)
+        const places = Array.from({ length: shown / columns }, (_, row) => row * columns + column)
+        const out = next[places[places.length - 1]]
+        const before = next
+        next = [...before]
+        places.forEach((place, row) => { next[place] = row ? before[places[row - 1]] : before[shown] })
+        next.splice(shown, 1)
+        next.push(out)
+        setOrder(next)
+        setMoved({ column, out })
+        // First, third, second, fourth, so it does not read as a wave.
+        column = [2, 3, 1, 0][column]
+      }, 1400)
     })
     observer.observe(list.current!)
     return () => {
       observer.disconnect()
       clearInterval(turn)
-      clearTimeout(swap)
     }
-  }, [icons.length])
+  }, [icons])
+
+  useLayoutEffect(() => {
+    if (!moved) return
+    const items = [...list.current!.children] as HTMLElement[]
+    const at = (place: number) => items[order[place]]
+    const step = at(columns).offsetTop - at(0).offsetTop
+    const timing = { duration: 700, easing: 'cubic-bezier(.65, 0, .2, 1)' }
+    for (let place = moved.column; place < shown; place += columns) {
+      at(place).animate({ translate: [`0 ${-step}px`, '0 0'], opacity: [place < columns ? 0 : 1, 1] }, timing)
+    }
+    items[moved.out].animate({ translate: ['0 0', `0 ${step}px`], opacity: [1, 0], display: ['block', 'block'] }, timing)
+  }, [moved, order])
 
   return (
     <ul ref={list} className="guide-icons">
       {icons.map(({ name, path, signal, accent }, index) => {
         const place = order.indexOf(index)
+        const waiting = place >= shown
+        // The one that goes out does so from the last row of its column.
+        const [row, column] = waiting && moved?.out === index ? [shown / columns - 1, moved.column] : [Math.floor(place / columns), place % columns]
         return (
-          <li key={name} style={{ '--place': place } as CSSProperties} data-waiting={place >= shown ? '' : undefined} data-leaving={place === leaving ? '' : undefined}>
+          <li key={name} style={waiting && moved?.out !== index ? undefined : { gridArea: `${row + 1} / ${column + 1}` }} data-waiting={waiting ? '' : undefined}>
             <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
             <span>{name}</span>
           </li>

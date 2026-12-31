@@ -2667,6 +2667,10 @@ nav[data-name='Navigation'] {
     padding-block: 40px;
   }
 
+  .guide-word {
+    color: var(--signal);
+  }
+
   /* The word above has the part of the name that they share. */
   .guide-steps {
     column-gap: 8px;
@@ -2690,11 +2694,15 @@ nav[data-name='Navigation'] {
   /* The width of the construction. */
   --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12);
 
+  /* How much wider the drawing is than that, so it stands out next to the icons. */
+  --more: 0px;
+
   @media (min-width: 1280px) {
     --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12 + 40px);
+    --more: 64px;
   }
 
-  grid-template-columns: var(--column) minmax(0, 1fr);
+  grid-template-columns: calc(var(--column) + var(--more)) minmax(0, 1fr);
   align-content: center;
   gap: var(--between);
   /* As tall as the images of the project. */
@@ -2763,26 +2771,20 @@ nav[data-name='Navigation'] {
 
 .guide-icons {
   display: grid;
-  /* The first row starts at the top of the square around the construction and the last one ends at its bottom. The icons have some room around them on their own grid. */
+  /* As tall as the square around the construction was before it got wider, and centred on it. The icons have some room around them on their own grid. */
   --inset: calc(var(--size) * -.1);
 
   grid-template-columns: repeat(4, 1fr);
   align-content: space-between;
   align-self: start;
   height: calc(var(--frame) * var(--column) - 2 * var(--inset));
-  margin-top: calc(var(--frame-top) * var(--column) + var(--inset));
+  margin-top: calc(var(--frame-top) * (var(--column) + var(--more)) + var(--frame) * var(--more) / 2 + var(--inset));
   gap: 20px;
 }
 
-/* Four rows of four. Any other icons take turns in them. */
+/* Any icons that do not fit wait for their turn. */
 .guide-icons li {
   position: relative;
-  order: var(--place);
-  transition: opacity 300ms ease;
-
-  @starting-style { opacity: 0; }
-
-  &[data-leaving] { opacity: 0; }
 
   &[data-waiting] { display: none; }
 }

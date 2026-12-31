@@ -68,8 +68,8 @@ const kit: Kit = {
   },
   words: {
     primary: 'deploy', secondary: 'contact', link: { name: 'website', icon: 'web' },
-    select: { label: 'service', value: 'software' }, search: { label: 'search', value: 'nebulae' }, stepper: { label: 'team', value: '4' },
-    tabs: ['code', 'cloud', 'data'], tag: 'software', count: '6', tip: { title: 'nebulae', note: 'software' },
+    select: { label: 'service', value: 'software' }, search: { label: 'search', value: 'terminal' }, stepper: { label: 'team', value: '4' },
+    tabs: ['code', 'cloud', 'data'], tag: 'software', count: '6', tip: { title: 'cloud', note: 'network' },
     menu: [{ name: 'terminal', icon: 'terminal' }, { name: 'branch', icon: 'branch' }, { name: 'network', icon: 'network' }, { name: 'security', icon: 'security' }],
     reading: { name: 'magenta', value: '100%', color: magenta, scale: ['#520047', '#7e005b', '#b10071', '#f24eae', '#fabfe2'], at: 3, action: 'copy' },
     rows: [{ name: 'stationery', note: 'letterhead', color: magenta }, { name: 'cards', note: 'two sides', color: '#f68ecc' }, { name: 't-shirts', note: 'three colours', color: light }],
@@ -116,7 +116,7 @@ export const nebulaeGuide: Guide = {
     mosaic,
     sizes: { xxl: 68, xl: 48, l: 30, m: 22, s: 16 },
     weights: { bold: 700 },
-    word: { text: 'nebulae', width: 4.14 },
+    word: { text: 'founder', width: 4.14 },
     styles: [
       { size: 'xxl', weight: 'bold' },
       { size: 'xl', weight: 'bold' },
