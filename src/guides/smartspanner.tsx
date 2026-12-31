@@ -112,6 +112,7 @@ export const smartspannerGuide: Guide = {
     { token: '--smartspanner-secondary', light: '#16140d', dark: raised, cmyk: '0 9 41 91' },
     { token: '--smartspanner-tertiary', light, dark: black },
   ],
+  others: ['#31c22f', '#b9bf76', bright, '#f8bd00', '#f4a500', '#8c4600', '#fa0201', grey],
   type: {
     background: raised,
     title: { name: 'Montserrat', width: 5.7, family: font, credit: 'Julieta Ulanovsky, ZkySky' },

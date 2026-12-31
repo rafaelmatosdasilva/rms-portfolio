@@ -93,13 +93,14 @@ const feature = (
 
 export const osmGuide: Guide = {
   project: 'OSM',
-  // A softer corner than the one of the flags on the company history, so that the boxes do not turn into pills.
-  look: { radius: 4 },
+  // The corner of the flags on the company history, 7 on a height of 48.
+  look: { radius: 7 },
   colors: [
     { token: '--osm-vital-red', light: '#f50000', dark: red, pantone: '485', cmyk: '0 100 100 0' },
     { token: '--osm-metal-black', light: black, dark: raised, pantone: 'Black 6', cmyk: '60 30 30 100' },
     { token: '--osm-tertiary', light, dark: black },
   ],
+  others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {
     background: raised,
     title: { name: 'Chevin', width: 3.1, family: title, credit: 'Nick Cooke, G-Type' },
@@ -118,7 +119,7 @@ export const osmGuide: Guide = {
   },
   icon: 'safety',
   ring,
-  iconBackground: black,
+  iconBackground: raised,
   traits: { stroke: 'thin', outline: 'open', ends: 'round', corners: 'round' },
   icons,
   components: {

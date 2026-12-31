@@ -11,9 +11,11 @@ type Icon = { name: string; path: string; /** Asks for attention, so it takes th
 export type Guide = {
   /** The project, for screen readers. */
   project: string
-  look: { /** The corner of the brand on a shape 48 high, for the squares under the icon and for the boxes of the sheet. */ radius: number }
+  look: { /** The corner of the brand on a shape 48 high, for the squares under the icon. */ radius: number }
   /** The primary, secondary and tertiary colours. */
   colors: [Color, Color, Color]
+  /** The other colours, in the order of the spectrum. */
+  others: string[]
   type: {
     /** A letter and some characters of the typeface, among the colours. */
     mosaic: Mosaic
@@ -89,7 +91,7 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, type, icon, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
+  const { project, look, colors, others, type, icon, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
   const { title, text } = type
   const chosen = guide.traits
   const frame = useId()
@@ -109,7 +111,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
     style: { background: `var(${color.token})`, color: labelOn(color[mode]), '--main': color[mode] } as CSSProperties,
   })
   return (
-    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide" data-round={look.radius ? '' : undefined} style={{ '--ratio': look.radius / 48, '--sheet': kit.style.background } as CSSProperties}>
+    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
       {/* The colours and the typography together: the main colour carries the name and a letter of the typeface. */}
       <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': colors[2].light, '--low': colors[2].dark } as CSSProperties}>
         <div className="guide-box guide-name" {...box(main, 'light')}>
@@ -120,7 +122,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           {colors.slice(1).map(color => (
             <div key={color.token}>
               <div className="guide-box" {...box(color, 'light')}>{info(color, 'light')}</div>
-              <div className="guide-box" data-same={color.dark === kit.style.background ? '' : undefined} {...box(color, 'dark')}>{info(color, 'dark')}</div>
+              <div className="guide-box" {...box(color, 'dark')}>{info(color, 'dark')}</div>
             </div>
           ))}
         </div>
@@ -143,6 +145,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             </div>
           ))}
         </div>
+        <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
 
       <div className="guide-tile guide-iconography" style={{

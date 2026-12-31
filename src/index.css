@@ -677,7 +677,6 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .module-row {
   display: flex;
-  gap: var(--gap);
 }
 
 .module-column {
@@ -2302,17 +2301,24 @@ nav[data-name='Navigation'] {
 
 /* The colours and the typography together, in two rows of two halves. The main colour is on one side of both. */
 .guide-identity {
-  --gap: 0px;
-
   grid-column: 1 / -1;
   display: grid;
-  grid-template: 'name pairs' 27vw 'letter scale' 33vw / minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--gap);
+  grid-template: 'name pairs' 27vw 'letter scale' 33vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr);
   padding: 0;
 
-  &[data-arrangement='right-top'] { grid-template-areas: 'pairs name' 'scale letter'; }
-  &[data-arrangement='left-bottom'] { grid-template: 'letter scale' 33vw 'name pairs' 27vw / minmax(0, 1fr) minmax(0, 1fr); }
-  &[data-arrangement='right-bottom'] { grid-template: 'scale letter' 33vw 'pairs name' 27vw / minmax(0, 1fr) minmax(0, 1fr); }
+  &[data-arrangement='right-top'] { grid-template-areas: 'pairs name' 'scale letter' 'others others'; }
+  &[data-arrangement='left-bottom'] { grid-template: 'letter scale' 33vw 'name pairs' 27vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr); }
+  &[data-arrangement='right-bottom'] { grid-template: 'scale letter' 33vw 'pairs name' 27vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* The secondary colours, as a strip along the bottom. */
+.guide-others {
+  grid-area: others;
+  display: flex;
+}
+
+.guide-others > div {
+  flex: 1;
 }
 
 .guide-name { grid-area: name; }
@@ -2355,7 +2361,6 @@ nav[data-name='Navigation'] {
 .guide-pairs,
 .guide-pairs > div {
   display: grid;
-  gap: var(--gap);
 }
 
 .guide-pairs {
@@ -2369,7 +2374,6 @@ nav[data-name='Navigation'] {
 
 .guide-letter {
   display: flex;
-  gap: var(--gap);
 }
 
 .guide-letter > .guide-box {
@@ -2461,7 +2465,7 @@ nav[data-name='Navigation'] {
 /* Tablets and small laptops: the letter goes above its characters and every sample below its tokens. */
 @media (max-width: 1279px) {
   .guide-identity {
-    grid-template-rows: auto auto !important;
+    grid-template-rows: auto auto 64px !important;
   }
 
   .guide-pairs {
@@ -2512,7 +2516,7 @@ nav[data-name='Navigation'] {
 
 @media (max-width: 719px) {
   .guide-identity {
-    grid-template: 'name' auto 'letter' auto 'pairs' auto 'scale' auto / minmax(0, 1fr) !important;
+    grid-template: 'name' auto 'letter' auto 'pairs' auto 'scale' auto 'others' 48px / minmax(0, 1fr) !important;
   }
 
   .guide-box,
@@ -3648,51 +3652,5 @@ nav[data-name='Navigation'] {
   .osm-card-icons,
   .osm-card-actions {
     gap: 6px;
-  }
-}
-
-/* Brands with round corners. Every box takes the corner of the square under the large icon, and all are apart on the colour that is behind the logo. */
-.guide[data-round] {
-  --corner: calc(29.6vw * var(--ratio));
-
-  background: var(--sheet);
-
-  @media (max-width: 719px) {
-    --corner: calc(59.7vw * var(--ratio));
-  }
-
-  .guide-identity {
-    --gap: calc(100vw / 60);
-
-    padding: var(--gap);
-
-    @media (max-width: 1279px) {
-      --gap: 2vw;
-    }
-
-    @media (max-width: 719px) {
-      --gap: 4vw;
-    }
-  }
-
-  .guide-box {
-    border-radius: var(--corner);
-  }
-
-  /* The box of the colour that is also behind everything. */
-  [data-same] {
-    box-shadow: inset 0 0 0 var(--line) #ffffff24;
-  }
-
-  .mosaic-characters > span {
-    margin: 2px;
-    border-radius: var(--corner);
-  }
-
-  /* It sits straight on the background. */
-  .guide-iconography {
-    --behind: var(--sheet) !important;
-
-    background: none !important;
   }
 }
