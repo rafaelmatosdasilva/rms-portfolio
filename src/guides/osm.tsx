@@ -1,4 +1,4 @@
-import { osmLines } from '../logos/Osm'
+import { Temperature } from '../BusinessKit'
 import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
@@ -8,21 +8,6 @@ const white = '#fafafa'
 
 /** Chevin is a paid font. Until its web files are here, the closest free one stands in for it. */
 const [title, text] = ["Chevin, 'M PLUS Rounded 1c'", 'Roboto']
-
-const boxes = (
-  <svg viewBox="0 0 160 152" role="img" aria-label="Three corners, from almost square to fully round">
-    <g fill="none" stroke={black} strokeWidth="4">
-      {[2, 7, 19].map((radius, index) => <rect key={radius} x="16" y={4 + index * 52} width="128" height="40" rx={radius} />)}
-    </g>
-  </svg>
-)
-
-const layers = (
-  <svg viewBox="0 0 160 152" role="img" aria-label="A flat card and a card with a soft shadow">
-    <rect x="14" y="10" width="88" height="88" fill="#fff" />
-    <rect x="58" y="54" width="88" height="88" rx="3" fill="#fff" className="guide-shadow" />
-  </svg>
-)
 
 /** The scale of the machine app, from cold to hot. */
 const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
@@ -51,21 +36,6 @@ const icons = [
 
 const iconPath = (name: string) => icons.find(icon => icon.name === name)!.path
 
-/** The mark in outline over its own curves, repeated outwards like on the brand material. */
-const brand = (
-  <svg viewBox="290 250 1280 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Outline of the OSM mark over the curves it is built from">
-    <mask id="osm-outline" maskUnits="userSpaceOnUse" x="290" y="250" width="1280" height="560">
-      {([['#fff', 25], ['#000', 19]] as const).map(([color, width]) => <g key={color} fill="none" stroke={color} strokeWidth={width} strokeLinejoin="round">{osmLines.map(line => <path key={line} d={line} />)}</g>)}
-    </mask>
-    <g fill="none" stroke="#fff" strokeOpacity=".34" strokeWidth="3">
-      {[34, 68, 102, 204, 238, 272, 306, 340, 374, 408].map(radius => <path key={radius} d={`M${583.5 - radius} 900V540A${radius} ${radius} 0 0 1 ${583.5 + radius} 540V900`} />)}
-      {[34, 68, 102, 136, 170, 204, 238, 272, 306, 340].map(radius => <path key={radius} d={`M${1278 - radius} 160V540A${radius} ${radius} 0 0 0 ${1278 + radius} 540V160`} />)}
-    </g>
-    <g fill="none" stroke={red} strokeWidth="25">{osmLines.map(line => <path key={line} d={line} />)}</g>
-    <rect x="290" y="250" width="1280" height="560" fill="#fff" mask="url(#osm-outline)" />
-  </svg>
-)
-
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
 const kit: Kit = {
   style: {
@@ -81,9 +51,10 @@ const kit: Kit = {
     select: { label: 'Machine', value: 'Veloster A1' }, search: { label: 'Products', value: 'Explore catalog' }, stepper: { label: 'Speed', value: '43' },
     tabs: ['Machines', 'Hammers', 'Spare parts'], tag: 'October, 2013', count: '2', tip: { title: '28 M/S', note: 'Speed' },
     menu: [{ name: 'Discovery', icon: 'discovery' }, { name: 'Manual', icon: 'manual' }, { name: 'Statistics', icon: 'statistics' }, { name: 'Alarm logs', icon: 'alarm' }],
-    reading: { name: 'Electric board temperature', value: '12ºC', color: '#6673ad', scale: heat, at: 1, action: 'Stop' },
+    reading: { name: 'Filter condition', value: '50%', color: '#8f7800', scale: [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'], at: 2, action: 'Test filter' },
     rows: [{ name: 'Veloster A1', note: 'Connected', color: '#00be00' }, { name: 'Veloster 2000', note: 'Yesterday, 12:49', color: '#cfcbc8' }, { name: 'Veloster 3000', note: 'Other machines', color: '#cfcbc8' }],
   },
+  business: <Temperature name="Electric board temperature" scale={heat} now={{ value: '12ºC', note: 'Now', at: 1 }} limit={{ value: '130ºC', note: 'High temperature', at: 4 }} />,
 }
 
 /** How the site presents a family of products. */
@@ -114,7 +85,7 @@ export const osmGuide: Guide = {
     { token: '--osm-metal-black', light: black, dark: '#1d1616', pantone: 'Black 6', cmyk: '60 30 30 100' },
     { token: '--osm-tertiary', light: white, dark: '#120d0d' },
   ],
-  others: ['#4baff5', '#00be00', '#80cb00', '#ffd700', '#fa6c00', '#cb2c3d'],
+  others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {
     background: white,
     title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },
@@ -136,10 +107,10 @@ export const osmGuide: Guide = {
   iconBackground: black,
   traits: { stroke: 'thin', outline: 'open', ends: 'round', corners: 'round' },
   icons,
-  shapes: [
-    { drawing: brand, bleed: true, background: red, span: 6 },
-    { drawing: boxes, names: ['corner-card', 'corner-flag', 'corner-round'], background: '#ffffff', span: 3 },
-    { drawing: layers, names: ['shadow-none', 'shadow-card'], background: '#ececea', span: 3 },
-  ],
-  feature: { drawing: feature, background: '#ececea', kit },
+  components: {
+    feature,
+    corners: [{ name: 'corner-card', radius: '3px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
+    shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 1px 5px #00000038' }, { name: 'shadow-alert', shadow: '0 12px 24px #00000047' }],
+    kit,
+  },
 }

@@ -396,6 +396,8 @@
   --section-space: 48px;
   /* Space at both sides of the content on phones. */
   --page-margin: 20px;
+  /* The side margin of the project pages, where the button back to the home page starts. */
+  --site-margin: var(--page-margin);
 
   /* The four whites used for text, and the shared colour of the crop marks. */
   --text-title: #ffffffe0;
@@ -411,17 +413,20 @@
   :root {
     --section-space: 64px;
     --page-margin: 16px;
+    --site-margin: 32px;
   }
 }
 
 @media (min-width: 1140px) {
   :root {
+    --site-margin: 40px;
     --section-space: 76px;
   }
 }
 
 @media (min-width: 1680px) {
   :root {
+    --site-margin: 48px;
     --section-space: 106px;
   }
 }
@@ -2308,10 +2313,6 @@ nav[data-name='Navigation'] {
   letter-spacing: -.02em;
 }
 
-.guide-shadow {
-  filter: drop-shadow(0 2px 4px #0000004d);
-}
-
 /* The three colours of the brand, each on light above and on dark below, and then the other colours. */
 .guide-wall {
   grid-column: 1 / -1;
@@ -2327,31 +2328,24 @@ nav[data-name='Navigation'] {
 }
 
 .guide-wall > div > div {
+  display: flex;
   flex: 1;
-  padding: clamp(16px, 1.7vw, 32px);
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(16px, 1.7vw, 32px) var(--site-margin);
 }
 
 .guide-wall > div > :first-child {
   flex: 2;
 }
 
-/* The name of the token with its square, as on the home page, but larger. */
+/* The name of the token, as on the home page, but larger. */
 .guide-wall b {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin-bottom: 8px;
   font-weight: 700;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   white-space: nowrap;
-}
-
-.guide-wall i {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-xs);
-  box-shadow: 0 0 0 var(--line) currentColor;
 }
 
 .guide-wall > .guide-others {
@@ -2370,7 +2364,7 @@ nav[data-name='Navigation'] {
   display: flex;
   flex-direction: column;
   gap: 1.5vw;
-  padding-block: clamp(32px, 3vw, 56px) clamp(56px, 7vw, 128px);
+  padding: clamp(32px, 3vw, 56px) var(--site-margin) clamp(56px, 7vw, 128px);
 }
 
 .guide-fonts {
@@ -2446,10 +2440,10 @@ nav[data-name='Navigation'] {
   display: grid;
   grid-template-columns: 5fr 7fr;
   align-content: center;
-  gap: 7vw;
+  gap: calc(7vw - 32px);
   /* As tall as the images of the project. */
   aspect-ratio: 16 / 9;
-  padding-block: 3vw;
+  padding: 3vw max(var(--site-margin), 7.5vw);
 }
 
 .guide-iconography svg {
@@ -2510,7 +2504,7 @@ nav[data-name='Navigation'] {
 }
 
 .guide-icons svg {
-  width: 5.6vw;
+  width: calc(5.6vw - 8px);
   margin: 0 auto calc(1vw - 8px);
 }
 
@@ -2518,48 +2512,61 @@ nav[data-name='Navigation'] {
   stroke: var(--signal);
 }
 
-.guide-shape {
+/* The components on one background. On the left the most telling one, the corners and the shadows, and next to them the small ones. */
+.guide-components {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 5vw;
+  padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
+}
+
+.guide-looks,
+.guide-components > .kit {
+  container-type: inline-size;
+}
+
+.guide-looks {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 56px;
 }
 
-.guide-shape[data-span='3'] { grid-column: span 3; }
-.guide-shape[data-span='6'] { grid-column: span 6; }
-
-.guide-shape > div:first-child {
+.guide-looks ul {
   display: grid;
-  place-items: center;
-  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
 }
 
-.guide-shape > div > svg {
-  width: 100%;
-  max-width: 640px;
-}
-
-.guide-names {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 14px;
-}
-
-.guide-shape[data-bleed] {
-  padding: 0;
-}
-
-.guide-shape[data-bleed] > div > svg {
+.guide-looks li > i,
+.guide-looks li > svg {
   display: block;
-  max-width: none;
-  height: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 12px;
 }
 
-/* One component of the project, large, with its tokens named, next to the basic ones. */
-.guide-feature {
-  grid-column: span 5;
-  display: flex;
-  align-items: center;
+.guide-looks li > i {
+  border: var(--line) solid currentColor;
+  background: #fff;
+}
+
+.guide-looks li > svg {
+  overflow: visible;
+  fill: #fff;
+  stroke: currentColor;
+  stroke-width: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+
+.guide-looks svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.guide-looks [data-shadow] > i {
+  border-color: transparent;
 }
 
 .guide-token {
@@ -2579,10 +2586,6 @@ nav[data-name='Navigation'] {
   content: '';
   width: var(--reach, 40px);
   border-top: var(--line) solid currentColor;
-}
-
-.guide-kit {
-  grid-column: span 7;
 }
 
 .guide-card {
@@ -2643,7 +2646,8 @@ nav[data-name='Navigation'] {
   padding: 10px 14px;
   border: var(--line) solid #fff;
   color: #16140d;
-  font: 500 17px/24px Montserrat, sans-serif;
+  font: 500 clamp(12px, 3.1cqw, 17px)/24px Montserrat, sans-serif;
+  white-space: nowrap;
 }
 
 .smart-card-top svg {
@@ -2770,7 +2774,6 @@ nav[data-name='Navigation'] {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-content: space-between;
   gap: 36px 24px;
-  height: 100%;
   color: var(--ink);
 }
 
@@ -2783,6 +2786,7 @@ nav[data-name='Navigation'] {
 .kit > [data-columns='3'] { grid-column: span 3; }
 .kit > [data-columns='4'] { grid-column: span 4; }
 .kit > [data-columns='6'] { grid-column: span 6; }
+.kit > [data-columns='12'] { grid-column: 1 / -1; }
 
 .kit span,
 .kit b {
@@ -2892,11 +2896,13 @@ nav[data-name='Navigation'] {
 
 .kit .kit-field > span:not(.kit-stepper) {
   padding-inline: 14px 10px;
+  background: var(--surface);
   border: var(--line) solid var(--main);
   border-radius: var(--field);
 }
 
 [data-field='line'] .kit-field > span:not(.kit-stepper) {
+  background: none;
   padding-inline: 0;
   border-width: 0 0 var(--line);
   border-color: var(--off);
@@ -3206,6 +3212,182 @@ nav[data-name='Navigation'] {
   color: var(--main);
 }
 
+/* The component of the business. */
+.kit .kit-chart,
+.kit .kit-heat {
+  gap: 20px;
+  padding: 20px 24px;
+  overflow: visible;
+}
+
+.kit .kit-chart > b,
+.kit .kit-heat > b {
+  font-size: 13px;
+  text-transform: var(--case);
+}
+
+.kit-plot {
+  position: relative;
+  flex: 1;
+  min-height: 190px;
+  margin: 34px 0 24px;
+}
+
+.kit .kit-step {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: 1px solid var(--off);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.kit-bars {
+  position: absolute;
+  inset: 0 0 0 36px;
+  display: flex !important;
+  gap: 3%;
+}
+
+.kit-bars > span {
+  position: relative;
+  display: flex !important;
+  flex: 1;
+  align-items: flex-end;
+}
+
+.kit-bars > span > i {
+  position: relative;
+  width: 100%;
+  border-radius: var(--card) var(--card) 0 0;
+  background: color-mix(in srgb, var(--main) 55%, var(--surface));
+}
+
+.kit-bars [data-on] > i {
+  background: var(--main);
+}
+
+.kit .kit-bars > span > span {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: -8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.kit .kit-bars [data-on] > span {
+  color: var(--ink);
+}
+
+.kit .kit-bars .kit-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+}
+
+.kit-bars .kit-tip::after {
+  right: 6px;
+  left: auto;
+}
+
+.kit .kit-heat {
+  min-height: 0;
+  gap: 0;
+}
+
+.kit-heat-values {
+  position: relative;
+  height: 96px;
+}
+
+.kit .kit-heat-values > span {
+  position: absolute;
+  bottom: 18px;
+  font-family: var(--title);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50%;
+}
+
+.kit .kit-heat-values > span span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.kit-heat-scale {
+  display: flex !important;
+}
+
+.kit-heat-scale i {
+  position: relative;
+  flex: 1;
+  height: 18px;
+}
+
+.kit-heat-scale i:first-child { border-radius: var(--button) 0 0 var(--button); }
+.kit-heat-scale i:last-child { border-radius: 0 var(--button) var(--button) 0; }
+
+.kit-heat-scale [data-on]::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+.kit-heat-steps {
+  display: flex !important;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.kit-heat-steps i {
+  width: 1px;
+  height: 6px;
+  background: var(--off);
+}
+
+.kit-heat-steps [data-long] {
+  height: 12px;
+  background: var(--muted);
+}
+
+/* Next to the edge, the limit lines up with the end of the scale. */
+@container (max-width: 700px) {
+  .kit .kit-heat-values > :last-child {
+    right: 0;
+    left: auto !important;
+    text-align: right;
+    translate: none;
+  }
+
+  .kit .kit-heat-values > :last-child span {
+    text-align: right;
+  }
+}
+
+/* On phones the longest scale and the months need less. */
+@container (max-width: 480px) {
+  .kit .kit-heat-values > span {
+    font-size: 34px;
+  }
+
+  .kit-bars > :nth-child(odd) > span {
+    display: none;
+  }
+}
+
 /* Where the columns are narrow, the longest names get a little tighter. */
 @container (max-width: 700px) {
   .kit > div {
@@ -3247,19 +3429,18 @@ nav[data-name='Navigation'] {
     flex-shrink: 0;
   }
 
-  .guide-feature,
-  .guide-kit {
-    grid-column: 1 / -1;
+  .guide-components {
+    grid-template-columns: 1fr;
+    gap: 64px;
   }
 
-  .guide-shape[data-span='6'] {
-    grid-column: 1 / -1;
-  }
+}
 
-  .guide-shape[data-span='3'] {
-    grid-column: span 6;
+@media (min-width: 1140px) and (max-width: 1439px) {
+  .guide-components {
+    grid-template-columns: 5fr 8fr;
+    gap: 40px;
   }
-
 }
 
 /* Tablets: one colour per row, so the names of the tokens fit. */
@@ -3287,7 +3468,7 @@ nav[data-name='Navigation'] {
   .kit > [data-columns='6'] { grid-column: 1 / -1; }
 
   .guide-tile {
-    padding: 20px 16px;
+    padding: 20px var(--site-margin);
   }
 
   .guide-wall {
@@ -3299,7 +3480,7 @@ nav[data-name='Navigation'] {
   .guide-wall > div > div {
     flex: none;
     height: 96px;
-    padding: 16px;
+    padding-block: 16px;
   }
 
   .guide-wall > div > :first-child {
@@ -3324,20 +3505,16 @@ nav[data-name='Navigation'] {
     max-width: none;
   }
 
-  .guide-shape:not([data-span='3']) {
-    grid-column: 1 / -1;
-  }
-
   .guide-icons {
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px 12px;
+    gap: 16px 12px;
   }
 
   .guide-iconography {
     grid-template-columns: 1fr;
     gap: 40px;
     aspect-ratio: auto;
-    padding-block: 24px 32px;
+    padding: 24px var(--site-margin) 32px;
   }
 
   .guide-construction dl {
@@ -3345,7 +3522,7 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons svg {
-    width: 48px;
+    width: 40px;
     margin-bottom: 4px;
   }
 

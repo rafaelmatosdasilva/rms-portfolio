@@ -39,13 +39,17 @@ export type Guide = {
   traits: { stroke: keyof typeof traits.stroke; outline: keyof typeof traits.outline; ends: keyof typeof traits.ends; corners: keyof typeof traits.corners }
   /** Icons on a 48px grid. */
   icons: Icon[]
-  /** Twelve columns of shapes, such as the brand, its corners and its shadows. */
-  shapes: (Tile & { span: 3 | 6 })[]
-  /** The most telling component of the project, with three or four <Token> labels in it. It stands next to the small components, which are the same on every project and dressed by its kit. */
-  feature?: { drawing: ReactNode; background: string; kit: Kit }
+  /** The components, on one background. */
+  components: {
+    /** The most telling one, with three or four <Token> labels in it. */
+    feature: ReactNode
+    /** The corners and the shadows of the brand, by the names of their tokens. A corner with a path has the shape of that path, on 96 by 64. */
+    corners: { name: string; radius?: string; path?: string }[]
+    shadows: { name: string; shadow: string }[]
+    /** The small ones, which are the same on every project and dressed by its kit. */
+    kit: Kit
+  }
 }
-
-type Tile = { /** Lets the drawing fill the tile to its edges. */ bleed?: boolean; drawing: ReactNode; names?: string[]; background: string }
 
 /** The choices behind a set of icons, each drawn on 48 by 32. */
 const traits = {
@@ -79,15 +83,9 @@ function contrast(a: string, b: string) {
 /** The label colour that reads best on a background. */
 const labelOn = (background: string) => contrast(background, light) >= 4.5 || contrast(background, light) > contrast(background, dark) ? light : dark
 
-const Names = ({ names }: { names?: string[] }) => names ? <p className="guide-names">{names.map(name => <span key={name}>{name}</span>)}</p> : null
-
-const Shape = ({ drawing, names, background, bleed, span }: Tile & { span: number }) => (
-  <div className="guide-tile guide-shape" data-span={span} data-bleed={bleed} style={{ background, color: labelOn(background) }}><div>{drawing}</div><Names names={names} /></div>
-)
-
-/** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography, shapes and components. It goes below the logo. */
+/** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, ring = '', iconBackground, icons, shapes, feature } = guide
+  const { project, look, colors, others, type, icon, ring = '', iconBackground, icons, components: { feature, corners, shadows, kit } } = guide
   const { title, text } = type
   const chosen = guide.traits
   const frame = useId()
@@ -99,10 +97,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         {colors.map(({ token, light, dark, pantone, cmyk }) => (
           <div key={token}>
             <div style={{ background: light, color: labelOn(light) }}>
-              <b><i />{token}</b>
+              <b>{token}</b>
               <p>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
             </div>
-            <div style={{ background: dark, color: labelOn(dark) }}><b><i />{token}-dark</b><p><span>{dark}</span></p></div>
+            <div style={{ background: dark, color: labelOn(dark) }}><b>{token}-dark</b><p><span>{dark}</span></p></div>
           </div>
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
@@ -149,14 +147,18 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         </ul>
       </div>
 
-      {shapes.map((shape, index) => <Shape key={index} {...shape} />)}
-
-      {feature && (
-        <>
-          <div className="guide-tile guide-feature" style={{ background: feature.background, color: labelOn(feature.background) }}>{feature.drawing}</div>
-          <div className="guide-tile guide-kit" style={{ background: feature.kit.style.background }}><ComponentKit kit={feature.kit} label={`Components in the style of ${project}, such as buttons, fields, tabs and menus`} icon={name => ring + icons.find(drawing => drawing.name === name)!.path} /></div>
-        </>
-      )}
+      <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background) }}>
+        <div className="guide-looks">
+          {feature}
+          <ul>
+            {corners.map(({ name, radius, path }) => (
+              <li key={name}>{path ? <svg viewBox="-1 -1 98 66" aria-hidden><path d={path} /></svg> : <i style={{ borderRadius: radius }} />}<span>{name}</span></li>
+            ))}
+            {shadows.map(({ name, shadow }) => <li key={name} data-shadow><i style={{ boxShadow: shadow }} /><span>{name}</span></li>)}
+          </ul>
+        </div>
+        <ComponentKit kit={kit} label={`Components in the style of ${project}, such as buttons, fields, tabs and menus`} icon={name => ring + icons.find(drawing => drawing.name === name)!.path} />
+      </div>
     </div>
   )
 }

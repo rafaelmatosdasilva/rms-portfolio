@@ -1,4 +1,4 @@
-import { symbol } from '../logos/Smartspanner'
+import { BarChart } from '../BusinessKit'
 import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
@@ -9,36 +9,6 @@ const bright = '#ffd900'
 const grey = '#808080'
 
 const font = 'Montserrat'
-
-/** The mark in outline over the lines it is built from. They all lean by the same angle, which is the angle of its cuts. */
-const brand = (
-  <svg viewBox="220 170 1480 756" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Outline of the Smartspanner mark over the leaning lines it is built from">
-    <g fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="2.5">
-      {[777.6, 846.1, 900, 961.3, 1014, 1074.8, 1142.8].map(x => <path key={x} d={`M${x} 0V1080`} />)}
-      {[128, 180, 252, 324, 396, 468, 523, 576, 629, 699, 751, 823].map(y => <path key={y} d={`M0 ${y - 251.6}L1920 ${y + 506.8}`} />)}
-    </g>
-    <path d={symbol} fill={black} stroke={yellow} strokeWidth="5" strokeLinejoin="miter" />
-  </svg>
-)
-
-const boxes = (
-  <svg viewBox="0 0 160 152" role="img" aria-label="A straight corner, a shape with the leaning cuts of the mark, and a hatched area">
-    <pattern id="smart-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke={yellow} strokeWidth="3" /></pattern>
-    <g fill="none" stroke={black} strokeWidth="4">
-      <path d="M16 4H144V44H16Z" />
-      <path d="M16 65L40 55H120L144 65V87L120 97H40L16 87Z" />
-      <path d="M16 108H144V148H16Z" fill="url(#smart-hatch)" stroke={yellow} />
-    </g>
-  </svg>
-)
-
-const layers = (
-  <svg viewBox="0 0 160 152" role="img" aria-label="A flat field with a yellow line, and a round button with a soft shadow">
-    <path d="M12 22H124V62H12Z" fill="#fff" stroke={yellow} strokeWidth="3" />
-    <circle cx="112" cy="106" r="30" fill={yellow} className="guide-shadow" />
-    <path d="M103 116V110L116 97L121 102L108 115.5Z" fill="none" stroke="#fff" strokeWidth="3" />
-  </svg>
-)
 
 const icons = [
   { name: 'tasks', path: 'M24 15A12 12 0 1 0 24 39A12 12 0 1 0 24 15M24 20V27H29.5M19 9H29M24 9V15M33.5 14.5L37 18' },
@@ -63,10 +33,13 @@ const days = [58, 130, 202, 274, 346, 418, 490]
 const line = (values: number[]) => values.map((y, index) => `${index ? 'L' : 'M'}${days[index]} ${y}`).join('')
 const [completed, created] = [[150, 114, 54, 64, 94, 114, 73], [158, 132, 140, 132, 154, 146, 106]]
 
+/** Hours stopped in a year, as in the statistics of the product. */
+const downtime = [11, 8.7, 18, 11, 9, 7.8, 6.2, 6.2, 5, 3.4, 8.3, 9].map((value, index) => ({ label: ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'][index], value }))
+
 /** Straight corners, a yellow line around every field and the dark menu, as in the product. */
 const kit: Kit = {
   style: {
-    title: font, text: font, strong: 700, uppercase: true, background: '#ffffff', surface: '#ffffff', ink: '#2f2c26', muted: '#6b665c', line: '#d9d2bf',
+    title: font, text: font, strong: 700, uppercase: true, background: cream, surface: '#ffffff', ink: '#2f2c26', muted: '#6b665c', line: '#d9d2bf',
     main: yellow, onMain: black, mainText: '#8f6400',
     corners: { button: '0px', field: '0px', card: '0px' }, shadow: '0 1px 6px #0000002e',
     field: 'box', arrows: 'filled', tabs: 'filled',
@@ -81,6 +54,7 @@ const kit: Kit = {
     reading: { name: 'Active tasks', value: '13', color: '#b37f00', scale: ['#b9bf76', '#8c4600', bright, '#31c22f', '#d80000'], at: 2, action: 'Export' },
     rows: [{ name: 'Change Oil', note: 'Active', color: bright }, { name: 'Forklift Error', note: 'Planned', color: '#8c4600' }, { name: 'Extruder Servicing', note: 'Completed', color: '#31c22f' }],
   },
+  business: <BarChart name="Downtime" unit="h" bars={downtime} steps={[5, 10, 15, 20]} picked={11} tip={{ title: 'Hours: 9', note: 'November 2017' }} />,
 }
 
 /** How the product reports the work of a team. */
@@ -123,7 +97,7 @@ export const smartspannerGuide: Guide = {
     { token: '--smartspanner-secondary', light: black, dark: '#171512', cmyk: '0 9 41 91' },
     { token: '--smartspanner-tertiary', light: cream, dark: '#0e0d0b' },
   ],
-  others: ['#31c22f', bright, '#f4a500', '#fa0201', '#8c4600', grey],
+  others: ['#31c22f', '#b9bf76', bright, '#f8bd00', '#f4a500', '#8c4600', '#fa0201', grey],
   type: {
     background: black,
     title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky' },
@@ -143,10 +117,10 @@ export const smartspannerGuide: Guide = {
   iconBackground: yellow,
   traits: { stroke: 'regular', outline: 'closed', ends: 'square', corners: 'square' },
   icons,
-  shapes: [
-    { drawing: brand, bleed: true, background: black, span: 6 },
-    { drawing: boxes, names: ['corner-none', 'angle-mark', 'hatch-range'], background: '#ffffff', span: 3 },
-    { drawing: layers, names: ['line-field', 'shadow-action'], background: cream, span: 3 },
-  ],
-  feature: { drawing: feature, background: '#ececea', kit },
+  components: {
+    feature,
+    corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-cut', path: 'M0 12L24 0H72L96 12V52L72 64H24L0 52Z' }, { name: 'corner-round', radius: '99px' }],
+    shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 1px 6px #0000002e' }, { name: 'shadow-action', shadow: '0 6px 16px #00000047' }],
+    kit,
+  },
 }

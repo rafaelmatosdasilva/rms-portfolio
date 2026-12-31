@@ -1,7 +1,7 @@
 import { Grid, LogoFrame, OutlinedStrokes, Registered, Strokes } from './LogoArtwork'
 
 /** The centre lines of the logo. */
-export const osmLines = [
+const osmLines = [
   'M544 370.3A171 174.5 0 1 0 722.9 641.3H1066',
   'M745.4 600A171 174.5 0 0 0 583.5 365.5V433.5A105 106.5 0 1 0 624.4 441.6',
   'M1071.7 369.7H895.3A98.3 102 0 0 0 895.3 573.7H985',

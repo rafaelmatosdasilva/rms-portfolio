@@ -51,7 +51,7 @@ export type KitWords = {
   rows: { name: string; note: string; color: string }[]
 }
 
-export type Kit = { style: KitStyle; words: KitWords }
+export type Kit = { style: KitStyle; words: KitWords; /** The component of its business, from BusinessKit. It takes the whole last row. */ business: ReactNode }
 
 const Line = ({ path }: { path: string }) => <svg viewBox="0 0 24 24" aria-hidden><path d={path} /></svg>
 
@@ -64,10 +64,10 @@ const check = 'M6 12.5L10.5 17L18 8'
 const glass = 'M10.5 5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11M14.5 14.5L19 19'
 
 /** Each cell takes some of the 12 columns. A row always adds up to 12, so the grid holds on every project. */
-const Cell = ({ columns, children }: { columns: 3 | 4 | 6; children: ReactNode }) => <div data-columns={columns}>{children}</div>
+const Cell = ({ columns, children }: { columns: 3 | 4 | 6 | 12; children: ReactNode }) => <div data-columns={columns}>{children}</div>
 
 /** The small components that every project shares, in the style of one of them. They are drawings, not controls. */
-export default function ComponentKit({ kit: { style, words }, label, icon }: { kit: Kit; label: string; /** The path of an icon of the project. */ icon: (name: string) => string }) {
+export default function ComponentKit({ kit: { style, words, business }, label, icon }: { kit: Kit; label: string; /** The path of an icon of the project. */ icon: (name: string) => string }) {
   const Drawn = ({ name }: { name: string }) => <svg className="kit-icon" viewBox="0 0 48 48" aria-hidden><path d={icon(name)} /></svg>
   const { reading } = words
   const step = 160 / reading.scale.length
@@ -110,6 +110,8 @@ export default function ComponentKit({ kit: { style, words }, label, icon }: { k
         </span>
       </Cell>
       <Cell columns={4}><span className="kit-card kit-rows">{words.rows.map(({ name, note, color }) => <span key={name}><i style={{ background: color }} /><span><b>{name}</b><span>{note}</span></span><Line path={right} /></span>)}</span></Cell>
+
+      <Cell columns={12}>{business}</Cell>
     </div>
   )
 }
