@@ -2484,53 +2484,55 @@ nav[data-name='Navigation'] {
   &[data-kind='tint'] { background: color-mix(in srgb, var(--light) var(--tone), transparent); }
 }
 
-/* The text styles. The largest one stands upright, as tall as the box allows, and the others fill the width next to it. */
+/* The text styles. One word in the largest, and below it two letters in each of the others, in proportion to the word. */
 .guide-scale {
   --wide: 50vw;
-  --high: calc(11 * var(--cell));
   --side: var(--site-margin);
-  --end: 2.2vw;
-  --gap: 2vw;
-  /* How much of their largest size the samples get, so that all five fit. */
-  --fit: .9;
-  --upright: min(calc((var(--high) - 2 * var(--end)) / var(--first)), calc(var(--wide) * .34));
-  /* A line of capitals is lower than its font size. */
-  --column: calc(var(--upright) * .8);
+  --word: min(calc((var(--wide) - 2 * var(--side)) / var(--length)), calc(var(--wide) * .2));
 
-  display: grid;
-  grid-template-columns: var(--column) minmax(0, 1fr);
-  gap: var(--gap);
-  padding: var(--end) var(--side);
+  display: flex;
+  flex-direction: column;
+  padding: 2.4vw var(--side);
 }
 
-.guide-upright {
-  align-self: end;
-  color: var(--signal);
-  font-size: var(--upright);
-  line-height: .8;
+.guide-word {
+  margin-block: auto;
+  font-size: var(--word);
+  line-height: 1.1;
   letter-spacing: -.02em;
   white-space: nowrap;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
 }
 
 .guide-steps {
   display: grid;
-  align-content: space-between;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  column-gap: 16px;
+
+  /* The letters share one line, and so do their names. */
+  & > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 1.2vw;
+  }
 }
 
 .guide-step {
   white-space: nowrap;
 
   & b { font-weight: 700; }
-  & span { display: inline; opacity: .72; }
+  & span { opacity: .72; }
+  & span:last-child { display: block; }
 }
 
+.guide-steps .guide-step > * { display: block; }
+
 .guide-sample {
-  font-size: min(calc((var(--wide) - 2 * var(--side) - var(--column) - var(--gap)) / var(--length)), calc(var(--wide) * var(--most) * var(--fit) / 100));
-  line-height: 1.2;
+  align-self: baseline;
+  font-size: calc(var(--word) * var(--part));
+  line-height: 1;
   letter-spacing: -.02em;
-  white-space: nowrap;
 }
 
 @media (max-width: 1279px) {
@@ -2540,7 +2542,6 @@ nav[data-name='Navigation'] {
 
   .guide-scale {
     --side: 24px;
-    --fit: .8;
   }
 }
 
@@ -2581,10 +2582,8 @@ nav[data-name='Navigation'] {
 
   .guide-scale {
     --wide: 100vw;
-    --high: calc(10 * var(--cell));
-    --end: 32px;
-    --gap: 24px;
-    --fit: .75;
+
+    padding-block: 32px;
   }
 }
 
@@ -2662,13 +2661,22 @@ nav[data-name='Navigation'] {
 
   .guide-scale {
     --wide: 100vw;
-    --high: 100vw;
     --side: var(--site-margin);
-    --end: 40px;
-    --gap: 20px;
-    --fit: 1;
 
-    height: var(--high);
+    gap: 40px;
+    padding-block: 40px;
+  }
+
+  /* The word above has the part of the name that they share. */
+  .guide-steps {
+    column-gap: 8px;
+
+    & .guide-step > span:first-child { display: none; }
+
+    @media (max-width: 359px) {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 24px;
+    }
   }
 }
 
@@ -2681,6 +2689,10 @@ nav[data-name='Navigation'] {
   --between: calc(7vw - 32px);
   /* The width of the construction. */
   --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12);
+
+  @media (min-width: 1280px) {
+    --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12 + 40px);
+  }
 
   grid-template-columns: var(--column) minmax(0, 1fr);
   align-content: center;
