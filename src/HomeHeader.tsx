@@ -121,7 +121,7 @@ export default function HomeHeader() {
       <div className="portrait">
         <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <svg aria-hidden className="portrait-lines" viewBox="0 0 147 294">
-          <path d="M147 45a102 102 0 0 0 0 204" />
+          <path d="M147 45a102 102 0 0 0 0 204" strokeDasharray="5 5" />
           <path d="M45 84V196M18 147H147M75 75L147 147M147 74a73 73 0 0 0 0 146" strokeDasharray="5 5" opacity=".6" />
         </svg>
         <span aria-hidden className="portrait-tones">

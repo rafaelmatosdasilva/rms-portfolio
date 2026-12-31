@@ -1029,7 +1029,7 @@ h3:has(.highlight) {
   background: color-mix(in oklab, var(--brand-500) var(--tone), var(--mix, #050505));
 }
 
-/* The half drawn with construction lines. */
+/* The half drawn with construction lines. All of them are dashed, so only the lines of the labels are solid. */
 .portrait-lines {
   position: absolute;
   bottom: calc(var(--circle) * -.22);
