@@ -2259,8 +2259,8 @@ nav[data-name='Navigation'] {
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('/assets/fonts/Montserrat-400.woff2') format('woff2');
-  font-weight: 400;
+  src: url('/assets/fonts/Montserrat-500.woff2') format('woff2');
+  font-weight: 500;
   font-display: swap;
 }
 
@@ -2340,6 +2340,10 @@ nav[data-name='Navigation'] {
 .guide-wall > .guide-others > div {
   flex: 1;
   padding: 0;
+}
+
+.guide-iconography svg {
+  color: var(--icon, currentColor);
 }
 
 /* Typography as a mosaic that reaches the edges of the screen. */
@@ -2668,7 +2672,7 @@ nav[data-name='Navigation'] {
   gap: 16px;
   padding: 10px 14px;
   border: var(--line) solid currentColor;
-  font: 400 clamp(12px, 3.1cqw, 17px)/24px Montserrat, sans-serif;
+  font: 500 clamp(12px, 3.1cqw, 17px)/24px Montserrat, sans-serif;
   white-space: nowrap;
 }
 
@@ -2707,7 +2711,7 @@ nav[data-name='Navigation'] {
 
 .smart-card > .smart-card-rows {
   padding: 0;
-  font: 400 15px/22px Montserrat, sans-serif;
+  font: 500 15px/22px Montserrat, sans-serif;
 }
 
 .smart-card-rows > p {
