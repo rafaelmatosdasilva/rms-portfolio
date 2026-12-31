@@ -2283,57 +2283,12 @@ nav[data-name='Navigation'] {
 }
 
 .guide-tile span,
-.guide-wall {
+.guide-identity {
   display: block;
   font: var(--font-label);
   letter-spacing: -.02em;
 }
 
-/* The three colours of the brand, each on light above and on dark below, and then the other colours. */
-.guide-wall {
-  grid-column: 1 / -1;
-  display: grid;
-  /* The first colour takes half of the screen. */
-  grid-template: 1fr calc(clamp(84px, 6vw, 114px) + 16px) / 2fr 1fr 1fr;
-  height: calc(clamp(600px, 44vw, 820px) + 64px);
-  padding: 0;
-}
-
-.guide-wall > div {
-  display: flex;
-  flex-direction: column;
-}
-
-.guide-wall > div > div {
-  display: flex;
-  flex: 1 1 24px;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(16px, 1.7vw, 32px) var(--site-margin);
-}
-
-.guide-wall > div > :first-child {
-  flex: 2 1 24px;
-}
-
-/* The name of the token, as on the home page, but larger. */
-.guide-wall b {
-  margin-bottom: 8px;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 24px;
-  white-space: nowrap;
-}
-
-.guide-wall > .guide-others {
-  grid-column: 1 / -1;
-  flex-direction: row;
-}
-
-.guide-wall > .guide-others > div {
-  flex: 1;
-  padding: 0;
-}
 
 .guide-iconography svg {
   color: var(--icon, currentColor);
@@ -2345,136 +2300,243 @@ nav[data-name='Navigation'] {
   stroke: var(--grid);
 }
 
-/* Typography as a mosaic that reaches the edges of the screen. */
-.guide-mosaic {
+/* The colours and the typography together, in two rows of two halves. The main colour is on one side of both. */
+.guide-identity {
+  --gap: 0px;
+
   grid-column: 1 / -1;
+  display: grid;
+  grid-template: 'name pairs' 27vw 'letter scale' 33vw / minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
   padding: 0;
+
+  &[data-arrangement='right-top'] { grid-template-areas: 'pairs name' 'scale letter'; }
+  &[data-arrangement='left-bottom'] { grid-template: 'letter scale' 33vw 'name pairs' 27vw / minmax(0, 1fr) minmax(0, 1fr); }
+  &[data-arrangement='right-bottom'] { grid-template: 'scale letter' 33vw 'pairs name' 27vw / minmax(0, 1fr) minmax(0, 1fr); }
 }
 
-.mosaic {
+.guide-name { grid-area: name; }
+.guide-pairs { grid-area: pairs; }
+.guide-letter { grid-area: letter; }
+.guide-scale { grid-area: scale; }
+
+.guide-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: clamp(16px, 1.7vw, 32px) var(--site-margin);
+}
+
+/* The name of the token, as on the home page, but larger. */
+.guide-box b {
   display: block;
-  width: 100%;
-  height: auto;
-  fill: currentColor;
-}
-
-.mosaic:not([data-layout='wide']) {
-  display: none;
-}
-
-/* The labels stay readable while the mosaic gets smaller. */
-.mosaic-label {
-  font: 500 13.8px 'Martian Mono', monospace;
-  letter-spacing: -.02em;
-  fill-opacity: .72;
-}
-
-.mosaic-credit {
-  font: 500 13.8px 'Martian Mono', monospace;
-  letter-spacing: -.02em;
-}
-
-.mosaic[data-layout='tablet'] .mosaic-credit,
-.mosaic[data-layout='phone'] .mosaic-credit {
-  font-size: 22px;
-}
-
-.mosaic-label[data-name] {
+  margin-bottom: 8px;
   font-weight: 700;
-  fill-opacity: 1;
+  font-size: clamp(14px, 1.12vw, 18px);
+  line-height: 24px;
+  white-space: nowrap;
 }
 
-@media (min-width: 1280px) {
-  .guide-scale {
-    display: none !important;
-  }
+.guide-name {
+  justify-content: space-between;
 }
 
-@media (min-width: 1440px) {
-  .mosaic-label,
-  .mosaic-credit {
-    font-size: 12.5px;
-  }
+.guide-title {
+  --width: 43vw;
+
+  margin-top: 1vw;
+  font-size: min(12.5vw, calc(var(--width) / var(--name)));
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
 }
 
-.mosaic-tile {
-  fill: var(--behind);
-  shape-rendering: crispEdges;
+.guide-pairs,
+.guide-pairs > div {
+  display: grid;
+  gap: var(--gap);
 }
 
-.mosaic-box {
-  fill: var(--behind);
+.guide-pairs {
+  grid-template-columns: 1fr 1fr;
 }
 
-/* As thick as the lines of the buttons and the components. */
-.mosaic-box[data-line] {
-  fill: none !important;
+.guide-pairs > div {
+  grid-template-rows: 1.7fr 1fr;
+  min-width: 0;
+}
+
+.guide-letter {
+  display: flex;
+  gap: var(--gap);
+}
+
+.guide-letter > .guide-box {
+  flex: 1;
+  gap: 1vw;
+}
+
+.guide-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.guide-credit {
+  text-align: right;
+}
+
+.mosaic-letter {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  fill: none;
   stroke: currentColor;
-  stroke-width: var(--line);
-  vector-effect: non-scaling-stroke;
-}
-
-.mosaic-box[data-line='signal'] {
-  stroke: var(--signal);
-}
-
-.mosaic-outline,
-.mosaic-point {
-  fill: var(--main);
-  stroke: var(--on-main);
   stroke-width: 3;
 }
 
-.mosaic text.mosaic-on,
-.mosaic-on text {
-  fill: var(--on-main);
+.mosaic-letter rect {
+  fill: var(--main);
 }
 
-.mosaic [data-color='signal'] {
-  fill: var(--signal);
+.mosaic-characters {
+  display: grid;
+  grid-template: repeat(10, 1fr) / repeat(4, 1fr);
+  grid-auto-flow: dense;
+  width: 13vw;
+  height: 100%;
+  font-size: 1.35vw;
+  line-height: 1;
 }
 
-.mosaic text.mosaic-dark {
-  fill: var(--low);
+.mosaic-characters > span {
+  display: grid;
+  place-items: center;
+  font: inherit;
+  letter-spacing: 0;
+
+  &[data-large] {
+    grid-area: span 2 / span 2;
+    font-size: 3em;
+  }
+
+  &[data-kind='main'] { background: var(--signal); color: var(--on-signal); }
+  &[data-kind='light'] { background: var(--light); color: var(--low); }
+  &[data-kind='low'] { background: var(--low); }
+  &[data-kind='tint'] { background: color-mix(in srgb, var(--light) var(--tone), transparent); }
 }
 
 /* The text styles, each with its tokens before a sample. */
 .guide-scale {
-  grid-column: 1 / -1;
   display: grid;
-  gap: clamp(24px, 2.6vw, 44px);
-  padding: clamp(40px, 5vw, 88px) var(--site-margin);
+  align-content: space-evenly;
+  padding: 1.5vw var(--site-margin);
 }
 
-.guide-scale p {
+.guide-scale > div {
   display: grid;
-  grid-template-columns: max(230px, 25cqw) 1fr;
+  grid-template-columns: 28px 226px minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
+  gap: 16px;
 }
 
-.guide-style b {
-  display: block;
-  margin-bottom: 4px;
+.guide-scale b {
   font-weight: 700;
-  font-size: 14px;
-  line-height: 20px;
 }
 
-.guide-style > span {
+.guide-scale span {
+  white-space: nowrap;
   opacity: .72;
 }
 
-.guide-scale .guide-sample {
-  font-size: min(var(--size), 7.2cqw);
+.guide-sample {
+  font-size: max(12px, calc(var(--step) * .055vw));
   line-height: 1.15;
   letter-spacing: -.02em;
+  white-space: nowrap;
 }
 
-.guide-scale p:nth-last-child(-n + 2) .guide-sample {
-  font-size: var(--size);
-  line-height: 1.5;
-  letter-spacing: 0;
+/* Tablets and small laptops: the letter goes above its characters and every sample below its tokens. */
+@media (max-width: 1279px) {
+  .guide-identity {
+    grid-template-rows: auto auto !important;
+  }
+
+  .guide-pairs {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-box {
+    padding-inline: 24px;
+  }
+
+  .guide-pairs .guide-box {
+    min-height: 88px;
+  }
+
+  .guide-letter {
+    flex-direction: column;
+  }
+
+  .guide-letter > .guide-box {
+    flex: none;
+    aspect-ratio: 1;
+  }
+
+  .mosaic-characters {
+    grid-template: none / repeat(8, 1fr);
+    grid-auto-rows: 1fr;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    font-size: 2.2vw;
+  }
+
+  .guide-scale {
+    gap: 20px;
+    padding-block: 32px;
+  }
+
+  .guide-scale > div {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+
+  .guide-sample {
+    grid-column: 2;
+    font-size: max(14px, calc(var(--step) * .07vw));
+  }
+}
+
+@media (max-width: 719px) {
+  .guide-identity {
+    grid-template: 'name' auto 'letter' auto 'pairs' auto 'scale' auto / minmax(0, 1fr) !important;
+  }
+
+  .guide-box,
+  .guide-scale {
+    padding-inline: var(--site-margin);
+  }
+
+  .guide-name {
+    gap: 24px;
+  }
+
+  .guide-title {
+    --width: 80vw;
+
+    font-size: calc(var(--width) / var(--name));
+  }
+
+  .mosaic-characters {
+    font-size: 4.4vw;
+  }
+
+  .guide-sample {
+    font-size: calc(8px + var(--step) * .11vw);
+  }
 }
 
 /* Iconography, on one colour. */
@@ -3484,32 +3546,6 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Tablets: one colour per row, so the names of the tokens fit. */
-@media (min-width: 720px) and (max-width: 1279px) {
-  .mosaic[data-layout='wide'] {
-    display: none;
-  }
-
-  .mosaic[data-layout='tablet'] {
-    display: block;
-  }
-}
-
-@media (min-width: 720px) and (max-width: 1139px) {
-  .guide-wall {
-    grid-template: 1.4fr 1fr 1fr .5fr / 1fr;
-    height: 700px;
-  }
-
-  .guide-wall > div {
-    flex-direction: row;
-  }
-
-  .guide-wall > div > :first-child {
-    flex: 1;
-  }
-}
-
 @media (max-width: 719px) {
   .kit {
     gap: 28px 16px;
@@ -3521,54 +3557,6 @@ nav[data-name='Navigation'] {
 
   .guide-tile {
     padding: 20px var(--site-margin);
-  }
-
-  .guide-wall {
-    display: block;
-    height: auto;
-    padding: 0;
-  }
-
-  .guide-wall > div > div {
-    flex: none;
-    height: 120px;
-    padding-block: 16px;
-  }
-
-  .guide-wall > div > :first-child {
-    height: 184px;
-  }
-
-  .guide-wall > .guide-others > div {
-    flex: 1;
-    height: 72px;
-  }
-
-  .guide-mosaic {
-    padding: 0;
-  }
-
-  .mosaic[data-layout='wide'] {
-    display: none;
-  }
-
-  .mosaic[data-layout='phone'] {
-    display: block;
-  }
-
-  .guide-scale {
-    gap: 32px;
-    padding-block: 40px;
-  }
-
-  .guide-scale p {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .guide-scale .guide-sample {
-    /* The large sizes come closer to each other, in the same order. */
-    font-size: calc(16px + var(--size) * .25);
   }
 
   .guide-icons {
@@ -3661,92 +3649,46 @@ nav[data-name='Navigation'] {
 
 /* Brands with round corners. Every box takes the corner of the square under the large icon, and all are apart on the colour that is behind the logo. */
 .guide[data-round] {
-  --gap: calc(100vw / 60);
   --corner: calc(29.6vw * var(--ratio));
 
-  gap: var(--gap);
-  padding: var(--gap) var(--gap) 0;
   background: var(--sheet);
 
-  @media (max-width: 1279px) {
-    --gap: 2vw;
-  }
-
   @media (max-width: 719px) {
-    --gap: 4vw;
     --corner: calc(59.7vw * var(--ratio));
   }
 
-  .guide-wall {
-    grid-template-rows: 1fr 9.2vw;
-    gap: var(--gap);
-    height: calc(clamp(600px, 44vw, 820px) + 10vw);
-    background: none;
+  .guide-identity {
+    --gap: calc(100vw / 60);
+
+    padding: var(--gap);
+
+    @media (max-width: 1279px) {
+      --gap: 2vw;
+    }
+
+    @media (max-width: 719px) {
+      --gap: 4vw;
+    }
   }
 
-  .guide-wall > div {
-    gap: var(--gap);
-  }
-
-  .guide-wall > div > div {
+  .guide-box {
     border-radius: var(--corner);
   }
 
-  /* Only the colours and some letters have a box. The rest sits straight on the background. */
-  .guide-scale,
+  /* The box of the colour that is also behind everything. */
+  [data-same] {
+    box-shadow: inset 0 0 0 var(--line) #ffffff24;
+  }
+
+  .mosaic-characters > span {
+    margin: 2px;
+    border-radius: var(--corner);
+  }
+
+  /* It sits straight on the background. */
   .guide-iconography {
     --behind: var(--sheet) !important;
 
     background: none !important;
-  }
-
-  /* The box of the colour that is also behind everything. */
-  .guide-wall [data-same] {
-    box-shadow: inset 0 0 0 var(--line) #ffffff24;
-  }
-
-  /* The drawing keeps half of a gap free around it, which goes outside. */
-  .guide-mosaic {
-    overflow: visible;
-    background: none !important;
-  }
-
-  .mosaic {
-    width: calc(100% + var(--gap));
-    margin: calc(var(--gap) / -2);
-  }
-
-  /* The labels keep their size in the smaller boxes. */
-  .mosaic-label,
-  .mosaic-credit {
-    font-size: 14.6px;
-
-    @media (min-width: 1440px) {
-      font-size: 13.4px;
-    }
-  }
-
-  .guide-components {
-    margin-inline: calc(-1 * var(--gap));
-  }
-
-  @media (min-width: 720px) and (max-width: 1139px) {
-    .guide-wall {
-      grid-template-rows: 1.4fr 1fr 1fr .6fr;
-      height: 780px;
-    }
-  }
-
-  @media (max-width: 719px) {
-    .guide-wall {
-      display: grid;
-      grid-template: none / 1fr;
-      height: auto;
-    }
-
-    .guide-others {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
   }
 }

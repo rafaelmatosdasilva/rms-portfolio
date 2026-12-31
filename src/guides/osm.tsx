@@ -17,19 +17,14 @@ const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
 
 /** Only thin and light. The outline is of M PLUS Rounded, until the files of Chevin arrive. */
 const mosaic: Mosaic = {
-  arrangement: 'a',
-  name: 'CHEVIN',
+  arrangement: 'left-top',
   outline: {
     path: 'M451 484.7Q396.7 550 300 550Q203.3 550 149 484.7Q94.7 419.3 94.7 300Q94.7 180.7 149 115.3Q203.3 50 300 50Q396.7 50 451 115.3Q505.3 180.7 505.3 300Q505.3 419.3 451 484.7ZM427.3 135.3Q382.7 78.7 300 78.7Q217.3 78.7 172.7 135.3Q128 192 128 300Q128 408 172.7 464.7Q217.3 521.3 300 521.3Q382.7 521.3 427.3 464.7Q472 408 472 300Q472 192 427.3 135.3Z',
     points: [[300, 550], [149, 485], [95, 300], [149, 115], [300, 50], [451, 115], [505, 300], [451, 485]],
   },
-  large: [{ text: 'S', weight: 300 }, { text: 'M', weight: 100 }, { text: 'Ø', weight: 100, color: 'signal' }, { text: '15', weight: 300 }],
-  weights: [['Thin', 100], ['Light', 300]],
-  sample: 'g',
+  weights: [300, 300],
   brand: 'OSM',
-  letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-  accents: 'ÁÃÇÉÑØŒßæü',
-  signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª()[]<>',
+  characters: 'ABCEGÑMOSRTØ&1Æ2@3§5ßæ8Ü9%±½€?Ç',
 }
 
 /** Icons are thin lines that never close, like the lines of the logo. So is the ring around them. */
@@ -105,21 +100,20 @@ export const osmGuide: Guide = {
     { token: '--osm-metal-black', light: black, dark: raised, pantone: 'Black 6', cmyk: '60 30 30 100' },
     { token: '--osm-tertiary', light, dark: black },
   ],
-  others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {
     background: raised,
-    title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },
+    title: { name: 'Chevin', width: 3.1, family: title, credit: 'Nick Cooke, G-Type' },
     text: { name: 'Roboto', family: text },
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 32, s: 18, xs: 14 },
     weights: { thin: 100, light: 300, regular: 400 },
     styles: [
-      { size: 'xxl', weight: 'thin', text: 'The Art of Engineering', short: 'Hammer' },
-      { size: 'xl', weight: 'light', text: '1500 impacts per minute', short: 'Engineering' },
-      { size: 'l', weight: 'thin', text: 'Ø24x74mm 42.5mm 13kg', short: 'Ø24x74mm 42.5mm' },
-      { size: 'm', weight: 'light', text: 'Precision. It’s our DNA.', short: 'Precision. It’s our DNA.' },
-      { size: 's', weight: 'regular', text: 'High quality and performance, for super sized productions.', short: 'High quality and performance.', font: 'text' },
-      { size: 'xs', weight: 'regular', text: 'Revolutionary and best-seller.', short: 'Revolutionary and best-seller.', font: 'text' },
+      { size: 'xxl', weight: 'thin', text: 'Hammer' },
+      { size: 'xl', weight: 'light', text: 'Engineering' },
+      { size: 'l', weight: 'thin', text: 'Ø24x74mm 42.5mm' },
+      { size: 'm', weight: 'light', text: 'Precision. It’s our DNA.' },
+      { size: 's', weight: 'regular', text: 'High quality and performance.', font: 'text' },
+      { size: 'xs', weight: 'regular', text: 'Revolutionary and best-seller.', font: 'text' },
     ],
   },
   icon: 'safety',

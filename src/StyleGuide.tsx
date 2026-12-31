@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
-import TypeMosaic, { type Mosaic } from './TypeMosaic'
+import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
@@ -14,13 +14,11 @@ export type Guide = {
   look: { /** The corner of the brand on a shape 48 high, for the squares under the icon and for the boxes of the sheet. */ radius: number }
   /** The primary, secondary and tertiary colours. */
   colors: [Color, Color, Color]
-  /** The other colours, in the order of the spectrum. */
-  others: string[]
   type: {
-    /** Letters of every size from edge to edge. */
+    /** A letter and some characters of the typeface, among the colours. */
     mosaic: Mosaic
     /** The font for titles. The CSS family has to be in index.css. */
-    title: { name: string; family: string; credit: string }
+    title: { name: string; /** How wide the name is, in times its size, so that it can fill its box. */ width: number; family: string; credit: string }
     /** The colour behind the composition. */
     background: string
     /** The font for the rest of the text, when it is another one. */
@@ -29,7 +27,7 @@ export type Guide = {
     sizes: Record<string, number>
     weights: Record<string, number>
     /** The text styles, from the largest, each with words of the project. */
-    styles: { size: string; weight: string; text: string; /** For the mosaic. */ short: string; font?: 'text' }[]
+    styles: { size: string; weight: string; text: string; font?: 'text' }[]
   }
   /** The icon that is drawn large, over its construction. */
   icon: string
@@ -91,41 +89,60 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
+  const { project, look, colors, type, icon, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
   const { title, text } = type
   const chosen = guide.traits
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
   const prefix = main.token.split('-').slice(0, 3).join('-')
-  const styles = type.styles.map(({ size, weight, text: words, short, font }) => ({
-    name: size.toUpperCase(), size: previews[size], weight: type.weights[weight],
-    tokens: [`${prefix}-font-size-${size} ${type.sizes[size]}px`, `${prefix}-font-weight-${size} ${type.weights[weight]}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
-  }))
+  const { arrangement } = type.mosaic
+  /** The name of a token with its values in one of the modes. */
+  const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
+    <b>{token}</b>
+    {mode === 'light'
+      ? <p><span>Mode Light</span>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
+      : <p><span>Mode Dark</span><span>{dark}</span></p>}
+  </>
+  const box = (color: Color, mode: 'light' | 'dark') => ({
+    'data-mode': mode === 'light' ? 'light' : undefined,
+    style: { background: `var(${color.token})`, color: labelOn(color[mode]), '--main': color[mode] } as CSSProperties,
+  })
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide" data-round={look.radius ? '' : undefined} style={{ '--ratio': look.radius / 48, '--sheet': kit.style.background } as CSSProperties}>
-      <div className="guide-tile guide-wall">
-        {colors.map(({ token, light, dark, pantone, cmyk }) => (
-          <div key={token}>
-            <div data-mode="light" style={{ background: `var(${token})`, color: labelOn(light) }}>
-              <b>{token}</b>
-              <p><span>Mode Light</span>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
+      {/* The colours and the typography together: the main colour carries the name and a letter of the typeface. */}
+      <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': colors[2].light, '--low': colors[2].dark } as CSSProperties}>
+        <div className="guide-box guide-name" {...box(main, 'light')}>
+          <p className="guide-title" style={{ '--name': title.width, fontFamily: title.family, fontWeight: type.mosaic.weights[0] } as CSSProperties}>{title.name}</p>
+          <div>{info(main, 'light')}</div>
+        </div>
+        <div className="guide-pairs">
+          {colors.slice(1).map(color => (
+            <div key={color.token}>
+              <div className="guide-box" {...box(color, 'light')}>{info(color, 'light')}</div>
+              <div className="guide-box" data-same={color.dark === kit.style.background ? '' : undefined} {...box(color, 'dark')}>{info(color, 'dark')}</div>
             </div>
-            <div data-same={dark === kit.style.background ? '' : undefined} style={{ background: `var(${token})`, color: labelOn(dark) }}><b>{token}</b><p><span>Mode Dark</span><span>{dark}</span></p></div>
+          ))}
+        </div>
+        <div className="guide-letter">
+          <div className="guide-box" {...box(main, 'dark')}>
+            <Outline outline={type.mosaic.outline} />
+            <div className="guide-foot">
+              <div>{info(main, 'dark')}</div>
+              <p className="guide-credit"><span>Design by</span><span>{title.credit}</span></p>
+            </div>
           </div>
-        ))}
-        <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
-      </div>
-      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 4.5 ? light : colors[2].dark, '--signal': main.dark, '--light': colors[2].light, '--behind': type.background, '--low': colors[2].dark } as CSSProperties}>
-        {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} ratio={look.radius / 48} credit={title.credit} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
-      </div>
-      <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>
-        {styles.map(({ name, size, weight, tokens: [sizeToken, weightToken], text: words, family }) => (
-          <p key={name}>
-            <span className="guide-style"><b>{name}</b><span>{sizeToken}</span><span>{weightToken}</span></span>
-            <span className="guide-sample" style={{ '--size': `${size}px`, fontFamily: family, fontWeight: weight } as CSSProperties}>{words}</span>
-          </p>
-        ))}
+          <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} name={title.name} /></div>
+        </div>
+        <div className="guide-scale">
+          {type.styles.map(({ size, weight, text: words, font }) => (
+            <div key={size}>
+              <b>{size.toUpperCase()}</b>
+              <p><span>{prefix}-font-size-{size} {type.sizes[size]}px</span><span>{prefix}-font-weight-{size} {type.weights[weight]}</span></p>
+              <p className="guide-sample" style={{ '--step': previews[size], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] } as CSSProperties}>{words}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="guide-tile guide-iconography" style={{
