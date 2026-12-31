@@ -692,7 +692,7 @@ function HeaderMobile() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47407;201:19996">
-      <div className="bg-[#18d818] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
+      <div className="bg-[#18d818] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c09] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47407;13:7671;52:155568">
@@ -774,7 +774,7 @@ function HeaderMobile1() {
 function ButtonMaskMobile1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47853;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47853;13:7671;52:155568">
@@ -856,7 +856,7 @@ function HeaderMobile2() {
 function ButtonMaskMobile2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583287;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
+      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0e0d0b] text-[15px] text-center whitespace-nowrap" data-node-id="I59:583287;13:7671;52:155568">
@@ -938,7 +938,7 @@ function HeaderMobile3() {
 function ButtonMaskMobile3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317799;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
+      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0a0b10] text-[15px] text-center whitespace-nowrap" data-node-id="I120:317799;13:7671;52:155568">
@@ -1020,7 +1020,7 @@ function HeaderMobile4() {
 function ButtonMaskMobile4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771519;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I61:771519;13:7671;52:155568">
@@ -1100,7 +1100,7 @@ function HeaderMobile5() {
 function ButtonMaskMobile5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24187;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
+      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c10] text-[15px] text-center whitespace-nowrap" data-node-id="I159:24187;13:7671;52:155568">
@@ -1881,7 +1881,7 @@ function HeaderTablet() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47406;201:19996">
-      <div className="bg-[#18d818] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
+      <div className="bg-[#18d818] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c09] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47406;13:7671;52:155568">
@@ -1963,7 +1963,7 @@ function HeaderTablet1() {
 function ButtonMaskTablet1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47852;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47852;13:7671;52:155568">
@@ -2045,7 +2045,7 @@ function HeaderTablet2() {
 function ButtonMaskTablet2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583286;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
+      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0e0d0b] text-[17px] text-center whitespace-nowrap" data-node-id="I59:583286;13:7671;52:155568">
@@ -2127,7 +2127,7 @@ function HeaderTablet3() {
 function ButtonMaskTablet3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317798;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
+      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0a0b10] text-[17px] text-center whitespace-nowrap" data-node-id="I120:317798;13:7671;52:155568">
@@ -2209,7 +2209,7 @@ function HeaderTablet4() {
 function ButtonMaskTablet4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771520;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I61:771520;13:7671;52:155568">
@@ -2289,7 +2289,7 @@ function HeaderTablet5() {
 function ButtonMaskTablet5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24186;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
+      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c10] text-[17px] text-center whitespace-nowrap" data-node-id="I159:24186;13:7671;52:155568">
@@ -3045,7 +3045,7 @@ function TimelineDefaultLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-md" data-name="Image Container" data-node-id="I97:47405;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I97:47405;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47405;161:26522">
         <AnimatedGrid grid="eco">
           <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
@@ -3077,8 +3077,8 @@ function HeaderLaptop() {
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I97:47405;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I97:47405;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47405;163:51263">
+      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47405;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47405;6:661;52:155568">
@@ -3134,8 +3134,8 @@ function HeaderLaptop1() {
 
 function ButtonMaskLaptop1() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I97:47851;432:79523">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I97:47851;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47851;432:79523">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47851;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47851;432:79524;52:155568">
@@ -3160,7 +3160,7 @@ function ContentLaptop2() {
 
 function ImageContainerLaptop1() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-md" data-name="Image Container" data-node-id="I97:47851;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I97:47851;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47851;432:79512">
         <AnimatedGrid grid="osm">
           <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -3181,7 +3181,7 @@ function ContainerLaptop1() {
 
 function ImageContainerLaptop2() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-md" data-name="Image Container" data-node-id="I59:583285;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I59:583285;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583285;161:26522">
         <AnimatedGrid grid="smartspanner">
           <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
@@ -3215,8 +3215,8 @@ function HeaderLaptop2() {
 
 function ButtonMaskLaptop2() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I59:583285;163:51263">
-      <div className="bg-[#ffb92e] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I59:583285;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I59:583285;163:51263">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I59:583285;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0e0d0b] text-[18px] text-center whitespace-nowrap" data-node-id="I59:583285;6:661;52:155568">
@@ -3272,8 +3272,8 @@ function HeaderLaptop3() {
 
 function ButtonMaskLaptop3() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I120:317797;432:79523">
-      <div className="bg-[#f02da1] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I120:317797;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I120:317797;432:79523">
+      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I120:317797;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0a0b10] text-[18px] text-center whitespace-nowrap" data-node-id="I120:317797;432:79524;52:155568">
@@ -3298,7 +3298,7 @@ function ContentLaptop4() {
 
 function ImageContainerLaptop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-md" data-name="Image Container" data-node-id="I120:317797;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I120:317797;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317797;432:79512">
         <AnimatedGrid grid="nebulae">
           <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
@@ -3319,7 +3319,7 @@ function ContainerLaptop3() {
 
 function ImageContainerLaptop4() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-md" data-name="Image Container" data-node-id="I61:771521;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I61:771521;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771521;161:26522">
         <AnimatedGrid grid="cpr">
           <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
@@ -3353,8 +3353,8 @@ function HeaderLaptop4() {
 
 function ButtonMaskLaptop4() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I61:771521;163:51263">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I61:771521;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I61:771521;163:51263">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I61:771521;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771521;6:661;52:155568">
@@ -3408,8 +3408,8 @@ function HeaderLaptop5() {
 
 function ButtonMaskLaptop5() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I159:24185;432:79523">
-      <div className="bg-[#5295ff] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I159:24185;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I159:24185;432:79523">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I159:24185;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24185;432:79524;52:155568">
@@ -3434,7 +3434,7 @@ function ContentLaptop6() {
 
 function ImageContainerLaptop5() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-md" data-name="Image Container" data-node-id="I159:24185;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I159:24185;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24185;432:79512">
         <AnimatedGrid grid="slagen">
           <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
@@ -4162,7 +4162,7 @@ function TimelineDefaultDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-md" data-name="Image Container" data-node-id="I97:47404;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I97:47404;161:24720">
       <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47404;161:26522">
         <AnimatedGrid grid="eco">
           <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage} />
@@ -4194,8 +4194,8 @@ function HeaderDesktop() {
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I97:47404;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I97:47404;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47404;163:51263">
+      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47404;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47404;6:661;52:155568">
@@ -4251,8 +4251,8 @@ function HeaderDesktop1() {
 
 function ButtonMaskDesktop1() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I97:47850;432:79523">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I97:47850;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47850;432:79523">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47850;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47850;432:79524;52:155568">
@@ -4277,7 +4277,7 @@ function ContentDesktop2() {
 
 function ImageContainerDesktop1() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-md" data-name="Image Container" data-node-id="I97:47850;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I97:47850;432:79511">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I97:47850;432:79512">
         <AnimatedGrid grid="osm">
           <img loading="lazy" decoding="async" alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -4298,7 +4298,7 @@ function ContainerDesktop1() {
 
 function ImageContainerDesktop2() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-md" data-name="Image Container" data-node-id="I59:583284;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I59:583284;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I59:583284;161:26522">
         <AnimatedGrid grid="smartspanner">
           <img loading="lazy" decoding="async" alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage2} />
@@ -4332,8 +4332,8 @@ function HeaderDesktop2() {
 
 function ButtonMaskDesktop2() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I59:583284;163:51263">
-      <div className="bg-[#ffb92e] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I59:583284;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I59:583284;163:51263">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I59:583284;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0e0d0b] text-[18px] text-center whitespace-nowrap" data-node-id="I59:583284;6:661;52:155568">
@@ -4389,8 +4389,8 @@ function HeaderDesktop3() {
 
 function ButtonMaskDesktop3() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I120:317796;432:79523">
-      <div className="bg-[#f02da1] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I120:317796;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I120:317796;432:79523">
+      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I120:317796;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0a0b10] text-[18px] text-center whitespace-nowrap" data-node-id="I120:317796;432:79524;52:155568">
@@ -4415,7 +4415,7 @@ function ContentDesktop4() {
 
 function ImageContainerDesktop3() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-md" data-name="Image Container" data-node-id="I120:317796;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I120:317796;432:79511">
       <div className="absolute bg-[#0a0b10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I120:317796;432:79512">
         <AnimatedGrid grid="nebulae">
           <img loading="lazy" decoding="async" alt="Nebulae visual identity detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage3} />
@@ -4436,7 +4436,7 @@ function ContainerDesktop3() {
 
 function ImageContainerDesktop4() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-md" data-name="Image Container" data-node-id="I61:771518;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I61:771518;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I61:771518;161:26522">
         <AnimatedGrid grid="cpr">
           <img loading="lazy" decoding="async" alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage4} />
@@ -4470,8 +4470,8 @@ function HeaderDesktop4() {
 
 function ButtonMaskDesktop4() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I61:771518;163:51263">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I61:771518;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I61:771518;163:51263">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I61:771518;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771518;6:661;52:155568">
@@ -4525,8 +4525,8 @@ function HeaderDesktop5() {
 
 function ButtonMaskDesktop5() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I159:24184;432:79523">
-      <div className="bg-[#5295ff] h-[48px] relative rounded-md shrink-0" data-name="Button/Primary" data-node-id="I159:24184;432:79524">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I159:24184;432:79523">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I159:24184;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24184;432:79524;52:155568">
@@ -4551,7 +4551,7 @@ function ContentDesktop6() {
 
 function ImageContainerDesktop5() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-md" data-name="Image Container" data-node-id="I159:24184;432:79511">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I159:24184;432:79511">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I159:24184;432:79512">
         <AnimatedGrid grid="slagen">
           <img loading="lazy" decoding="async" alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage5} />
