@@ -3,15 +3,13 @@ import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
+import ModularLayouts from "../../ModularLayouts";
 import LoadingLogo from "../../LoadingLogo";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
-const imgBigModules1 = "/assets/8a35f4bbe56074691c0b26284dcf5542367f139a.png";
 const imgBlockDivider = "/assets/50df3f6506a83fb9991148b9e96522211e26eb89.png";
-const imgSmallModules = "/assets/2b765396e042e861786149d6b6c44e835377a31b.png";
-const imgBigModules2 = "/assets/806033864cec25c47796086d5d01f4e9a3478c6c.png";
 const imgHugeExample = "/assets/eb61e6a45cec73154a8fdb885a41a6b226ea9556.png";
 const imgImg = "/assets/8506c7313af365410e09dd1cb0457983efdd1020.png";
 const imgImg1 = "/assets/552d665e4c7761ae3e3f36c2ee2398533ca694f1.png";
@@ -245,16 +243,16 @@ function ModulesMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[48px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60800">
       <div className="h-[64.97px] opacity-88 relative shrink-0 w-[433.135px]" data-name="Big Modules 1" data-node-id="371:14134">
-        <img alt="3 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules1} />
+        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
       </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41672">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
       </div>
       <div className="h-[45.118px] opacity-88 relative shrink-0 w-[433.135px]" data-name="Small Modules" data-node-id="372:41667">
-        <img alt="4 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgSmallModules} />
+        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
       </div>
       <div className="h-[64.97px] opacity-88 relative shrink-0 w-[433.135px]" data-name="Big Modules 2" data-node-id="371:14139">
-        <img alt="3 grid block layout examples overlaying with real content." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules2} />
+        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[177.396px] opacity-88 relative shrink-0 w-[316px]" data-name="Huge Example" data-node-id="374:6204">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -1019,16 +1017,16 @@ function ModulesTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[64px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60799">
       <div className="h-[119.822px] opacity-88 relative shrink-0 w-[798.811px]" data-name="Big Modules 1" data-node-id="371:14133">
-        <img alt="3 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules1} />
+        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
       </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41671">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
       </div>
       <div className="h-[83.209px] opacity-88 relative shrink-0 w-[798.811px]" data-name="Small Modules" data-node-id="372:41666">
-        <img alt="4 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgSmallModules} />
+        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
       </div>
       <div className="h-[119.822px] opacity-88 relative shrink-0 w-[798.811px]" data-name="Big Modules 2" data-node-id="371:14138">
-        <img alt="3 grid block layout examples overlaying with real content." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules2} />
+        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[314.373px] opacity-88 relative shrink-0 w-[560px]" data-name="Huge Example" data-node-id="374:6203">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -1773,16 +1771,16 @@ function ModulesLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[104px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60801">
       <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 1" data-node-id="371:14132">
-        <img alt="3 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules1} />
+        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
       </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41670">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
       </div>
       <div className="aspect-[3840/400] opacity-88 relative shrink-0 w-full" data-name="Small Modules" data-node-id="372:41665">
-        <img alt="4 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgSmallModules} />
+        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
       </div>
       <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 2" data-node-id="371:14137">
-        <img alt="3 grid block layout examples overlaying with real content." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules2} />
+        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[456.965px] opacity-88 relative shrink-0 w-[814.004px]" data-name="Huge Example" data-node-id="374:6202">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -2536,16 +2534,16 @@ function ModulesDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[112px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60802">
       <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 1" data-node-id="371:14130">
-        <img alt="3 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules1} />
+        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
       </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41668">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
       </div>
       <div className="aspect-[3840/400] opacity-88 relative shrink-0 w-full" data-name="Small Modules" data-node-id="372:41663">
-        <img alt="4 grid block layout examples." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgSmallModules} />
+        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
       </div>
       <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 2" data-node-id="371:14135">
-        <img alt="3 grid block layout examples overlaying with real content." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBigModules2} />
+        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[663.551px] opacity-88 relative shrink-0 w-[1182px]" data-name="Huge Example" data-node-id="374:6201">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
