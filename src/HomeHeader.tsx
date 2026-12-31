@@ -127,7 +127,7 @@ export default function HomeHeader() {
           {tones.map((opacity, index) => <i key={index} style={{ opacity }} />)}
         </span>
         <svg aria-hidden className="portrait-lines" viewBox="0 0 294 294">
-          <path d="M45 147a102 102 0 0 1 204 0a102 102 0 0 1-204 0M70.5 147a76.5 76.5 0 0 1 153 0a76.5 76.5 0 0 1-153 0M45 121.5V172.5M249 121.5V172.5M18 147H276M75 75L147 147M219 75L147 147" strokeDasharray="5 5" />
+          <path d="M45 147a102 102 0 0 1 204 0a102 102 0 0 1-204 0M70.5 147a76.5 76.5 0 0 1 153 0a76.5 76.5 0 0 1-153 0M18 147H276M75 75L147 147M219 75L147 147" strokeDasharray="5 5" />
         </svg>
         {/* The notes come before the photo, so their lines run behind the head. */}
         {notes.map(({ name, value, short, x, angle, left }) => (
