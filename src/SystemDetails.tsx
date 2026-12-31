@@ -8,7 +8,7 @@ const projects: Record<string, [token: string, value: string][]> = {
   '/osm-the-art-of-engineering': [['--osm-vital-red', '#ff4747'], ['--osm-metal-black', '#1d1616']],
   '/smartspanner': [['--smartspanner-primary', '#ffb92e'], ['--smartspanner-secondary', '#171512']],
   '/nebulae-software': [['--nebulae-primary', '#f02da1'], ['--nebulae-secondary', '#131320']],
-  '/cpr-portuguese-resuscitation-council': [['--cpr-primary', '#ff4747'], ['--cpr-secondary', '#1d1616']],
+  '/cpr-portuguese-resuscitation-council': [['--cpr-circulation-red', '#ff4747'], ['--cpr-oxygen-blue', '#00a0ff']],
   '/slagen-and-zonen': [['--slagen-zonen-primary', '#5295ff'], ['--slagen-zonen-secondary', '#131820']],
 }
 

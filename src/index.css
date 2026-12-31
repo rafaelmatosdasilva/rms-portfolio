@@ -446,9 +446,9 @@
   --nebulae-primary: #f02da1;
   --nebulae-secondary: #131320;
   --nebulae-tertiary: #0a0b10;
-  --cpr-primary: var(--osm-vital-red);
-  --cpr-secondary: var(--osm-metal-black);
-  --cpr-tertiary: var(--osm-tertiary);
+  --cpr-circulation-red: var(--osm-vital-red);
+  --cpr-oxygen-blue: #00a0ff;
+  --cpr-black: var(--osm-tertiary);
   --slagen-zonen-primary: #5295ff;
   --slagen-zonen-secondary: #131820;
   --slagen-zonen-tertiary: #090c10;
@@ -462,9 +462,9 @@
   --smartspanner-primary: #f5af00;
   --smartspanner-secondary: #16140d;
   --smartspanner-tertiary: #fef9eb;
-  --cpr-primary: #e70013;
-  --cpr-secondary: #171921;
-  --cpr-tertiary: #f7f7f7;
+  --cpr-circulation-red: #e60014;
+  --cpr-oxygen-blue: #00a0ff;
+  --cpr-black: #0a0000;
   --slagen-zonen-primary: #084d9b;
   --slagen-zonen-secondary: #000e19;
   --slagen-zonen-tertiary: #cccfd1;
@@ -3009,8 +3009,8 @@ nav[data-name='Navigation'] {
 .cpr-card-title > b {
   padding: 8px 18px;
   border-radius: 8px 8px 8px 0;
-  background: var(--cpr-primary);
-  color: var(--cpr-tertiary);
+  background: var(--cpr-circulation-red);
+  color: var(--cpr-black);
   font-weight: 100;
   font-size: clamp(34px, 11cqw, 60px);
   line-height: 1.2;
@@ -3035,7 +3035,7 @@ nav[data-name='Navigation'] {
 }
 
 .cpr-card-fact b {
-  color: var(--cpr-primary);
+  color: var(--cpr-circulation-red);
   font-weight: 300;
   font-size: 24px;
   line-height: 28px;
@@ -3059,8 +3059,8 @@ nav[data-name='Navigation'] {
   display: inline-block;
   padding: 12px 36px;
   border-radius: 8px;
-  background: var(--cpr-primary);
-  color: var(--cpr-tertiary);
+  background: var(--cpr-circulation-red);
+  color: var(--cpr-black);
   font: 300 16px/24px 'M PLUS Rounded 1c', sans-serif;
 }
 

@@ -16,6 +16,8 @@ export type Guide = {
   look: { /** The corner of the brand on a shape 48 high, for the squares under the icon. */ radius: number }
   /** The primary, secondary and tertiary colours. */
   colors: [Color, Color, Color]
+  /** The light neutral of the brand, for grids and characters. Without one it is the third colour in Mode Light. */
+  neutral?: string
   /** The other colours, in the order of the spectrum. */
   others: string[]
   type: {
@@ -181,7 +183,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const details = ([['ends', callouts.ends], ['corners', callouts.corners]] as const).flatMap(([name, detail]) => detail ? [{ ...detail, label: `${traits[name]} ${name}` }] : [])
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
-  const [main] = colors
+  const [main, , third] = colors
+  const { neutral = third.light } = guide
   const square = strokeWidth[traits.stroke] / iconLines.squares
   /** A stroke of one square has its middle in the middle of a square, and one of two squares has it on a line. */
   const squares = 2 * Math.round(24 / square) + iconLines.squares % 2
@@ -209,7 +212,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
       {/* The colours and the typography together: the main colour carries a letter of the typeface and who drew it. */}
-      <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': colors[2].light, '--low': colors[2].dark } as CSSProperties}>
+      <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': neutral, '--low': colors[2].dark } as CSSProperties}>
         <div className="guide-main">
           <div className="guide-box" {...box(main, 'light')}>{info(main, 'light')}</div>
           {/* Phones have both modes side by side. On larger screens the box of the letter shows Mode Dark. */}
@@ -246,7 +249,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-iconography" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': colors[2].light, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">

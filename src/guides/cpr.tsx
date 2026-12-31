@@ -77,7 +77,7 @@ const kit: Kit = {
 /** The page of a course, under its title on two joined labels. */
 const feature = (
   <div className="guide-card cpr-card" style={{ fontFamily: font, '--cpr-blue': '#0170d2' } as CSSProperties}>
-    <div className="cpr-card-title"><b>CURSOS</b><span>TODA A FORMAÇÃO DISPONÍVEL</span><Token>--cpr-primary</Token></div>
+    <div className="cpr-card-title"><b>CURSOS</b><span>TODA A FORMAÇÃO DISPONÍVEL</span><Token>--cpr-circulation-red</Token></div>
     {[['price', '500€', 'INVESTIMENTO', 'icon-regular'], ['duration', '8H + 8H = 16H', 'DURAÇÃO', 'type-light']].map(([icon, value, label, token]) => (
       <div key={icon} className="cpr-card-fact"><svg viewBox="0 0 48 48" aria-hidden><path d={icons.find(({ name }) => name === icon)!.path} /></svg><p><b>{value}</b><br />{label}</p><Token>{token}</Token></div>
     ))}
@@ -88,13 +88,14 @@ const feature = (
 export const cprGuide: Guide = {
   project: 'CPR',
   look: { radius: 8 },
-  // The light colours are measured on the images, and CMYK is worked out from them.
+  // Names and values from the brand manual.
   colors: [
-    { token: '--cpr-primary', light: '#e70013', dark: red, cmyk: '0 100 92 9' },
-    { token: '--cpr-secondary', light: '#171921', dark: raised, cmyk: '30 24 0 87' },
-    { token: '--cpr-tertiary', light, dark: black },
+    { token: '--cpr-circulation-red', light: '#e60014', dark: red, pantone: '485', cmyk: '0 100 100 0' },
+    { token: '--cpr-oxygen-blue', light: blue, dark: blue, pantone: 'Process Cyan', cmyk: '100 0 0 0' },
+    { token: '--cpr-black', light: '#0a0000', dark: black, pantone: 'Black', cmyk: '60 30 30 100' },
   ],
-  others: [blue, '#0285ec', '#0170d2', '#632773', '#7b0229', '#171921', '#e5e5e7', light],
+  neutral: light,
+  others: ['#0285ec', '#0170d2', '#632773', '#7b0229', raised, '#171921', '#e5e5e7', light],
   type: {
     background: raised,
     title: { name: 'Chevin', family: font, credit: 'Nick Cooke' },

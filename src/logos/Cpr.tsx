@@ -35,7 +35,7 @@ export function CprLogoConstruction() {
 
 export function CprLogoFinished() {
   return (
-    <LogoFrame color="var(--cpr-primary)">
+    <LogoFrame color="var(--cpr-circulation-red)">
       <Strokes lines={[heart]} width={38} />
       <g color={blue}><Strokes lines={lungs} width={38} /></g>
       <Registered x={1131.5} y={831.4} />
