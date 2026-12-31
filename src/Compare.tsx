@@ -174,7 +174,8 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       if (next !== value) draw(next)
     }
 
-    // The handle follows the hand while it is held. A press anywhere else makes it glide there, and the drawing with it.
+    // The handle follows the hand while it is held. A press anywhere else, on the picture too, makes it
+    // glide to the point of the ruler above or below the press, and the drawing with it.
     let target = 0
     let held = false
     let offset = 0
@@ -204,7 +205,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
 
     let start: number | null = null
     let dragging = false
-    slider.addEventListener('pointerdown', event => {
+    element.addEventListener('pointerdown', event => {
       if (event.button) return
       stop()
       start = event.clientX
@@ -214,14 +215,14 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       // A finger may be about to scroll the page, so it only counts once it goes sideways or lets go.
       dragging = event.pointerType === 'mouse'
       if (!dragging) return
-      slider.setPointerCapture(event.pointerId)
+      element.setPointerCapture(event.pointerId)
       follow(event)
     }, { signal })
-    slider.addEventListener('pointermove', event => {
+    element.addEventListener('pointermove', event => {
       if (start === null) return
       if (!dragging && Math.abs(event.clientX - start) > 6) {
         dragging = true
-        slider.setPointerCapture(event.pointerId)
+        element.setPointerCapture(event.pointerId)
       }
       if (!dragging) return
       // From the first move on there is no glide, the handle is right under the hand.
@@ -231,11 +232,11 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       }
       follow(event)
     }, { signal })
-    slider.addEventListener('pointerup', event => {
+    element.addEventListener('pointerup', event => {
       if (start !== null) follow(event)
       start = null
     }, { signal })
-    slider.addEventListener('pointercancel', () => { start = null }, { signal })
+    element.addEventListener('pointercancel', () => { start = null }, { signal })
     slider.addEventListener('keydown', event => {
       const change = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2, PageDown: -10, PageUp: 10, Home: -100, End: 100 }[event.key]
       if (!change) return

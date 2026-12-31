@@ -1781,6 +1781,12 @@ nav[data-name='Navigation'] {
   }
 
   overflow: clip;
+  /* The whole of it can be pressed and dragged, not only the handle. */
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .compare-layers,
@@ -1865,10 +1871,6 @@ nav[data-name='Navigation'] {
 .compare-slider {
   position: absolute;
   cursor: ew-resize;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 
   /* The focus ring goes around the handle. */
   &:focus-visible {
@@ -2600,8 +2602,15 @@ nav[data-name='Navigation'] {
   gap: calc(2.4vw + 11px) 20px;
 }
 
+/* 18 icons, in three rows. */
+.guide-icons[data-wide] {
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 8px;
+}
+
 .guide-icons li {
   text-align: center;
+  white-space: nowrap;
 }
 
 .guide-icons svg {
@@ -3562,6 +3571,10 @@ nav[data-name='Navigation'] {
   .guide-icons {
     grid-template-columns: repeat(4, 1fr);
     gap: 8px 12px;
+  }
+
+  .guide-icons[data-wide] {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .guide-iconography {

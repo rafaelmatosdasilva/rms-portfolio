@@ -32,8 +32,8 @@ export type Guide = {
     styles: { size: string; weight: string; text: string; font?: 'text' }[]
   }
   /** The lines and circles that the large icon really follows, as [x, y, radius] for the circles. They are counted in squares from the
-      middle of the grid, and a square is as wide as the stroke, so the stroke always fills whole squares. */
-  iconLines: { x: number[]; y: number[]; circles: [number, number, number][] }
+      middle of the grid. The stroke is one or two squares wide, so it always fills whole squares. */
+  iconLines: { squares: 1 | 2; x: number[]; y: number[]; circles: [number, number, number][] }
   /** The icon that is drawn large, over its construction. */
   icon: string
   /** The line around every icon, if there is one. */
@@ -100,12 +100,13 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
-  /** The middle of the icon is the middle of a square, so there is an odd number of them. */
-  const square = strokeWidth[chosen.stroke]
-  const squares = 2 * Math.round(24 / square) + 1
+  const square = strokeWidth[chosen.stroke] / iconLines.squares
+  /** A stroke of one square has its middle in the middle of a square, and one of two squares has it on a line. */
+  const squares = 2 * Math.round(24 / square) + iconLines.squares % 2
+  const half = iconLines.squares / 2
   const start = 24 - squares * square / 2
   const end = 48 - start
-  const edges = (place: number) => [place - .5, place + .5].map(edge => 24 + edge * square)
+  const edges = (place: number) => [place - half, place + half].map(edge => 24 + edge * square)
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const { arrangement } = type.mosaic
   /** The name of a token with its values in one of the modes. */
@@ -166,7 +167,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             <g clipPath={`url(#${frame})`}>
               <path className="guide-fine" d={Array.from({ length: squares - 1 }, (_, index) => start + (index + 1) * square).map(line => `M${line} ${start}V${end}M${start} ${line}H${end}`).join('')} />
               <path className="guide-keys" d={[...iconLines.x.flatMap(edges).map(x => `M${x} ${start}V${end}`), ...iconLines.y.flatMap(edges).map(y => `M${start} ${y}H${end}`)].join('')} />
-              {iconLines.circles.flatMap(([x, y, radius]) => [radius - .5, radius + .5].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
+              {iconLines.circles.flatMap(([x, y, radius]) => [radius - half, radius + half].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
             </g>
             <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
             <path d={ring + large.path} />
@@ -178,7 +179,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             ))}
           </dl>
         </div>
-        <ul className="guide-icons">
+        <ul className="guide-icons" data-wide={icons.length > 16 ? '' : undefined}>
           {icons.map(({ name, path, signal }) => (
             <li key={name}>
               <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} /></svg>

@@ -118,7 +118,7 @@ export const osmGuide: Guide = {
     ],
   },
   icon: 'safety',
-  iconLines: { x: [-6, 0, 6], y: [0], circles: [[0, 0, 13], [-9, -4, 15], [9, -4, 15]] },
+  iconLines: { squares: 1, x: [-6, 0, 6], y: [0], circles: [[0, 0, 13], [-9, -4, 15], [9, -4, 15]] },
   ring,
   iconBackground: raised,
   traits: { stroke: 'thin', outline: 'open', ends: 'round', corners: 'round' },

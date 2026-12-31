@@ -14,7 +14,6 @@ const imgHeroImage = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 const imgImg = "/assets/5a2eb4d86072478f70e9c3ff5c39f427c23e005f.png";
 const imgImg1 = "/assets/34ca2c8a27238b84760fe2b7b6a1b8ec322622a5.png";
 const imgImg2 = "/assets/a1431d947d4e40d50d122806c50dca5369b4397d.png";
-const imgImg3 = "/assets/bd950857cb46970e871c36dc97e91f05dcec3a33.png";
 const imgImg4 = "/assets/154e6bf39f069f082129e423e0b9eb135d3400a9.png";
 const imgImg5 = "/assets/4869a2dbab56793007946b31bec103470badf532.png";
 const imgImg6 = "/assets/17aac9cd2885d65a4eb3eeae9ed1b979267b53a3.png";
@@ -381,9 +380,6 @@ function ContainerMobile4() {
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589425">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86809">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
       </div>
     </div>
   );
@@ -1235,9 +1231,6 @@ function ContainerTablet4() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589402">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86808">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
     </div>
   );
 }
@@ -2063,9 +2056,6 @@ function ContainerLaptop4() {
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589379">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86807">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
       </div>
     </div>
   );
@@ -2904,9 +2894,6 @@ function ContainerDesktop4() {
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589356">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86806">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
       </div>
     </div>
   );
