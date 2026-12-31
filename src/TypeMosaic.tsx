@@ -28,7 +28,7 @@ const layouts = {
   phone: { size: [16, 35], name: 12, outline: [4, 0], first: [0, 12], second: [8, 12], third: [0, 29], fourth: [8, 20], table: [10, 29], signs: [8, 25], weights: [0, 20] },
 } satisfies Record<string, Record<string, number | Place>>
 
-/** A text style: its name, its size and weight, their tokens, a sample and a shorter one for the mosaic. */
+/** A text style: its step, the size and weight of the sample, the tokens with their values, a sample and a shorter one for the mosaic. */
 export type Style = { name: string; size: number; weight: number; tokens: [string, string]; text: string; short: string; family: string }
 
 /** Wide screens show the text styles across both columns, and one table with every character: ten rows, taller for the larger styles. */
@@ -95,7 +95,7 @@ export default function TypeMosaic({ mosaic, styles, layout, label }: { mosaic: 
           <g key={title}>
             <Tile x={place.weights[0]} y={y} width={6} height={height} fill="var(--low)">
               {tokens.map((words, line) => <text key={words} className="mosaic-label" x="16" y={middle} dy={`${line * 1.35 + .35}em`}>{words}</text>)}
-              <text className="mosaic-label" x="16" y={middle} dy="-1em"><tspan data-name>{title}</tspan> {size}px {weight}</text>
+              <text className="mosaic-label" x="16" y={middle} dy="-1em"><tspan data-name>{title}</tspan></text>
             </Tile>
             <Tile x={place.weights[0] + 6} y={y} width={10} height={height} fill="var(--low)">
               <text x="20" y={middle + size * .35} fontSize={size} fontWeight={weight} style={{ fontFamily: family }}>{short}</text>

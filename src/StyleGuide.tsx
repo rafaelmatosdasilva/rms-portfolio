@@ -25,7 +25,7 @@ export type Guide = {
     background: string
     /** The font for the rest of the text, when it is another one. */
     text?: { name: string; family: string }
-    /** Sizes in pixels and weights, by the name of their tokens. */
+    /** Sizes in pixels by step, from XXL to XS, and weights by name. */
     sizes: Record<string, number>
     weights: Record<string, number>
     /** The text styles, from the largest, each with words of the project. */
@@ -68,6 +68,8 @@ const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
 const dark = '#000000'
 const light = '#ffffff'
+/** How large the samples are drawn, the same on every project. The sizes of the project itself are in its tokens. */
+const previews: Record<string, number> = { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 }
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(start => {
@@ -95,8 +97,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const [main] = colors
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const styles = type.styles.map(({ size, weight, text: words, short, font }) => ({
-    name: `${size.toUpperCase()} ${weight[0].toUpperCase()}${weight.slice(1)}`, size: type.sizes[size], weight: type.weights[weight],
-    tokens: [`${prefix}-text-${size}`, `${prefix}-font-weight-${weight}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
+    name: size.toUpperCase(), size: previews[size], weight: type.weights[weight],
+    tokens: [`${prefix}-${size}-text-size ${type.sizes[size]}px`, `${prefix}-${size}-text-weight ${type.weights[weight]}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
   }))
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
@@ -118,7 +120,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>
         {styles.map(({ name, size, weight, tokens: [sizeToken, weightToken], text: words, family }) => (
           <p key={name}>
-            <span className="guide-style"><b>{name}</b><span>{sizeToken} {size}px</span><span>{weightToken} {weight}</span></span>
+            <span className="guide-style"><b>{name}</b><span>{sizeToken}</span><span>{weightToken}</span></span>
             <span className="guide-sample" style={{ '--size': `${size}px`, fontFamily: family, fontWeight: weight } as CSSProperties}>{words}</span>
           </p>
         ))}

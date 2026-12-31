@@ -110,7 +110,7 @@ export const osmGuide: Guide = {
     title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },
     text: { name: 'Roboto', family: text },
     mosaic,
-    sizes: { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 },
+    sizes: { xxl: 120, xl: 80, l: 56, m: 32, s: 18, xs: 14 },
     weights: { thin: 100, light: 300, regular: 400, medium: 500 },
     styles: [
       { size: 'xxl', weight: 'thin', text: 'The Art of Engineering', short: 'Hammer' },

@@ -121,7 +121,7 @@ export const smartspannerGuide: Guide = {
     background: raised,
     title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky' },
     mosaic,
-    sizes: { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 },
+    sizes: { xxl: 64, xl: 48, l: 32, m: 24, s: 16, xs: 12 },
     weights: { regular: 400, bold: 700 },
     styles: [
       { size: 'xxl', weight: 'bold', text: '6172 tasks', short: 'Control' },
