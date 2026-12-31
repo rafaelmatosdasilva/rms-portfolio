@@ -2588,8 +2588,8 @@ nav[data-name='Navigation'] {
     padding-inline: var(--site-margin);
   }
 
-  /* Mode Dark fills the whole box of a colour, and Mode Light is set into its top left corner. Below, Mode Dark is one cell lower.
-     The main colour runs on into the box of the letter. */
+  /* Mode Light fills the whole box of a colour, and Mode Dark is set into its bottom right corner, one cell lower. So the texts of
+     both stand on the same line. The main colour runs on into the box of the letter. */
   .guide-box.guide-main-dark {
     display: flex;
   }
@@ -2597,31 +2597,29 @@ nav[data-name='Navigation'] {
   .guide-main,
   .guide-pairs > div {
     grid-auto-flow: row;
-    grid-template: minmax(112px, auto) var(--cell) / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template: var(--cell) minmax(80px, auto) / minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .guide-main {
-    grid-template-rows: minmax(152px, auto) var(--cell);
+    grid-template-rows: var(--cell) minmax(112px, auto);
   }
 
   :is(.guide-main, .guide-pairs > div) > .guide-box:first-child {
-    z-index: 1;
-    grid-area: 1 / 1;
+    grid-area: 1 / 1 / -1 / -1;
   }
 
   :is(.guide-main, .guide-pairs > div) > .guide-box:last-child {
-    grid-area: 1 / 1 / -1 / -1;
-    padding-left: calc(50% + var(--site-margin));
+    grid-area: 2 / 2;
   }
 
   .guide-main .guide-box,
   .guide-pairs .guide-box {
+    min-height: 0;
     padding-right: 8px;
   }
 
   .guide-box b {
     line-height: 20px;
-    white-space: normal;
   }
 
   .guide-foot > div {
