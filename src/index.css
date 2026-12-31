@@ -36,11 +36,11 @@
   font-display: swap;
 }
 
-/* Manrope ExtraBold hex digits with merged contours, so outlined text has no inner lines. */
+/* The technical labels. One weight and width of Martian Mono, whose letters are larger than their size suggests. */
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
-  font-weight: 600;
+  font-family: 'Martian Mono';
+  src: url('/assets/fonts/MartianMono.woff2') format('woff2');
+  font-weight: 500;
   font-display: swap;
 }
 
@@ -458,7 +458,7 @@
 .system-edge,
 .system-small {
   pointer-events: none;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font: 500 10px / 16px 'Martian Mono', monospace;
   font-variant-ligatures: none;
   color: var(--text-note);
 }
@@ -498,7 +498,7 @@
   top: -9px;
   left: -4px;
   color: #ffffff66;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font: 500 10px / 16px 'Martian Mono', monospace;
 }
 
 .system-crop {
@@ -1083,7 +1083,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   top: -9px;
   left: calc(50% - var(--column-width) / 2);
   translate: -50% 0;
-  font: normal 600 11px / 16px 'JetBrains Mono', monospace;
+  font: normal 500 10px / 16px 'Martian Mono', monospace;
   color: var(--line-mark);
 }
 
@@ -1112,7 +1112,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   position: absolute;
   bottom: -9px;
   left: -4px;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font: 500 10px / 16px 'Martian Mono', monospace;
   color: var(--line-mark);
 }
 
@@ -1280,7 +1280,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   position: absolute;
   top: calc(100% - var(--circle) / 2 + sin(var(--angle)) * var(--reach) + var(--rise));
   width: calc(50% + cos(var(--angle)) * var(--reach) - var(--from));
-  font: 600 10px / 14px 'JetBrains Mono', monospace;
+  font: 500 9px / 14px 'Martian Mono', monospace;
   color: var(--text-muted);
 }
 
@@ -1376,7 +1376,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     --rise: 24px;
     --turn: 20px;
 
-    font-size: 11px;
+    font-size: 10px;
     line-height: 16px;
   }
 
@@ -1436,7 +1436,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 /* Vertical notes in the page margins, clear of the content: breakpoint and screen size top right, page name bottom left. */
 .system-edge {
-  font-size: 12px;
+  font-size: 11px;
   color: #8f8f8f;
   /* Turns dark over light images, so it can always be read. */
   mix-blend-mode: difference;
@@ -1520,7 +1520,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
   .system-small,
   .system-edge {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .system-edge-left {
@@ -1686,7 +1686,7 @@ nav[data-name='Navigation'] {
   span {
     display: block;
     margin-top: 2px;
-    font: 600 11px / 16px 'JetBrains Mono', monospace;
+    font: 500 10px / 16px 'Martian Mono', monospace;
     text-transform: lowercase;
     color: #ffffff99;
   }
@@ -1909,7 +1909,7 @@ nav[data-name='Navigation'] {
   width: min(722px, 100vw - 2 * var(--page-margin, 20px));
   height: 80px;
   translate: -50% 0;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font: 500 10px / 16px 'Martian Mono', monospace;
   color: var(--text-muted);
 
   &::before {
