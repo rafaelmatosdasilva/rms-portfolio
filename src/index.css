@@ -299,7 +299,7 @@
 
       /* Project headers start still, so the grid lands in place when a project opens. */
       [data-name='Detail Header'] [data-grid-tile] {
-        --header-drift: -10cqh;
+        --header-drift: -16cqh;
 
         animation: header-drift linear both;
         animation-timeline: scroll(root);
@@ -307,16 +307,16 @@
       }
 
       [data-name='Detail Header'] [data-grid-tile='down'] {
-        --header-drift: 10cqh;
+        --header-drift: 16cqh;
       }
 
       @media (min-width: 1140px) {
         [data-name='Detail Header'] [data-grid-tile] {
-          --header-drift: -24cqh;
+          --header-drift: -36cqh;
         }
 
         [data-name='Detail Header'] [data-grid-tile='down'] {
-          --header-drift: 24cqh;
+          --header-drift: 36cqh;
         }
       }
     }
@@ -1491,7 +1491,7 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Role, duration and scope under the title of a project, drawn like the guides of the home page. */
+/* Role and duration under the title of a project, drawn like the guides of the home page. */
 .project-room {
   width: 100%;
   container-type: inline-size;
@@ -1621,7 +1621,7 @@ nav[data-name='Navigation'] {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       padding: 9px 12px;
     }
 
@@ -1644,14 +1644,14 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Three facts next to each other where they fit. */
+/* The facts next to each other where they fit. */
 @container (min-width: 640px) {
   .project-facts {
     width: fit-content;
   }
 
   .project-facts dl {
-    grid-template-columns: repeat(3, auto);
+    grid-template-columns: repeat(2, auto);
     white-space: nowrap;
   }
 
@@ -1722,7 +1722,7 @@ nav[data-name='Navigation'] {
     text-align: left;
     font-size: 14px;
     line-height: 20px;
-    color: var(--text-muted);
+    color: #ffffffa3;
   }
 
   @media (max-width: 719px) {
