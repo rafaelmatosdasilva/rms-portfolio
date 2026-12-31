@@ -1573,6 +1573,34 @@ nav[data-name='Navigation'] {
   margin-top: -2px;
 }
 
+/* On narrow screens the table is only as wide as its text, with the scope in a single line. */
+@container (max-width: 639.98px) {
+  .project-facts:not(.project-scope) {
+    width: fit-content;
+    margin-top: 24px;
+
+    dl {
+      grid-template-columns: auto auto;
+    }
+
+    dl > div {
+      padding: 8px 14px;
+    }
+
+    dl > div:last-child {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    dd {
+      margin-top: 0;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+}
+
 /* Three facts next to each other where they fit. */
 @container (min-width: 640px) {
   .project-facts {
