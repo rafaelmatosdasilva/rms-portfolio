@@ -2,7 +2,7 @@ import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
 import CountUp from './CountUp'
 
-/** A colour of the brand, by its token in index.css. Its dark token has the same name with -dark at the end, and is the one this portfolio uses. */
+/** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
 /** A word, a line or a figure of the project, set as large as it deserves. The size is a share of the width, 100 being all of it. */
@@ -96,11 +96,11 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       <div className="guide-tile guide-wall">
         {colors.map(({ token, light, dark, pantone, cmyk }) => (
           <div key={token}>
-            <div style={{ background: light, color: labelOn(light) }}>
+            <div data-mode="light" style={{ background: `var(${token})`, color: labelOn(light) }}>
               <b>{token}</b>
-              <p>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
+              <p><span>Mode Light</span>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
             </div>
-            <div style={{ background: dark, color: labelOn(dark) }}><b>{token}-dark</b><p><span>{dark}</span></p></div>
+            <div style={{ background: `var(${token})`, color: labelOn(dark) }}><b>{token}</b><p><span>Mode Dark</span><span>{dark}</span></p></div>
           </div>
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>

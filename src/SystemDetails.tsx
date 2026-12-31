@@ -5,8 +5,8 @@ import DeviceOutline, { deviceOf, type Device } from './DeviceOutline'
 /** The two main colour tokens of each project in index.css, and their values, in the order of the home page. */
 const projects: Record<string, [token: string, value: string][]> = {
   '/eco-economia-online': [['--eco-primary', '#18d818'], ['--eco-secondary', '#0f150f']],
-  '/osm-the-art-of-engineering': [['--osm-vital-red-dark', '#ff4747'], ['--osm-metal-black-dark', '#1d1616']],
-  '/smartspanner': [['--smartspanner-primary-dark', '#ffb92e'], ['--smartspanner-secondary-dark', '#171512']],
+  '/osm-the-art-of-engineering': [['--osm-vital-red', '#ff4747'], ['--osm-metal-black', '#1d1616']],
+  '/smartspanner': [['--smartspanner-primary', '#ffb92e'], ['--smartspanner-secondary', '#171512']],
   '/nebulae-software': [['--nebulae-primary', '#f02da1'], ['--nebulae-secondary', '#131320']],
   '/cpr-portuguese-resuscitation-council': [['--cpr-primary', '#ff4747'], ['--cpr-secondary', '#1d1616']],
   '/slagen-and-zonen': [['--slagen-zonen-primary', '#5295ff'], ['--slagen-zonen-secondary', '#131820']],

@@ -431,33 +431,37 @@
   }
 }
 
-/* Project colours, matching the Figma variables of the same name (OSM/Vital Red Dark is --osm-vital-red-dark). The site is dark, so it uses the dark values; the light ones are for the style guides. */
+/* Project colours, matching the Figma variables of the same name (OSM/Vital Red is --osm-vital-red), in Mode Dark. */
 :root {
   --background: #050505;
   --eco-primary: #18d818;
   --eco-secondary: #0f150f;
   --eco-tertiary: #090c09;
-  --osm-vital-red: #f50000;
-  --osm-vital-red-dark: #ff4747;
-  --osm-metal-black: #120d0d;
-  --osm-metal-black-dark: #1d1616;
-  --osm-tertiary: #fafafa;
-  --osm-tertiary-dark: #120d0d;
-  --smartspanner-primary: #f5af00;
-  --smartspanner-primary-dark: #ffb92e;
-  --smartspanner-secondary: #16140d;
-  --smartspanner-secondary-dark: #171512;
-  --smartspanner-tertiary: #fef9eb;
-  --smartspanner-tertiary-dark: #0e0d0b;
+  --osm-vital-red: #ff4747;
+  --osm-metal-black: #1d1616;
+  --osm-tertiary: #120d0d;
+  --smartspanner-primary: #ffb92e;
+  --smartspanner-secondary: #171512;
+  --smartspanner-tertiary: #0e0d0b;
   --nebulae-primary: #f02da1;
   --nebulae-secondary: #131320;
   --nebulae-tertiary: #0a0b10;
-  --cpr-primary: var(--osm-vital-red-dark);
-  --cpr-secondary: var(--osm-metal-black-dark);
-  --cpr-tertiary: var(--osm-tertiary-dark);
+  --cpr-primary: var(--osm-vital-red);
+  --cpr-secondary: var(--osm-metal-black);
+  --cpr-tertiary: var(--osm-tertiary);
   --slagen-zonen-primary: #5295ff;
   --slagen-zonen-secondary: #131820;
   --slagen-zonen-tertiary: #090c10;
+}
+
+/* The same tokens in Mode Light, for the style guides. */
+[data-mode='light'] {
+  --osm-vital-red: #f50000;
+  --osm-metal-black: #120d0d;
+  --osm-tertiary: #fafafa;
+  --smartspanner-primary: #f5af00;
+  --smartspanner-secondary: #16140d;
+  --smartspanner-tertiary: #fef9eb;
 }
 
 /* System details: the tokens and guides behind the home page.
@@ -3525,6 +3529,18 @@ nav[data-name='Navigation'] {
     width: 40px;
     margin-bottom: 4px;
   }
+}
+
+/* Where the large component is narrow, as on phones and laptops. */
+@container (max-width: 440px) {
+  .guide-token {
+    max-width: 118px;
+    white-space: normal;
+  }
+
+  .guide-token::before {
+    flex-shrink: 0;
+  }
 
   .guide-card {
     width: calc(100% - 118px);
@@ -3579,5 +3595,4 @@ nav[data-name='Navigation'] {
   .osm-card-actions {
     gap: 6px;
   }
-
 }
