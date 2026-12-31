@@ -153,6 +153,19 @@
       animation-delay: calc(var(--column, 0) * 70ms);
     }
 
+    /* The photo itself already moves with the scroll, so its frame fades in. */
+    .portrait-photo {
+      @media (scripting: enabled) {
+        &:not([data-shown]) {
+          opacity: 0;
+        }
+      }
+
+      &[data-shown] {
+        animation: site-image-fade-in 800ms ease-out backwards;
+      }
+    }
+
     [data-grid-tile] {
       background: #ffffff08;
     }

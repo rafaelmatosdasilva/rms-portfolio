@@ -35,6 +35,26 @@ function ButtonArrow() {
   )
 }
 
+declare global {
+  interface Window {
+    /** When the photo of the header started to fade in. */
+    portraitShown?: number
+  }
+}
+
+/** Fades the photo in once it has loaded. The static page may have started this already, so it carries on from there. */
+function fadeIn(photo: HTMLImageElement | null) {
+  const frame = photo?.parentElement
+  if (!photo || !frame || frame.dataset.shown !== undefined) return
+  const show = () => {
+    window.portraitShown ??= performance.now()
+    frame.style.animationDelay = `${Math.round(window.portraitShown - performance.now())}ms`
+    frame.dataset.shown = ''
+  }
+  if (photo.complete) show()
+  else for (const event of ['load', 'error']) photo.addEventListener(event, show, { once: true })
+}
+
 /** The compact Home button (Button/Secondary with only its icon), for the profiles beside the primary button. */
 function IconButton({ href, label, path }: { href: string; label: string; path: string }) {
   return (
@@ -112,7 +132,7 @@ export default function HomeHeader() {
           ))}
         </span>
         <span className="portrait-photo">
-          <img alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
+          <img ref={fadeIn} alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
         </span>
         </button>
         {notes.map(({ name, value, short, x, y, edge, left }) => (
