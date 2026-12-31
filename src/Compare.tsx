@@ -59,7 +59,8 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     const element = frame.current!
     const find = (name: string) => element.querySelector<HTMLElement>(`.compare-${name}`)!
     const [layers, grid, finished, ruler, output] = [find('layers'), find('before'), find('after'), find('ruler'), element.querySelector('output')!]
-    const plot = drawing ? plotter(grid, find('outline')) : undefined
+    const outline = drawing ? find('outline') : undefined
+    const plot = outline && plotter(grid, outline)
     const labels = [...element.querySelectorAll<HTMLElement>('.compare-steps span')]
     const list = names.split(',')
     const events = new AbortController()
@@ -76,17 +77,23 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       const filled = clamp(drawing ? part - 2 : part)
       let shown = `#0000 0 ${top}%`
       let hidden = `#000 0 ${top}%`
+      let traced = hidden
       for (let strip = 0; strip < strips; strip++) {
         const strength = clamp((filled * (strips + soft - 1) - (strips - 1 - strip)) / soft)
         const place = `${top + (bottom - top) * strip / strips}% ${top + (bottom - top) * (strip + 1) / strips}%`
         shown += `,rgb(0 0 0/${strength.toFixed(2)}) ${place}`
         hidden += `,rgb(0 0 0/${(1 - strength).toFixed(2)}) ${place}`
+        // The outline goes once the colour covers it, or it would show as a light edge around it.
+        traced += `,${strength < 1 ? '#000' : '#0000'} ${place}`
       }
       // Above and below the logo there is only the grid. Below, it goes with the first strip, and above with the last.
       hidden = hidden.replace('#000', `rgb(0 0 0/${clamp((1 - filled) * strips / 2).toFixed(2)})`) + `,rgb(0 0 0/${clamp(1 - filled * strips / 2).toFixed(2)}) 0`
       finished.style.mask = `linear-gradient(${shown},#0000 0)`
       finished.style.visibility = filled ? '' : 'hidden'
-      if (drawing) grid.style.mask = `linear-gradient(${hidden})`
+      if (outline) {
+        grid.style.mask = `linear-gradient(${hidden})`
+        outline.style.mask = `linear-gradient(${traced},#000 0)`
+      }
       const step = Math.min(Math.floor(value / 100 * list.length + .001), list.length - 1)
       labels.forEach((name, index) => name.toggleAttribute('data-current', index === step))
       output.value = String(Math.round(value))

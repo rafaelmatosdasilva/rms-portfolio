@@ -64,17 +64,17 @@ export function Grid({ x = [], y = [], zoom, diagonals, dashedDiagonals, across,
   )
 }
 
-/** The registered mark. `edge` is for the construction drawings, where it has to match the outlines. */
+/** The registered mark. `edge` is for the construction drawings, where it is as thin as the outlines and stays inside the finished mark. */
 export function Registered({ x, y, edge }: { x: number; y: number; edge?: number }) {
   return (
     <g {...round} strokeWidth={edge ?? 5.6} transform={`translate(${x} ${y})`}>
       <circle r={edge ? 27.8 : 25.2} strokeWidth={edge ?? 9.4} />
-      <path d={edge ? 'M-6.6 11V-10.6H1.2A6.4 6.4 0 0 1 1.2 2.2H-6.6M1.6 2.2L7.6 11' : 'M-5.1 8.3V-8H.6A4.9 4.9 0 0 1 .6 1.8H-5.1M1.1 1.8L5.8 8.3'} />
+      <path d="M-5.1 8.3V-8H.6A4.9 4.9 0 0 1 .6 1.8H-5.1M1.1 1.8L5.8 8.3" />
     </g>
   )
 }
 
 /** The same for the logos that have their own letters in the mark. */
 export function Mark({ d, edge = 3.2 }: { d: string; edge?: number }) {
-  return <path {...round} strokeWidth={edge} d={d} />
+  return <path {...round} strokeWidth={Math.min(edge, 3.2)} d={d} />
 }
