@@ -2315,9 +2315,7 @@ nav[data-name='Navigation'] {
   grid-template: 'main pairs' calc(7 * var(--cell)) 'letter scale' calc(10 * var(--cell)) 'others others' calc(2 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
   padding: 0;
 
-  &[data-arrangement='right-top'] { grid-template-areas: 'pairs main' 'scale letter' 'others others'; }
-  &[data-arrangement='left-bottom'] { grid-template: 'letter scale' calc(10 * var(--cell)) 'main pairs' calc(7 * var(--cell)) 'others others' calc(2 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr); }
-  &[data-arrangement='right-bottom'] { grid-template: 'scale letter' calc(10 * var(--cell)) 'pairs main' calc(7 * var(--cell)) 'others others' calc(2 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr); }
+  &[data-arrangement='right'] { grid-template-areas: 'pairs main' 'scale letter' 'others others'; }
 }
 
 /* The secondary colours, as a strip along the bottom. */
@@ -2343,10 +2341,11 @@ nav[data-name='Navigation'] {
   padding: clamp(16px, 1.7vw, 32px) var(--site-margin);
 }
 
-/* The name of the token, as on the home page, but larger. */
+/* The name of the token, as on the home page, but larger. It stays at the top of the box, over both modes. */
 .guide-box b {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: auto;
+  padding-bottom: 12px;
   font-weight: 700;
   font-size: clamp(14px, 1.12vw, 18px);
   line-height: 24px;

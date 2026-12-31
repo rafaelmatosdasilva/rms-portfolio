@@ -109,9 +109,9 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const edges = (place: number) => [place - half, place + half].map(edge => 24 + edge * square)
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const { arrangement } = type.mosaic
-  /** The name of a token with its values in one of the modes. */
+  /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, with Mode Dark right below. */
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
-    <b>{token}</b>
+    {mode === 'light' && <b>{token}</b>}
     {mode === 'light'
       ? <p><span>Mode Light</span>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
       : <p><span>Mode Dark</span><span>{dark}</span></p>}

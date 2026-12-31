@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
 
 export type Mosaic = {
-  /** Where the blocks go, so that the projects do not all look the same: the main colour on the left or on the right, above or below. */
-  arrangement: 'left-top' | 'right-top' | 'left-bottom' | 'right-bottom'
+  /** Where the blocks go, so that the projects do not all look the same: the main colour on the left or on the right. */
+  arrangement: 'left' | 'right'
   /** The first letter of the brand as an open outline with its points, drawn in a box of 600 by 600. */
   outline: { path: string; points: [number, number][] }
   /** The weight of the capitals and figures, and the one of everything else. */
