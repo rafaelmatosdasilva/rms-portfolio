@@ -32,12 +32,18 @@ const dial = (
   </svg>
 )
 
-/** The four curves of the logo. Their radii are 1, 2, 3 and 5 units, and the line is two thirds of a unit. */
+/** The logo on its tile, which is 1280 × 720 of its own units. One unit of the grid is 34 of them. */
+const unit = 34
+const o = { x: 583.5, y: 540 }
+const arch = (radius: number, top: number, bottom: number) => `M${o.x - radius} ${bottom}V${top}A${radius} ${radius} 0 0 1 ${o.x + radius} ${top}V${bottom}`
+
+/** The four curves of the logo, of 1, 2, 3 and 5 units. Those of 3 and 5 run down into the tile below, where they become its O. */
 const turns = (
-  <svg viewBox="0 0 160 152" role="img" aria-label="Four curves, of one, two, three and five units">
-    <g fill="none" stroke={black}>
-      <path d="M12 4V140H156" strokeOpacity=".3" strokeWidth="1.5" />
-      {[24, 48, 72, 120].map(r => <path key={r} d={`M12 ${140 - r}A${r} ${r} 0 0 1 ${12 + r} 140`} strokeWidth="15.5" strokeLinecap="round" />)}
+  <svg viewBox="290 -470 1280 720" role="img" aria-label="Four curves, of one, two, three and five units, that run down into the letter O of the logo">
+    <g fill="none" stroke={black} strokeWidth="22">
+      <path d={arch(171, -140, 260)} />
+      <path d={arch(105, -140, 260)} />
+      <path d={`${arch(2 * unit, -140, 90)}${arch(unit, -140, 90)}`} strokeLinecap="round" />
     </g>
   </svg>
 )
@@ -114,20 +120,30 @@ const readings = (
   </svg>
 )
 
-/** The mark in outline over its own curves, repeated outwards like on the brand material. */
+/** The mark in outline over its own curves. */
 const brand = (
-  <svg viewBox="290 250 1280 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Outline of the OSM mark over the curves it is built from">
-    <mask id="osm-outline" maskUnits="userSpaceOnUse" x="290" y="250" width="1280" height="560">
-      {([['#fff', 25], ['#000', 19]] as const).map(([color, width]) => <g key={color} fill="none" stroke={color} strokeWidth={width} strokeLinejoin="round">{osmLines.map(line => <path key={line} d={line} />)}</g>)}
+  <svg viewBox="290 250 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Outline of the OSM mark, with the curves of its O coming from the tile above">
+    <mask id="osm-outline" maskUnits="userSpaceOnUse" x="290" y="250" width="1280" height="720">
+      {([['#fff', 25], ['#000', 19]] as const).map(([color, width]) => <g key={color} fill="none" stroke={color} strokeWidth={width} strokeLinejoin="round">{osmLines.slice(2).map(line => <path key={line} d={line} />)}</g>)}
     </mask>
-    <g fill="none" stroke="#fff" strokeOpacity=".34" strokeWidth="3">
-      {[34, 68, 102, 204, 238, 272, 306, 340, 374, 408].map(radius => <path key={radius} d={`M${583.5 - radius} 900V540A${radius} ${radius} 0 0 1 ${583.5 + radius} 540V900`} />)}
-      {[34, 68, 102, 136, 170, 204, 238, 272, 306, 340].map(radius => <path key={radius} d={`M${1278 - radius} 160V540A${radius} ${radius} 0 0 0 ${1278 + radius} 540V160`} />)}
+    <g fill="none" stroke="#fff">
+      <g strokeOpacity=".32" strokeWidth="3">
+        {[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(size => <path key={size} d={`M${1278 - size * unit} 200V540A${size * unit} ${size * unit} 0 0 0 ${1278 + size * unit} 540V200`} />)}
+      </g>
+      <g stroke={white} strokeWidth="22">
+        <path d="M412.5 240V540A171 174.5 0 0 0 754.5 540V240" />
+        <path d="M478.5 240V540A105 106.5 0 0 0 688.5 540V240" />
+      </g>
     </g>
-    <g fill="none" stroke={red} strokeWidth="25">{osmLines.map(line => <path key={line} d={line} />)}</g>
-    <rect x="290" y="250" width="1280" height="560" fill="#fff" mask="url(#osm-outline)" />
+    <g fill="none" stroke={red} strokeWidth="25">{osmLines.slice(2).map(line => <path key={line} d={line} />)}</g>
+    <rect x="290" y="250" width="1280" height="720" fill="#fff" mask="url(#osm-outline)" />
   </svg>
 )
+
+/** Arches that start in one colour and end in the next. */
+const arches = (x: number, y: number, sizes: number[], left: number, right: number) => sizes.map(size => (
+  <path key={size} d={`M${x - size} ${left}V${y}A${size} ${size} 0 0 1 ${x + size} ${y}V${right}`} />
+))
 
 const link = 'M20 17L31 24L20 31Z'
 const round = (sign: string) => <span className="guide-shadow" style={{ font: `400 30px/60px ${text}`, width: 60, borderRadius: 99, background: '#fff', textAlign: 'center' }}>{sign}</span>
@@ -139,7 +155,6 @@ const buttons = (
       <svg viewBox="0 0 48 48" width="28" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" aria-hidden><circle cx="24" cy="24" r="20" /><path d={link} /></svg>
       Watch video
     </span>
-    <span style={{ font: 'inherit', padding: '10px 28px' }}>DONE</span>
     {round('−')}
     {round('+')}
     <span className="guide-shadow" style={{ font: 'inherit', background: '#fff', borderRadius: 2, padding: '10px 28px' }}>STOP</span>
@@ -188,9 +203,9 @@ const timeline = (
 )
 
 const machines = (
-  <svg viewBox="0 0 280 190" role="img" aria-label="Two machines, one connected and one offline">
+  <svg viewBox="0 0 580 88" role="img" aria-label="Two machines, one connected and one offline">
     {[['Veloster A4', 'Connected', '#00be00'], ['Veloster A1', 'Offline', red]].map(([name, state, color], index) => (
-      <g key={name} transform={`translate(0 ${index * 98})`} fontFamily={text}>
+      <g key={name} transform={`translate(${index * 300} 0)`} fontFamily={text}>
         <rect width="280" height="88" rx="3" fill="#fff" />
         <rect width="6" height="88" fill={color} />
         <text x="26" y="40" fontWeight="500" fontSize="18" fill={black}>{name}</text>
@@ -207,8 +222,30 @@ const pantone = 'to confirm'
 
 export const osmGuide: Guide = {
   project: 'OSM',
-  // Almost square and close together, like the panels of the machine app.
-  look: { corner: '3px', gap: '4px' },
+  // Its blocks end in the same full turn as its line and its buttons.
+  round: 1,
+  page: 'var(--osm-secondary)',
+  links: {
+    colors: {
+      wide: (
+        <g fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="2.5">
+          {arches(800, 225, [24, 48, 72, 96, 144, 168, 192, 216], 450, 225)}
+          <g strokeOpacity="1" strokeWidth="16">{arches(800, 225, [120], 450, 225)}</g>
+        </g>
+      ),
+      narrow: (
+        <g fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="3">
+          {arches(620, 260, [30, 60, 90, 150], 900, 900)}
+          <g strokeOpacity="1" strokeWidth="20">{arches(620, 260, [120], 900, 900)}</g>
+        </g>
+      ),
+    },
+    components: (
+      <g fill="none" stroke={red} strokeOpacity=".5" strokeWidth="2.5">
+        {[200, 232, 264, 296, 328, 360, 392, 424, 456].map(size => <circle key={size} cx="200" cy="190" r={size} />)}
+      </g>
+    ),
+  },
   colors: [
     { name: 'signal-red', value: red, use: 'act here', print: { cmyk: '0 100 100 4', pantone } },
     { name: 'surface-hammer', value: deep, use: 'hammers', print: { cmyk: '0 100 100 36', pantone } },
@@ -236,19 +273,19 @@ export const osmGuide: Guide = {
     { name: 'type-body', font: `400 16px/24px ${text}`, text: 'Check that and start again' },
   ],
   letters: 'Ra',
-  strokes: { drawing: turns, names: ['line-mark', 'turn-1 to turn-5'], background: '#ffffff' },
+  strokes: { drawing: turns, bleed: true, names: ['line-mark', 'turn-1 to turn-5'], background: white },
   icons,
   shapes: [
-    { drawing: brand, bleed: true, background: red, span: 6 },
-    { drawing: boxes, names: ['corner-card', 'corner-flag', 'corner-round'], background: '#ffffff', span: 3 },
-    { drawing: layers, names: ['shadow-none', 'shadow-card'], background: '#ececea', span: 3 },
+    { drawing: brand, bleed: true, background: red },
+    { drawing: boxes, names: ['corner-card', 'corner-flag', 'corner-round'], background: white },
+    { drawing: layers, names: ['shadow-none', 'shadow-card'], background: '#ececea' },
   ],
   components: [
-    { name: 'Dial', drawing: dial, background: deep, span: 4, tokens: ['signal-red', 'turn-5', 'type-value', 'shadow-card'] },
-    { name: 'Reading and alert', drawing: readings, background: '#ececea', span: 8, tokens: ['heat-1', 'heat-2', 'heat-3', 'heat-4', 'heat-5', 'type-value', 'type-body', 'corner-card', 'shadow-card'] },
-    { name: 'Alarm log', drawing: alarms, background: '#ececea', span: 6, tokens: ['signal-red', 'icon-heat', 'type-title', 'type-body', 'corner-card', 'shadow-card'] },
-    { name: 'Timeline', drawing: timeline, background: white, span: 6, tokens: ['signal-red', 'surface-machine', 'type-display', 'corner-flag', 'line-mark'] },
-    { name: 'Buttons', drawing: buttons, background: '#f7f7f5', span: 8, tokens: ['signal-red', 'type-title', 'corner-round', 'corner-card', 'shadow-card'] },
-    { name: 'Machine', drawing: machines, background: black, span: 4, tokens: ['condition-5', 'condition-1', 'type-title', 'corner-card'] },
+    { name: 'Dial', drawing: dial, background: deep, columns: 1, tokens: ['signal-red', 'turn-5', 'type-value', 'shadow-card'] },
+    { name: 'Reading and alert', drawing: readings, background: '#ececea', columns: 3, tokens: ['heat-1', 'heat-2', 'heat-3', 'heat-4', 'heat-5', 'type-value', 'type-body', 'corner-card', 'shadow-card'] },
+    { name: 'Alarm log', drawing: alarms, background: '#ececea', columns: 2, tokens: ['signal-red', 'icon-heat', 'type-title', 'type-body', 'corner-card', 'shadow-card'] },
+    { name: 'Timeline', drawing: timeline, background: white, columns: 2, tokens: ['signal-red', 'surface-machine', 'type-display', 'corner-flag', 'line-mark'] },
+    { name: 'Buttons', drawing: buttons, background: white, columns: 2, rows: 1, tokens: ['signal-red', 'type-title', 'corner-round', 'corner-card', 'shadow-card'] },
+    { name: 'Machine', drawing: machines, background: black, columns: 2, rows: 1, tokens: ['condition-5', 'condition-1', 'type-title', 'corner-card'] },
   ],
 }
