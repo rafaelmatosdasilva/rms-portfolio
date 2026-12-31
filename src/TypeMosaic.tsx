@@ -30,33 +30,33 @@ type Place = [x: number, y: number]
 const arrangements = {
   /** The name on the left and the letters on top, with the text styles below them. */
   a: {
-    nameOn: 'main', bright: 'second',
+    nameOn: 'main', bright: 'second', nameRows: 22, columns: 28,
     wide: { name: [0, 0], outline: [4, 0], first: [16, 0], second: [24, 0], third: [4, 12], fourth: [10, 12], weights: [16, 8], table: [4, 18], signs: [4, 18] },
     tablet: { name: [0, 0], outline: [4, 0], first: [16, 0], second: [24, 0], third: [4, 12], fourth: [24, 8], weights: [16, 8], table: [10, 12], signs: [24, 14] },
     phone: { name: [0, 0], outline: [4, 0], first: [0, 12], second: [8, 12], third: [0, 29], fourth: [8, 20], weights: [0, 20], table: [10, 29], signs: [8, 25] },
   },
   /** The characters on top and the name on the right. */
   b: {
-    nameOn: 'dark', bright: 'second',
+    nameOn: 'dark', bright: 'second', nameRows: 22, columns: 28,
     wide: { name: [28, 0], outline: [0, 4], first: [12, 4], second: [20, 4], third: [0, 16], fourth: [6, 16], weights: [12, 12], table: [0, 0], signs: [0, 0] },
     tablet: { name: [28, 0], outline: [0, 0], first: [12, 0], second: [20, 0], third: [6, 12], fourth: [20, 8], weights: [12, 8], table: [0, 12], signs: [20, 14] },
     phone: { name: [12, 0], outline: [0, 0], first: [0, 12], second: [8, 12], third: [6, 29], fourth: [0, 20], weights: [8, 20], table: [0, 29], signs: [0, 25] },
   },
-  /** The text styles on top and the outline on the right. */
+  /** The text styles on top and the name in the middle, over a wider field of characters. */
   c: {
-    nameOn: 'dark', bright: 'first',
-    wide: { name: [0, 0], outline: [20, 0], first: [4, 10], second: [12, 10], third: [20, 12], fourth: [26, 12], weights: [4, 0], table: [4, 18], signs: [4, 18] },
-    tablet: { name: [0, 0], outline: [20, 0], first: [4, 10], second: [12, 10], third: [20, 12], fourth: [12, 0], weights: [4, 0], table: [26, 12], signs: [12, 6] },
-    phone: { name: [0, 0], outline: [4, 0], first: [0, 21], second: [8, 21], third: [0, 29], fourth: [8, 12], weights: [0, 12], table: [10, 29], signs: [8, 17] },
+    nameOn: 'dark', bright: 'first', nameRows: 18, columns: 32,
+    wide: { name: [16, 0], outline: [20, 0], first: [0, 10], second: [8, 10], third: [20, 12], fourth: [26, 12], weights: [0, 0], table: [0, 18], signs: [0, 18] },
+    tablet: { name: [16, 0], outline: [20, 0], first: [0, 10], second: [8, 10], third: [20, 12], fourth: [8, 0], weights: [0, 0], table: [26, 12], signs: [8, 6] },
+    phone: { name: [12, 0], outline: [0, 0], first: [0, 21], second: [8, 21], third: [0, 29], fourth: [8, 12], weights: [0, 12], table: [10, 29], signs: [8, 17] },
   },
   /** The text styles on top and the name on the right. */
   d: {
-    nameOn: 'dark', bright: 'second',
+    nameOn: 'dark', bright: 'second', nameRows: 22, columns: 28,
     wide: { name: [28, 0], outline: [0, 0], first: [12, 10], second: [20, 10], third: [0, 12], fourth: [6, 12], weights: [12, 0], table: [0, 18], signs: [0, 18] },
     tablet: { name: [28, 0], outline: [0, 0], first: [12, 10], second: [20, 10], third: [0, 12], fourth: [20, 0], weights: [12, 0], table: [6, 12], signs: [20, 6] },
     phone: { name: [12, 0], outline: [0, 0], first: [0, 21], second: [8, 21], third: [6, 29], fourth: [0, 12], weights: [8, 12], table: [0, 29], signs: [0, 17] },
   },
-} satisfies Record<string, { nameOn: 'main' | 'dark'; bright: 'first' | 'second' } & Record<'wide' | 'tablet' | 'phone', Record<string, Place>>>
+} satisfies Record<string, { nameOn: 'main' | 'dark'; bright: 'first' | 'second'; /** How tall the name is and how many characters fit in a row, on wide screens. */ nameRows: number; columns: number } & Record<'wide' | 'tablet' | 'phone', Record<string, Place>>>
 
 /** Columns and rows, and how tall the name is. */
 const sizes = { wide: { size: [32, 22], name: 22 }, tablet: { size: [32, 18], name: 18 }, phone: { size: [16, 35], name: 12 } } as const
@@ -123,9 +123,10 @@ const Large = ({ letter, x, y, size }: { letter: Letter; x: number; y: number; s
 /** The typeface of a brand as a mosaic from edge to edge, with letters from very large to very small. */
 export default function TypeMosaic({ mosaic, credit, styles, layout, label }: { mosaic: Mosaic; /** Who drew the typeface, and the foundry. */ credit: string; /** Six text styles, from the largest. */ styles: Style[]; layout: keyof typeof sizes; label: string }) {
   const { name, outline, large, weights, sample, brand, letters, accents, signs } = mosaic
-  const { nameOn, bright, ...places } = arrangements[mosaic.arrangement]
+  const { nameOn, bright, nameRows, columns: characters, ...places } = arrangements[mosaic.arrangement]
   const place = places[layout]
-  const { size, name: length } = sizes[layout]
+  const { size } = sizes[layout]
+  const length = layout === 'wide' ? nameRows : sizes[layout].name
   /** On phones both letters sit next to the outline, so neither is bright, unless there is room between them. */
   const brightLetter = layout === 'phone' && place.first[1] === 12 ? undefined : bright
   const used = weights.flatMap(weight => weight ? [weight] : [])
@@ -190,7 +191,7 @@ export default function TypeMosaic({ mosaic, credit, styles, layout, label }: { 
         </Tile>
       )}
       {layout === 'wide'
-        ? field([...alphabet, ...cells('0123456789', plain), ...cells(signs, sign)], 28, 4, place.table as Place)
+        ? field([...alphabet, ...cells('0123456789', plain), ...cells(signs, sign)], characters, 4, place.table as Place)
         : <>{field(alphabet.slice(0, 30), 6, 6, place.table as Place)}{field(cells(signs, sign).slice(0, 26), 8, 4, place.signs as Place)}</>}
     </svg>
   )
