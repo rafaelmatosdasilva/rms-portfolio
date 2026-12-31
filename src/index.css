@@ -2620,7 +2620,8 @@ nav[data-name='Navigation'] {
   .guide-letter > .guide-box {
     aspect-ratio: auto;
     height: calc(6 * var(--cell) + 48px);
-    padding-block: 40px;
+    gap: calc(1vw + 24px);
+    padding-top: 40px;
   }
 
   .guide-foot > div {
