@@ -1217,6 +1217,10 @@ a:is(:hover, :focus-visible) .system-type svg {
       margin-bottom: 20px; /* Room for the row with the number and the colours. */
       border-radius: var(--radius-lg);
       overflow: hidden;
+
+      @media (max-width: 719px) {
+        margin-bottom: 4px;
+      }
     }
 
     [data-name='gradient'] {
