@@ -1576,7 +1576,6 @@ nav[data-name='Navigation'] {
 /* On narrow screens the facts are a list, with each name on the left and its value on the right. */
 @container (max-width: 639.98px) {
   .project-facts:not(.project-scope) {
-    max-width: 300px;
     margin-top: 24px;
 
     dl {
