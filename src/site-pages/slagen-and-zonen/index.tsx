@@ -330,6 +330,7 @@ function ContainerMobile4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8793">
         <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -919,6 +920,7 @@ function ContainerTablet4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8792">
         <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -1527,6 +1529,7 @@ function ContainerLaptop4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8791">
         <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -2123,6 +2126,7 @@ function ContainerDesktop4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8790">
         <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>

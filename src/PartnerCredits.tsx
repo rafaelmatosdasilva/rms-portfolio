@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import ButtonArrow from './ButtonArrow'
 import { deviceFoot, deviceOf } from './DeviceOutline'
 
+/** The space between a line and its label. */
+const space = 10
+
 type Partner = { name: string; role: string; href?: string }
 
 /** A line from the device down to the label. When the two are not aligned, it turns halfway. */
@@ -29,10 +32,15 @@ export default function PartnerCredits({ partners }: { partners: Partner[] }) {
       const box = frame.getBoundingClientRect()
       const device = deviceOf(video, box.width, box.height)
       const labels = Array.from(element.children)
+      const foot = box.bottom + deviceFoot(device, box.width)
+      // The room below a video varies, so the labels move to keep every line the same length.
+      const style = getComputedStyle(element)
+      const reach = parseFloat(style.getPropertyValue('--reach')) + space
+      element.style.marginTop = `${parseFloat(style.marginTop) + foot + reach - labels[0].getBoundingClientRect().top}px`
       setLines(labels.map((label, index) => {
         const { left, width, top } = label.getBoundingClientRect()
         const from = box.left + box.width * (index + 1.5) / (labels.length + 2)
-        return lineTo({ x: Math.round(from - left), y: Math.round(box.bottom + deviceFoot(device, box.width) - top) }, { x: Math.round(width / 2), y: -10 })
+        return lineTo({ x: Math.round(from - left), y: Math.round(foot - top) }, { x: Math.round(width / 2), y: -space })
       }))
     }
     const resize = new ResizeObserver(measure)

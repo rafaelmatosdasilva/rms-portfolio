@@ -1654,6 +1654,8 @@ nav[data-name='Navigation'] {
 
 /* PartnerCredits.tsx: the name and role of each company, at the end of a line that leaves the device above. */
 .credits {
+  --reach: 36px;
+
   display: flex;
   justify-content: center;
   gap: 24px;
@@ -1723,6 +1725,8 @@ nav[data-name='Navigation'] {
   }
 
   @media (min-width: 1140px) {
+    --reach: 52px;
+
     gap: 40px;
     padding-block: 0 88px;
 

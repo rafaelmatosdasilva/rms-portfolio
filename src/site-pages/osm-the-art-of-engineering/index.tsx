@@ -389,6 +389,7 @@ function ContainerMobile4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46727">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -1182,6 +1183,7 @@ function ContainerTablet4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46728">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -1994,6 +1996,7 @@ function ContainerLaptop4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46729">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -2795,6 +2798,7 @@ function ContainerDesktop4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46719">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>

@@ -369,6 +369,7 @@ function Frame2Mobile() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770304">
         <img alt="Healthcare website interface with a female doctor, featuring courses and membership benefits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -987,6 +988,7 @@ function Frame2Tablet() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770273">
         <img alt="Healthcare website interface with a female doctor, featuring courses and membership benefits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -1624,6 +1626,7 @@ function Frame2Laptop() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770242">
         <img alt="Healthcare website interface with a female doctor, featuring courses and membership benefits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -2246,6 +2249,7 @@ function Frame2Desktop() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770211">
         <img alt="Healthcare website interface with a female doctor, featuring courses and membership benefits." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>

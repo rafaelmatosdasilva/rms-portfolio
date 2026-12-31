@@ -515,6 +515,7 @@ function ContainerMobile9() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709958">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -1346,6 +1347,7 @@ function ContainerTablet9() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709943">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -2192,6 +2194,7 @@ function ContainerLaptop9() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709928">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -3031,6 +3034,7 @@ function ContainerDesktop9() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709973">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
