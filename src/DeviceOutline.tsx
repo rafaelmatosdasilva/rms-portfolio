@@ -5,7 +5,7 @@ export type Device = 'phone' | 'tablet' | 'laptop'
 /** Every line of a device around a screen of the given size. The corners follow those of the screen. */
 function linesOf(device: Device, w: number, h: number, radius: number) {
   const small = w < 200 || (device !== 'phone' && w < 400)
-  const gap = small ? 8 : device === 'tablet' ? 16 : 12
+  const gap = small ? 12 : device === 'tablet' ? 24 : 18
   const r = radius + gap
   const [left, right, top, bottom, middle] = [-gap, w + gap, -gap, h + gap, w / 2]
   const camera = `M${middle - 1.5} ${top / 2}a1.5 1.5 0 0 1 3 0a1.5 1.5 0 0 1 -3 0`
