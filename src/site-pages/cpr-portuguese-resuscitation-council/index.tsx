@@ -1,6 +1,6 @@
 import Compare from "../../Compare";
 import { CprLogoConstruction, CprLogoFinished } from "../../logos/Cpr";
-import ProjectFacts from "../../ProjectFacts";
+import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import SelectedText from "../../SelectedText";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
@@ -31,18 +31,6 @@ const imgImg21 = "/assets/a8423edb4a9611209a6e034442ad16d22c71f8fb.png";
 const imgImg22 = "/assets/3e2d609dbe404f43ba92f84e95576ab486ee5ca8.png";
 const imgAuthorPicture = "/assets/a3c5744ac0e04f206f2e0dd4b32a1067a1d16482.png";
 const imgHeroImage1 = "/assets/92473e7d6da16195ba34a43a0e373942df150ee3.png";
-
-function IconHashtag({ className }: { className?: string }) {
-  return (
-    <div className={className || "relative size-[16px]"} data-name="Icon/Hashtag" data-node-id="2138:17024">
-      <div className="absolute inset-[2.57px_1.84px]" data-name="Union" data-node-id="2138:17025">
-        <svg className="absolute block inset-0 size-full" fill="none" height="10.8672" preserveAspectRatio="none" viewBox="0 0 12.3184 10.8672" width="12.3184">
-          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" />
-        </svg>
-      </div>
-    </div>
-  );
-}
 
 function NavigationMobile() {
   return (
@@ -626,40 +614,13 @@ function TitleMobile() {
   );
 }
 
-function TagsMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[2px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I195:315459;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315459;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315459;187:99099;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315459;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315459;187:99100;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderMobile3() {
   return (
     <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315459;13:7655">
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleMobile />
-          <TagsMobile1 />
+          <ProjectScope project="nebulae" />
         </div>
       </div>
     </div>
@@ -1317,50 +1278,13 @@ function TitleTablet() {
   );
 }
 
-function TagsTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[4px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I195:315458;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315458;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315458;187:99099;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315458;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315458;187:99100;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315458;187:99101">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315458;187:99101;26:121536">
-              Technology
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderTablet3() {
   return (
     <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315458;13:7655">
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleTablet />
-          <TagsTablet1 />
+          <ProjectScope project="nebulae" />
         </div>
       </div>
     </div>
@@ -2049,48 +1973,11 @@ function TitleLaptop() {
   );
 }
 
-function TagsLaptop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I195:315457;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315457;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315457;187:87305;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315457;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315457;187:87350;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315457;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315457;187:87395;26:121536">
-              Technology
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderLaptop3() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[820px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315457;4:215">
       <TitleLaptop />
-      <TagsLaptop1 />
+      <ProjectScope project="nebulae" />
     </div>
   );
 }
@@ -2754,48 +2641,11 @@ function TitleDesktop() {
   );
 }
 
-function TagsDesktop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I195:315456;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315456;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315456;187:87305;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315456;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315456;187:87350;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315456;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315456;187:87395;26:121536">
-              Technology
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderDesktop3() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315456;4:215">
       <TitleDesktop />
-      <TagsDesktop1 />
+      <ProjectScope project="nebulae" />
     </div>
   );
 }
