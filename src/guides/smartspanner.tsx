@@ -46,14 +46,13 @@ const mosaic: Mosaic = {
     path: 'M299.6 550Q244.9 550 194.7 532.1Q144.5 514.2 117.1 486.1L137.4 446.1Q163.4 471.3 207.3 488.6Q251.2 505.8 299.6 505.8Q346 505.8 375.1 494.2Q404.3 482.6 418 462.9Q431.7 443.3 431.7 419.4Q431.7 390.6 415.2 373Q398.7 355.5 372 345.3Q345.3 335.1 313 327.4Q280.7 319.7 248.4 310.9Q216.1 302.1 189 287.4Q162 272.6 145.5 248.4Q129 224.2 129 184.8Q129 148.3 148.3 117.8Q167.6 87.2 207.7 68.6Q247.7 50 310.2 50Q351.6 50 392.3 61.6Q433.1 73.2 462.6 93.5L445 135Q413.4 113.9 377.9 104.1Q342.5 94.2 309.5 94.2Q265.2 94.2 236.4 106.2Q207.7 118.1 194 138.1Q180.3 158.1 180.3 183.4Q180.3 212.2 196.8 229.8Q213.3 247.3 240.3 257.2Q267.3 267 299.6 274.7Q332 282.4 363.9 291.6Q395.9 300.7 422.9 315.1Q449.9 329.5 466.4 353.4Q482.9 377.2 482.9 415.9Q482.9 451.7 463.3 482.2Q443.6 512.8 403.2 531.4Q362.9 550 299.6 550Z',
     points: [[300, 550], [117, 486], [432, 419], [129, 185], [310, 50], [463, 94]],
   },
-  large: [{ text: 'M', weight: 400, size: 330 }, { text: 'A', weight: 400, x: 236, y: 420, size: 540 }, { text: 'R', weight: 400, color: 'signal' }, { text: 'T', weight: 700, x: 200, y: 262, size: 360 }],
-  weights: [['Regular', 400], ['Medium', 500], ['Bold', 700]],
+  large: [{ text: 'M', weight: 700, size: 330 }, { text: 'A', weight: 400, x: 236, y: 420, size: 540 }, { text: 'R', weight: 400, color: 'signal' }, { text: 'T', weight: 700, x: 200, y: 262, size: 360 }],
+  weights: [['Regular', 400], ['Bold', 700]],
   sample: 'e',
   brand: 'SMART',
   letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   accents: 'ÁÃÇÉÑØŒßæü',
   signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª()[]<>',
-  phrase: 'MAINTENANCE 6172',
 }
 
 /** Straight corners, a yellow line around every field and the dark menu, as in the product. */
@@ -97,7 +96,7 @@ const feature = (
             {values.map((y, index) => <circle key={index} cx={days[index]} cy={y} r="5" stroke="#fff" />)}
           </g>
         ))}
-        <g fontFamily={font} fontWeight="500" fontSize="13" fill={black} textAnchor="middle">{['27/05', '28/05', '29/05', '30/05', '31/05', '01/06', '02/06'].map((day, index) => <text key={day} x={days[index]} y="200">{day}</text>)}</g>
+        <g fontFamily={font} fontWeight="400" fontSize="13" fill={black} textAnchor="middle">{['27/05', '28/05', '29/05', '30/05', '31/05', '01/06', '02/06'].map((day, index) => <text key={day} x={days[index]} y="200">{day}</text>)}</g>
       </svg>
       <Token>--smartspanner-primary</Token>
     </div>
@@ -123,14 +122,14 @@ export const smartspannerGuide: Guide = {
     title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky' },
     mosaic,
     sizes: { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 },
-    weights: { regular: 400, medium: 500, bold: 700 },
+    weights: { regular: 400, bold: 700 },
     styles: [
       { size: 'xxl', weight: 'bold', text: '6172 tasks', short: 'Control' },
       { size: 'xl', weight: 'regular', text: 'Take control', short: 'Take control' },
       { size: 'l', weight: 'bold', text: 'Preventative maintenance', short: 'Maintenance' },
-      { size: 'm', weight: 'medium', text: 'Gear up your maintenance team', short: 'Gear up your team' },
-      { size: 's', weight: 'regular', text: 'Repair Drive Belt, 11.5 hours', short: 'Repair Drive Belt, 11.5 hours' },
-      { size: 'xs', weight: 'medium', text: 'Tasks, spare parts and assets', short: 'Tasks, spare parts and assets' },
+      { size: 'm', weight: 'regular', text: 'Gear up your maintenance team', short: 'Gear up your team' },
+      { size: 's', weight: 'bold', text: 'Repair Drive Belt, 11.5 hours', short: 'Repair Drive Belt, 11.5 hours' },
+      { size: 'xs', weight: 'regular', text: 'Tasks, spare parts and assets', short: 'Tasks, spare parts and assets' },
     ],
   },
   icon: 'tasks',

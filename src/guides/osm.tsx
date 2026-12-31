@@ -29,7 +29,6 @@ const mosaic: Mosaic = {
   letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   accents: 'ÁÃÇÉÑØŒßæü',
   signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª()[]<>',
-  phrase: 'ENGINEERING 1500',
 }
 
 /** Icons are thin lines that never close, like the lines of the logo. So is the ring around them. */

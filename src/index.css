@@ -2266,13 +2266,6 @@ nav[data-name='Navigation'] {
 
 @font-face {
   font-family: 'Montserrat';
-  src: url('/assets/fonts/Montserrat-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Montserrat';
   src: url('/assets/fonts/Montserrat-700.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
@@ -2413,21 +2406,6 @@ nav[data-name='Navigation'] {
 
 .mosaic-mark {
   fill: var(--main);
-}
-
-/* The coloured squares come in one after the other while the page scrolls. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .mosaic-mark {
-      animation: mosaic-mark linear both;
-      animation-timeline: view();
-      animation-range: cover 5% cover 22%;
-    }
-  }
-}
-
-@keyframes mosaic-mark {
-  from { fill-opacity: 0; }
 }
 
 /* The text styles, each with its tokens before a sample. */
@@ -2679,7 +2657,7 @@ nav[data-name='Navigation'] {
   gap: 16px;
   padding: 10px 14px;
   border: var(--line) solid currentColor;
-  font: 500 clamp(12px, 3.1cqw, 17px)/24px Montserrat, sans-serif;
+  font: 400 clamp(12px, 3.1cqw, 17px)/24px Montserrat, sans-serif;
   white-space: nowrap;
 }
 
@@ -2718,7 +2696,7 @@ nav[data-name='Navigation'] {
 
 .smart-card > .smart-card-rows {
   padding: 0;
-  font: 500 15px/22px Montserrat, sans-serif;
+  font: 400 15px/22px Montserrat, sans-serif;
 }
 
 .smart-card-rows > p {

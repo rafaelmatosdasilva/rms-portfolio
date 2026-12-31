@@ -66,7 +66,7 @@ export const Token = ({ children }: { children: string }) => <span className="gu
 
 const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
-const dark = '#120d0d'
+const dark = '#000000'
 const light = '#ffffff'
 
 function luminance(hex: string) {
@@ -112,7 +112,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
-      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 3 ? light : dark, '--signal': main.dark, '--behind': type.background, '--low': colors[2].dark } as CSSProperties}>
+      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 4.5 ? light : colors[2].dark, '--signal': main.dark, '--behind': type.background, '--low': colors[2].dark } as CSSProperties}>
         {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
       </div>
       <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>
