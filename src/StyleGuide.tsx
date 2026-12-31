@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
+import TypeMosaic, { type Mosaic } from './TypeMosaic'
 import CountUp from './CountUp'
 
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
@@ -20,6 +21,8 @@ export type Guide = {
   /** The other colours, in the order of the spectrum. */
   others: string[]
   type: {
+    /** Letters of every size from edge to edge, in place of the lines. */
+    mosaic?: Mosaic
     /** The font for titles. The CSS family has to be in index.css. */
     title: { name: string; family: string; credit: string }
     /** The colour behind the composition. */
@@ -27,7 +30,7 @@ export type Guide = {
     /** The font for the rest of the text, when it is another one. */
     text?: { name: string; family: string }
     /** What the project says, line by line, as one composition. Lines drift sideways while the page scrolls, by a share of the width. */
-    lines: { align: 'start' | 'center' | 'end' | 'between'; drift: number; phrases: Phrase[] }[]
+    lines?: { align: 'start' | 'center' | 'end' | 'between'; drift: number; phrases: Phrase[] }[]
   }
   /** The icon that is drawn large, over its construction. */
   icon: string
@@ -105,7 +108,12 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
-      <div className="guide-tile guide-type" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--signal': labelOn(type.background) === dark ? main.light : main.dark } as CSSProperties}>
+      {type.mosaic && (
+        <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.light, '--on-main': contrast(main.light, light) >= 3 ? light : dark, '--signal': main.dark, '--behind': type.background, '--opposite': labelOn(type.background) } as CSSProperties}>
+          {(['wide', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic!} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic!.weights[0][0]} and ${type.mosaic!.weights[1][0]}`} />)}
+        </div>
+      )}
+      {type.lines && <div className="guide-tile guide-type" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--signal': labelOn(type.background) === dark ? main.light : main.dark } as CSSProperties}>
         <p className="guide-fonts"><span>{title.name}, {title.credit}</span>{text && <span>{text.name}</span>}</p>
         {type.lines.map(({ align, drift, phrases }, index) => (
           <p key={index} className="guide-line" data-align={align} style={{ '--drift': `${drift}cqw` } as CSSProperties}>
@@ -114,7 +122,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             ))}
           </p>
         ))}
-      </div>
+      </div>}
 
       <div className="guide-tile guide-iconography" style={{
         '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--weight': strokeWidth[guide.traits.stroke],

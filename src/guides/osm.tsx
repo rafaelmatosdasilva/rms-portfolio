@@ -1,4 +1,5 @@
 import { Temperature } from '../BusinessKit'
+import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
@@ -11,6 +12,19 @@ const [title, text] = ["Chevin, 'M PLUS Rounded 1c'", 'Roboto']
 
 /** The scale of the machine app, from cold to hot. */
 const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
+
+/** Mostly thin and light, and medium at a few points. The outline is of M PLUS Rounded, until the files of Chevin arrive. */
+const mosaic: Mosaic = {
+  name: 'CHEVIN',
+  outline: {
+    path: 'M378.7 274.1Q161.1 274.1 161.1 404.6Q161.1 453.7 189.4 482.4Q217.6 511.1 264.8 511.1Q337 511.1 388 460.6Q438.9 410.2 438.9 330.6V282.4Q438.9 274.1 430.6 274.1ZM256.5 550Q192.6 550 154.6 511.6Q116.7 473.1 116.7 408.3Q116.7 374.1 129.2 345.8Q141.7 317.6 169.9 292.6Q198.1 267.6 251.4 253.7Q304.6 239.8 378.7 239.8H430.6Q438.9 239.8 438.9 231.5V204.6Q438.9 140.7 410.6 114.8Q382.4 88.9 311.1 88.9Q235.2 88.9 161.1 114.8Q153.7 117.6 147.2 113.4Q140.7 109.3 140.7 101.9Q140.7 80.6 161.1 74.1Q235.2 50 311.1 50Q406.5 50 444.9 86.6Q483.3 123.1 483.3 213.9V519.4Q483.3 528.7 477.3 534.7Q471.3 540.7 462 540.7Q452.8 540.7 446.8 534.7Q440.7 528.7 440.7 519.4V447.2Q440.7 446.3 439.8 446.3Q438 446.3 438 447.2Q412 495.4 364.8 522.7Q317.6 550 256.5 550Z',
+    points: [[379, 274], [161, 405], [265, 511], [311, 89], [161, 115], [483, 214], [483, 519]],
+  },
+  large: [{ text: 'O', weight: 100 }, { text: 'S', weight: 300 }, { text: 'M', weight: 100, color: 'signal' }, { text: '8', weight: 500 }],
+  weights: [['Thin', 100], ['Light', 300], ['Medium', 500]],
+  table: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
+  words: { long: 'ENGINEERING 1500', short: ['THE   ', 'ART OF', 'DRILL '] },
+}
 
 /** Icons are thin lines that never close, like the lines of the logo. So is the ring around them. */
 const ring = 'M41.3 14A20 20 0 1 1 32.5 5.9'
@@ -87,20 +101,10 @@ export const osmGuide: Guide = {
   ],
   others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {
-    background: white,
+    background: black,
     title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },
     text: { name: 'Roboto', family: text },
-    // Everything here is on the site or in the machine app: the claim, the products, the MC13 hammer's figures and the company's history.
-    lines: [
-      { align: 'start', drift: 3, phrases: [{ text: 'The Art of', size: 17, weight: 100 }] },
-      { align: 'end', drift: -2, phrases: [{ text: 'Engineering', size: 17, weight: 300, color: 'signal' }] },
-      { align: 'between', drift: 0, phrases: [{ text: '1500', size: 26, weight: 100, counts: true }, { text: 'impacts per minute', size: 5.4, weight: 300, color: 'signal' }] },
-      { align: 'between', drift: 2, phrases: [{ text: 'For super sized productions.', size: 2.6, weight: 400, color: 'note', font: 'text' }, { text: 'Spyder', size: 16, weight: 100 }] },
-      { align: 'between', drift: 0, phrases: [{ text: 'Ø24x74mm', size: 8, weight: 300, color: 'signal' }, { text: '42.5mm', size: 8, weight: 100 }, { text: '13kg', size: 8, weight: 500, color: 'signal' }] },
-      { align: 'between', drift: -2, phrases: [{ text: 'MP100', size: 16, weight: 300, color: 'signal' }, { text: 'Revolutionary and best-seller.', size: 2.6, weight: 400, color: 'note', font: 'text' }] },
-      { align: 'between', drift: 0, phrases: [{ text: '1988', size: 7, weight: 100 }, { text: '2004', size: 7, weight: 300 }, { text: '2012', size: 7, weight: 100 }, { text: '2014', size: 7, weight: 300 }, { text: '2016', size: 7, weight: 500, color: 'signal' }] },
-      { align: 'start', drift: 0, phrases: [{ text: 'Precision.', size: 8.8, weight: 300 }, { text: 'It’s our DNA.', size: 8.8, weight: 500, color: 'signal' }] },
-    ],
+    mosaic,
   },
   icon: 'safety',
   ring,

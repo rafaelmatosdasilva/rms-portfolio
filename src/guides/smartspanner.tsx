@@ -1,4 +1,5 @@
 import { BarChart } from '../BusinessKit'
+import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
@@ -35,6 +36,19 @@ const [completed, created] = [[150, 114, 54, 64, 94, 114, 73], [158, 132, 140, 1
 
 /** Hours stopped in a year, as in the statistics of the product. */
 const downtime = [11, 8.7, 18, 11, 9, 7.8, 6.2, 6.2, 5, 3.4, 8.3, 9].map((value, index) => ({ label: ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'][index], value }))
+
+/** The words of the product, on the same tiles as every project. */
+const mosaic: Mosaic = {
+  name: 'MONTSERRAT',
+  outline: {
+    path: 'M436.8 535.5V461.6Q418.5 491.9 386.1 512.2Q341.7 540 274.4 540Q221.5 540 182.5 522.5Q143.4 505 122.8 474.1Q102.2 443.1 102.2 402.7Q102.2 365.9 119.7 335.9Q137.2 305.8 177.1 287.4Q217 269 284.3 269H434.1V240.3Q434.1 180.2 400.5 147.9Q366.8 115.6 300.4 115.6Q254.7 115.6 213.4 130.9Q172.1 146.1 143.4 171.3L114.7 123.7Q150.6 93.2 200.9 76.6Q251.1 60 306.7 60Q398.2 60 448 105.3Q497.8 150.6 497.8 243V535.5ZM434.1 393.8V316.6H286.1Q217.9 316.6 191.4 340.8Q165 365 165 400.9Q165 441.3 196.4 465.5Q227.8 489.8 284.3 489.8Q338.1 489.8 377.2 465.1Q416.2 440.4 434.1 393.8Z',
+    points: [[437, 536], [437, 462], [274, 540], [102, 403], [284, 269], [434, 269], [300, 116], [143, 171], [498, 243], [434, 394], [165, 401]],
+  },
+  large: [{ text: 'R', weight: 400 }, { text: 'S', weight: 400 }, { text: 'M', weight: 400, color: 'signal' }, { text: '6', weight: 700 }],
+  weights: [['Regular', 400], ['Medium', 500], ['Bold', 700]],
+  table: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
+  words: { long: 'MAINTENANCE 6172', short: ['SPARE ', 'PARTS ', 'ASSETS'] },
+}
 
 /** Straight corners, a yellow line around every field and the dark menu, as in the product. */
 const kit: Kit = {
@@ -101,17 +115,7 @@ export const smartspannerGuide: Guide = {
   type: {
     background: black,
     title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky' },
-    // Everything here is on the site or in the product: its promise, the figures of its reports, a job, the plans and the way work flows.
-    lines: [
-      { align: 'start', drift: 3, phrases: [{ text: 'TAKE CONTROL', size: 10.5, weight: 400 }] },
-      { align: 'end', drift: -2, phrases: [{ text: 'OF PREVENTATIVE', size: 9.6, weight: 700, color: 'signal' }] },
-      { align: 'start', drift: 2, phrases: [{ text: 'MAINTENANCE', size: 11.8, weight: 400 }] },
-      { align: 'between', drift: 0, phrases: [{ text: '6172', size: 24, weight: 700, color: 'signal', counts: true }, { text: 'tasks completed', size: 5.4, weight: 500 }] },
-      { align: 'between', drift: -2, phrases: [{ text: 'Gear up your maintenance team', size: 2.6, weight: 500, color: 'note' }, { text: '11.5 hours', size: 11, weight: 400 }] },
-      { align: 'between', drift: 0, phrases: [{ text: 'Light', size: 8.6, weight: 400 }, { text: 'Medium', size: 8.6, weight: 500 }, { text: 'Large', size: 8.6, weight: 700, color: 'signal' }] },
-      { align: 'between', drift: 2, phrases: [{ text: 'Repair Drive Belt', size: 7, weight: 400 }, { text: 'Urgent', size: 7, weight: 700, color: 'signal' }] },
-      { align: 'between', drift: 0, phrases: [{ text: 'Tasks', size: 7, weight: 400 }, { text: 'Spare parts', size: 7, weight: 500 }, { text: 'Assets', size: 7, weight: 700 }] },
-    ],
+    mosaic,
   },
   icon: 'tasks',
   iconBackground: yellow,

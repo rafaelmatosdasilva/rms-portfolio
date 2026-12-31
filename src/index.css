@@ -2362,6 +2362,89 @@ nav[data-name='Navigation'] {
   padding: 0;
 }
 
+/* Typography as a mosaic that reaches the edges of the screen. */
+.guide-mosaic {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.mosaic {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+.mosaic[data-layout='phone'] {
+  display: none;
+}
+
+.mosaic-tile {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: .3;
+}
+
+.mosaic-outline,
+.mosaic-point {
+  fill: var(--main);
+  stroke: var(--on-main);
+  stroke-width: 3;
+}
+
+.mosaic text.mosaic-on {
+  fill: var(--on-main);
+}
+
+.mosaic-opposite {
+  fill: var(--behind);
+}
+
+.mosaic [data-color='signal'] {
+  fill: var(--signal);
+}
+
+/* The small letters change weight while the page scrolls, not all at the same time. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mosaic-small {
+      animation: mosaic-weight-0 linear both;
+      animation-timeline: --mosaic;
+    }
+
+    .mosaic-small[data-phase='1'] { animation-name: mosaic-weight-1; }
+    .mosaic-small[data-phase='2'] { animation-name: mosaic-weight-2; }
+
+    .guide-mosaic {
+      view-timeline: --mosaic;
+    }
+  }
+}
+
+@keyframes mosaic-weight-0 {
+  0% { font-weight: var(--light); }
+  25% { font-weight: var(--thin); }
+  50% { font-weight: var(--thin); }
+  75% { font-weight: var(--light); }
+  100% { font-weight: var(--medium); }
+}
+
+@keyframes mosaic-weight-1 {
+  0% { font-weight: var(--medium); }
+  25% { font-weight: var(--light); }
+  50% { font-weight: var(--light); }
+  75% { font-weight: var(--thin); }
+  100% { font-weight: var(--thin); }
+}
+
+@keyframes mosaic-weight-2 {
+  0% { font-weight: var(--thin); }
+  25% { font-weight: var(--light); }
+  50% { font-weight: var(--medium); }
+  75% { font-weight: var(--light); }
+  100% { font-weight: var(--thin); }
+}
+
 /* Typography, one open composition with the words and figures of the project. */
 .guide-type {
   grid-column: 1 / -1;
@@ -3494,6 +3577,18 @@ nav[data-name='Navigation'] {
   .guide-wall > .guide-others > div {
     flex: 1;
     height: 56px;
+  }
+
+  .guide-mosaic {
+    padding: 0;
+  }
+
+  .mosaic[data-layout='wide'] {
+    display: none;
+  }
+
+  .mosaic[data-layout='phone'] {
+    display: block;
   }
 
   .guide-type {
