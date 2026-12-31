@@ -817,6 +817,18 @@ a:is(:hover, :focus-visible) .system-type svg {
   bottom: auto;
 }
 
+/* On phones they run in the page margins, clear of the title. */
+@media (max-width: 719px) {
+  .home-header > .home-header-line {
+    left: calc(var(--page-margin) - 7px);
+  }
+
+  .home-header > .home-header-line + .home-header-line {
+    left: auto;
+    right: calc(var(--page-margin) - 7px);
+  }
+}
+
 @media (min-width: 1140px) {
   .home-header-line {
     left: 14.5%;
