@@ -91,7 +91,7 @@ function measure(): Card[] {
 const place = ({ x, y, w, h }: Box): CSSProperties => ({ left: x, top: y, width: w, height: h })
 const px = (value: number) => Math.round(value)
 
-/** The project colours as small squares next to the image, each with its token name. */
+/** The project colours as small squares next to the image. On hover each one opens to show its token name. */
 function ColorSwatches({ href, style }: { href: string; style?: CSSProperties }) {
   const { token, colors } = projects[href]
   return (
@@ -99,7 +99,7 @@ function ColorSwatches({ href, style }: { href: string; style?: CSSProperties })
       {colors.map((color, i) => (
         <span key={color}>
           <i style={{ background: `var(${token}-${levels[i]})` }} />
-          <span>{`${token}-${levels[i]}`}<span className="system-value"> {color}</span></span>
+          <span className="system-name"><span>{`${token}-${levels[i]}`}<span className="system-value"> {color}</span></span></span>
         </span>
       ))}
     </div>
