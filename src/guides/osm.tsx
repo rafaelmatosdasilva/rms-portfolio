@@ -1,4 +1,5 @@
 import { osmLines } from '../logos/Osm'
+import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
 const red = '#f50000'
@@ -23,6 +24,7 @@ const layers = (
   </svg>
 )
 
+/** The scale of the machine app, from cold to hot. */
 const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
 
 /** Icons are thin lines that never close, like the lines of the logo. So is the ring around them. */
@@ -63,6 +65,26 @@ const brand = (
     <rect x="290" y="250" width="1280" height="560" fill="#fff" mask="url(#osm-outline)" />
   </svg>
 )
+
+/** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
+const kit: Kit = {
+  style: {
+    title, text, strong: 500, uppercase: true, background: '#f5f5f5', surface: '#ffffff', ink: '#2e2828', muted: '#6b6462', line: '#cfcbc8',
+    main: red, onMain: '#ffffff', mainText: '#d40000',
+    corners: { button: '99px', field: '3px', card: '3px' }, shadow: '0 1px 5px #00000038',
+    field: 'line', arrows: 'outline', tabs: 'outline',
+    menu: { background: '#ffffff', ink: '#2e2828', on: red, onInk: '#ffffff' },
+    icon: { weight: 1.8, cap: 'round' },
+  },
+  words: {
+    primary: 'Contact us', secondary: 'Know more', link: { name: 'Watch video', icon: 'play' },
+    select: { label: 'Machine', value: 'Veloster A1' }, search: { label: 'Products', value: 'Explore catalog' }, stepper: { label: 'Speed', value: '43' },
+    tabs: ['Machines', 'Hammers', 'Spare parts'], tag: 'October, 2013', count: '2', tip: { title: '28 M/S', note: 'Speed' },
+    menu: [{ name: 'Discovery', icon: 'discovery' }, { name: 'Manual', icon: 'manual' }, { name: 'Statistics', icon: 'statistics' }, { name: 'Alarm logs', icon: 'alarm' }],
+    reading: { name: 'Electric board temperature', value: '12ºC', color: '#6673ad', scale: heat, at: 1, action: 'Stop' },
+    rows: [{ name: 'Veloster A1', note: 'Connected', color: '#00be00' }, { name: 'Veloster 2000', note: 'Yesterday, 12:49', color: '#cfcbc8' }, { name: 'Veloster 3000', note: 'Other machines', color: '#cfcbc8' }],
+  },
+}
 
 /** How the site presents a family of products. */
 const feature = (
@@ -119,5 +141,5 @@ export const osmGuide: Guide = {
     { drawing: boxes, names: ['corner-card', 'corner-flag', 'corner-round'], background: '#ffffff', span: 3 },
     { drawing: layers, names: ['shadow-none', 'shadow-card'], background: '#ececea', span: 3 },
   ],
-  feature: { drawing: feature, background: '#ececea' },
+  feature: { drawing: feature, background: '#ececea', kit },
 }

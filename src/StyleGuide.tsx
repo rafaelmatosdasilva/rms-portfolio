@@ -1,5 +1,5 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
-import ComponentKit from './ComponentKit'
+import ComponentKit, { type Kit } from './ComponentKit'
 import CountUp from './CountUp'
 
 /** A colour of the brand, by its token in index.css. Its dark token has the same name with -dark at the end, and is the one this portfolio uses. */
@@ -41,8 +41,8 @@ export type Guide = {
   icons: Icon[]
   /** Twelve columns of shapes, such as the brand, its corners and its shadows. */
   shapes: (Tile & { span: 3 | 6 })[]
-  /** The most telling component of the project, with three or four <Token> labels in it. It stands next to the basic components. Only for projects with a digital product. */
-  feature?: { drawing: ReactNode; background: string }
+  /** The most telling component of the project, with three or four <Token> labels in it. It stands next to the small components, which are the same on every project and dressed by its kit. */
+  feature?: { drawing: ReactNode; background: string; kit: Kit }
 }
 
 type Tile = { /** Lets the drawing fill the tile to its edges. */ bleed?: boolean; drawing: ReactNode; names?: string[]; background: string }
@@ -56,7 +56,7 @@ const traits = {
 }
 
 /** Names the token a part of the feature is made of, at the end of a line that starts at that part. The two dashes stay with the word after them. */
-export const Token = ({ children }: { children: string }) => <span className="guide-token">{children.replace(/^--/, '--\u2060')}</span>
+export const Token = ({ children }: { children: string }) => <span className="guide-token">{children.replace(/^--/, '-\u2060-\u2060')}</span>
 
 const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
@@ -154,7 +154,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       {feature && (
         <>
           <div className="guide-tile guide-feature" style={{ background: feature.background, color: labelOn(feature.background) }}>{feature.drawing}</div>
-          <div className="guide-tile guide-kit"><ComponentKit /></div>
+          <div className="guide-tile guide-kit" style={{ background: feature.kit.style.background }}><ComponentKit kit={feature.kit} label={`Components in the style of ${project}, such as buttons, fields, tabs and menus`} icon={name => ring + icons.find(drawing => drawing.name === name)!.path} /></div>
         </>
       )}
     </div>

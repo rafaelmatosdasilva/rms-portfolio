@@ -1,4 +1,5 @@
 import { symbol } from '../logos/Smartspanner'
+import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
 const yellow = '#f5af00'
@@ -61,6 +62,26 @@ const icons = [
 const days = [58, 130, 202, 274, 346, 418, 490]
 const line = (values: number[]) => values.map((y, index) => `${index ? 'L' : 'M'}${days[index]} ${y}`).join('')
 const [completed, created] = [[150, 114, 54, 64, 94, 114, 73], [158, 132, 140, 132, 154, 146, 106]]
+
+/** Straight corners, a yellow line around every field and the dark menu, as in the product. */
+const kit: Kit = {
+  style: {
+    title: font, text: font, strong: 700, uppercase: true, background: '#ffffff', surface: '#ffffff', ink: '#2f2c26', muted: '#6b665c', line: '#d9d2bf',
+    main: yellow, onMain: black, mainText: '#8f6400',
+    corners: { button: '0px', field: '0px', card: '0px' }, shadow: '0 1px 6px #0000002e',
+    field: 'box', arrows: 'filled', tabs: 'filled',
+    menu: { background: black, ink: '#a3a09a', on: '#000000', onInk: '#ffffff' },
+    icon: { weight: 3, cap: 'butt' },
+  },
+  words: {
+    primary: 'Start trial', secondary: 'Add new', link: { name: 'Support', icon: 'support' },
+    select: { label: 'Task type', value: 'All' }, search: { label: 'Search', value: 'Type Keywords' }, stepper: { label: 'Users', value: '5' },
+    tabs: ['Profile', 'Schedule', 'Labour logs'], tag: 'Urgent', count: '13', tip: { title: 'Tasks: 5', note: 'March 24, 2018' },
+    menu: [{ name: 'Dashboard', icon: 'dashboard' }, { name: 'Statistics', icon: 'statistics' }, { name: 'Tasks', icon: 'tasks' }, { name: 'Procedures', icon: 'procedures' }],
+    reading: { name: 'Active tasks', value: '13', color: '#b37f00', scale: ['#b9bf76', '#8c4600', bright, '#31c22f', '#d80000'], at: 2, action: 'Export' },
+    rows: [{ name: 'Change Oil', note: 'Active', color: bright }, { name: 'Forklift Error', note: 'Planned', color: '#8c4600' }, { name: 'Extruder Servicing', note: 'Completed', color: '#31c22f' }],
+  },
+}
 
 /** How the product reports the work of a team. */
 const feature = (
@@ -127,5 +148,5 @@ export const smartspannerGuide: Guide = {
     { drawing: boxes, names: ['corner-none', 'angle-mark', 'hatch-range'], background: '#ffffff', span: 3 },
     { drawing: layers, names: ['line-field', 'shadow-action'], background: cream, span: 3 },
   ],
-  feature: { drawing: feature, background: '#ececea' },
+  feature: { drawing: feature, background: '#ececea', kit },
 }
