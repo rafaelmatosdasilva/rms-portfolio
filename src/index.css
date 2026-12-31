@@ -1165,7 +1165,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 /* Phones and tablets: each card is the desktop strip in one column, with the image first and the text centred.
-   The number and the colours share a row above the image. */
+   The number and the colours share a row below the image. */
 .system-small {
   position: absolute;
   z-index: 3;
@@ -1204,7 +1204,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Card'] {
-      padding: 44px 16px 16px;
+      padding: 16px;
     }
 
     [data-name='Container'] {
@@ -1214,6 +1214,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Image Container'] {
+      margin-bottom: 20px; /* Room for the row with the number and the colours. */
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
