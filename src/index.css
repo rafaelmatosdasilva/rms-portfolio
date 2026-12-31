@@ -612,7 +612,7 @@ a:is(:hover, :focus-visible) .system-card-crop {
   }
 }
 
-/* Outlines each line of the title on hover. All lines together, from left to right. */
+/* Outlines each line of the title on hover. Line by line, each box from left to right once the one above is done. */
 .system-type svg {
   position: absolute;
   pointer-events: none;
@@ -628,7 +628,7 @@ a:is(:hover, :focus-visible) .system-card-crop {
 a:is(:hover, :focus-visible) .system-type svg {
   clip-path: inset(0);
   opacity: 1;
-  transition: clip-path 600ms cubic-bezier(.4, 0, .2, 1);
+  transition: clip-path 240ms cubic-bezier(.3, 0, .3, 1) calc(var(--line-index) * 240ms);
 }
 
 /* The loading animation of the ECO logo. */
@@ -713,6 +713,8 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .home-header h1 {
+  --highlight-cell: .3em;
+
   width: calc(100% + 24px);
   max-width: 11.8em;
   margin-inline: -12px;
@@ -849,7 +851,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .highlight::before {
-  --cell: calc(1em / 3);
+  --cell: var(--highlight-cell, calc(1em / 3));
   --grid: color-mix(in oklab, var(--highlight) 46%, transparent);
 
   position: absolute;

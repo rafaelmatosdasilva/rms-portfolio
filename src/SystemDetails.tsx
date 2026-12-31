@@ -139,21 +139,25 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
     ...lines.slice(1).map((line, i) => Math.round((lines[i].baseline + line.baseline - size * 0.53) / 2)),
     Math.round(lines[lines.length - 1].bottom) + margin,
   ]
-  const bottom = edges[lines.length]
-  let outline = `M${left} ${bottom - 4}V${edges[0] + 4}q0-4 4-4H${rights[0] - 4}q4 0 4 4`
-  rights.slice(1).forEach((right, i) => {
-    if (right === rights[i]) return
-    const turn = right > rights[i] ? 4 : -4
-    outline += `V${edges[i + 1] - 4}q0 4 ${turn} 4H${right - turn}q${turn} 0 ${turn} 4`
-  })
-  outline += `V${bottom - 4}q0 4-4 4H${left + 4}q-4 0-4-4`
-  const shared = rights.slice(1).map((right, i) => `M${left} ${edges[i + 1]}H${Math.min(right, rights[i]) - (right === rights[i] ? 0 : 4)}`).join('')
-  const box = { left: left - 1, top: edges[0] - 1, width: Math.max(...rights) - left + 2, height: bottom - edges[0] + 2 }
   return (
     <div aria-hidden className="system-type" style={{ '--project': `var(${token}-1)` } as CSSProperties}>
-      <svg style={box} viewBox={`${box.left} ${box.top} ${box.width} ${box.height}`}>
-        <path d={outline + shared} />
-      </svg>
+      {rights.map((right, i) => {
+        const [top, bottom] = [edges[i], edges[i + 1]]
+        const last = i === rights.length - 1
+        // The first box draws its own top. The others start from the bottom of the one above, and only add what sticks out of it.
+        const start = i === 0 ? `V${top + 4}q0-4 4-4H${right - 4}q4 0 4 4`
+          : right > rights[i - 1] ? `V${top}M${rights[i - 1]} ${top}H${right - 4}q4 0 4 4`
+          : `V${top}M${right} ${top}`
+        const end = last ? `V${bottom - 4}q0 4-4 4H${left + 4}q-4 0-4-4`
+          : rights[i + 1] < right ? `V${bottom - 4}q0 4-4 4H${left}`
+          : `V${bottom}H${left}`
+        const box = { left: left - 1, top: top - 1, width: right - left + 2, height: bottom - top + 2 }
+        return (
+          <svg key={i} style={{ ...box, '--line-index': i } as CSSProperties} viewBox={`${box.left} ${box.top} ${box.width} ${box.height}`}>
+            <path d={`M${left} ${last ? bottom - 4 : bottom}${start}${end}`} />
+          </svg>
+        )
+      })}
     </div>
   )
 }
