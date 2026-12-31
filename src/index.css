@@ -2499,8 +2499,8 @@ nav[data-name='Navigation'] {
 .guide-icons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  align-content: space-between;
-  gap: 0 20px;
+  align-content: center;
+  gap: calc(2.4vw + 11px) 20px;
 }
 
 .guide-icons li {
@@ -3511,7 +3511,7 @@ nav[data-name='Navigation'] {
 
   .guide-icons {
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px 12px;
+    gap: 8px 12px;
   }
 
   .guide-iconography {
