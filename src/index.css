@@ -2281,13 +2281,7 @@ nav[data-name='Navigation'] {
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Space Mono';
-  src: url('/assets/fonts/SpaceMono-400.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
+/* Nebulae is always bold, so this is the only weight of its typeface. */
 @font-face {
   font-family: 'Space Mono';
   src: url('/assets/fonts/SpaceMono-700.woff2') format('woff2');
