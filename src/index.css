@@ -2376,7 +2376,7 @@ nav[data-name='Navigation'] {
   font-size: 22px;
 }
 
-.mosaic-label [data-name] {
+.mosaic-label[data-name] {
   font-weight: 700;
   fill-opacity: 1;
 }
@@ -2415,8 +2415,8 @@ nav[data-name='Navigation'] {
   fill: var(--signal);
 }
 
-.mosaic-mark {
-  fill: var(--main);
+.mosaic text.mosaic-dark {
+  fill: var(--low);
 }
 
 /* The text styles, each with its tokens before a sample. */

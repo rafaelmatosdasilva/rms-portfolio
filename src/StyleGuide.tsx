@@ -69,7 +69,7 @@ const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 const dark = '#000000'
 const light = '#ffffff'
 /** How large the samples are drawn, the same on every project. The sizes of the project itself are in its tokens. */
-const previews: Record<string, number> = { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 }
+const previews: Record<string, number> = { xxl: 84, xl: 58, l: 40, m: 28, s: 19, xs: 14 }
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(start => {
@@ -98,7 +98,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const styles = type.styles.map(({ size, weight, text: words, short, font }) => ({
     name: size.toUpperCase(), size: previews[size], weight: type.weights[weight],
-    tokens: [`${prefix}-${size}-text-size ${type.sizes[size]}px`, `${prefix}-${size}-text-weight ${type.weights[weight]}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
+    tokens: [`${prefix}-font-size-${size} ${type.sizes[size]}px`, `${prefix}-font-weight-${size} ${type.weights[weight]}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
   }))
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
@@ -114,7 +114,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
-      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 4.5 ? light : colors[2].dark, '--signal': main.dark, '--behind': type.background, '--low': colors[2].dark } as CSSProperties}>
+      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 4.5 ? light : colors[2].dark, '--signal': main.dark, '--behind': type.background, '--low': colors[2].dark, '--light': colors[2].light } as CSSProperties}>
         {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} credit={title.credit} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
       </div>
       <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>

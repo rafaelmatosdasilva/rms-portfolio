@@ -120,7 +120,7 @@ export const smartspannerGuide: Guide = {
   others: ['#31c22f', '#b9bf76', bright, '#f8bd00', '#f4a500', '#8c4600', '#fa0201', grey],
   type: {
     background: raised,
-    title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky, 2011' },
+    title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky, ZkySky' },
     mosaic,
     sizes: { xxl: 64, xl: 48, l: 32, m: 24, s: 16, xs: 12 },
     weights: { regular: 400, bold: 700 },
