@@ -7,7 +7,7 @@ export type Mosaic = {
   name: string
   /** The first letter of the brand as an open outline with its points, drawn in a box of 600 by 600. */
   outline: { path: string; points: [number, number][] }
-  /** The next letters of the brand, and figures or signs of the project after them. The second runs out of its tile, on the light colour. */
+  /** The next letters of the brand, and figures or signs of the project after them. All of them fit whole in their tiles. */
   large: [Letter, Letter, Letter, Letter]
   /** The two or three weights in use, by name, shown on one letter that is different on every project. */
   weights: [[name: string, weight: number], [name: string, weight: number], [name: string, weight: number]?]
@@ -167,7 +167,7 @@ export default function TypeMosaic({ mosaic, credit, styles, layout, label }: { 
         <text className="mosaic-on mosaic-credit" x="24" y="582">Design by {credit}</text>
       </Tile>
       <Tile x={place.first[0]} y={place.first[1]} width={8} height={8} fill={brightLetter === 'first' ? 'var(--main)' : undefined}><g className={brightLetter === 'first' ? 'mosaic-on' : undefined}><Large letter={large[0]} x={200} y={332} size={362} /></g></Tile>
-      <Tile x={place.second[0]} y={place.second[1]} width={8} height={8} fill={brightLetter === 'second' ? 'var(--main)' : 'var(--low)'}><g className={brightLetter === 'second' ? 'mosaic-on' : undefined}><Large letter={large[1]} x={236} y={452} size={600} /></g></Tile>
+      <Tile x={place.second[0]} y={place.second[1]} width={8} height={8} fill={brightLetter === 'second' ? 'var(--main)' : 'var(--low)'}><g className={brightLetter === 'second' ? 'mosaic-on' : undefined}><Large letter={large[1]} x={200} y={340} size={400} /></g></Tile>
       <Tile x={place.third[0]} y={place.third[1]} width={layout !== 'phone' ? 6 : 10} height={6} fill="var(--low)"><Large letter={large[2]} x={layout !== 'phone' ? 150 : 250} y={254} size={284} /></Tile>
       <Tile x={place.fourth[0]} y={place.fourth[1]} width={layout === 'wide' ? 6 : 8} height={layout === 'phone' ? 5 : 6}><g transform={layout === 'wide' ? 'translate(6 60) scale(.72)' : `translate(0 ${extra * 25})`}><Large letter={large[3]} x={200} y={236} size={300} /></g></Tile>
       {layout !== 'wide' && used.map(([title, weight], index) => (
