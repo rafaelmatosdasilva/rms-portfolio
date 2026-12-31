@@ -7,7 +7,7 @@ type Color = { name: string; use: string; /** On light. */ light: string; /** On
 /** A word, a line or a figure of the project, set as large as it deserves. The size is a share of the width, 100 being all of it. */
 type Phrase = { text: string; size: number; weight: number; color?: 'signal' | 'note'; font?: 'text'; /** Counts up when it comes into view. */ counts?: boolean }
 
-type Icon = { name: string; path: string; solid?: boolean }
+type Icon = { name: string; path: string; /** Asks for attention, so it takes the main colour. */ signal?: boolean }
 
 /** Everything a project has to give to fill the sheet. The layout is the same on every project; only this changes. */
 export type Guide = {
@@ -29,6 +29,8 @@ export type Guide = {
   }
   /** The icon that is drawn large, over its construction. */
   icon: string
+  /** The line around every icon. */
+  ring: string
   /** What the icons are like. */
   traits: { stroke: keyof typeof traits.stroke; outline: keyof typeof traits.outline; ends: keyof typeof traits.ends; corners: keyof typeof traits.corners }
   /** Icons on a 48px grid. */
@@ -81,7 +83,7 @@ const rgb = (hex: string) => [1, 3, 5].map(start => parseInt(hex.slice(start, st
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography, shapes and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, scales, type, icon, icons, shapes, feature } = guide
+  const { project, look, colors, scales, type, icon, ring, icons, shapes, feature } = guide
   const { title, text } = type
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
@@ -121,15 +123,14 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         ))}
       </div>
 
-      <div className="guide-tile guide-iconography" style={{ '--signal': main.light } as CSSProperties}>
+      <div className="guide-tile guide-iconography" style={{ '--signal': main.dark } as CSSProperties}>
         <div className="guide-construction">
           <svg viewBox="-3 -3 54 54" role="img" aria-label={`The ${icon} icon over its construction, on a grid of 48 by 48`}>
             <path className="guide-fine" d={Array.from({ length: 25 }, (_, index) => `M${index * 2} 0V48M0 ${index * 2}H48`).join('')} />
             <path className="guide-keys" d="M0 0H48V48H0ZM0 0L48 48M48 0L0 48M24 -3V51M-3 24H51M8 8H40V40H8Z" />
-            {[4, 8, 12, 16].map(radius => <circle key={radius} className="guide-keys" cx="24" cy="24" r={radius} />)}
-            <circle cx="24" cy="24" r="20" />
-            <path d={large.path} />
-            <path className="guide-center" d={`${large.path}M44 24A20 20 0 1 1 4 24A20 20 0 1 1 44 24`} />
+            {[4, 8, 12, 16, 20].map(radius => <circle key={radius} className="guide-keys" cx="24" cy="24" r={radius} />)}
+            <path d={ring + large.path} />
+            <path className="guide-center" d={ring + large.path} />
           </svg>
           <dl>
             {Object.entries(guide.traits).map(([trait, choice]) => (
@@ -143,9 +144,9 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           </dl>
         </div>
         <ul className="guide-icons">
-          {icons.map(({ name, path, solid }) => (
+          {icons.map(({ name, path, signal }) => (
             <li key={name}>
-              <svg viewBox="0 0 48 48" aria-hidden data-solid={solid}><circle cx="24" cy="24" r="20" /><path d={path} /></svg>
+              <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} /></svg>
               <span>{name}</span>
             </li>
           ))}

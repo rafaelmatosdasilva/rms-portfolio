@@ -26,23 +26,26 @@ const layers = (
 
 const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
 
+/** Icons are thin lines that never close, like the lines of the logo. So is the ring around them. */
+const ring = 'M41.3 14A20 20 0 1 1 32.5 5.9'
+
 const icons = [
-  { name: 'play', path: 'M20 17L31 24L20 31Z' },
+  { name: 'play', path: 'M20 21.5V17L31 24L20 31V26.5' },
   { name: 'list', path: 'M16.5 18.5H31.5M16.5 24H31.5M16.5 29.5H31.5' },
   { name: 'price', path: 'M24 13.5V34.5M29 19a5 4 0 0 0 -5 -2.5h-1a3.7 3.7 0 0 0 0 7.5h2a3.7 3.7 0 0 1 0 7.5h-1a5 4 0 0 1 -5 -2.5' },
-  { name: 'quality', path: 'M24 13.8L26.8 20.9L34.5 21.4L28.6 26.3L30.5 33.7L24 29.6L17.5 33.7L19.4 26.3L13.5 21.4L21.2 20.9Z' },
-  { name: 'safety', path: 'M24 13L33 16V24c0 5.5 -4 9 -9 11c-5 -2 -9 -5.5 -9 -11V16ZM24 19.5v8M20 23.5h8' },
-  { name: 'quiet', path: 'M14 21h4l6 -5v16l-6 -5h-4ZM28.5 21l5.5 6M34 21l-5.5 6' },
-  { name: 'treatment', path: 'M24 12.5c1 5 8 8 8 14.5a8 8 0 0 1 -16 0c0 -4 2 -6 4 -8c0 3 1 4 2 4.5c2 -3 2.5 -6.5 2 -11Z' },
-  { name: 'cnc', path: 'M20 12.5h8v10l-4 6l-4 -6ZM20 18h8M15.5 33.5h17' },
-  { name: 'alarm', path: 'M17 29.5c1.5 -2 2 -4 2 -7a5 5 0 0 1 10 0c0 3 .5 5 2 7ZM22 32.5a2.2 2.2 0 0 0 4 0M24 15v2.5' },
+  { name: 'quality', path: 'M24 13.8L26.8 20.9L34.5 21.4L28.6 26.3L30.5 33.7L24 29.6L17.5 33.7L19.4 26.3L13.5 21.4L19 21' },
+  { name: 'safety', path: 'M28 14.3L33 16V24c0 5.5 -4 9 -9 11c-5 -2 -9 -5.5 -9 -11V16L24 13M24 19.5v8M20 23.5h8' },
+  { name: 'quiet', path: 'M24 20.5V16L18 21H14V27H18L24 32V27.5M28.5 21l5.5 6M34 21l-5.5 6' },
+  { name: 'treatment', path: 'M24 12.5c1 5 8 8 8 14.5a8 8 0 0 1 -16 0c0 -4 2 -6 4 -8c0 3 1 4 2 4.5c1 -1.5 1.6 -3 1.9 -4.7' },
+  { name: 'cnc', path: 'M20 19V22.5L24 28.5L28 22.5V12.5H20V15M23.5 18H28M15.5 33.5h17' },
+  { name: 'alarm', path: 'M17 29.5c1.5 -2 2 -4 2 -7a5 5 0 0 1 10 0c0 3 .5 5 2 7H21.5M22 32.5a2.2 2.2 0 0 0 4 0M24 15v2.5' },
   { name: 'statistics', path: 'M15.5 32.5h17M18 28.5v-5M24 28.5v-12M30 28.5v-8' },
-  { name: 'discovery', path: 'M24 12.5a11.5 11.5 0 1 0 0 23a11.5 11.5 0 1 0 0 -23ZM28.5 19.5l-2.5 6.5l-6.5 2.5l2.5 -6.5Z' },
+  { name: 'discovery', path: 'M31.4 15.2A11.5 11.5 0 1 0 35 20.5M26 26l-6.5 2.5l2.5 -6.5l6.5 -2.5l-1.4 3.6' },
   { name: 'manual', path: 'M24 13.5v21M13.5 24h21M21 16.5l3 -3l3 3M21 31.5l3 3l3 -3M16.5 21l-3 3l3 3M31.5 21l3 3l-3 3' },
-  { name: 'heat', path: 'M21.5 26.5V15.5a2.5 2.5 0 0 1 5 0V26.5a5 5 0 1 1 -5 0ZM31 16.5h2.5M31 20.5h2.5', solid: true },
-  { name: 'signal', path: 'M14.5 21.5a13.5 13.5 0 0 1 19 0M18.5 26a8 8 0 0 1 11 0M24 31h.01', solid: true },
-  { name: 'stop', path: 'M18.5 29.5v-4.5a5.5 5.5 0 0 1 11 0v4.5M15.5 32h17M24 13.5v2.5M14.5 17.5l2 2M33.5 17.5l-2 2', solid: true },
-  { name: 'filter', path: 'M15 17h18l-7 8v7l-4 -2v-5Z', solid: true },
+  { name: 'heat', path: 'M26.5 21V15.5a2.5 2.5 0 0 0 -5 0V26.5a5 5 0 1 0 5 0v-2M31 16.5h2.5M31 20.5h2.5', signal: true },
+  { name: 'signal', path: 'M14.5 21.5a13.5 13.5 0 0 1 19 0M18.5 26a8 8 0 0 1 11 0M24 31h.01', signal: true },
+  { name: 'stop', path: 'M18.5 29.5v-4.5a5.5 5.5 0 0 1 11 0v4.5M15.5 32h17M24 13.5v2.5M14.5 17.5l2 2M33.5 17.5l-2 2', signal: true },
+  { name: 'filter', path: 'M22 17H33L26 25V32L22 30V25L15 17H18', signal: true },
 ]
 
 const iconPath = (name: string) => icons.find(icon => icon.name === name)!.path
@@ -69,7 +72,7 @@ const feature = (
     <p className="osm-card-title" style={{ fontFamily: title }}>Hammers<Token>type-display</Token></p>
     <p>High quality and performance.</p>
     <div className="osm-card-icons">
-      {['quality', 'treatment', 'quiet'].map(name => <svg key={name} viewBox="0 0 48 48" aria-hidden><circle cx="24" cy="24" r="20" /><path d={iconPath(name)} /></svg>)}
+      {['quality', 'treatment', 'quiet'].map(name => <svg key={name} viewBox="0 0 48 48" aria-hidden><path d={ring + iconPath(name)} /></svg>)}
       <Token>icon-thin</Token>
     </div>
     <div className="osm-card-actions">
@@ -114,7 +117,8 @@ export const osmGuide: Guide = {
     ],
   },
   icon: 'safety',
-  traits: { stroke: 'thin', outline: 'closed', ends: 'round', corners: 'round' },
+  ring,
+  traits: { stroke: 'thin', outline: 'open', ends: 'round', corners: 'round' },
   icons,
   shapes: [
     { drawing: brand, bleed: true, background: red, span: 6 },

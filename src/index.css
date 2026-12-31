@@ -2383,6 +2383,11 @@ nav[data-name='Navigation'] {
   letter-spacing: inherit;
 }
 
+/* A figure that counts keeps its hidden copy underneath. */
+.guide-line > span > span {
+  display: inline-grid;
+}
+
 .guide-line > [data-small] {
   max-width: 13em;
   font-size: max(20px, var(--size) * 1cqw);
@@ -2493,8 +2498,7 @@ nav[data-name='Navigation'] {
   margin: 0 auto 12px;
 }
 
-.guide-icons [data-solid] circle {
-  fill: var(--signal);
+.guide-icons [data-signal] {
   stroke: var(--signal);
 }
 
