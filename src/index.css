@@ -895,7 +895,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
    A plain circle sits behind it, and cuts the photo at the bottom. */
 .portrait {
-  --circle: calc(var(--photo) * .87);
+  --circle: calc(var(--photo) * .87 - 4px);
 
   width: var(--photo);
   height: var(--photo);
