@@ -1243,28 +1243,38 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 }
 
-/* Phones: the title comes first, and the button sits on the lower part of the image. */
+/* Phones: the title comes first, and the button sits on the image, which fills the card to its edges. */
 @media (max-width: 719px) {
   .system-small {
     --row-top: 16px;
+
+    .system-crop {
+      display: none;
+    }
   }
 
   #main-content a[data-name='Case Study Card'] {
+    [data-name='Card'] {
+      padding-bottom: 0;
+    }
+
     [data-name='Container'] {
       padding-top: 26px;
     }
 
     [data-name='Image Container'] {
       order: 1;
-      height: 244px;
-      margin-bottom: 0;
+      width: calc(100% + 32px);
+      height: 274px;
+      margin: 0 -16px;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 
       &::after {
         content: '';
         position: absolute;
         inset: 0;
         z-index: 4;
-        background: linear-gradient(#0000 55%, #000a);
+        background: linear-gradient(#0000 60%, #000b);
         pointer-events: none;
       }
     }
@@ -1273,7 +1283,7 @@ a:is(:hover, :focus-visible) .system-type svg {
       z-index: 5;
       order: 2;
       margin-top: -80px;
-      padding: 0 16px 16px;
+      padding-bottom: 16px;
     }
   }
 
