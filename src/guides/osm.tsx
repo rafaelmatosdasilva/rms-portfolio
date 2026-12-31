@@ -15,7 +15,7 @@ const [title, text] = ["Chevin, 'M PLUS Rounded 1c'", 'Roboto']
 /** The scale of the machine app, from cold to hot. */
 const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
 
-/** Mostly thin and light, and medium at a few points. The outline is of M PLUS Rounded, until the files of Chevin arrive. */
+/** Only thin and light. The outline is of M PLUS Rounded, until the files of Chevin arrive. */
 const mosaic: Mosaic = {
   arrangement: 'a',
   name: 'CHEVIN',
@@ -23,8 +23,8 @@ const mosaic: Mosaic = {
     path: 'M451 484.7Q396.7 550 300 550Q203.3 550 149 484.7Q94.7 419.3 94.7 300Q94.7 180.7 149 115.3Q203.3 50 300 50Q396.7 50 451 115.3Q505.3 180.7 505.3 300Q505.3 419.3 451 484.7ZM427.3 135.3Q382.7 78.7 300 78.7Q217.3 78.7 172.7 135.3Q128 192 128 300Q128 408 172.7 464.7Q217.3 521.3 300 521.3Q382.7 521.3 427.3 464.7Q472 408 472 300Q472 192 427.3 135.3Z',
     points: [[300, 550], [149, 485], [95, 300], [149, 115], [300, 50], [451, 115], [505, 300], [451, 485]],
   },
-  large: [{ text: 'S', weight: 300 }, { text: 'M', weight: 100 }, { text: 'Ø', weight: 100, color: 'signal' }, { text: '15', weight: 500, x: 200, y: 236, size: 300 }],
-  weights: [['Thin', 100], ['Light', 300], ['Medium', 500]],
+  large: [{ text: 'S', weight: 300 }, { text: 'M', weight: 100 }, { text: 'Ø', weight: 100, color: 'signal' }, { text: '15', weight: 300 }],
+  weights: [['Thin', 100], ['Light', 300]],
   sample: 'g',
   brand: 'OSM',
   letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -112,12 +112,12 @@ export const osmGuide: Guide = {
     text: { name: 'Roboto', family: text },
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 32, s: 18, xs: 14 },
-    weights: { thin: 100, light: 300, regular: 400, medium: 500 },
+    weights: { thin: 100, light: 300, regular: 400 },
     styles: [
       { size: 'xxl', weight: 'thin', text: 'The Art of Engineering', short: 'Hammer' },
       { size: 'xl', weight: 'light', text: '1500 impacts per minute', short: 'Engineering' },
       { size: 'l', weight: 'thin', text: 'Ø24x74mm 42.5mm 13kg', short: 'Ø24x74mm 42.5mm' },
-      { size: 'm', weight: 'medium', text: 'Precision. It’s our DNA.', short: 'Precision. It’s our DNA.' },
+      { size: 'm', weight: 'light', text: 'Precision. It’s our DNA.', short: 'Precision. It’s our DNA.' },
       { size: 's', weight: 'regular', text: 'High quality and performance, for super sized productions.', short: 'High quality and performance.', font: 'text' },
       { size: 'xs', weight: 'regular', text: 'Revolutionary and best-seller.', short: 'Revolutionary and best-seller.', font: 'text' },
     ],

@@ -2237,13 +2237,6 @@ nav[data-name='Navigation'] {
 }
 
 @font-face {
-  font-family: 'M PLUS Rounded 1c';
-  src: url('/assets/fonts/MPlusRounded-500.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Roboto';
   src: url('/assets/fonts/Roboto-Regular.woff2') format('woff2');
   font-weight: 400;
