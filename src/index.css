@@ -3559,6 +3559,10 @@ nav[data-name='Navigation'] {
     padding: 20px var(--site-margin);
   }
 
+  .guide-identity {
+    padding: 0;
+  }
+
   .guide-icons {
     grid-template-columns: repeat(4, 1fr);
     gap: 8px 12px;
