@@ -149,6 +149,17 @@
     top: 0;
   }
 
+  /* The grid can stay at the top until the header has gone, instead of letting go halfway. The header cuts off
+     what sticks out, and the text below the title stays in front of it. */
+  [data-name='Detail Header'] [data-name='Background Image'] {
+    bottom: -640px;
+    pointer-events: none;
+  }
+
+  [data-name='Detail Header'] [data-name='Top'] + [data-name='Container'] {
+    z-index: 3;
+  }
+
   /* The header text sits on top of this video, so its own text is blurred. */
   [data-name='Video Background'] video {
     filter: blur(3px);
@@ -321,13 +332,26 @@
         animation-direction: reverse;
       }
 
-      /* Project headers start still, so the grid lands in place when a project opens. */
+      /* Project headers start still, so the grid lands in place when a project opens. The columns keep
+         moving while the grid (389px high) fades out, and it is gone before the end of the header reaches it. */
+      [data-name='Detail Header'] {
+        --gone: max(100% - 389px, 60%);
+
+        view-timeline: --project-header block;
+      }
+
+      [data-name='Detail Header'] [data-name='Background Image'] > [data-name='Hero Image'] {
+        animation: header-fade linear both;
+        animation-timeline: --project-header;
+        animation-range: exit-crossing 12% exit-crossing calc(var(--gone) - 24px);
+      }
+
       [data-name='Detail Header'] [data-grid-tile] {
         --header-drift: -16cqh;
 
         animation: header-drift linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 100vh;
+        animation-timeline: --project-header;
+        animation-range: exit-crossing 0% exit-crossing var(--gone);
       }
 
       [data-name='Detail Header'] [data-grid-tile='down'] {
@@ -372,6 +396,10 @@
   img[data-image-unavailable='true'][alt=''] {
     visibility: hidden;
   }
+}
+
+@keyframes header-fade {
+  to { opacity: 0; }
 }
 
 @keyframes header-drift {
@@ -657,7 +685,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   margin-inline: -12px;
   font-size: calc(8.7vw - 2px);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.24;
   text-wrap: balance;
 }
 
@@ -875,20 +903,17 @@ a:is(:hover, :focus-visible) .system-type svg {
   position: relative;
   display: inline-block;
   font-style: normal;
-  color: var(--brand-500);
 }
 
-.home-header em i {
+/* A small ruler under the two main words. */
+.home-header em::after {
   position: absolute;
-  width: 8px;
-  height: 8px;
-  border: 0 solid var(--line-mark);
+  inset: calc(100% - .02em) 0 auto;
+  height: 9px;
+  border-top: var(--line) solid var(--text-body);
+  background: repeating-linear-gradient(90deg, var(--text-muted) 0 var(--line), #0000 0 calc((100% - var(--line)) / 4)) 0 2px / 100% 5px no-repeat;
+  content: '';
 }
-
-.home-header em i:nth-child(1) { top: 13%; left: -5px; border-width: var(--line) 0 0 var(--line); border-top-left-radius: var(--radius-sm); }
-.home-header em i:nth-child(2) { top: 13%; right: -5px; border-width: var(--line) var(--line) 0 0; border-top-right-radius: var(--radius-sm); }
-.home-header em i:nth-child(3) { bottom: 0; right: -5px; border-width: 0 var(--line) var(--line) 0; border-bottom-right-radius: var(--radius-sm); }
-.home-header em i:nth-child(4) { bottom: 0; left: -5px; border-width: 0 0 var(--line) var(--line); border-bottom-left-radius: var(--radius-sm); }
 
 .home-header-name {
   margin-top: 12px;
@@ -936,7 +961,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
-   A plain circle sits behind it, and cuts the photo at the bottom. */
+   The circle behind it is half construction drawing and half colour, like the logo comparisons. It cuts the photo at the bottom. */
 .portrait {
   --circle: calc(var(--photo) * .87 - 4px);
 
@@ -955,7 +980,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   border-radius: var(--radius-lg);
 }
 
-.portrait-circle,
 .portrait-photo {
   position: absolute;
   bottom: 0;
@@ -965,10 +989,48 @@ a:is(:hover, :focus-visible) .system-type svg {
   border-radius: 0 0 calc(var(--circle) / 2) calc(var(--circle) / 2);
 }
 
-.portrait-circle {
+/* The half in colour, in vertical strips. */
+.portrait-tones {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  width: calc(var(--circle) / 2);
   height: var(--circle);
-  border-radius: 50%;
-  background: var(--brand-500);
+  overflow: hidden;
+  border-radius: 0 calc(var(--circle) / 2) calc(var(--circle) / 2) 0;
+}
+
+.portrait-tones i {
+  flex: 1;
+  background: color-mix(in oklab, var(--brand-500) var(--tone), var(--mix, #050505));
+}
+
+/* The half drawn with construction lines, up to the line in the middle. */
+.portrait-lines {
+  position: absolute;
+  bottom: calc(var(--circle) * -.22);
+  left: calc(50% - var(--circle) * .72);
+  width: calc(var(--circle) * .72);
+  height: calc(var(--circle) * 1.44);
+  fill: none;
+  stroke: #ffffff4d;
+  stroke-width: var(--line);
+  pointer-events: none;
+}
+
+.portrait-lines * {
+  vector-effect: non-scaling-stroke;
+}
+
+.portrait-split {
+  position: absolute;
+  top: -20px;
+  bottom: -16px;
+  left: calc(50% - var(--line) / 2);
+  width: var(--line);
+  background: linear-gradient(#fff0, #ffffff80 20% 80%, #fff0);
+  pointer-events: none;
 }
 
 .portrait-photo {
@@ -1022,49 +1084,6 @@ a:is(:hover, :focus-visible) .system-type svg {
 .portrait-note[data-side='left'] > span {
   text-align: right;
   scale: -1 1;
-}
-
-/* The shirt line leaves the circle where the bars are widest, so it reaches further out. */
-.portrait-note[data-note='shirt'] {
-  --note-reach: 40px;
-}
-
-/* These lines turn up once they are outside the circle, so their labels stay clear of the smile and the headline. */
-.portrait-note:is([data-note='glasses'], [data-note='shirt']) {
-  --rise: 24px;
-  --turn: calc(var(--note-reach) * .4);
-
-  border-top: 0;
-
-  &::before,
-  &::after {
-    position: absolute;
-    box-sizing: border-box;
-    height: calc(var(--rise) / 2 + var(--line));
-    border: 0 solid #ffffff80;
-    content: '';
-  }
-
-  &::before {
-    right: var(--turn);
-    bottom: calc(-1 * var(--line));
-    left: 0;
-    border-width: 0 var(--line) var(--line) 0;
-    border-bottom-right-radius: var(--radius-sm);
-  }
-
-  &::after {
-    top: calc(var(--rise) * -1);
-    right: 0;
-    width: calc(var(--turn) + var(--line));
-    height: calc(var(--rise) / 2);
-    border-width: var(--line) 0 0 var(--line);
-    border-top-left-radius: var(--radius-sm);
-  }
-
-  > span {
-    margin-top: calc(var(--rise) * -1);
-  }
 }
 
 /* The portrait comes first, then the headline. */

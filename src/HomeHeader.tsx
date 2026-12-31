@@ -10,10 +10,13 @@ const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebula
  * edge is where the line leaves the circle or the hair, so every line reaches equally far out. Phones use the short value.
  */
 const notes: { name: string; value: string; x: number; y: number; edge: number; left?: boolean; short?: string }[] = [
-  { name: 'hair', value: 'z-index: 999', x: 36, y: 15, edge: 32, left: true },
   { name: 'glasses', value: 'required', x: 67.7, y: 37.2, edge: 89 },
-  { name: 'smile', value: 'aria-expanded: true', short: 'expanded', x: 59.5, y: 54, edge: 93.4 },
   { name: 'shirt', value: 'dark mode', x: 29, y: 85, edge: 17.1, left: true },
+]
+
+/** The strips behind the photo, from the middle outwards. */
+const tones = [
+  { '--tone': '40%' }, { '--tone': '40%' }, { '--tone': '58%' }, { '--tone': '78%' }, { '--tone': '100%' }, { '--tone': '70%', '--mix': '#fff' },
 ]
 
 /* The label, arrow and sizes of Button/Primary, as used on the project cards and pages. */
@@ -66,14 +69,9 @@ function IconButton({ href, label, path }: { href: string; label: string; path: 
 const linkedInIcon = 'M2.1 .3a1.8 1.8 0 1 1 0 3.6a1.8 1.8 0 0 1 0-3.6ZM.6 5.3H3.6V15.5H.6ZM6 5.3H8.9V6.7C9.5 5.65 10.65 5 12 5C14.6 5 15.7 6.65 15.7 9.4V15.5H12.7V10.1C12.7 8.5 12.2 7.7 11 7.7C9.7 7.7 9 8.6 9 10.2V15.5H6Z'
 const gitHubIcon = 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'
 
-/** A word in the running colour, with the same crop marks as the project images. */
-function Marked({ children }: { children: string }) {
-  return <em>{children}<i aria-hidden /><i aria-hidden /><i aria-hidden /><i aria-hidden /></em>
-}
-
 /**
- * The home page header. One colour, --header-color, runs through the background, the tonal scale
- * behind the portrait, the button and the highlighted words. Pressing the portrait switches it
+ * The home page header. One colour, --header-color, runs through the background, the strips
+ * behind the portrait, and the button. Pressing the portrait switches it
  * to a project colour.
  */
 export default function HomeHeader() {
@@ -106,7 +104,7 @@ export default function HomeHeader() {
       <i aria-hidden className="home-header-line" />
       <i aria-hidden className="home-header-line" />
       <div className="home-header-copy">
-        <h1>Designing <Marked>systems</Marked> that keep <Marked>brands</Marked> alive.</h1>
+        <h1>Designing <em>systems</em> that keep <em>brands</em> alive.</h1>
         <div className="home-header-name">
           <p>Rafael Matos da Silva</p>
           <p>Freelance Design Systems and Brand Lead</p>
@@ -122,7 +120,14 @@ export default function HomeHeader() {
       </div>
       <div className="portrait">
         <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
-        <span aria-hidden className="portrait-circle" />
+        <svg aria-hidden className="portrait-lines" viewBox="0 0 147 294">
+          <path d="M147 45a102 102 0 0 0 0 204" />
+          <path d="M45 18V196M0 45H147M60 249H147M18 147H147M75 75L147 147M147 74a73 73 0 0 0 0 146" strokeDasharray="5 5" opacity=".6" />
+        </svg>
+        <span aria-hidden className="portrait-tones">
+          {tones.map((style, index) => <i key={index} style={style as CSSProperties} />)}
+        </span>
+        <span aria-hidden className="portrait-split" />
         <span className="portrait-photo">
           <img ref={fadeIn} alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
         </span>
