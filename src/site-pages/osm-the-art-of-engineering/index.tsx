@@ -1,3 +1,4 @@
+import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
 import CountUp from "../../CountUp";
@@ -831,17 +832,11 @@ function ButtonMaskMobile() {
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6404;201:19996">
       <div className="bg-[#ffb92e] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6404;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0e0d0b] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6404;13:7671;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I486:6404;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6404;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.835 0V10.217H9.835V3.414L1.414 11.835L0 10.421L8.421 2H1.618V0H11.835Z" fill="#0E0D0B" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#0E0D0B" />
           </div>
         </div>
       </div>
@@ -1692,17 +1687,11 @@ function ButtonMaskTablet() {
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6403;201:19996">
       <div className="bg-[#ffb92e] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6403;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0e0d0b] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6403;13:7671;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I486:6403;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6403;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.807 0V11.92H11.474V3.983L1.65 13.807L0 12.157L9.824 2.333H1.887V0H13.807Z" fill="#0E0D0B" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#0E0D0B" />
           </div>
         </div>
       </div>
@@ -2580,18 +2569,12 @@ function ButtonMaskLaptop() {
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I486:6402;163:51263">
       <div className="bg-[#ffb92e] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I486:6402;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <div className="absolute bg-[#ffb92e] inset-0 rounded-md" data-name="Background" data-node-id="I486:6402;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#171512] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6402;6:661;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I486:6402;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6402;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.78 0V13.623H13.113V4.552L1.886 15.78L0 13.894L11.227 2.667H2.157V0H15.78Z" fill="#171512" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#171512" />
           </div>
         </div>
       </div>
@@ -3449,18 +3432,12 @@ function ButtonMaskDesktop() {
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I486:6401;163:51263">
       <div className="bg-[#ffb92e] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I486:6401;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <div className="absolute bg-[#ffb92e] inset-0 rounded-md" data-name="Background" data-node-id="I486:6401;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#171512] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6401;6:661;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I486:6401;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6401;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.78 0V13.623H13.113V4.552L1.886 15.78L0 13.894L11.227 2.667H2.157V0H15.78Z" fill="#171512" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#171512" />
           </div>
         </div>
       </div>

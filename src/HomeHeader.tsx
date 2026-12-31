@@ -1,3 +1,4 @@
+import ButtonArrow from './ButtonArrow'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Highlight from './Highlight'
 import { homepagePortrait, homepagePortraitSet, homepagePortraitSizes } from '../homepage-images'
@@ -25,16 +26,6 @@ const tones = [.14, .32, .56, .82, 1, 1]
 /* The label, arrow and sizes of Button/Primary, as used on the project cards and pages. */
 function ButtonLabel({ children }: { children: string }) {
   return <span className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] text-[15px] whitespace-nowrap min-[1140px]:leading-[26px] min-[1140px]:text-[18px]">{children}</span>
-}
-
-function ButtonArrow() {
-  return (
-    <span aria-hidden className="relative shrink-0 size-[12px]" data-name="Icon">
-      <svg className="absolute block size-full" fill="none" viewBox="0 0 15.7797 15.7807">
-        <path d="M15.78 0V13.623H13.113V4.552L1.886 15.78L0 13.894L11.227 2.667H2.157V0H15.78Z" fill="currentColor" />
-      </svg>
-    </span>
-  )
 }
 
 declare global {
@@ -113,7 +104,7 @@ export default function HomeHeader() {
         </div>
         <div className="home-header-actions">
           <IconButton href="https://www.linkedin.com/in/rafaelmatosdasilva" label="LinkedIn" path={linkedInIcon} />
-          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[40px] rounded-md text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px]" href="/book-a-session" data-name="Button/Primary">
+          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[32px] rounded-md text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px]" href="/book-a-session" data-name="Button/Primary">
             <ButtonLabel>Book a Session</ButtonLabel>
             <ButtonArrow />
           </a>

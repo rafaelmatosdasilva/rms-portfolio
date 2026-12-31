@@ -109,8 +109,8 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     const draw = (next: number) => {
       value = clamp(next, 100)
       const read = Math.round(value)
-      // Two pictures are cut at the line, so there the frame has to know. On the ruler only the handle moves.
-      ;(drawing ? handle : element).style.setProperty('--at', String(value))
+      // Two pictures are cut at the line, so there the frame has to know. With a ruler only the ruler does.
+      ;(drawing ? slider : element).style.setProperty('--at', String(value))
       slider.setAttribute('aria-valuenow', String(read))
       if (!drawing) return slider.setAttribute('aria-valuetext', `${read}% ${list[0]}, ${100 - read}% ${list[1]}`)
       colour()
@@ -123,6 +123,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       if (!drawing) return
       const box = layers.getBoundingClientRect()
       if (!box.height) return
+      layers.style.setProperty('--unit', String(Math.min(layers.clientWidth / 1920, layers.clientHeight / 1080) * Number(getComputedStyle(finished.firstElementChild!).scale)))
       const shapes = [...finished.querySelectorAll(':is(path, circle, ellipse, line):not(clipPath *, mask *)')].map(shape => {
         const { top, bottom } = shape.getBoundingClientRect()
         // The box leaves out the thickness of the line.
@@ -247,7 +248,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       </div>
       <div className={`compare-slider ${drawing ? 'compare-ruler' : 'compare-divider'}`} role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={drawing ? 100 : 50} style={{ '--steps': steps.length } as CSSProperties}>
         <span className="compare-handle" data-name="Button/Secondary">
-          <svg aria-hidden width="11" height="16" fill="currentColor" shapeRendering="crispEdges"><path d="M2 0H4V16H2ZM7 0H9V16H7Z" /></svg>
+          <svg aria-hidden width="11" height="16" stroke="currentColor" style={{ strokeWidth: 'var(--line)' }}><path d="M3 0V16M8 0V16" /></svg>
         </span>
         {drawing && <div className="compare-steps" aria-hidden>{steps.map(name => <span key={name}>{name}</span>)}</div>}
       </div>

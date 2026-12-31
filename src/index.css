@@ -11,6 +11,12 @@
   --radius-xl: 24px;
 }
 
+/* The thickness of every line on the site: guides, borders, crop marks, highlights, arrows, focus rings, the ruler,
+   and the grids and outlines of the logos. Change it here and it changes everywhere. */
+:root {
+  --line: 2px;
+}
+
 @font-face {
   font-family: 'Manrope:Regular';
   src: url('/assets/fonts/Manrope.woff2') format('woff2'), url('/assets/fonts/Manrope_wght__1') format('truetype');
@@ -94,7 +100,6 @@
 
   :root {
     --focus-ring-color: #fff;
-    --focus-ring-width: 3px;
     --focus-ring-gap: 2px;
     --focus-ring-pulse: 3px;
     --focus-ring-duration: 460ms;
@@ -117,7 +122,7 @@
   }
 
   :where(a[href], button, input, select, textarea, summary, [role='button'], [role='tab'], [tabindex]:not([tabindex='-1'])):focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline: var(--line) solid var(--focus-ring-color);
     outline-offset: var(--focus-ring-gap);
 
     @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -223,9 +228,9 @@
     inset: 0;
     z-index: 10;
     pointer-events: none;
-    border: var(--focus-ring-width) solid var(--focus-ring-color);
+    border: var(--line) solid var(--focus-ring-color);
     border-radius: inherit;
-    box-shadow: inset 0 0 0 2px #050505;
+    box-shadow: inset 0 0 0 var(--line) #050505;
 
     @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
       animation: focus-overlay-enter var(--focus-ring-duration) ease-out;
@@ -402,9 +407,6 @@
   --text-muted: #ffffff8f;
   --text-note: #ffffff80;
   --line-mark: #ffffff66;
-
-  /* The thickness of every line on the site. */
-  --line: 2px;
 }
 
 @media (min-width: 720px) {
@@ -1479,11 +1481,13 @@ nav[data-name='Navigation'] {
 }
 
 .compare-layers > div > div {
-  scale: var(--zoom, 1);
+  --shown: var(--zoom, 1);
+
+  scale: var(--shown);
 
   /* The widest logo still has to fit between the margins. */
   @media (max-width: 719px) {
-    scale: min(var(--zoom, 1), 1.38);
+    --shown: min(var(--zoom, 1), 1.38);
   }
 }
 
@@ -1528,18 +1532,16 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The construction lines of every logo have one thickness on the page, whatever the size of the drawing. */
-.logo-grid * {
-  fill: none;
-  stroke: #ffffff38;
-  stroke-width: calc(1px / var(--zoom, 1));
-  vector-effect: non-scaling-stroke;
+/* The grey is on the grid as a whole, or the lines would get lighter where they cross. */
+.logo-grid {
+  opacity: .22;
 }
 
-@media (max-width: 719px) {
-  .logo-grid * {
-    stroke-width: calc(.5px / var(--zoom, 1));
-  }
+.logo-grid * {
+  fill: none;
+  stroke: #fff;
+  stroke-width: calc(var(--line) / var(--shown, 1));
+  vector-effect: non-scaling-stroke;
 }
 
 .compare-slider {
@@ -1556,7 +1558,7 @@ nav[data-name='Navigation'] {
     animation: none;
 
     .compare-handle {
-      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline: var(--line) solid var(--focus-ring-color);
       outline-offset: var(--focus-ring-gap);
     }
   }
@@ -1619,8 +1621,9 @@ nav[data-name='Navigation'] {
     position: absolute;
     inset: 23px 0 auto;
     height: 14px;
-    background: var(--line-mark);
-    /* One shape in one grey. Drawn as separate lines, they would get lighter where they cross. */
+    /* Filled up to the handle, in the colour of the step that is on. */
+    background: linear-gradient(90deg, var(--text-title) calc(var(--at, 100) * 1%), var(--line-mark) 0);
+    /* One shape. Drawn as separate lines, they would get lighter where they cross. */
     mask:
       linear-gradient(#000 0 0) 0 0 / 100% var(--line) no-repeat,
       repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps))),
@@ -1660,8 +1663,8 @@ nav[data-name='Navigation'] {
 
 .project-facts {
   --cross:
-    linear-gradient(var(--line-mark) 0 0) 0 2px / 6px var(--line),
-    linear-gradient(var(--line-mark) 0 0) 2px 0 / var(--line) 6px;
+    linear-gradient(var(--line-mark) 0 0) 0 50% / 6px var(--line),
+    linear-gradient(var(--line-mark) 0 0) 50% 0 / var(--line) 6px;
   position: relative;
   width: 100%;
   max-width: 720px;
@@ -1723,8 +1726,8 @@ nav[data-name='Navigation'] {
 .project-facts dl > div:first-child::after {
   content: '';
   position: absolute;
-  top: -2px;
-  left: -2px;
+  top: calc(var(--line) / 2 - 3px);
+  left: calc(var(--line) / 2 - 3px);
   width: 6px;
   height: 6px;
   background: var(--cross);
@@ -1734,8 +1737,8 @@ nav[data-name='Navigation'] {
 .project-facts::before {
   content: '';
   position: absolute;
-  top: -2px;
-  right: -2px;
+  top: calc(var(--line) / 2 - 3px);
+  right: calc(var(--line) / 2 - 3px);
   width: 6px;
   height: 6px;
   background: var(--cross);
@@ -1744,13 +1747,12 @@ nav[data-name='Navigation'] {
 
 .project-ruler {
   position: relative;
-  height: 3px;
+  height: var(--line);
   background: linear-gradient(var(--project) 0 0) 0 / calc(var(--filled) * 100%) 100% no-repeat, var(--track);
-  box-shadow: 0 0 0 var(--line) #ffffff1f;
 }
 
 .project-facts .project-ruler {
-  margin-top: -2px;
+  margin-top: calc(-1 * var(--line));
 }
 
 /* On narrow screens the facts are a list, with each name on the left and its value on the right. */
