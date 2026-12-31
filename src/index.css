@@ -1121,7 +1121,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 @media (min-width: 1140px) {
   .home-header {
-    --photo: calc(clamp(255px, 20vw, 323px) - 8px);
+    --photo: calc(clamp(255px, 20vw, 323px) - 16px);
 
     gap: 8px;
   }
@@ -1247,10 +1247,6 @@ a:is(:hover, :focus-visible) .system-type svg {
 @media (max-width: 719px) {
   .system-small {
     --row-top: 16px;
-
-    .system-crop {
-      display: none;
-    }
 
     .system-row {
       padding-inline: 16px;
@@ -1734,8 +1730,11 @@ nav[data-name='Navigation'] {
   }
 
   @media (min-width: 1140px) {
-    margin-top: 12px;
     margin-left: 0;
+
+    dd {
+      font-size: 15px;
+    }
 
     /* The guide of the strip already runs along this side. */
     dl > div:last-child::before {

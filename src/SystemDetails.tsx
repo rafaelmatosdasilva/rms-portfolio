@@ -86,8 +86,8 @@ function measure(): Card[] {
 const place = ({ x, y, w, h }: Box): CSSProperties => ({ left: x, top: y, width: w, height: h })
 const px = (value: number) => Math.round(value)
 
-function CropMarks({ box, middle = false }: { box: Box; middle?: boolean }) {
-  return <div className="system-crop" style={place(box)}><i /><i /><i /><i />{middle && <><span /><span /><span /><span /></>}</div>
+function CropMarks({ box }: { box: Box }) {
+  return <div className="system-crop" style={place(box)}><i /><i /><i /><i /><span /><span /><span /><span /></div>
 }
 
 /** The project colours as small squares next to the image, each with its token name. */
@@ -111,12 +111,11 @@ const count = (href: string) => {
   return [paths.indexOf(href) + 1, paths.length].map(number => String(number).padStart(2, '0')).join('/')
 }
 
-/** Cards on phones and tablets: a row with the number and the colours, below the image or at the top of the card on phones, and the same crop marks. */
+/** Cards on phones and tablets: a row with the number and the colours, below the image or at the top of the card on phones. */
 function SmallCardDetails({ card }: { card: Card }) {
   const { image } = card
   return (
     <div aria-hidden className="system-small">
-      <CropMarks box={image} />
       <div className="system-row" style={{ left: image.x, width: image.w, top: `var(--row-top, ${image.y + image.h + 12}px)` }}>
         <span>{count(card.href)}</span>
         <ColorSwatches href={card.href} />
@@ -176,7 +175,6 @@ function CardDetails({ card }: { card: Card }) {
         <i className="system-guide" style={{ left: title.x }} />
       </div>
       <div className="system-front">
-        <CropMarks box={image} />
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{count(card.href)}</span>
         </div>
@@ -227,7 +225,7 @@ function PageDetails({ page, path }: { page: Page; path: string }) {
     <>
       {header && createPortal(<><i aria-hidden className="home-header-line" /><i aria-hidden className="home-header-line" /></>, header)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
-      {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} middle /></div>, host, String(index)))}
+      {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} /></div>, host, String(index)))}
       {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}
     </>
   )
