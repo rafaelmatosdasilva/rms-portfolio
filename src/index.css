@@ -673,23 +673,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   border-left: var(--line) solid var(--line-mark);
 }
 
-/* The square corners that the radius cuts away. */
-.marquee-notes em {
-  position: absolute;
-  background:
-    linear-gradient(#ffffff52 0 0) 0 0 / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 0 0 / var(--line) var(--r),
-    linear-gradient(#ffffff52 0 0) 100% 0 / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 100% 0 / var(--line) var(--r),
-    linear-gradient(#ffffff52 0 0) 0 100% / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 0 100% / var(--line) var(--r),
-    linear-gradient(#ffffff52 0 0) 100% 100% / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 100% 100% / var(--line) var(--r);
-  background-repeat: no-repeat;
-  top: 21px;
-}
-
-[data-marquee-direction='right'] .marquee-notes em {
-  top: auto;
-  bottom: 21px;
-}
-
 @media (max-width: 719px) {
   [data-name='Marquee'] {
     margin-top: 20px;

@@ -21,18 +21,17 @@ export default function ProjectMarquee({ children, className = '', ...source }: 
   );
 }
 
-type Item = { x: number; width: number; height: number; radius: number; colors: string[] };
+type Item = { x: number; width: number; colors: string[] };
 
 /** Lines along the images in a row, as measured on the page, with three colours taken from each picture. */
 function MarqueeNotes({ items }: { items: Item[] }) {
   return (
     <div className="marquee-notes" aria-hidden="true">
-      {items.map(({ x, width, height, radius, colors }) => (
+      {items.map(({ x, width, colors }) => (
         <Fragment key={x}>
           <i style={{ left: x }} />
           <i style={{ left: x + width - 1 }} />
           <span style={{ left: x + width / 2 }}>{colors.map(color => <b key={color} style={{ background: color }} />)}</span>
-          <em style={{ left: x, width, height, '--r': `${radius}px` } as CSSProperties} />
         </Fragment>
       ))}
     </div>
@@ -61,7 +60,7 @@ export function MarqueeRow({ children, direction, itemClassName, ...source }: So
       const start = sequenceElement.getBoundingClientRect().left;
       setItems(Array.from(sequenceElement.querySelectorAll<HTMLElement>(':scope > [data-name="Img"]'), item => {
         const box = item.getBoundingClientRect();
-        return { x: box.left - start, width: box.width, height: box.height, radius: parseFloat(getComputedStyle(item).borderTopLeftRadius) || 0, colors: colorsOf[item.querySelector('img')?.getAttribute('src')?.match(/[0-9a-f]{40}/)?.[0] ?? ''] ?? [] };
+        return { x: box.left - start, width: box.width, colors: colorsOf[item.querySelector('img')?.getAttribute('src')?.match(/[0-9a-f]{40}/)?.[0] ?? ''] ?? [] };
       }));
       const copies = Math.ceil(viewportWidth / width) + 1;
       setLayout(previous => previous.width === width && previous.copies === copies ? previous : { width, copies });
