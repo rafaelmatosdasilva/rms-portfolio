@@ -1605,21 +1605,24 @@ nav[data-name='Navigation'] {
 .compare-ruler {
   bottom: var(--ruler-end);
   left: 50%;
-  width: min(720px, 100vw - 2 * var(--page-margin, 20px));
+  /* 30 parts of 24px and the last line, so every line falls on a whole pixel. */
+  width: min(722px, 100vw - 2 * var(--page-margin, 20px));
   height: 80px;
   translate: -50% 0;
   font: 600 11px / 16px 'JetBrains Mono', monospace;
   color: var(--text-muted);
 
   &::before {
-    --tick: var(--line-mark) 0 var(--line), #0000 0;
+    --tick: #000 0 var(--line), #0000 0;
 
     content: '';
     position: absolute;
     inset: 23px 0 auto;
     height: 14px;
-    background:
-      linear-gradient(var(--line-mark) 0 0) 0 0 / 100% var(--line) no-repeat,
+    background: var(--line-mark);
+    /* One shape in one grey. Drawn as separate lines, they would get lighter where they cross. */
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% var(--line) no-repeat,
       repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps))),
       repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / 30)) 0 0 / 100% 6px no-repeat;
   }

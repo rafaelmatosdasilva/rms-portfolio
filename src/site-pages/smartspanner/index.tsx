@@ -400,7 +400,7 @@ function BrandMobile() {
       </div>
       <ContextMobile />
       <Compare
-        zoom={1.18}
+        zoom={1.3}
         action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[288px] min-w-[512px] relative shrink-0 w-full"
@@ -1319,7 +1319,7 @@ function BrandTablet() {
       </div>
       <ContextTablet />
       <Compare
-        zoom={1.18}
+        zoom={1.3}
         action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[456.75px] min-w-[812px] relative shrink-0 w-full"
@@ -2214,7 +2214,7 @@ function BrandLaptop() {
       </div>
       <ContextLaptop />
       <Compare
-        zoom={1.18}
+        zoom={1.3}
         action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[715.5px] min-w-[1272px] relative shrink-0 w-full"
@@ -3121,7 +3121,7 @@ function BrandDesktop() {
       </div>
       <ContextDesktop />
       <Compare
-        zoom={1.18}
+        zoom={1.3}
         action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[945px] min-w-[1680px] relative shrink-0 w-full"

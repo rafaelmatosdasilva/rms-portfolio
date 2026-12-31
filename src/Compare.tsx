@@ -23,23 +23,33 @@ const clamp = (value: number, max = 1) => Math.min(Math.max(value, 0), max)
 const strips = 10
 const soft = 3
 
+/** Only calls `draw` when its value changes. A drag redraws many times a second, and most lines stay as they were. */
+function changing<Value>(draw: (value: Value) => void) {
+  let last: Value | undefined
+  return (value: Value) => {
+    if (value === last) return
+    last = value
+    draw(value)
+  }
+}
+
 /** Draws the construction of a logo by hand. The grid comes in line by line, and then the outline is traced as with a pen. */
 function plotter(grid: Element, outline: Element) {
   const lines = [...grid.querySelectorAll<SVGElement>('.logo-grid :is(path, circle, ellipse)')].map(line => {
     const d = line.getAttribute('d') ?? ''
     const x = d.match(/^M(\S+) 0V1200$/)?.[1]
     const y = d.match(/^M-1920 (\S+)H3840$/)?.[1]
-    return (part: number) => {
+    return changing((part: number) => {
       if (x) line.setAttribute('d', `M${x} 0V${part < 1 ? 60 + 980 * part : 1200}`)
       if (y) line.setAttribute('d', `M-1920 ${y}H${part < 1 ? 2720 * part - 400 : 3840}`)
       line.style.opacity = String(x || y ? Math.ceil(part) : part)
-    }
+    })
   })
   const shapes = [...outline.querySelectorAll<SVGElement>(':is(path, circle, ellipse, line):not(clipPath *, .logo-grid *)')].map(shape => {
-    if (getComputedStyle(shape).stroke === 'none') return (part: number) => { shape.style.opacity = String(part) }
+    if (getComputedStyle(shape).stroke === 'none') return changing((part: number) => { shape.style.opacity = String(part) })
     shape.setAttribute('pathLength', '1')
     shape.style.strokeDasharray = '1 1'
-    return (part: number) => { shape.style.strokeDashoffset = String(1 - part) }
+    return changing((part: number) => { shape.style.strokeDashoffset = String(1 - part) })
   })
   return (drawn: number, traced: number) => {
     lines.forEach((line, index) => line(clamp((drawn * (lines.length + 3) - index) / 4)))
@@ -59,9 +69,11 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
   useEffect(() => {
     const element = frame.current!
     const find = (name: string) => element.querySelector<HTMLElement>(`.compare-${name}`)!
-    const [layers, grid, finished, slider] = [find('layers'), find('before'), find('after'), find('slider')]
+    const [layers, grid, finished, slider, handle] = [find('layers'), find('before'), find('after'), find('slider'), find('handle')]
     const outline = drawing ? find('outline') : undefined
     const plot = outline && plotter(grid, outline)
+    const maskOf = (layer?: HTMLElement) => changing((mask: string) => { if (layer) layer.style.mask = `linear-gradient(${mask})` })
+    const [maskFinished, maskGrid, maskOutline] = [finished, grid, outline].map(maskOf)
     const labels = [...element.querySelectorAll<HTMLElement>('.compare-steps span')]
     const list = names.split(',')
     const events = new AbortController()
@@ -88,18 +100,17 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       }
       // Above and below the logo there is only the grid. Below, it goes with the first strip, and above with the last.
       hidden = hidden.replace('#000', `rgb(0 0 0/${clamp((1 - filled) * strips / 2).toFixed(2)})`) + `,rgb(0 0 0/${clamp(1 - filled * strips / 2).toFixed(2)}) 0`
-      finished.style.mask = `linear-gradient(${shown},#0000 0)`
+      maskFinished(`${shown},#0000 0`)
       finished.style.visibility = filled ? '' : 'hidden'
-      if (outline) {
-        grid.style.mask = `linear-gradient(${hidden})`
-        outline.style.mask = `linear-gradient(${traced},#000 0)`
-      }
+      maskGrid(hidden)
+      maskOutline(`${traced},#000 0`)
     }
 
     const draw = (next: number) => {
       value = clamp(next, 100)
       const read = Math.round(value)
-      element.style.setProperty('--at', String(value))
+      // Two pictures are cut at the line, so there the frame has to know. On the ruler only the handle moves.
+      ;(drawing ? handle : element).style.setProperty('--at', String(value))
       slider.setAttribute('aria-valuenow', String(read))
       if (!drawing) return slider.setAttribute('aria-valuetext', `${read}% ${list[0]}, ${100 - read}% ${list[1]}`)
       colour()
@@ -174,9 +185,9 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       if (event.button) return
       stop()
       start = event.clientX
-      const handle = (event.target as Element).closest('.compare-handle')?.getBoundingClientRect()
-      held = !!handle
-      offset = handle ? handle.left + handle.width / 2 - event.clientX : 0
+      held = handle.contains(event.target as Node)
+      const box = handle.getBoundingClientRect()
+      offset = held ? box.left + box.width / 2 - event.clientX : 0
       // A finger may be about to scroll the page, so it only counts once it goes sideways or lets go.
       dragging = event.pointerType === 'mouse'
       if (!dragging) return
@@ -189,7 +200,13 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
         dragging = true
         slider.setPointerCapture(event.pointerId)
       }
-      if (dragging) follow(event)
+      if (!dragging) return
+      // From the first move on there is no glide, the handle is right under the hand.
+      if (!held && Math.abs(event.clientX - start) > 2) {
+        held = true
+        stop()
+      }
+      follow(event)
     }, { signal })
     slider.addEventListener('pointerup', event => {
       if (start !== null) follow(event)

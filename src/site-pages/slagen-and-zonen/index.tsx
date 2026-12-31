@@ -266,7 +266,7 @@ function IdentityMobile() {
         </div>
       </div>
       <Compare
-        zoom={1.08}
+        zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
         label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
@@ -912,7 +912,7 @@ function IdentityTablet() {
         </div>
       </div>
       <Compare
-        zoom={1.08}
+        zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
         label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
@@ -1538,7 +1538,7 @@ function IdentityLaptop() {
         </div>
       </div>
       <Compare
-        zoom={1.08}
+        zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
         label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
@@ -2171,7 +2171,7 @@ function IdentityDesktop() {
         </div>
       </div>
       <Compare
-        zoom={1.08}
+        zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
         label="Slägen & Zonen logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
