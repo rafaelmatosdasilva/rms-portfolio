@@ -553,14 +553,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   --photo: calc(min(42vw - 6px, 176px) * .9 + 8px);
   --header-space: calc(var(--section-space) + 28px);
   --brand-500: var(--header-color);
-  --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
-  --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
-  --brand-300: color-mix(in oklab, var(--brand-500), white 36%);
-  --brand-400: color-mix(in oklab, var(--brand-500), white 18%);
-  --brand-600: color-mix(in oklab, var(--brand-500), black 16%);
-  --brand-700: color-mix(in oklab, var(--brand-500), black 32%);
-  --brand-800: color-mix(in oklab, var(--brand-500), black 46%);
-  --brand-900: color-mix(in oklab, var(--brand-500), black 58%);
 
   position: relative;
   z-index: 4;
@@ -877,7 +869,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 .home-header-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px 8px;
+  gap: 12px 16px;
   align-items: center;
   margin-top: 30px;
 }
@@ -901,11 +893,9 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
-   The tonal scale behind it is a stack of rounded bars, as wide as a circle is at their height. The same
-   circle cuts the photo and the bars at the bottom. */
+   A plain circle sits behind it, and cuts the photo at the bottom. */
 .portrait {
-  --scale-width: calc(var(--photo) * .87);
-  --scale-gap: calc(var(--scale-width) * .018 + 1px);
+  --circle: calc(var(--photo) * .87);
 
   width: var(--photo);
   height: var(--photo);
@@ -922,29 +912,20 @@ a:is(:hover, :focus-visible) .system-type svg {
   border-radius: var(--radius-lg);
 }
 
-.portrait-scale,
+.portrait-circle,
 .portrait-photo {
   position: absolute;
   bottom: 0;
-  left: calc(50% - var(--scale-width) / 2);
-  width: var(--scale-width);
+  left: calc(50% - var(--circle) / 2);
+  width: var(--circle);
   overflow: hidden;
-  border-radius: 0 0 calc(var(--scale-width) / 2) calc(var(--scale-width) / 2);
+  border-radius: 0 0 calc(var(--circle) / 2) calc(var(--circle) / 2);
 }
 
-.portrait-scale {
-  display: flex;
-  flex-direction: column;
-  gap: var(--scale-gap);
-  align-items: center;
-  height: var(--scale-width);
-  /* Leaves out the first of eight bars, which would only show as two stubs beside the hair. */
-  padding-top: calc((var(--scale-width) + var(--scale-gap)) / 8);
-}
-
-.portrait-scale > span {
-  flex: 1;
-  border-radius: var(--radius-xl);
+.portrait-circle {
+  height: var(--circle);
+  border-radius: 50%;
+  background: var(--brand-500);
 }
 
 .portrait-photo {
@@ -1074,7 +1055,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 
   .home-header-actions {
-    gap: 12px;
+    gap: 12px 20px;
     margin-top: 28px;
   }
 
