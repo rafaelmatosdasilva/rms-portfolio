@@ -2642,13 +2642,14 @@ nav[data-name='Navigation'] {
 
   /* A poster of the typeface: the large words fill the width, and the small ones stay small below them. */
   .guide-scale {
-    container-type: inline-size;
-    gap: 36px;
+    --wide: calc(100vw - 2 * var(--site-margin));
+
+    gap: 32px;
     padding-block: 40px 44px;
   }
 
   .guide-scale > div {
-    row-gap: 10px;
+    row-gap: 6px;
   }
 
   .guide-scale > div:first-child .guide-sample {
@@ -2657,8 +2658,8 @@ nav[data-name='Navigation'] {
 
   .guide-sample {
     grid-column: 1 / -1;
-    font-size: max(12px, calc(var(--fill, var(--step) * .26) * 1cqw));
-    line-height: 1.08;
+    font-size: max(12px, calc(var(--fill, var(--step) * .26) * var(--wide) / 100));
+    line-height: 1.25; /* Room for accents and for letters that go below the line. */
   }
 }
 

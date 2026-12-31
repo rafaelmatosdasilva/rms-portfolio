@@ -85,7 +85,7 @@ function fills(styles: Guide['type']['styles']) {
   let room = 100
   return styles.map(({ width }) => {
     if (!width) return undefined
-    const size = Math.min(98.5 / width, room)
+    const size = Math.min(95 / width, room)
     room = size * .74
     return size.toFixed(2)
   })
