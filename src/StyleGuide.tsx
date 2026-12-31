@@ -32,8 +32,8 @@ export type Guide = {
     /** Sizes in pixels by step, from XXL to XS, and weights by name. */
     sizes: Record<string, number>
     weights: Record<string, number>
-    /** The text styles, from the largest, each with words of the project. */
-    styles: { size: string; weight: string; text: string; font?: 'text'; /** How long the words are at a font size of 1, for the large ones. Measure it again when they change. */ width?: number }[]
+    /** The five text styles, from the largest, each with words of the project. The first ones stand upright, over the whole height. */
+    styles: { size: string; weight: string; text: string; font?: 'text'; /** How long the words are at a font size of 1. Measure it again when they change. */ width: number }[]
   }
   /** The lines and circles that the large icon really follows, as [x, y, radius] for the circles. They are counted in squares from the
       middle of the grid. The stroke is one or two squares wide, so it always fills whole squares. */
@@ -82,19 +82,8 @@ const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
 const dark = '#000000'
 const light = '#ffffff'
-/** How large the samples are drawn, the same on every project. The sizes of the project itself are in its tokens. */
-const previews: Record<string, number> = { xxl: 84, xl: 58, l: 40, m: 28, s: 19, xs: 14 }
-
-/** On phones the large samples run from margin to margin, each clearly smaller than the one before. In % of the width. */
-function fills(styles: Guide['type']['styles']) {
-  let room = 100
-  return styles.map(({ width }) => {
-    if (!width) return undefined
-    const size = Math.min(95 / width, room)
-    room = size * .74
-    return size.toFixed(2)
-  })
-}
+/** The largest that the samples get, in % of the width of their box. The sizes of the project itself are in its tokens. */
+const most = [16, 11, 8, 6]
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(start => {
@@ -197,7 +186,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const edges = (place: number) => [place - half, place + half].map(edge => 24 + edge * square)
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const { arrangement } = type.mosaic
-  const filled = fills(type.styles)
+  const [upright, ...steps] = type.styles
+  /** The name of a style with its size and weight. */
+  const step = ({ size, weight }: typeof upright) => <p className="guide-step"><b>{size.toUpperCase()}</b> <span>{type.sizes[size]}px / {type.weights[weight]}</span></p>
+  const sample = ({ weight, font, width }: typeof upright) => ({ '--length': width, fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] }) as CSSProperties
   /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, with Mode Dark right below. */
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
     {mode === 'light' && <b>{token}</b>}
@@ -236,14 +228,17 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           </div>
           <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
         </div>
-        <div className="guide-scale">
-          {type.styles.map(({ size, weight, text: words, font }, index) => (
-            <div key={size}>
-              <b>{size.toUpperCase()}</b>
-              <p><span>{prefix}-font-size-{size} {type.sizes[size]}px</span><span>{prefix}-font-weight-{size} {type.weights[weight]}</span></p>
-              <p className="guide-sample" style={{ '--step': previews[size], '--fill': filled[index], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] } as CSSProperties}>{words}</p>
-            </div>
-          ))}
+        <div className="guide-scale" style={{ '--first': upright.width } as CSSProperties}>
+          <p className="guide-upright" style={sample(upright)}>{upright.text}</p>
+          <div className="guide-steps">
+            {step(upright)}
+            {steps.map((style, index) => (
+              <div key={style.size}>
+                {step(style)}
+                <p className="guide-sample" style={{ ...sample(style), '--most': most[index] } as CSSProperties}>{style.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>

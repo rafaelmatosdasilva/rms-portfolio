@@ -2484,50 +2484,81 @@ nav[data-name='Navigation'] {
   &[data-kind='tint'] { background: color-mix(in srgb, var(--light) var(--tone), transparent); }
 }
 
-/* The text styles, each with its tokens before a sample. */
+/* The text styles. The largest one stands upright, as tall as the box allows, and the others fill the width next to it. */
 .guide-scale {
+  --wide: 50vw;
+  --high: calc(11 * var(--cell));
+  --side: var(--site-margin);
+  --end: 2.2vw;
+  --gap: 2vw;
+  /* How much of their largest size the samples get, so that all five fit. */
+  --fit: .9;
+  --upright: min(calc((var(--high) - 2 * var(--end)) / var(--first)), calc(var(--wide) * .34));
+  /* A line of capitals is lower than its font size. */
+  --column: calc(var(--upright) * .8);
+
   display: grid;
-  align-content: space-evenly;
-  padding: 1.5vw var(--site-margin);
+  grid-template-columns: var(--column) minmax(0, 1fr);
+  gap: var(--gap);
+  padding: var(--end) var(--side);
 }
 
-.guide-scale > div {
-  display: grid;
-  grid-template-columns: 28px 226px minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-}
-
-.guide-scale b {
-  font-weight: 700;
-}
-
-.guide-scale span {
+.guide-upright {
+  align-self: end;
+  color: var(--signal);
+  font-size: var(--upright);
+  line-height: .8;
+  letter-spacing: -.02em;
   white-space: nowrap;
-  opacity: .72;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.guide-steps {
+  display: grid;
+  align-content: space-between;
+}
+
+.guide-step {
+  white-space: nowrap;
+
+  & b { font-weight: 700; }
+  & span { display: inline; opacity: .72; }
 }
 
 .guide-sample {
-  font-size: max(12px, calc(var(--step) * .055vw));
-  line-height: 1.15;
+  font-size: min(calc((var(--wide) - 2 * var(--side) - var(--column) - var(--gap)) / var(--length)), calc(var(--wide) * var(--most) * var(--fit) / 100));
+  line-height: 1.2;
   letter-spacing: -.02em;
   white-space: nowrap;
 }
 
-/* Tablets and small laptops: the letter goes above its characters and every sample below its tokens. */
 @media (max-width: 1279px) {
+  .guide-box {
+    padding-inline: 24px;
+  }
+
+  .guide-scale {
+    --side: 24px;
+    --fit: .8;
+  }
+}
+
+/* Tablets: the letter with its characters and the text styles each take the whole width. */
+@media (max-width: 959px) {
   .guide-identity {
     --cell: calc(100vw / 16);
 
-    grid-template-rows: auto auto var(--cell) !important;
+    grid-template-rows: auto calc(10 * var(--cell)) calc(10 * var(--cell)) var(--cell);
+    grid-template-areas: 'main pairs' 'letter letter' 'scale scale' 'others others';
+  }
+
+  .guide-identity[data-arrangement='right'] {
+    grid-template-areas: 'pairs main' 'letter letter' 'scale scale' 'others others';
   }
 
   .guide-pairs {
     grid-template-columns: 1fr;
-  }
-
-  .guide-box {
-    padding-inline: 24px;
   }
 
   .guide-pairs > div {
@@ -2539,18 +2570,8 @@ nav[data-name='Navigation'] {
     padding-block: calc(clamp(16px, 1.7vw, 32px) + 8px);
   }
 
-  .guide-letter {
-    flex-direction: column;
-  }
-
-  .guide-letter > .guide-box {
-    flex: none;
-    height: calc(8 * var(--cell) + 128px);
-  }
-
   .mosaic-characters {
-    grid-template: repeat(5, var(--cell)) / repeat(8, minmax(0, 1fr));
-    width: 100%;
+    grid-template-rows: repeat(10, var(--cell));
     font-size: 2.2vw;
   }
 
@@ -2559,18 +2580,11 @@ nav[data-name='Navigation'] {
   }
 
   .guide-scale {
-    gap: 20px;
-    padding-block: 32px;
-  }
-
-  .guide-scale > div {
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 6px 12px;
-  }
-
-  .guide-sample {
-    grid-column: 2;
-    font-size: max(14px, calc(var(--step) * .07vw));
+    --wide: 100vw;
+    --high: calc(10 * var(--cell));
+    --end: 32px;
+    --gap: 24px;
+    --fit: .75;
   }
 }
 
@@ -2582,8 +2596,7 @@ nav[data-name='Navigation'] {
     grid-template: 'main' auto 'letter' auto 'pairs' auto 'others' var(--cell) 'scale' auto / minmax(0, 1fr) !important;
   }
 
-  .guide-box,
-  .guide-scale {
+  .guide-box {
     padding-inline: var(--site-margin);
   }
 
@@ -2622,7 +2635,12 @@ nav[data-name='Navigation'] {
     line-height: 20px;
   }
 
+  .guide-letter {
+    flex-direction: column;
+  }
+
   .guide-letter > .guide-box {
+    flex: none;
     height: calc(6 * var(--cell) + 48px);
     gap: calc(1vw + 24px);
     padding-top: 40px;
@@ -2637,29 +2655,20 @@ nav[data-name='Navigation'] {
   }
 
   .mosaic-characters {
+    grid-template: repeat(5, var(--cell)) / repeat(8, minmax(0, 1fr));
+    width: 100%;
     font-size: 4.4vw;
   }
 
-  /* A poster of the typeface: the large words fill the width, and the small ones stay small below them. */
   .guide-scale {
-    --wide: calc(100vw - 2 * var(--site-margin));
+    --wide: 100vw;
+    --high: 100vw;
+    --side: var(--site-margin);
+    --end: 40px;
+    --gap: 20px;
+    --fit: 1;
 
-    gap: 32px;
-    padding-block: 40px 44px;
-  }
-
-  .guide-scale > div {
-    row-gap: 6px;
-  }
-
-  .guide-scale > div:first-child .guide-sample {
-    color: var(--signal);
-  }
-
-  .guide-sample {
-    grid-column: 1 / -1;
-    font-size: max(12px, calc(var(--fill, var(--step) * .26) * var(--wide) / 100));
-    line-height: 1.25; /* Room for accents and for letters that go below the line. */
+    height: var(--high);
   }
 }
 
