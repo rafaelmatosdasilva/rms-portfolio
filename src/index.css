@@ -2333,6 +2333,76 @@ nav[data-name='Navigation'] {
 .guide-wall > .guide-others > div {
   flex: 1;
   padding: 0;
+  background: var(--swatch);
+}
+
+/* The corner of the brand on the boxes. It is the one of the square under the large icon, and smaller boxes take the same part of their side. */
+.guide[data-rounding] {
+  --corner: clamp(34px, calc(29.6vw * var(--ratio)), calc(570px * var(--ratio)));
+}
+
+.guide[data-rounding='all'] {
+  gap: 8px;
+  padding: 8px;
+  background: var(--background);
+
+  .guide-wall,
+  .guide-wall > div {
+    gap: 8px;
+  }
+
+  .guide-wall,
+  .guide-mosaic {
+    background: none !important;
+  }
+
+  .guide-wall > :not(.guide-others) > div,
+  .guide-scale,
+  .guide-iconography,
+  .guide-components {
+    border-radius: var(--corner);
+  }
+
+  .guide-others > div {
+    border-radius: calc(clamp(84px, 6vw, 114px) * var(--ratio));
+  }
+
+  /* The boxes in the drawing keep 4 units free around them, which go outside of the sheet. */
+  .guide-mosaic {
+    overflow: visible;
+  }
+
+  .mosaic {
+    --free: calc(100% * 4 / 1592);
+    width: calc(100% + 2 * var(--free));
+    margin: calc(-1 * var(--free));
+  }
+
+  .mosaic[data-layout='phone'] {
+    --free: calc(100% * 4 / 792);
+  }
+}
+
+.guide[data-rounding='some'] {
+  background: var(--sheet);
+
+  .guide-wall > :nth-child(odd) > [data-mode] {
+    border-bottom-right-radius: var(--corner);
+  }
+
+  .guide-wall > :nth-child(2) > [data-mode] {
+    border-bottom-left-radius: var(--corner);
+  }
+
+  /* Behind the round corner of a colour is the next one. */
+  .guide-wall > .guide-others > div {
+    margin-right: -1px;
+    background: linear-gradient(var(--swatch), var(--swatch)) 0 0 / calc(100% - var(--corner)) 100% no-repeat, radial-gradient(circle at 0 100%, var(--swatch) calc(var(--corner) - .5px), var(--next) calc(var(--corner) + .5px)) 100% 0 / calc(var(--corner) + 1px) var(--corner) no-repeat, var(--swatch);
+  }
+
+  .guide-iconography {
+    border-bottom-right-radius: var(--corner);
+  }
 }
 
 .guide-iconography svg {
@@ -2400,6 +2470,10 @@ nav[data-name='Navigation'] {
 .mosaic-tile {
   fill: var(--behind);
   shape-rendering: crispEdges;
+}
+
+.mosaic-tile[data-smooth] {
+  shape-rendering: auto;
 }
 
 .mosaic-outline,

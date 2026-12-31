@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
-import TypeMosaic, { type Mosaic } from './TypeMosaic'
+import TypeMosaic, { type Mosaic, type Rounding } from './TypeMosaic'
 
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
@@ -11,7 +11,7 @@ type Icon = { name: string; path: string; /** Asks for attention, so it takes th
 export type Guide = {
   /** The project, for screen readers. */
   project: string
-  look: { /** The corner of the brand on a shape 48 high, for the squares under the icon. */ radius: number }
+  look: { /** The corner of the brand on a shape 48 high, for the squares under the icon and for the boxes of the sheet. */ radius: number; /** Round every box, with a gap between them, or only one corner of some. Without it they are square. */ rounding?: Rounding }
   /** The primary, secondary and tertiary colours. */
   colors: [Color, Color, Color]
   /** The other colours, in the order of the spectrum. */
@@ -103,10 +103,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
     tokens: [`${prefix}-font-size-${size} ${type.sizes[size]}px`, `${prefix}-font-weight-${size} ${type.weights[weight]}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
   }))
   return (
-    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
+    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide" data-rounding={look.rounding} style={{ '--ratio': look.radius / 48, '--sheet': kit.style.background } as CSSProperties}>
       <div className="guide-tile guide-wall">
         {colors.map(({ token, light, dark, pantone, cmyk }) => (
-          <div key={token}>
+          <div key={token} style={{ background: look.rounding === 'some' ? dark : undefined }}>
             <div data-mode="light" style={{ background: `var(${token})`, color: labelOn(light) }}>
               <b>{token}</b>
               <p><span>Mode Light</span>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
@@ -114,10 +114,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             <div style={{ background: `var(${token})`, color: labelOn(dark) }}><b>{token}</b><p><span>Mode Dark</span><span>{dark}</span></p></div>
           </div>
         ))}
-        <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
+        <div className="guide-others">{others.map((value, index) => <div key={value} style={{ '--swatch': value, '--next': others[index + 1] ?? value } as CSSProperties} />)}</div>
       </div>
       <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 4.5 ? light : colors[2].dark, '--signal': main.dark, '--light': colors[2].light, '--behind': type.background, '--low': colors[2].dark } as CSSProperties}>
-        {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} credit={title.credit} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
+        {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} ratio={look.radius / 48} rounding={look.rounding} credit={title.credit} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
       </div>
       <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>
         {styles.map(({ name, size, weight, tokens: [sizeToken, weightToken], text: words, family }) => (
