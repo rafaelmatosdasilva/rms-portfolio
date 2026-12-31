@@ -176,8 +176,8 @@
       animation-delay: calc(var(--column, 0) * 70ms);
     }
 
-    /* The photo itself already moves with the scroll, so its frame fades in. */
-    .portrait-photo {
+    /* The photo fades in together with the drawing and the labels behind it. */
+    .portrait button {
       @media (scripting: enabled) {
         &:not([data-shown]) {
           opacity: 0;
@@ -817,7 +817,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   border-radius: 0;
 }
 
-/* The one highlight for words in a title: a fine construction grid behind them, in colour, fading at its edges.
+/* The one highlight for words in a title: an open construction grid behind them, in colour.
    It is drawn once from left to right (see Highlight.tsx). */
 .highlight {
   position: relative;
@@ -828,16 +828,20 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .highlight::before {
-  --cell: max(.135em, 5px);
-  --grid: color-mix(in oklab, var(--highlight) 62%, transparent);
+  --cell: calc(1em / 3);
+  --grid: color-mix(in oklab, var(--highlight) 46%, transparent);
 
   position: absolute;
   z-index: -1;
-  inset: -.04em -.55em -.08em;
+  /* Three rows, with a line on the base of the letters, and as many whole columns as the word needs. */
+  top: calc(50% + .216em);
+  left: 50%;
+  width: calc(round(100% + .15em, var(--cell)) + var(--line));
+  height: calc(3 * var(--cell) + var(--line));
+  translate: -50% -50%;
   background:
-    linear-gradient(var(--grid) 0 1px, #0000 1px) 0 50% / var(--cell) var(--cell),
-    linear-gradient(90deg, var(--grid) 0 1px, #0000 1px) 50% 0 / var(--cell) var(--cell);
-  mask: radial-gradient(closest-side, #000 55%, #0000);
+    linear-gradient(var(--grid) 0 var(--line), #0000 0) 0 0 / var(--cell) var(--cell),
+    linear-gradient(90deg, var(--grid) 0 var(--line), #0000 0) 0 0 / var(--cell) var(--cell);
   clip-path: inset(0 100% 0 0);
   transition: clip-path 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
   content: '';
@@ -1055,19 +1059,49 @@ a:is(:hover, :focus-visible) .system-type svg {
   translate: -50%;
 }
 
-/* Colours sampled from the photo: a dot, a hairline and a small grey label outside the circle. */
+/* Labels around the circle, all at the same distance from it. Their lines start behind the head and turn up once on the way. */
 .portrait-note {
-  --note-reach: 24px;
+  --reach: calc(var(--circle) / 2 + var(--note-gap));
+  --note-gap: 32px;
+  --rise: 16px;
+  --turn: 12px;
 
   position: absolute;
-  border-top: var(--line) solid #ffffff80;
+  top: calc(100% - var(--circle) / 2 + sin(var(--angle)) * var(--reach) + var(--rise));
+  width: calc(50% + cos(var(--angle)) * var(--reach) - var(--from));
   font: 600 10px / 14px 'JetBrains Mono', monospace;
   color: var(--text-muted);
 }
 
+.portrait-note::before,
+.portrait-note::after {
+  position: absolute;
+  box-sizing: border-box;
+  border: 0 solid #ffffff80;
+  content: '';
+}
+
+.portrait-note::before {
+  right: var(--turn);
+  bottom: calc(-1 * var(--line));
+  left: 0;
+  height: calc(var(--rise) / 2 + var(--line));
+  border-width: 0 var(--line) var(--line) 0;
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.portrait-note::after {
+  top: calc(var(--rise) * -1);
+  right: 0;
+  width: calc(var(--turn) + var(--line));
+  height: calc(var(--rise) / 2);
+  border-width: var(--line) 0 0 var(--line);
+  border-top-left-radius: var(--radius-sm);
+}
+
 .portrait-note > span {
   position: absolute;
-  top: -7px;
+  top: calc(-7px - var(--rise));
   left: calc(100% + 6px);
   display: grid;
   width: max-content;
@@ -1130,22 +1164,16 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 
   .portrait-note {
-    --note-reach: 40px;
+    --note-gap: 48px;
+    --rise: 24px;
+    --turn: 20px;
 
     font-size: 11px;
     line-height: 16px;
   }
 
-  .portrait-note[data-note='shirt'] {
-    --note-reach: 68px;
-  }
-
   .portrait-note > span {
-    top: -8px;
-  }
-
-  .portrait-note:is([data-note='glasses'], [data-note='shirt']) {
-    --rise: 34px;
+    top: calc(-8px - var(--rise));
   }
 
   .portrait-note-long {

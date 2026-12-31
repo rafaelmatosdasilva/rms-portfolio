@@ -7,13 +7,13 @@ const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebula
 
 
 /**
- * Notes that describe the photo as if it were a component, at a point given in % of its size.
- * edge is where the line leaves the circle or the hair, so every line reaches equally far out. Phones use the short value.
+ * Notes that describe the photo as if it were a component. x is where the line starts, behind the head, in % of the photo.
+ * angle is where the label sits around the circle, always at the same distance from it. Phones use the short value.
  */
-const notes: { name: string; value: string; x: number; y: number; edge: number; left?: boolean; short?: string }[] = [
-  { name: 'hair', value: 'z-index: 999', x: 62, y: 13, edge: 69 },
-  { name: 'glasses', value: 'required', x: 35, y: 37.2, edge: 11, left: true },
-  { name: 'shirt', value: 'dark mode', x: 71, y: 85, edge: 82.9 },
+const notes: { name: string; value: string; x: number; angle: number; left?: boolean; short?: string }[] = [
+  { name: 'hair', value: 'z-index: 999', x: 58, angle: -60 },
+  { name: 'glasses', value: 'required', x: 35, angle: -29, left: true },
+  { name: 'shirt', value: 'dark mode', x: 71, angle: 17 },
 ]
 
 /** The bars behind the photo, from top to bottom. */
@@ -43,7 +43,7 @@ declare global {
 
 /** Fades the photo in once it has loaded. The static page may have started this already, so it carries on from there. */
 function fadeIn(photo: HTMLImageElement | null) {
-  const frame = photo?.parentElement
+  const frame = photo?.closest('button')
   if (!photo || !frame || frame.dataset.shown !== undefined) return
   const show = () => {
     window.portraitShown ??= performance.now()
@@ -121,20 +121,20 @@ export default function HomeHeader() {
       <div className="portrait">
         <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <svg aria-hidden className="portrait-lines" viewBox="0 0 147 294">
-          <path d="M147 45a102 102 0 0 0 0 204M34 111V183M18 147H147M75 75L147 147M147 74a73 73 0 0 0 0 146" strokeDasharray="5 5" />
+          <path d="M147 45a102 102 0 0 0 0 204M44 111V183M18 147H147M75 75L147 147M147 74a73 73 0 0 0 0 146" strokeDasharray="5 5" />
         </svg>
         <span aria-hidden className="portrait-tones">
           {tones.map((style, index) => <i key={index} style={style as CSSProperties} />)}
         </span>
         {/* The notes come before the photo, so their lines run behind the head. */}
-        {notes.map(({ name, value, short, x, y, edge, left }) => (
+        {notes.map(({ name, value, short, x, angle, left }) => (
           <span
             key={name}
             aria-hidden
             className="portrait-note"
             data-note={name}
             data-side={left ? 'left' : 'right'}
-            style={{ left: `${x}%`, top: `${y}%`, width: `calc(${Math.abs(edge - x).toFixed(1)}% + var(--note-reach))` }}
+            style={{ left: `${x}%`, '--from': `${left ? 100 - x : x}%`, '--angle': `${angle}deg` } as CSSProperties}
           >
             <span>
               <strong>{name}</strong>
