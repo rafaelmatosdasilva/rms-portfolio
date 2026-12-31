@@ -165,6 +165,8 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
 function CardDetails({ card }: { card: Card }) {
   const { token } = projects[card.href]
   const { image, title } = card
+  // The number sits on the side of the title and the colours on the outer side, so both alternate with the image.
+  const [number, colors] = image.x < title.x ? ['flex-end', 'flex-start'] : ['flex-start', 'flex-end']
   return (
     <>
       <div className="system-back">
@@ -174,10 +176,10 @@ function CardDetails({ card }: { card: Card }) {
       </div>
       <div className="system-front">
         <div className="system-crop system-card-crop" style={{ ...place(image), '--project': `var(${token}-primary)` } as CSSProperties}><i /><i /><i /><i /></div>
-        <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
+        <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34, justifyContent: number }}>
           <span>{count(card.href)}</span>
         </div>
-        <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
+        <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18, justifyContent: colors }} />
         {createPortal(<LineBoxes title={title} token={token} />, title.host)}
       </div>
     </>
