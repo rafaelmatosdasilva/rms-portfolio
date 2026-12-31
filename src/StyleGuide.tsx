@@ -128,8 +128,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
       {/* The colours and the typography together: the main colour carries a letter of the typeface and who drew it. */}
       <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': colors[2].light, '--low': colors[2].dark } as CSSProperties}>
-        <div className="guide-box guide-main" {...box(main, 'light')}>
-          {info(main, 'light')}
+        <div className="guide-main">
+          <div className="guide-box" {...box(main, 'light')}>{info(main, 'light')}</div>
+          {/* Phones have both modes side by side. On larger screens the box of the letter shows Mode Dark. */}
+          <div className="guide-box guide-main-dark" {...box(main, 'dark')}>{info(main, 'dark')}</div>
         </div>
         <div className="guide-pairs">
           {colors.slice(1).map(color => (

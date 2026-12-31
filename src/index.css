@@ -2375,7 +2375,17 @@ nav[data-name='Navigation'] {
   flex: 1;
 }
 
-.guide-main { grid-area: main; }
+.guide-main {
+  grid-area: main;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.guide-box.guide-main-dark {
+  display: none;
+}
+
 .guide-pairs { grid-area: pairs; }
 .guide-letter { grid-area: letter; }
 .guide-scale { grid-area: scale; }
@@ -2571,8 +2581,35 @@ nav[data-name='Navigation'] {
     padding-inline: var(--site-margin);
   }
 
+  /* Mode Light and Mode Dark of every colour side by side, with the letter below on the main one. */
+  .guide-box.guide-main-dark {
+    display: flex;
+  }
+
+  .guide-pairs > div {
+    grid-template: minmax(112px, auto) / minmax(0, 1fr) minmax(0, 1fr);
+  }
+
   .guide-main {
-    min-height: 184px;
+    min-height: 152px;
+  }
+
+  .guide-main .guide-box,
+  .guide-pairs .guide-box {
+    padding-right: 8px;
+  }
+
+  .guide-box b {
+    line-height: 20px;
+    white-space: normal;
+  }
+
+  .guide-foot > div {
+    display: none;
+  }
+
+  .guide-credit {
+    text-align: left;
   }
 
   .mosaic-characters {
