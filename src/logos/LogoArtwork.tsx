@@ -26,10 +26,13 @@ export function OutlinedStrokes({ lines, width }: { lines: string[]; width: numb
         <rect width="1920" height="1080" fill="#fff" />
         <g color="#000"><Strokes lines={lines} width={`calc(${width}px - 2 * ${line})`} /></g>
       </mask>
-      <g mask={`url(#${id})`}><Strokes lines={lines} width={width} /></g>
+      <g mask={`url(#${id})`} data-trace><Strokes lines={lines} width={width} /></g>
     </>
   )
 }
+
+/** The closed lines of a shape, from left to right: every letter, and every hole in one. */
+const contours = (d: string) => d.split(/(?=M)/).sort((a, b) => parseFloat(a.slice(1)) - parseFloat(b.slice(1)))
 
 /** The edge of a filled shape, drawn inside it. A `thin` shape is hardly wider than the line itself, so its edges close up into one. */
 export function OutlinedShape({ d, thin }: { d: string; thin?: boolean }) {
@@ -37,7 +40,9 @@ export function OutlinedShape({ d, thin }: { d: string; thin?: boolean }) {
   return (
     <>
       <clipPath id={id}><path d={d} /></clipPath>
-      <path d={d} fill="none" stroke="currentColor" style={{ strokeWidth: `calc(${thin ? 4 : 2} * ${line})` }} clipPath={`url(#${id})`} />
+      <g fill="none" stroke="currentColor" style={{ strokeWidth: `calc(${thin ? 4 : 2} * ${line})` }} clipPath={`url(#${id})`} data-trace>
+        {contours(d).map(contour => <path key={contour} d={contour} />)}
+      </g>
     </>
   )
 }
@@ -66,7 +71,7 @@ export function Grid({ x = [], y = [], zoom, diagonals, dashedDiagonals, across,
 /** The registered mark. Construction drawings show it as an `outline`, which stays inside the finished mark. */
 export function Registered({ x, y, outline }: { x: number; y: number; outline?: boolean }) {
   return (
-    <g {...round} style={{ strokeWidth: outline ? `calc(${line})` : 5.6 }} transform={`translate(${x} ${y})`}>
+    <g {...round} data-trace style={{ strokeWidth: outline ? `calc(${line})` : 5.6 }} transform={`translate(${x} ${y})`}>
       <circle r="25.2" style={outline ? { r: `calc(29.9px - ${line} / 2)` } as CSSProperties : { strokeWidth: 9.4 }} />
       <path d="M-5.1 8.3V-8H.6A4.9 4.9 0 0 1 .6 1.8H-5.1M1.1 1.8L5.8 8.3" />
     </g>
@@ -75,5 +80,5 @@ export function Registered({ x, y, outline }: { x: number; y: number; outline?: 
 
 /** The same for the logos that have their own letters in the mark. */
 export function Mark({ d, outline }: { d: string; outline?: boolean }) {
-  return <path {...round} style={{ strokeWidth: outline ? `calc(${line})` : 3.2 }} d={d} />
+  return <g {...round} style={{ strokeWidth: outline ? `calc(${line})` : 3.2 }} data-trace><path d={d} /></g>
 }

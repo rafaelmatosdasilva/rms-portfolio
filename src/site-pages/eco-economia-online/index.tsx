@@ -1174,7 +1174,7 @@ function InterfacesTablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="57:544205">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I57:544205;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
+            <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I57:544205;52:165087"><PortfolioVideo assetId="785346ca3cb8e9fd7b7aedb609a4af830685b641" /></div>
           </div>
         </div>
       </div>

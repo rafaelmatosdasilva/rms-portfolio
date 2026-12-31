@@ -13,7 +13,8 @@ export function SmartspannerLogoConstruction() {
         diagonals="M637 522.6L1283.6 778.0M637 467.8L1283.6 723.2M637 395.7L1283.6 651.2M637 323.8L1283.6 579.2M637 575.5L1283.6 831.1M637 628.6L1283.6 884.0M637 699.4L1283.6 954.8M637 751.4L1283.6 1006.8"
         across={[637, 1283.6]}
       />
-      <OutlinedShape d={symbol} />
+      {/* The head of the spanner comes first, and then the parts below it. */}
+      {symbol.split(/(?=M)/).reverse().map(part => <OutlinedShape key={part} d={part} />)}
     </LogoFrame>
   )
 }

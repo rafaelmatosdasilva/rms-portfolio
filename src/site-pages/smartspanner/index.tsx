@@ -1465,7 +1465,7 @@ function ContainerTablet9() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709942">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I60:709942;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
+            <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I60:709942;52:165087"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
           </div>
         </div>
       </div>

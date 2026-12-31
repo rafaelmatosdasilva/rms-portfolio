@@ -45,17 +45,39 @@ function plotter(grid: Element, outline: Element) {
       line.style.opacity = String(x || y ? Math.ceil(part) : part)
     })
   })
-  const shapes = [...outline.querySelectorAll<SVGElement>(':is(path, circle, ellipse, line):not(clipPath *, .logo-grid *)')].map(shape => {
-    if (getComputedStyle(shape).stroke === 'none') return changing((part: number) => { shape.style.opacity = String(part) })
-    shape.setAttribute('pathLength', '1')
-    shape.style.strokeDasharray = '1 1'
-    return changing((part: number) => { shape.style.strokeDashoffset = String(1 - part) })
-  })
+  // One pen goes through the parts of the logo in the order they are written, each line in proportion to its length.
+  // It is measured on the first stroke, as that needs the drawing to be on the page.
+  let pen: ((traced: number) => void)[] | undefined
+  const pick = () => {
+    const paths = [...outline.querySelectorAll('[data-trace]')].flatMap(part => {
+      const [lines, holes] = [part, part.previousElementSibling].map(element => [...element?.querySelectorAll<SVGGeometryElement>('path, circle') ?? []])
+      // Lines with an open middle have a mask with the same lines, which goes along.
+      return lines.map((line, index) => ({ length: line.getTotalLength(), shapes: part.hasAttribute('mask') ? [line, holes[index]] : [line] }))
+    })
+    const total = paths.reduce((sum, { length }) => sum + length, 0)
+    const overlap = total * .06
+    let start = 0
+    return paths.map(({ length, shapes }) => {
+      const from = start
+      start += length
+      const trace = changing((part: number) => {
+        for (const shape of shapes) {
+          shape.style.strokeDashoffset = String(1 - part)
+          // Round ends would leave a dot where a line starts.
+          shape.style.visibility = part ? '' : 'hidden'
+        }
+      })
+      for (const shape of shapes) {
+        shape.setAttribute('pathLength', '1')
+        shape.style.strokeDasharray = '1 1'
+      }
+      return (traced: number) => trace(clamp((traced * (total + overlap) - from) / (length + overlap)))
+    })
+  }
   return (drawn: number, traced: number) => {
     lines.forEach((line, index) => line(clamp((drawn * (lines.length + 3) - index) / 4)))
-    // Round ends would leave a dot where a line starts.
     ;(outline as HTMLElement).style.opacity = traced ? '1' : '0'
-    shapes.forEach(shape => shape(traced))
+    if (traced) (pen ??= pick()).forEach(line => line(traced))
   }
 }
 
@@ -137,16 +159,16 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     }
 
     // Until someone takes the handle, it moves with the scroll. The grid starts as soon as the frame comes in, so it is never empty.
-    // The outline waits until the middle of the logo is on the screen, and the colour ends a little above the middle of the screen.
+    // The outline starts at the top of the logo, once that is on the screen, and the colour ends a little above the middle of the screen.
     // The line between two pictures comes in from the right and stops in the middle.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroll = () => {
-      if (taken) return
+      if (taken || !layers.clientHeight) return
       const box = element.getBoundingClientRect()
       const enter = innerHeight * .95
       const end = (innerHeight - box.height) / 2 - innerHeight * .15
-      const seen = innerHeight * .8 - layers.clientHeight / 2
-      const traced = seen + (end - seen) * .7
+      const seen = innerHeight * .9 - layers.clientHeight * .35
+      const traced = seen + (end - seen) * .75
       const passed = (from: number, to: number) => clamp((from - box.top) / (from - to))
       const next = !drawing ? 90 - 40 * (still ? 1 : passed(innerHeight * .75, (innerHeight - box.height) / 2)) : still ? 100 : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
       if (next !== value) draw(next)

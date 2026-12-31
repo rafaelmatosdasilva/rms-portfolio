@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
+import DeviceOutline, { type Device } from './DeviceOutline'
 
 /** What each project colour is for, as in the names of its tokens. */
 const levels = ['primary', 'secondary']
@@ -89,10 +90,6 @@ function measure(): Card[] {
 
 const place = ({ x, y, w, h }: Box): CSSProperties => ({ left: x, top: y, width: w, height: h })
 const px = (value: number) => Math.round(value)
-
-function CropMarks({ box }: { box: Box }) {
-  return <div className="system-crop" style={place(box)}><i /><i /><i /><i /><span /><span /><span /><span /></div>
-}
 
 /** The project colours as small squares next to the image, each with its token name. */
 function ColorSwatches({ href, style }: { href: string; style?: CSSProperties }) {
@@ -187,17 +184,22 @@ function CardDetails({ card }: { card: Card }) {
   )
 }
 
-type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
+/** The one video of an app on a tablet, for OSM. It has the shape of the desktop ones. */
+const tabletApp = 'b15898048839cce2c1284779402702101f34e167'
 
-/** The parts of a project page that carry details. Only media with its own rounded frame gets crop marks. */
+type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box; radius: number; device: Device }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
+
+/** The parts of a project page that carry details. Only videos with their own rounded frame show a device. */
 function measurePage(): Page {
   const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(element => element.offsetParent !== null)
   const sections = all('#main-content > :not([data-name="Detail Header"], [data-name="Case Study Card"])').filter(section => getComputedStyle(section).position !== 'static')
   const frames = sections.flatMap(host => Array.from(host.querySelectorAll<HTMLElement>('video')).flatMap(video => {
     const frame = video.parentElement!
     const box = boxOf(frame, host)
-    const framed = parseFloat(getComputedStyle(frame).borderRadius) > 0 && box.w > 120 && box.x > 14 && box.x + box.w < host.clientWidth - 14
-    return framed && !frame.closest('[data-name="Marquee"]') ? [{ host, box }] : []
+    const radius = parseFloat(getComputedStyle(frame).borderRadius)
+    const device: Device = box.h > box.w ? 'phone' : video.dataset.portfolioVideo === tabletApp ? 'tablet' : 'laptop'
+    const framed = radius > 0 && box.w > 120 && box.x > 14 && box.x + box.w < host.clientWidth - 14
+    return framed && !frame.closest('[data-name="Marquee"]') ? [{ host, box, radius, device }] : []
   }))
   const header = all('[data-name="Detail Header"]')[0]
   const column = header?.querySelector('[data-name="List"]')?.getBoundingClientRect().width ?? 640
@@ -227,7 +229,7 @@ function PageDetails({ page, path }: { page: Page; path: string }) {
     <>
       {header && createPortal(<><i aria-hidden className="home-header-line" /><i aria-hidden className="home-header-line" /></>, header)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
-      {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} /></div>, host, String(index)))}
+      {frames.map(({ host, box, radius, device }, index) => createPortal(<div aria-hidden className="system-small"><DeviceOutline device={device} width={box.w} height={box.h} radius={radius} style={place(box)} /></div>, host, String(index)))}
       {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}
     </>
   )
