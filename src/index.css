@@ -2360,6 +2360,9 @@ nav[data-name='Navigation'] {
   width: 100%;
   height: auto;
   fill: currentColor;
+
+  --main-low: color-mix(in srgb, var(--main), #000 8%);
+  --middle: color-mix(in srgb, var(--behind), var(--high) 55%);
 }
 
 .mosaic:not([data-layout='wide']) {
@@ -2391,9 +2394,8 @@ nav[data-name='Navigation'] {
 }
 
 .mosaic-tile {
-  fill: none;
-  stroke: currentColor;
-  stroke-opacity: .3;
+  fill: var(--behind);
+  shape-rendering: crispEdges;
 }
 
 .mosaic-outline,

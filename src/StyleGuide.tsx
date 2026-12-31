@@ -112,7 +112,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
-      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 3 ? light : dark, '--signal': main.dark, '--behind': type.background, '--opposite': labelOn(type.background) } as CSSProperties}>
+      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 3 ? light : dark, '--signal': main.dark, '--behind': type.background, '--opposite': labelOn(type.background), '--low': colors[2].dark, '--high': kit.style.surface } as CSSProperties}>
         {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
       </div>
       <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>

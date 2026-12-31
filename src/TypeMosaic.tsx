@@ -50,8 +50,10 @@ export default function TypeMosaic({ mosaic, styles, layout, label }: { mosaic: 
   const { name, outline, large, weights, sample, brand, letters, accents, signs, phrase } = mosaic
   const place = layouts[layout]
   const [plain, accented, sign] = weights.map(([, weight]) => weight)
+  /** There are no lines between tiles: neighbours differ in the tone of their background. */
+  const tone = (index: number) => index % 2 ? 'var(--low)' : 'var(--middle)'
   const small = (cells: { text: string; weight: number; mark?: boolean }[], columns: number, [left, top]: Place) => cells.map(({ text, weight, mark }, index) => (
-    <Tile key={index} x={left + index % columns} y={top + Math.floor(index / columns)} width={1} height={1}>
+    <Tile key={index} x={left + index % columns} y={top + Math.floor(index / columns)} width={1} height={1} fill={tone(index % columns + Math.floor(index / columns))}>
       {mark && <rect className="mosaic-mark" width="100%" height="100%" />}
       <text className={mark ? 'mosaic-on' : undefined} x="25" y="35" fontSize="29" fontWeight={weight} textAnchor="middle">{text}</text>
     </Tile>
@@ -63,7 +65,10 @@ export default function TypeMosaic({ mosaic, styles, layout, label }: { mosaic: 
   const nameSize = Math.min(170, (place.name * cell - 56) / (name.length * .75))
   return (
     <svg className="mosaic" data-layout={layout} viewBox={`0 0 ${columns * cell} ${rows * cell}`} role="img" aria-label={label}>
-      <Tile x={0} y={0} width={4} height={place.name} fill="var(--main)">
+      {/* Behind the bright tiles, so that no dark hairline shows where they meet the next one or the edge. */}
+      <rect x={3 * cell} width={2 * cell} height={12 * cell} fill="var(--main)" />
+      <rect x={(place.second[0] + 7) * cell} y={place.second[1] * cell} width={2 * cell} height={8 * cell} fill="var(--opposite)" />
+      <Tile x={0} y={0} width={4} height={place.name} fill="var(--main-low)">
         <text className="mosaic-on" transform={`translate(${106 + nameSize * .365} ${place.name * cell - 28}) rotate(-90)`} fontSize={nameSize} fontWeight={weights[0][1]} textLength={place.name * cell - 56}>{name}</text>
       </Tile>
       <Tile x={place.outline[0]} y={place.outline[1]} width={12} height={12} fill="var(--main)">
@@ -72,12 +77,12 @@ export default function TypeMosaic({ mosaic, styles, layout, label }: { mosaic: 
       </Tile>
       <Tile x={place.first[0]} y={place.first[1]} width={8} height={8}><Large letter={large[0]} x={200} y={332} size={362} /></Tile>
       <Tile x={place.second[0]} y={place.second[1]} width={8} height={8} fill="var(--opposite)"><g className="mosaic-opposite"><Large letter={large[1]} x={236} y={452} size={600} /></g></Tile>
-      <Tile x={place.third[0]} y={place.third[1]} width={layout !== 'phone' ? 6 : 10} height={6}><Large letter={large[2]} x={layout !== 'phone' ? 150 : 250} y={254} size={284} /></Tile>
-      <Tile x={place.fourth[0]} y={place.fourth[1]} width={layout === 'wide' ? 6 : 8} height={layout === 'wide' ? 6 : 5}><g transform={layout === 'wide' ? 'translate(6 60) scale(.72)' : undefined}><Large letter={large[3]} x={200} y={236} size={300} /></g></Tile>
+      <Tile x={place.third[0]} y={place.third[1]} width={layout !== 'phone' ? 6 : 10} height={6} fill="var(--low)"><Large letter={large[2]} x={layout !== 'phone' ? 150 : 250} y={254} size={284} /></Tile>
+      <Tile x={place.fourth[0]} y={place.fourth[1]} width={layout === 'wide' ? 6 : 8} height={layout === 'wide' ? 6 : 5} fill="var(--high)"><g transform={layout === 'wide' ? 'translate(6 60) scale(.72)' : undefined}><Large letter={large[3]} x={200} y={236} size={300} /></g></Tile>
       {layout !== 'wide' && weights.map(([title, weight], index) => (
         <g key={title} fontWeight={weight}>
-          <Tile x={place.weights[0]} y={place.weights[1] + index * 3} width={3} height={3}><text x="75" y="102" fontSize="116" textAnchor="middle">{sample}</text></Tile>
-          <Tile x={place.weights[0] + 3} y={place.weights[1] + index * 3} width={5} height={3}><text x="24" y="76" fontSize="50">{title}</text><text x="24" y="116" fontSize="31">0123456789</text></Tile>
+          <Tile x={place.weights[0]} y={place.weights[1] + index * 3} width={3} height={3} fill={tone(index + 1)}><text x="75" y="102" fontSize="116" textAnchor="middle">{sample}</text></Tile>
+          <Tile x={place.weights[0] + 3} y={place.weights[1] + index * 3} width={5} height={3} fill={tone(index + 1)}><text x="24" y="76" fontSize="50">{title}</text><text x="24" y="116" fontSize="31">0123456789</text></Tile>
         </g>
       ))}
       {layout === 'wide' && styles.map(({ name: title, size, weight, tokens, short, family }, index) => {
@@ -86,11 +91,11 @@ export default function TypeMosaic({ mosaic, styles, layout, label }: { mosaic: 
         const middle = height * cell / 2
         return (
           <g key={title}>
-            <Tile x={place.weights[0]} y={y} width={6} height={height}>
+            <Tile x={place.weights[0]} y={y} width={6} height={height} fill={tone(index + 1)}>
               {tokens.map((words, line) => <text key={words} className="mosaic-label" x="16" y={middle} dy={`${line * 1.35 + .35}em`}>{words}</text>)}
               <text className="mosaic-label" x="16" y={middle} dy="-1em"><tspan data-name>{title}</tspan> {size}px {weight}</text>
             </Tile>
-            <Tile x={place.weights[0] + 6} y={y} width={10} height={height}>
+            <Tile x={place.weights[0] + 6} y={y} width={10} height={height} fill={tone(index + 1)}>
               <text x="20" y={middle + size * .35} fontSize={size} fontWeight={weight} style={{ fontFamily: family }}>{short}</text>
             </Tile>
           </g>
