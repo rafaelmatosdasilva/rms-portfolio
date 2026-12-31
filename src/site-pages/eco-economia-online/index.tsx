@@ -1,6 +1,6 @@
 import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
-import SelectedText from "../../SelectedText";
+import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
 import MotionImage from "../../MotionImage";
 import PortfolioVideo from "../../PortfolioVideo";
@@ -236,7 +236,7 @@ function HeaderMobile() {
         Architecture
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I335:58465;50:48283">
-        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
+        <Highlight>Modular</Highlight> Editorial Layouts
       </h3>
     </div>
   );
@@ -291,7 +291,7 @@ function HeaderMobile1() {
         Product
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:94862;50:48283">
-        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
+        Designed for modern <Highlight>news</Highlight> consumption
       </h3>
     </div>
   );
@@ -467,7 +467,7 @@ function HeaderMobile2() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I88:28172;67:1270184;50:48283">
-        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
+        Changing how <Highlight>Portugal</Highlight> reads financial news
       </h3>
     </div>
   );
@@ -1032,7 +1032,7 @@ function HeaderTablet() {
         Architecture
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I335:59091;50:48283">
-        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
+        <Highlight>Modular</Highlight> Editorial Layouts
       </h3>
     </div>
   );
@@ -1087,7 +1087,7 @@ function HeaderTablet1() {
         Product
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:94836;50:48283">
-        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
+        Designed for modern <Highlight>news</Highlight> consumption
       </h3>
     </div>
   );
@@ -1243,7 +1243,7 @@ function HeaderTablet2() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I88:28171;67:1270184;50:48283">
-        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
+        Changing how <Highlight>Portugal</Highlight> reads financial news
       </h3>
     </div>
   );
@@ -1808,7 +1808,7 @@ function HeaderLaptop() {
         Architecture
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I335:58342;50:48283">
-        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
+        <Highlight>Modular</Highlight> Editorial Layouts
       </h3>
     </div>
   );
@@ -1863,7 +1863,7 @@ function HeaderLaptop1() {
         Product
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:94810;50:48283">
-        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
+        Designed for modern <Highlight>news</Highlight> consumption
       </h3>
     </div>
   );
@@ -2038,7 +2038,7 @@ function HeaderLaptop2() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I88:28170;67:1270184;50:48283">
-        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
+        Changing how <Highlight>Portugal</Highlight> reads financial news
       </h3>
     </div>
   );
@@ -2593,7 +2593,7 @@ function HeaderDesktop() {
         Architecture
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I335:58588;50:48283">
-        <SelectedText color="#18d818">Modular</SelectedText> Editorial Layouts
+        <Highlight>Modular</Highlight> Editorial Layouts
       </h3>
     </div>
   );
@@ -2648,7 +2648,7 @@ function HeaderDesktop1() {
         Product
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:94784;50:48283">
-        Designed for modern <SelectedText color="#18d818">news</SelectedText> consumption
+        Designed for modern <Highlight>news</Highlight> consumption
       </h3>
     </div>
   );
@@ -2823,7 +2823,7 @@ function HeaderDesktop2() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I88:28169;67:1270184;50:48283">
-        Changing how <SelectedText color="#18d818">Portugal</SelectedText> reads financial news
+        Changing how <Highlight>Portugal</Highlight> reads financial news
       </h3>
     </div>
   );

@@ -2,7 +2,7 @@ import Compare from "../../Compare";
 import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
 import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
-import SelectedText from "../../SelectedText";
+import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
@@ -242,7 +242,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I50:48296;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight>metal</Highlight> and <Highlight>motion</Highlight>
       </h3>
     </div>
   );
@@ -303,7 +303,7 @@ function HeaderMobile1() {
         Renderings
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215602;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight>precision</Highlight> through <Highlight>stillness</Highlight>
       </h3>
     </div>
   );
@@ -347,7 +347,7 @@ function HeaderMobile2() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215638;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight>product</Highlight>
       </h3>
     </div>
   );
@@ -478,7 +478,7 @@ function HeaderMobile3() {
         Application
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215656;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight>safe</Highlight> operation
       </h3>
     </div>
   );
@@ -565,7 +565,7 @@ function HeaderMobile4() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I111:294180;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight>industrial scale</Highlight>
       </h3>
     </div>
   );
@@ -1139,7 +1139,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I50:48295;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight>metal</Highlight> and <Highlight>motion</Highlight>
       </h3>
     </div>
   );
@@ -1200,7 +1200,7 @@ function HeaderTablet1() {
         Renderings
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215601;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight>precision</Highlight> through <Highlight>stillness</Highlight>
       </h3>
     </div>
   );
@@ -1244,7 +1244,7 @@ function HeaderTablet2() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215637;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight>product</Highlight>
       </h3>
     </div>
   );
@@ -1355,7 +1355,7 @@ function HeaderTablet3() {
         Application
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215655;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight>safe</Highlight> operation
       </h3>
     </div>
   );
@@ -1442,7 +1442,7 @@ function HeaderTablet4() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I111:294179;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight>industrial scale</Highlight>
       </h3>
     </div>
   );
@@ -2016,7 +2016,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I50:48294;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight>metal</Highlight> and <Highlight>motion</Highlight>
       </h3>
     </div>
   );
@@ -2077,7 +2077,7 @@ function HeaderLaptop1() {
         Renderings
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215600;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight>precision</Highlight> through <Highlight>stillness</Highlight>
       </h3>
     </div>
   );
@@ -2121,7 +2121,7 @@ function HeaderLaptop2() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215636;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight>product</Highlight>
       </h3>
     </div>
   );
@@ -2251,7 +2251,7 @@ function HeaderLaptop3() {
         Application
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215654;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight>safe</Highlight> operation
       </h3>
     </div>
   );
@@ -2338,7 +2338,7 @@ function HeaderLaptop4() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I111:294178;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight>industrial scale</Highlight>
       </h3>
     </div>
   );
@@ -2901,7 +2901,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I50:48293;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight>metal</Highlight> and <Highlight>motion</Highlight>
       </h3>
     </div>
   );
@@ -2962,7 +2962,7 @@ function HeaderDesktop1() {
         Renderings
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215599;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight>precision</Highlight> through <Highlight>stillness</Highlight>
       </h3>
     </div>
   );
@@ -3006,7 +3006,7 @@ function HeaderDesktop2() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215635;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight>product</Highlight>
       </h3>
     </div>
   );
@@ -3136,7 +3136,7 @@ function HeaderDesktop3() {
         Application
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215653;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight>safe</Highlight> operation
       </h3>
     </div>
   );
@@ -3223,7 +3223,7 @@ function HeaderDesktop4() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I111:294177;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight>industrial scale</Highlight>
       </h3>
     </div>
   );

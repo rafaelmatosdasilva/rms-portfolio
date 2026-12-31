@@ -1,7 +1,7 @@
 import Compare from "../../Compare";
 import { SlagenLogoConstruction, SlagenLogoFinished } from "../../logos/Slagen";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
-import SelectedText from "../../SelectedText";
+import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
@@ -231,7 +231,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I139:3348;50:48283">
-        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
+        A timeless identity for contemporary <Highlight>gentlemen</Highlight>
       </h3>
     </div>
   );
@@ -289,7 +289,7 @@ function HeaderMobile1() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I160:3645;50:48283">
-        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
+        The digital <Highlight>tailoring</Highlight> experience
       </h3>
     </div>
   );
@@ -421,7 +421,7 @@ function HeaderMobile2() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I139:3362;67:1270184;50:48283">
-        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
+        From bespoke shirts to a trusted <Highlight>style partner</Highlight>
       </h3>
     </div>
   );
@@ -886,7 +886,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I139:3327;50:48283">
-        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
+        A timeless identity for contemporary <Highlight>gentlemen</Highlight>
       </h3>
     </div>
   );
@@ -944,7 +944,7 @@ function HeaderTablet1() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I160:3640;50:48283">
-        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
+        The digital <Highlight>tailoring</Highlight> experience
       </h3>
     </div>
   );
@@ -1056,7 +1056,7 @@ function HeaderTablet2() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I139:3341;67:1270184;50:48283">
-        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
+        From bespoke shirts to a trusted <Highlight>style partner</Highlight>
       </h3>
     </div>
   );
@@ -1521,7 +1521,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I139:3306;50:48283">
-        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
+        A timeless identity for contemporary <Highlight>gentlemen</Highlight>
       </h3>
     </div>
   );
@@ -1579,7 +1579,7 @@ function HeaderLaptop1() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I160:3635;50:48283">
-        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
+        The digital <Highlight>tailoring</Highlight> experience
       </h3>
     </div>
   );
@@ -1710,7 +1710,7 @@ function HeaderLaptop2() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I139:3320;67:1270184;50:48283">
-        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
+        From bespoke shirts to a trusted <Highlight>style partner</Highlight>
       </h3>
     </div>
   );
@@ -2163,7 +2163,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I139:3285;50:48283">
-        A timeless identity for contemporary <SelectedText color="#5295ff">gentlemen</SelectedText>
+        A timeless identity for contemporary <Highlight>gentlemen</Highlight>
       </h3>
     </div>
   );
@@ -2221,7 +2221,7 @@ function HeaderDesktop1() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I160:3630;50:48283">
-        The digital <SelectedText color="#5295ff">tailoring</SelectedText> experience
+        The digital <Highlight>tailoring</Highlight> experience
       </h3>
     </div>
   );
@@ -2352,7 +2352,7 @@ function HeaderDesktop2() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I139:3299;67:1270184;50:48283">
-        From bespoke shirts to a trusted <SelectedText color="#5295ff">style partner</SelectedText>
+        From bespoke shirts to a trusted <Highlight>style partner</Highlight>
       </h3>
     </div>
   );
