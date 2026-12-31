@@ -612,7 +612,7 @@ a:is(:hover, :focus-visible) .system-card-crop {
   }
 }
 
-/* Outlines each line of the title on hover. The next line starts while the one before is still being drawn. */
+/* Outlines each line of the title on hover. Strip by strip, each one from left to right. */
 .system-type svg {
   position: absolute;
   pointer-events: none;
@@ -628,7 +628,7 @@ a:is(:hover, :focus-visible) .system-card-crop {
 a:is(:hover, :focus-visible) .system-type svg {
   clip-path: inset(0);
   opacity: 1;
-  transition: clip-path 500ms cubic-bezier(.5, 0, .1, 1) calc(var(--line-index) * 130ms);
+  transition: clip-path 320ms cubic-bezier(.4, 0, .3, 1) calc(var(--line-index) * 220ms);
 }
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
