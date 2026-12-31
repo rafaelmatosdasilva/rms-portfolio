@@ -1573,30 +1573,38 @@ nav[data-name='Navigation'] {
   margin-top: -2px;
 }
 
-/* On narrow screens the table is only as wide as its text, with the scope in a single line. */
+/* On narrow screens the facts are a list, with each name on the left and its value on the right. */
 @container (max-width: 639.98px) {
   .project-facts:not(.project-scope) {
-    width: fit-content;
+    max-width: 300px;
     margin-top: 24px;
 
     dl {
-      grid-template-columns: auto auto;
+      grid-template-columns: 1fr;
     }
 
     dl > div {
-      padding: 8px 14px;
-    }
-
-    dl > div:last-child {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 12px;
+    }
+
+    dl > div + div {
+      border-top: var(--line) solid #ffffff2e;
+    }
+
+    dl > div + div::before {
+      top: 0;
+      mask: none;
     }
 
     dd {
       margin-top: 0;
       font-size: 14px;
       line-height: 20px;
+      text-align: right;
     }
   }
 }
