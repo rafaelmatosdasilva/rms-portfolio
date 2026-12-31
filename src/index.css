@@ -1443,30 +1443,25 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Compare.tsx: the same thing from its construction to its finished form, with a control at the bottom to drag through the steps. */
-@property --step {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
+/* Compare.tsx: the same thing from its construction to its finished form, with a ruler below it to drag through the steps. */
 .compare {
-  /* How far the outline and the finished version have come in, from left to right. */
-  --drawn: calc(min(var(--step), 1) * 100%);
-  --done: calc(clamp(0, var(--step) - (var(--steps) - 2), 1) * 100%);
+  --ruler-space: 88px;
 
   overflow: clip;
 }
 
 .compare-layers,
-.compare-before,
-.compare-after,
-:is(.compare-before, .compare-after) > div {
+.compare-layers > div,
+.compare-layers > div > div {
   position: absolute;
   inset: 0;
 }
 
-:is(.compare-before, .compare-after) > div > :is(img, picture, video),
+.compare-layers {
+  bottom: var(--ruler-space);
+}
+
+.compare-layers > div > div > :is(img, picture, video),
 .compare picture > img {
   width: 100%;
   height: 100%;
@@ -1474,41 +1469,27 @@ nav[data-name='Navigation'] {
   pointer-events: none;
 }
 
-.compare-before {
-  clip-path: inset(0 0 0 var(--done));
-}
-
-.compare-after {
-  clip-path: inset(0 calc(100% - var(--done)) 0 0);
-}
-
 /* The drawing of a logo is there twice, once for its grid and once for its outline. */
-.compare-outline {
-  clip-path: inset(0 calc(100% - var(--drawn)) 0 var(--done));
-}
-
-.compare-grid svg > :not(.logo-grid),
-.compare-outline .logo-grid {
+.compare:has(.compare-outline) .compare-before svg > :not(.logo-grid),
+.compare-outline .logo-grid,
+.compare:not([data-ready]) :is(.compare-before, .compare-outline) {
   display: none;
 }
 
-/* The logos never take more than 90% of the height of the screen, and stay clear of the control. */
+/* Logos never take more than 90% of the height of the screen. Pictures keep their shape, and the ruler goes below them. */
 .compare:has(.logo-grid) {
   min-height: 0;
   max-height: 90svh;
 
-  .compare-layers {
-    bottom: 72px;
-  }
-
   @media (max-width: 719px) {
     aspect-ratio: auto;
-    height: calc(64vw + 60px);
-
-    .compare-layers {
-      bottom: 60px;
-    }
+    height: calc(64vw + var(--ruler-space));
   }
+}
+
+.compare:not(:has(.logo-grid)) {
+  aspect-ratio: auto;
+  height: calc(56.25vw + var(--ruler-space));
 }
 
 /* The construction lines of every logo have one thickness on the page, whatever the size of the drawing. */
@@ -1525,81 +1506,81 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The control has one place for each step, and a round marker that is dragged between them. It looks like Button/Secondary. */
-.compare-control {
-  --cell: 88px;
-
+/* The ruler. One section for each step, and a plain line as the marker. */
+.compare-ruler {
   position: absolute;
-  bottom: 16px;
+  bottom: 12px;
   left: 50%;
-  display: grid;
-  grid-auto-columns: var(--cell);
-  grid-auto-flow: column;
-  height: 40px;
-  padding: 4px;
+  width: min(720px, 100vw - 2 * var(--page-margin, 20px));
+  height: 68px;
   translate: -50% 0;
-  background: #242424cc;
-  border-radius: 99px;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  cursor: grab;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  cursor: ew-resize;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.compare-control::before {
+.compare-ruler::before {
+  --tick: var(--line-mark) 0 var(--line), #0000 0;
+
   content: '';
   position: absolute;
-  inset: 4px auto 4px 4px;
-  width: var(--cell);
-  translate: calc(var(--step) * 100%) 0;
-  background: #ffffff24;
-  border: var(--line) solid #ffffff3d;
-  border-radius: inherit;
-  transition: border-color 300ms cubic-bezier(0, 0, .58, 1);
+  inset: 30px 0 auto;
+  height: 14px;
+  background:
+    linear-gradient(var(--line-mark) 0 0) 0 0 / 100% var(--line) no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps))),
+    repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / 30)) 0 0 / 100% 6px no-repeat;
 }
 
-.compare-control span {
-  position: relative;
-  display: grid;
-  place-items: center;
-  font: 700 14px / 20px 'Manrope:Bold', sans-serif;
-  color: var(--text-muted);
-  transition: color 300ms cubic-bezier(0, 0, .58, 1);
+.compare-marker {
+  position: absolute;
+  top: 16px;
+  left: calc(var(--at, 100) * 1%);
+  width: var(--line);
+  height: 32px;
+  translate: -50% 0;
+  background: var(--text-title);
 }
 
-.compare-control [data-current] {
+/* The arrows show that the marker can be dragged, until someone does. */
+.compare-marker output {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  translate: -50% 0;
   color: var(--text-title);
 }
 
-.compare[data-dragging] .compare-control {
-  cursor: grabbing;
+.compare-marker output::before,
+.compare-marker output::after {
+  content: '\2039' / '';
+  color: var(--text-muted);
 }
 
-@media (hover: hover) {
-  .compare-control:hover::before {
-    border-color: #ffffffe0;
-  }
+.compare-marker output::after {
+  content: '\203a' / '';
 }
 
-@media (min-width: 1140px) {
-  .compare-control {
-    --cell: 104px;
-
-    height: 48px;
-  }
-
-  .compare-control span {
-    font-size: 15px;
-  }
+.compare[data-taken] .compare-marker output::before,
+.compare[data-taken] .compare-marker output::after {
+  visibility: hidden;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .compare:not([data-dragging]) {
-    transition: --step 700ms cubic-bezier(.4, 0, .2, 1);
-  }
+.compare-steps {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(var(--steps), 1fr);
+}
+
+.compare-steps [data-current] {
+  color: var(--text-title);
 }
 
 /* The table under the title has its own guides, and on narrow screens these would run through it. */

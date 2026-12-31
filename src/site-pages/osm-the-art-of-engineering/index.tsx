@@ -323,7 +323,7 @@ function RenderingsMobile() {
         </div>
       </div>
       <Compare
-        steps={['Model', 'Render']}
+        steps={['model', 'render']}
         action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
@@ -1221,7 +1221,7 @@ function RenderingsTablet() {
         </div>
       </div>
       <Compare
-        steps={['Model', 'Render']}
+        steps={['model', 'render']}
         action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
@@ -2099,7 +2099,7 @@ function RenderingsLaptop() {
         </div>
       </div>
       <Compare
-        steps={['Model', 'Render']}
+        steps={['model', 'render']}
         action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
@@ -2985,7 +2985,7 @@ function RenderingsDesktop() {
         </div>
       </div>
       <Compare
-        steps={['Model', 'Render']}
+        steps={['model', 'render']}
         action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
