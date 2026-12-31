@@ -238,7 +238,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I61:770287;50:48283">
-        Where <Highlight>breath and heart</Highlight> unite in care
+        Where <Highlight color="var(--cpr-1)">breath and heart</Highlight> unite in care
       </h3>
     </div>
   );
@@ -300,7 +300,7 @@ function HeaderMobile1() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I61:770299;50:48283">
-        Clear access to <Highlight>life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-1)">life-saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -445,7 +445,7 @@ function HeaderMobile2() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I67:1267747;67:1270184;50:48283">
-        The brand that moves people to <Highlight>act</Highlight>
+        The brand that moves people to <Highlight color="var(--cpr-1)">act</Highlight>
       </h3>
     </div>
   );
@@ -922,7 +922,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I61:770256;50:48283">
-        Where <Highlight>breath and heart</Highlight> unite in care
+        Where <Highlight color="var(--cpr-1)">breath and heart</Highlight> unite in care
       </h3>
     </div>
   );
@@ -984,7 +984,7 @@ function HeaderTablet1() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I61:770268;50:48283">
-        Clear access to <Highlight>life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-1)">life-saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -1109,7 +1109,7 @@ function HeaderTablet2() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I67:1267746;67:1270184;50:48283">
-        The brand that moves people to <Highlight>act</Highlight>
+        The brand that moves people to <Highlight color="var(--cpr-1)">act</Highlight>
       </h3>
     </div>
   );
@@ -1586,7 +1586,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I61:770225;50:48283">
-        Where <Highlight>breath and heart</Highlight> unite in care
+        Where <Highlight color="var(--cpr-1)">breath and heart</Highlight> unite in care
       </h3>
     </div>
   );
@@ -1648,7 +1648,7 @@ function HeaderLaptop1() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I61:770237;50:48283">
-        Clear access to <Highlight>life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-1)">life-saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -1792,7 +1792,7 @@ function HeaderLaptop2() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I67:1267745;67:1270184;50:48283">
-        The brand that moves people to <Highlight>act</Highlight>
+        The brand that moves people to <Highlight color="var(--cpr-1)">act</Highlight>
       </h3>
     </div>
   );
@@ -2254,7 +2254,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I61:770194;50:48283">
-        Where <Highlight>breath and heart</Highlight> unite in care
+        Where <Highlight color="var(--cpr-1)">breath and heart</Highlight> unite in care
       </h3>
     </div>
   );
@@ -2316,7 +2316,7 @@ function HeaderDesktop1() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I61:770206;50:48283">
-        Clear access to <Highlight>life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-1)">life-saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -2460,7 +2460,7 @@ function HeaderDesktop2() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I67:1267744;67:1270184;50:48283">
-        The brand that moves people to <Highlight>act</Highlight>
+        The brand that moves people to <Highlight color="var(--cpr-1)">act</Highlight>
       </h3>
     </div>
   );

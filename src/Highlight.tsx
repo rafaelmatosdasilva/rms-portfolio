@@ -1,7 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
-/** The word that sets a title apart. A small ruler is drawn under it once, when the title comes into view (see index.css). */
-export default function Highlight({ children }: { children: ReactNode }) {
+/** The word that sets a title apart. A construction grid in the project colour is drawn behind it once, when the title comes into view (see index.css). */
+export default function Highlight({ color, children }: { color: string; children: ReactNode }) {
   const text = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -15,5 +15,5 @@ export default function Highlight({ children }: { children: ReactNode }) {
     return () => observer.disconnect()
   }, [])
 
-  return <em ref={text} className="highlight">{children}</em>
+  return <em ref={text} className="highlight" style={{ '--highlight': color } as CSSProperties}>{children}</em>
 }

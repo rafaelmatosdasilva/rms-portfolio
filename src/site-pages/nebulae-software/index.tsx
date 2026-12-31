@@ -222,7 +222,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I118:316217;50:48283">
-        A <Highlight>galactic</Highlight> visual identity for modern systems
+        A <Highlight color="var(--nebulae-1)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -427,7 +427,7 @@ function HeaderMobile1() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I118:316246;67:1270184;50:48283">
-        From visual identity to a platform for <Highlight>growth</Highlight>
+        From visual identity to a platform for <Highlight color="var(--nebulae-1)">growth</Highlight>
       </h3>
     </div>
   );
@@ -847,7 +847,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I118:316181;50:48283">
-        A <Highlight>galactic</Highlight> visual identity for modern systems
+        A <Highlight color="var(--nebulae-1)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -1048,7 +1048,7 @@ function HeaderTablet1() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I118:316210;67:1270184;50:48283">
-        From visual identity to a platform for <Highlight>growth</Highlight>
+        From visual identity to a platform for <Highlight color="var(--nebulae-1)">growth</Highlight>
       </h3>
     </div>
   );
@@ -1468,7 +1468,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I118:316145;50:48283">
-        A <Highlight>galactic</Highlight> visual identity for modern systems
+        A <Highlight color="var(--nebulae-1)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -1669,7 +1669,7 @@ function HeaderLaptop1() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I118:316174;67:1270184;50:48283">
-        From visual identity to a platform for <Highlight>growth</Highlight>
+        From visual identity to a platform for <Highlight color="var(--nebulae-1)">growth</Highlight>
       </h3>
     </div>
   );
@@ -2078,7 +2078,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I118:316109;50:48283">
-        A <Highlight>galactic</Highlight> visual identity for modern systems
+        A <Highlight color="var(--nebulae-1)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -2279,7 +2279,7 @@ function HeaderDesktop1() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I118:316138;67:1270184;50:48283">
-        From visual identity to a platform for <Highlight>growth</Highlight>
+        From visual identity to a platform for <Highlight color="var(--nebulae-1)">growth</Highlight>
       </h3>
     </div>
   );

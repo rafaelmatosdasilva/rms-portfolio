@@ -104,7 +104,7 @@ export default function HomeHeader() {
       <i aria-hidden className="home-header-line" />
       <i aria-hidden className="home-header-line" />
       <div className="home-header-copy">
-        <h1>Designing <Highlight>systems</Highlight> that keep <Highlight>brands</Highlight> alive.</h1>
+        <h1>Designing <Highlight color="var(--brand-500)">systems</Highlight> that keep <Highlight color="var(--brand-500)">brands</Highlight> alive.</h1>
         <div className="home-header-name">
           <p>Rafael Matos da Silva</p>
           <p>Freelance Design Systems and Brand Lead</p>
@@ -121,8 +121,7 @@ export default function HomeHeader() {
       <div className="portrait">
         <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
         <svg aria-hidden className="portrait-lines" viewBox="0 0 147 294">
-          <path d="M147 45a102 102 0 0 0 0 204" strokeDasharray="5 5" />
-          <path d="M45 84V196M18 147H147M75 75L147 147M147 74a73 73 0 0 0 0 146" strokeDasharray="5 5" opacity=".6" />
+          <path d="M147 45a102 102 0 0 0 0 204M34 111V183M18 147H147M75 75L147 147M147 74a73 73 0 0 0 0 146" strokeDasharray="5 5" />
         </svg>
         <span aria-hidden className="portrait-tones">
           {tones.map((style, index) => <i key={index} style={style as CSSProperties} />)}
