@@ -296,7 +296,7 @@ function HeaderMobile1() {
 }
 
 function LinksMobile() {
-  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }, { name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgMobile() {
@@ -335,6 +335,7 @@ function Frame12Mobile() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="57:544184">
         <img alt="Two articles on banking and economics, featuring Carioca and Lacerda's insights." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -1011,7 +1012,7 @@ function HeaderTablet1() {
 }
 
 function LinksTablet() {
-  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }, { name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function Frame12Tablet() {
@@ -1031,6 +1032,7 @@ function Frame12Tablet() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="57:544183">
         <img alt="Two articles on banking and economics, featuring Carioca and Lacerda's insights." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -1706,7 +1708,7 @@ function HeaderLaptop1() {
 }
 
 function LinksLaptop() {
-  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }, { name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgLaptop() {
@@ -1744,6 +1746,7 @@ function Frame12Laptop() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="57:544182">
         <img alt="Two articles on banking and economics, featuring Carioca and Lacerda's insights." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -2410,7 +2413,7 @@ function HeaderDesktop1() {
 }
 
 function LinksDesktop() {
-  return <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }, { name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgDesktop() {
@@ -2448,6 +2451,7 @@ function Frame12Desktop() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Website Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="57:544181">
         <img alt="Two articles on banking and economics, featuring Carioca and Lacerda's insights." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
