@@ -16,8 +16,8 @@ const notes: { name: string; value: string; x: number; angle: number; left?: boo
   { name: 'shirt', value: 'dark mode', x: 71, angle: 17 },
 ]
 
-/** The bars behind the photo, from top to bottom. */
-const tones = [{ '--tone': '62%', '--mix': '#fff' }, { '--tone': '82%', '--mix': '#fff' }, { '--tone': '100%' }, { '--tone': '78%' }, { '--tone': '58%' }, { '--tone': '42%' }, { '--tone': '28%' }]
+/** How strong each bar behind the photo is, from top to bottom. They fade out towards the top, where the construction lines take over. */
+const tones = [.14, .32, .56, .82, 1, 1, 1]
 
 /* The label, arrow and sizes of Button/Primary, as used on the project cards and pages. */
 function ButtonLabel({ children }: { children: string }) {
@@ -120,12 +120,12 @@ export default function HomeHeader() {
       </div>
       <div className="portrait">
         <button type="button" aria-label="Rafael Matos da Silva. Change the header color" onClick={press}>
-        <svg aria-hidden className="portrait-lines" viewBox="0 0 147 294">
-          <path d="M147 45a102 102 0 0 0 0 204M44 111V183M18 147H147M75 75L147 147M147 74a73 73 0 0 0 0 146" strokeDasharray="5 5" />
-        </svg>
         <span aria-hidden className="portrait-tones">
-          {tones.map((style, index) => <i key={index} style={style as CSSProperties} />)}
+          {tones.map((opacity, index) => <i key={index} style={{ opacity }} />)}
         </span>
+        <svg aria-hidden className="portrait-lines" viewBox="0 0 294 294">
+          <path d="M45 147a102 102 0 0 1 204 0M74 147a73 73 0 0 1 146 0M44 111V183M250 111V183M18 147H276M75 75L147 147M219 75L147 147" strokeDasharray="5 5" />
+        </svg>
         {/* The notes come before the photo, so their lines run behind the head. */}
         {notes.map(({ name, value, short, x, angle, left }) => (
           <span

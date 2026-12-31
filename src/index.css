@@ -1033,30 +1033,32 @@ a:is(:hover, :focus-visible) .system-type svg {
   border-radius: 0 0 calc(var(--circle) / 2) calc(var(--circle) / 2);
 }
 
-/* The half in colour, in horizontal bars. */
+/* The bottom of the circle, in horizontal bars of colour. */
 .portrait-tones {
   position: absolute;
   bottom: 0;
   left: 50%;
   display: flex;
-  width: calc(var(--circle) / 2);
+  width: var(--circle);
   height: var(--circle);
+  translate: -50%;
   flex-direction: column;
+  justify-content: flex-end;
   overflow: hidden;
-  border-radius: 0 calc(var(--circle) / 2) calc(var(--circle) / 2) 0;
+  border-radius: 50%;
 }
 
 .portrait-tones i {
-  flex: 1;
-  background: color-mix(in oklab, var(--brand-500) var(--tone), var(--mix, #050505));
+  flex: 0 0 9.5%;
+  background: var(--brand-500);
 }
 
-/* The half drawn with construction lines. All of them are dashed, so only the lines of the labels are solid. */
+/* The top half is drawn with construction lines. All of them are dashed, so only the lines of the labels are solid. */
 .portrait-lines {
   position: absolute;
   bottom: calc(var(--circle) * -.22);
   left: calc(50% - var(--circle) * .72);
-  width: calc(var(--circle) * .72);
+  width: calc(var(--circle) * 1.44);
   height: calc(var(--circle) * 1.44);
   fill: none;
   stroke: #ffffff4d;
