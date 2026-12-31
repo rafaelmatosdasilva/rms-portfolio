@@ -120,6 +120,7 @@ export const slagenGuide: Guide = {
   traits: { stroke: 'regular', ends: 'square', corners: 'square' },
   callouts: { stroke: { is: 'closed', at: [[33.6, 7.2]] }, ends: { at: [14.4, 40.8], to: [20.4, 45.8] } },
   icons,
+  matrix: { action: 'Fabric', other: 'Collar', label: 'Pocket', option: 'Customize', item: 'Frogmish', value: '90', detail: '€90', icons: ['shirt', 'collar', 'cuff'] },
   components: {
     feature,
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-arrow', path: 'M20 0H96V64H20L0 32Z' }, { name: 'corner-diagonal', path: 'M0 0H96L56 64H0Z' }],

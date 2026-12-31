@@ -2812,6 +2812,41 @@ nav[data-name='Navigation'] {
 }
 
 /* The components on one background. On the left the most telling one, the corners and the shadows, and next to them the small ones. */
+/* The foundations growing into components. It is never wider than its largest size, but its grid is. */
+.guide-matrix {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.guide-matrix-view { height: min(48.4vw, 696px); }
+
+.guide-matrix-view svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.matrix-grid,
+.matrix-line {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.matrix-grid { stroke-opacity: .07; }
+
+.matrix-line {
+  stroke-width: 1.5px;
+  stroke-opacity: .5;
+}
+
+@media (max-width: 999px) {
+  .guide-matrix-view { height: 62.5vw; }
+}
+
+@media (max-width: 719px) {
+  .guide-matrix-view { height: 148.7vw; }
+}
+
 .guide-components {
   grid-column: 1 / -1;
   display: grid;

@@ -136,6 +136,7 @@ export const ecoGuide: Guide = {
   traits: { stroke: 'regular', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'closed', at: [[24, 6]] }, ends: { at: [24, 27.6], to: [38, 38] }, corners: { at: [24, 42], to: [30, 46] } },
   icons,
+  matrix: { action: 'Explorar', other: 'Perfil', label: 'Mercados', option: 'Destaques', item: 'EDP', value: '15', detail: '2,554€', icons: ['comment', 'markets', 'favourites'] },
   components: {
     feature,
     corners: [{ name: 'corner-small', radius: '6px' }, { name: 'corner-card', radius: '8px' }, { name: 'corner-pill', radius: '99px' }],

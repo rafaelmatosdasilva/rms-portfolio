@@ -132,6 +132,7 @@ export const nebulaeGuide: Guide = {
   traits: { stroke: 'bold', ends: 'square', corners: 'round' },
   callouts: { stroke: { is: 'open', at: [[28.2, 9]] }, ends: { at: [27.4, 40], to: [32.4, 45] }, corners: { at: [32.7, 13], to: [36.6, 9.5] } },
   icons,
+  matrix: { action: 'cloud', other: 'code', label: 'network', option: 'security', item: 'branch', value: '100', detail: '100%', icons: ['terminal', 'cloud', 'network'] },
   components: {
     feature,
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-mark', radius: '30%' }, { name: 'corner-round', radius: '99px' }],

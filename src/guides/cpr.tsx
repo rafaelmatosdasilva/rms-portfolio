@@ -119,6 +119,7 @@ export const cprGuide: Guide = {
   traits: { stroke: 'regular', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'closed', at: [[24, 7.2]] }, ends: { at: [33.6, 33.2], to: [39.6, 37] }, corners: { at: [9.6, 40.8], to: [16, 46] } },
   icons,
+  matrix: { action: 'Comprar', other: 'Loja', label: 'Cursos', option: 'Formação', item: 'Manual', value: '16', detail: '€10', icons: ['member', 'course', 'cart'] },
   components: {
     feature,
     corners: [{ name: 'corner-medium', radius: '8px' }, { name: 'corner-label', radius: '8px 8px 8px 0' }, { name: 'corner-pill', radius: '99px' }],

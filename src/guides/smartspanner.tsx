@@ -138,6 +138,7 @@ export const smartspannerGuide: Guide = {
   traits: { stroke: 'regular', ends: 'square', corners: 'square' },
   callouts: { stroke: { is: 'closed', at: [[16.5, 15.54]] }, ends: { at: [35.88, 14.52], to: [39.5, 11.5] } },
   icons,
+  matrix: { action: 'Filter', other: 'Tasks', label: 'Reporting', option: 'Billing', item: 'Support', value: '563', detail: '46', icons: ['reporting', 'billing', 'support'] },
   components: {
     feature,
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-cut', path: 'M0 12L24 0H72L96 12V52L72 64H24L0 52Z' }, { name: 'corner-round', radius: '99px' }],

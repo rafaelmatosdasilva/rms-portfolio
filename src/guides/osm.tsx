@@ -124,6 +124,7 @@ export const osmGuide: Guide = {
   traits: { stroke: 'thin', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'open', at: [[32.29, 6.35], [40.88, 14.24]] }, ends: { at: [24, 12], to: [12.6, 1.8] }, corners: { at: [24, 36], to: [33.6, 45] } },
   icons,
+  matrix: { action: 'Automatic', other: 'Manual', label: 'Speed', option: 'Power', item: 'Session', value: '43', detail: '17:43', icons: ['manual', 'play', 'statistics'] },
   components: {
     feature,
     corners: [{ name: 'corner-card', radius: '3px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],

@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
+import ComponentMatrix, { type MatrixWords } from './ComponentMatrix'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
 type Detail = { at: [number, number]; to: [number, number] }
@@ -62,6 +63,8 @@ export type Guide = {
   }
   /** Icons on a 48px grid. */
   icons: Icon[]
+  /** What the components say that grow out of the foundations. */
+  matrix: MatrixWords
   /** The components, on one background. */
   components: {
     /** The most telling one, with three or four <Token> labels in it. */
@@ -180,7 +183,7 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, components: { feature, corners, shadows, kit }, layouts } = guide
+  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, matrix, components: { feature, corners, shadows, kit }, layouts } = guide
   const { title, text } = type
   const { traits, callouts } = guide
   const details = ([['ends', callouts.ends], ['corners', callouts.corners]] as const).flatMap(([name, detail]) => detail ? [{ ...detail, label: `${traits[name]} ${name}` }] : [])
@@ -285,6 +288,19 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
         </div>
         <Icons icons={icons} ring={ring} />
+      </div>
+
+      <div className="guide-tile guide-matrix" style={{ background: type.background, '--ink': neutral } as CSSProperties}>
+        <ComponentMatrix
+          label={`The colour, type, corner and icon of ${project} growing into its components, such as a button, a field, a menu and a chart`}
+          words={matrix}
+          paths={Object.fromEntries(matrix.icons.map(name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return [name, ring + path + accent] }))}
+          look={{
+            main: main.dark, onMain: labelOn(main.dark), card: third.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${type.background})`,
+            font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
+            stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
+          }}
+        />
       </div>
 
       <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
