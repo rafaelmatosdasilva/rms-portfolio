@@ -148,19 +148,12 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
   })
   outline += `V${bottom - 4}q0 4-4 4H${left + 4}q-4 0-4-4`
   const shared = rights.slice(1).map((right, i) => `M${left} ${edges[i + 1]}H${Math.min(right, rights[i]) - (right === rights[i] ? 0 : 4)}`).join('')
-  // Each line has its own slice of the drawing, from its top edge to just above the next one, so it can be drawn in turn.
-  const slices = [edges[0] - 1, ...edges.slice(1, -1).map(edge => edge - 5), bottom + 1]
+  const box = { left: left - 1, top: edges[0] - 1, width: Math.max(...rights) - left + 2, height: bottom - edges[0] + 2 }
   return (
     <div aria-hidden className="system-type" style={{ '--project': `var(${token}-1)` } as CSSProperties}>
-      {lines.map((_, i) => {
-        const height = slices[i + 1] - slices[i]
-        const width = Math.max(rights[i], rights[i - 1] ?? 0) - left
-        return (
-          <svg key={i} style={{ left: left - 1, top: slices[i], width: width + 2, height, '--line-index': i } as CSSProperties} viewBox={`${left - 1} ${slices[i]} ${width + 2} ${height}`}>
-            <path d={outline + shared} />
-          </svg>
-        )
-      })}
+      <svg style={box} viewBox={`${box.left} ${box.top} ${box.width} ${box.height}`}>
+        <path d={outline + shared} />
+      </svg>
     </div>
   )
 }

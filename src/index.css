@@ -612,7 +612,7 @@ a:is(:hover, :focus-visible) .system-card-crop {
   }
 }
 
-/* Outlines each line of the title on hover. Strip by strip, each one from left to right. */
+/* Outlines each line of the title on hover. All lines together, from left to right. */
 .system-type svg {
   position: absolute;
   pointer-events: none;
@@ -628,7 +628,28 @@ a:is(:hover, :focus-visible) .system-card-crop {
 a:is(:hover, :focus-visible) .system-type svg {
   clip-path: inset(0);
   opacity: 1;
-  transition: clip-path 320ms cubic-bezier(.4, 0, .3, 1) calc(var(--line-index) * 220ms);
+  transition: clip-path 600ms cubic-bezier(.4, 0, .2, 1);
+}
+
+/* The loading animation of the ECO logo. */
+.loading-logo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 33px;
+  stroke-linecap: round;
+}
+
+.loading-logo path {
+  transform-origin: 700px 415.3px;
+  animation: loading-logo-turn 1260ms cubic-bezier(.4, .6, .3, .9) infinite;
+}
+
+.loading-logo path:last-child {
+  animation-timing-function: cubic-bezier(.4, .4, .7, 1);
+}
+
+@keyframes loading-logo-turn {
+  to { transform: rotate(360deg); }
 }
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
@@ -697,7 +718,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   margin-inline: -12px;
   font-size: calc(8.7vw - 2px);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -833,15 +854,15 @@ a:is(:hover, :focus-visible) .system-type svg {
 
   position: absolute;
   z-index: -1;
-  /* Three rows, with a line on the base of the letters, and as many whole columns as the word needs. */
-  top: calc(50% + .216em);
+  /* Three rows, centred on the letters of the word, and as many whole columns as it needs. The sides stay open. */
+  top: calc(50% + var(--middle));
   left: 50%;
-  width: calc(round(100% + .15em, var(--cell)) + var(--line));
+  width: round(100% + .15em, var(--cell));
   height: calc(3 * var(--cell) + var(--line));
   translate: -50% -50%;
   background:
     linear-gradient(var(--grid) 0 var(--line), #0000 0) 0 0 / var(--cell) var(--cell),
-    linear-gradient(90deg, var(--grid) 0 var(--line), #0000 0) 0 0 / var(--cell) var(--cell);
+    linear-gradient(90deg, var(--grid) 0 var(--line), #0000 0) calc((var(--cell) - var(--line)) / 2) 0 / var(--cell) var(--cell);
   clip-path: inset(0 100% 0 0);
   transition: clip-path 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
   content: '';

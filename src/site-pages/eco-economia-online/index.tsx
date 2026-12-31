@@ -2,7 +2,7 @@ import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
-import MotionImage from "../../MotionImage";
+import LoadingLogo from "../../LoadingLogo";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
@@ -16,7 +16,6 @@ const imgImg = "/assets/8506c7313af365410e09dd1cb0457983efdd1020.png";
 const imgImg1 = "/assets/552d665e4c7761ae3e3f36c2ee2398533ca694f1.png";
 const imgImg2 = "/assets/48d96c189865f24407f600dbd9833e238dc9cdf3.png";
 const imgImg3 = "/assets/7a65f74aa135735963da8dbc370fd7aef39e7007.png";
-const imgImg4 = "/assets/6c8a19cbca758ce2b20d5e3236f7cf524cf87ad7.png";
 const imgImg5 = "/assets/44def7d49dac7e261ab7fa575f98d7a906ec2c93.png";
 const imgImg6 = "/assets/c25c4c0d53fbbd1a1ea6c474d182a8b7ae77912e.png";
 const imgImg7 = "/assets/7eabd279f0e45dc80f02188fe4184d9f11ddce3c.png";
@@ -399,7 +398,7 @@ function Frame12Mobile() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6213">
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95954">
-        <MotionImage alt="Logo loading animation" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95960">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
@@ -1176,7 +1175,7 @@ function Frame12Tablet() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6212">
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95953">
-        <MotionImage alt="Logo loading animation" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95959">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
@@ -1970,7 +1969,7 @@ function Frame12Laptop() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6214">
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95952">
-        <MotionImage alt="Logo loading animation" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95958">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
@@ -2755,7 +2754,7 @@ function Frame12Desktop() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6215">
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95951">
-        <MotionImage alt="Logo loading animation" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <div className="aspect-[1680/1680] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95957">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />

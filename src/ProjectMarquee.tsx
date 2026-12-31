@@ -58,7 +58,7 @@ export function MarqueeRow({ children, direction, itemClassName, ...source }: So
       const width = sequenceElement.getBoundingClientRect().width;
       if (!viewportWidth || !width) return;
       const start = sequenceElement.getBoundingClientRect().left;
-      setItems(Array.from(sequenceElement.querySelectorAll<HTMLElement>(':scope > [data-name="Img"]'), item => {
+      setItems(Array.from(sequenceElement.querySelectorAll<HTMLElement>(':scope > :not(.marquee-notes)'), item => {
         const box = item.getBoundingClientRect();
         return { x: box.left - start, width: box.width, colors: colorsOf[item.querySelector('img')?.getAttribute('src')?.match(/[0-9a-f]{40}/)?.[0] ?? ''] ?? [] };
       }));
