@@ -102,6 +102,8 @@ function liftGrid(hero: HTMLElement) {
   layer.style.borderRadius = corners(start, start)
   tiles.forEach((tile, index) => { tile.style.transform = slide(index, start, start) })
   document.body.append(layer)
+  // Two half transparent grids on top of each other would look brighter.
+  hero.style.visibility = 'hidden'
 
   return {
     /** Keeps the copy in place on screen when the new page starts at another scroll position. */
@@ -112,10 +114,12 @@ function liftGrid(hero: HTMLElement) {
     },
     async land(target: HTMLElement | undefined) {
       if (!target) {
+        hero.style.visibility = ''
         await layer.animate({ opacity: 0 }, { duration: 200, fill: 'both' }).finished.catch(() => {})
         layer.remove()
         return
       }
+      target.dataset.landing = ''
       const end = measure(target)
       const base = end.grid.width > start.grid.width ? end : start
       const place = layOut(base)
@@ -161,6 +165,7 @@ function liftGrid(hero: HTMLElement) {
         await Promise.race([Promise.all(images), new Promise(resolve => setTimeout(resolve, 1000))])
       } finally {
         target.style.visibility = ''
+        delete target.dataset.landing
         layer.remove()
       }
     },

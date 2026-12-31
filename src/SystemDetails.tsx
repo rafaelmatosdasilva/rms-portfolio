@@ -46,12 +46,13 @@ function mainText(root: Element, card: HTMLElement): Text {
   const node = Array.from(text.childNodes).find(child => child.textContent!.trim())!
   const range = document.createRange()
   const rows: { words: string; x: number; y: number }[] = []
-  for (const { 0: word, index } of node.textContent!.matchAll(/\S+/g)) {
+  // Browsers may also break a line after a hyphen, so both sides of it count as words.
+  for (const { 0: word, index } of node.textContent!.matchAll(/[^\s-]+-*|-+/g)) {
     range.setStart(node, index)
     range.setEnd(node, index + word.length)
     const box = range.getBoundingClientRect()
     const row = rows.at(-1)
-    if (row && Math.abs(row.y - box.top) < box.height / 2) row.words += ` ${word}`
+    if (row && Math.abs(row.y - box.top) < box.height / 2) row.words += /\s/.test(node.textContent![index - 1]) ? ` ${word}` : word
     else rows.push({ words: word, x: box.left, y: box.top })
   }
   const style = getComputedStyle(text)

@@ -279,6 +279,11 @@
       transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), margin-block-start 400ms cubic-bezier(.42, 0, .58, 1);
     }
 
+    /* A long title and its button can be taller than the image. The row keeps its height, so nothing below moves on hover. */
+    a[data-name='Case Study Card'] [data-name='Content'] {
+      margin-block: -24px;
+    }
+
     a[data-name='Case Study Card']:is(:hover, :focus-visible) > div > div > [data-name='Background'] {
       opacity: 1;
     }
@@ -302,6 +307,13 @@
         --grid-hover: 1;
 
         animation-play-state: running;
+      }
+
+      /* While a grid flies back to its card, the card waits with its own movement (see page-transitions.ts). */
+      a[data-name='Case Study Card'] [data-landing] div:has(> [data-grid-tile]) {
+        --grid-hover: 0 !important;
+
+        transition: none;
       }
 
       a[data-name='Case Study Card'] [data-grid-tile] {
@@ -1017,7 +1029,7 @@ h3:has(.highlight) {
   background: color-mix(in oklab, var(--brand-500) var(--tone), var(--mix, #050505));
 }
 
-/* The half drawn with construction lines, up to the line in the middle. */
+/* The half drawn with construction lines. */
 .portrait-lines {
   position: absolute;
   bottom: calc(var(--circle) * -.22);
@@ -1032,16 +1044,6 @@ h3:has(.highlight) {
 
 .portrait-lines * {
   vector-effect: non-scaling-stroke;
-}
-
-.portrait-split {
-  position: absolute;
-  top: -20px;
-  bottom: -16px;
-  left: calc(50% - var(--line) / 2);
-  width: var(--line);
-  background: linear-gradient(#fff0, #ffffff80 20% 80%, #fff0);
-  pointer-events: none;
 }
 
 .portrait-photo {

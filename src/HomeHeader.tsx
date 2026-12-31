@@ -11,13 +11,13 @@ const variants = [undefined, '--eco-1', '--osm-1', '--smartspanner-1', '--nebula
  * edge is where the line leaves the circle or the hair, so every line reaches equally far out. Phones use the short value.
  */
 const notes: { name: string; value: string; x: number; y: number; edge: number; left?: boolean; short?: string }[] = [
-  { name: 'hair', value: 'z-index: 999', x: 36, y: 15, edge: 32, left: true },
-  { name: 'glasses', value: 'required', x: 67.7, y: 37.2, edge: 89 },
-  { name: 'shirt', value: 'dark mode', x: 29, y: 85, edge: 17.1, left: true },
+  { name: 'hair', value: 'z-index: 999', x: 62, y: 13, edge: 69 },
+  { name: 'glasses', value: 'required', x: 35, y: 37.2, edge: 11, left: true },
+  { name: 'shirt', value: 'dark mode', x: 71, y: 85, edge: 82.9 },
 ]
 
 /** The bars behind the photo, from top to bottom. */
-const tones = [{ '--tone': '62%', '--mix': '#fff' }, { '--tone': '82%', '--mix': '#fff' }, { '--tone': '100%' }, { '--tone': '78%' }, { '--tone': '58%' }, { '--tone': '40%' }]
+const tones = [{ '--tone': '62%', '--mix': '#fff' }, { '--tone': '82%', '--mix': '#fff' }, { '--tone': '100%' }, { '--tone': '78%' }, { '--tone': '58%' }, { '--tone': '42%' }, { '--tone': '28%' }]
 
 /* The label, arrow and sizes of Button/Primary, as used on the project cards and pages. */
 function ButtonLabel({ children }: { children: string }) {
@@ -127,7 +127,6 @@ export default function HomeHeader() {
         <span aria-hidden className="portrait-tones">
           {tones.map((style, index) => <i key={index} style={style as CSSProperties} />)}
         </span>
-        <span aria-hidden className="portrait-split" />
         <span className="portrait-photo">
           <img ref={fadeIn} alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
         </span>
