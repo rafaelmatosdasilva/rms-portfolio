@@ -205,11 +205,6 @@
     }
   }
 
-  [data-name='Button/Primary'] [data-name='Icon'] {
-    width: 12px;
-    height: 12px;
-  }
-
   /* Trace the link itself, keeping the ring inside its edges to avoid clipping. */
   a[data-name='Case Study Card']:focus-visible {
     outline-color: transparent;
@@ -822,15 +817,18 @@ a:is(:hover, :focus-visible) .system-type svg {
 
   position: absolute;
   z-index: -1;
-  /* Three rows, centred on the letters of the word, and as many whole columns as it needs. The sides stay open. */
+  /* Three rows, centred on the letters of the word, and as many whole columns as it needs. All four sides stay open. */
   top: calc(50% + var(--middle));
   left: 50%;
   width: round(100% + .15em, var(--cell));
   height: calc(3 * var(--cell) + var(--line));
   translate: -50% -50%;
-  background:
-    linear-gradient(var(--grid) 0 var(--line), #0000 0) 0 0 / var(--cell) var(--cell),
-    linear-gradient(90deg, var(--grid) 0 var(--line), #0000 0) calc((var(--cell) - var(--line)) / 2) 0 / var(--cell) var(--cell);
+  background: var(--grid);
+  /* One shape. Drawn as separate lines, they would get lighter where they cross. */
+  mask:
+    linear-gradient(#000 0 0) 0 var(--cell) / 100% var(--line) no-repeat,
+    linear-gradient(#000 0 0) 0 calc(2 * var(--cell)) / 100% var(--line) no-repeat,
+    linear-gradient(90deg, #000 0 var(--line), #0000 0) calc((var(--cell) - var(--line)) / 2) 0 / var(--cell) var(--cell);
   clip-path: inset(0 100% 0 0);
   transition: clip-path 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
   content: '';
@@ -1407,6 +1405,37 @@ nav[data-name='Navigation'] {
   nav[data-name='Navigation'] :is(p, a > div > div) {
     transition: none;
   }
+}
+
+/* The primary button gets lighter on hover, and its arrow is drawn once more, from its base to its tip. */
+[data-name='Button/Primary'] {
+  &,
+  > div > div > [data-name='Background'] {
+    box-shadow: inset 0 0 0 99px #fff0;
+    transition: box-shadow 200ms ease-out, scale 300ms cubic-bezier(.215, .61, .355, 1);
+  }
+
+  @media (hover: hover) {
+    &:hover,
+    &:hover > div > div > [data-name='Background'] {
+      box-shadow: inset 0 0 0 99px #ffffff2e;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover [data-name='Icon'] path {
+        animation: arrow-draw 420ms cubic-bezier(.3, 0, .2, 1);
+      }
+    }
+  }
+
+  &:active {
+    scale: .97;
+  }
+}
+
+@keyframes arrow-draw {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 }
 
 /* The secondary button is one component, with a label, with only an icon, or as the handle of a comparison. */
