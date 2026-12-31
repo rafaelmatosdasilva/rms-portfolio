@@ -1251,6 +1251,10 @@ a:is(:hover, :focus-visible) .system-type svg {
     .system-crop {
       display: none;
     }
+
+    .system-row {
+      padding-inline: 16px;
+    }
   }
 
   #main-content a[data-name='Case Study Card'] {
