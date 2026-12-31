@@ -2558,7 +2558,8 @@ nav[data-name='Navigation'] {
   .guide-identity {
     --cell: calc(100vw / 8);
 
-    grid-template: 'main' auto 'letter' auto 'pairs' auto 'scale' auto 'others' var(--cell) / minmax(0, 1fr) !important;
+    /* The secondary colours follow the main ones, away from the icons. */
+    grid-template: 'main' auto 'letter' auto 'pairs' auto 'others' var(--cell) 'scale' auto / minmax(0, 1fr) !important;
   }
 
   .guide-box,
