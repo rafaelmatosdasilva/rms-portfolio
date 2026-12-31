@@ -29,7 +29,7 @@ export type Guide = {
     sizes: Record<string, number>
     weights: Record<string, number>
     /** The text styles, from the largest, each with words of the project. */
-    styles: { size: string; weight: string; text: string; font?: 'text' }[]
+    styles: { size: string; weight: string; text: string; font?: 'text'; /** How long the words are at a font size of 1, for the large ones. Measure it again when they change. */ width?: number }[]
   }
   /** The lines and circles that the large icon really follows, as [x, y, radius] for the circles. They are counted in squares from the
       middle of the grid. The stroke is one or two squares wide, so it always fills whole squares. */
@@ -80,6 +80,17 @@ const light = '#ffffff'
 /** How large the samples are drawn, the same on every project. The sizes of the project itself are in its tokens. */
 const previews: Record<string, number> = { xxl: 84, xl: 58, l: 40, m: 28, s: 19, xs: 14 }
 
+/** On phones the large samples run from margin to margin, each clearly smaller than the one before. In % of the width. */
+function fills(styles: Guide['type']['styles']) {
+  let room = 100
+  return styles.map(({ width }) => {
+    if (!width) return undefined
+    const size = Math.min(98.5 / width, room)
+    room = size * .74
+    return size.toFixed(2)
+  })
+}
+
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(start => {
     const value = parseInt(hex.slice(start, start + 2), 16) / 255
@@ -113,6 +124,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const edges = (place: number) => [place - half, place + half].map(edge => 24 + edge * square)
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const { arrangement } = type.mosaic
+  const filled = fills(type.styles)
   /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, with Mode Dark right below. */
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
     {mode === 'light' && <b>{token}</b>}
@@ -152,11 +164,11 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
         </div>
         <div className="guide-scale">
-          {type.styles.map(({ size, weight, text: words, font }) => (
+          {type.styles.map(({ size, weight, text: words, font }, index) => (
             <div key={size}>
               <b>{size.toUpperCase()}</b>
               <p><span>{prefix}-font-size-{size} {type.sizes[size]}px</span><span>{prefix}-font-weight-{size} {type.weights[weight]}</span></p>
-              <p className="guide-sample" style={{ '--step': previews[size], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] } as CSSProperties}>{words}</p>
+              <p className="guide-sample" style={{ '--step': previews[size], '--fill': filled[index], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] } as CSSProperties}>{words}</p>
             </div>
           ))}
         </div>

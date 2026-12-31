@@ -2640,8 +2640,25 @@ nav[data-name='Navigation'] {
     font-size: 4.4vw;
   }
 
+  /* A poster of the typeface: the large words fill the width, and the small ones stay small below them. */
+  .guide-scale {
+    container-type: inline-size;
+    gap: 36px;
+    padding-block: 40px 44px;
+  }
+
+  .guide-scale > div {
+    row-gap: 10px;
+  }
+
+  .guide-scale > div:first-child .guide-sample {
+    color: var(--signal);
+  }
+
   .guide-sample {
-    font-size: calc(8px + var(--step) * .11vw);
+    grid-column: 1 / -1;
+    font-size: max(12px, calc(var(--fill, var(--step) * .26) * 1cqw));
+    line-height: 1.08;
   }
 }
 
