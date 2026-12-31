@@ -189,7 +189,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     }
   }, [drawing, names])
 
-  const enlarged = { '--zoom': zoom, scale: zoom } as CSSProperties
+  const enlarged = { '--zoom': zoom } as CSSProperties
 
   return (
     <div ref={frame} className={`compare ${className}`} data-name="Compare">

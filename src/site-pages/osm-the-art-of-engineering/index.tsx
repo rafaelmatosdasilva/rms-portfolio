@@ -281,7 +281,7 @@ function BrandMobile() {
         </div>
       </div>
       <Compare
-        zoom={1.325}
+        zoom={1.25}
         action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
@@ -1179,7 +1179,7 @@ function BrandTablet() {
         </div>
       </div>
       <Compare
-        zoom={1.325}
+        zoom={1.25}
         action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
@@ -2057,7 +2057,7 @@ function BrandLaptop() {
         </div>
       </div>
       <Compare
-        zoom={1.325}
+        zoom={1.25}
         action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
@@ -2943,7 +2943,7 @@ function BrandDesktop() {
         </div>
       </div>
       <Compare
-        zoom={1.325}
+        zoom={1.25}
         action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"

@@ -390,7 +390,7 @@ function IdentityMobile() {
       </div>
       <ContextMobile />
       <Compare
-        zoom={1.35}
+        zoom={1.5}
         action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
@@ -1011,7 +1011,7 @@ function IdentityTablet() {
       </div>
       <ContextTablet />
       <Compare
-        zoom={1.35}
+        zoom={1.5}
         action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
@@ -1632,7 +1632,7 @@ function IdentityLaptop() {
       </div>
       <ContextLaptop />
       <Compare
-        zoom={1.35}
+        zoom={1.5}
         action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
@@ -2242,7 +2242,7 @@ function IdentityDesktop() {
       </div>
       <ContextDesktop />
       <Compare
-        zoom={1.35}
+        zoom={1.5}
         action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"

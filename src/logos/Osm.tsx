@@ -9,14 +9,14 @@ const lines = [
   'M884.7 505.5H973A98.7 101.9 0 0 1 973 709.3H797',
   'M1124 479.7V680A33.4 33.2 0 0 0 1190.8 680V470.8L1277.3 565.3L1324.7 515.6',
 ]
-const edge = edgeAt(1.325)
+const edge = edgeAt(1.25)
 
 /** How the logo is drawn: its outline, the grid it sits on and the circles behind its curves. */
 export function OsmLogoConstruction() {
   return (
     <LogoFrame>
       <Grid
-        zoom={1.325}
+        zoom={1.25}
         x={[412, 479, 583, 688, 755, 785.5, 873, 895, 972.5, 994.5, 1083, 1124, 1191, 1277, 1366, 1432]}
         y={[369.5, 371.5, 438.5, 506, 573.5, 640.5, 709.5, 711.5]}
         circles={<>

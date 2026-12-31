@@ -1467,6 +1467,15 @@ nav[data-name='Navigation'] {
   bottom: var(--ruler-space);
 }
 
+.compare-layers > div > div {
+  scale: var(--zoom, 1);
+
+  /* The widest logo still has to fit between the margins. */
+  @media (max-width: 719px) {
+    scale: min(var(--zoom, 1), 1.38);
+  }
+}
+
 .compare-layers > div > div > :is(img, picture, video),
 .compare picture > img {
   width: 100%;
