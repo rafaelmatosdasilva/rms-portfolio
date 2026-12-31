@@ -1284,7 +1284,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   color: var(--text-muted);
 }
 
-/* The dashed line of a label. It starts at the text, turns twice and is cut where it reaches the photo. */
+/* The dashed line of a label. It starts at the text, turns twice and is cut where it reaches what it names. */
 .portrait-note-line {
   position: absolute;
   inset: calc(var(--rise) * -1) 0 calc(var(--line) * -1);
@@ -1298,9 +1298,9 @@ a:is(:hover, :focus-visible) .system-type svg {
   width: 400px;
   height: 26px;
   fill: none;
-  stroke: #ffffff8c;
+  stroke: #ffffffb8;
   stroke-width: var(--line);
-  stroke-dasharray: 5 4;
+  stroke-dasharray: 3 3;
 }
 
 .portrait-note-line svg:last-child {

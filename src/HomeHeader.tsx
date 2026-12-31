@@ -8,11 +8,11 @@ const variants = [undefined, '--eco-primary', '--osm-primary', '--smartspanner-p
 
 
 /**
- * Notes that describe the photo as if it were a component. x is where the line starts, behind the head, in % of the photo.
+ * Notes that describe the photo as if it were a component. x is where the line ends, on the photo, in % of its width.
  * angle is where the label sits around the circle, always at the same distance from it. Phones use the short value.
  */
 const notes: { name: string; value: string; x: number; angle: number; left?: boolean; short?: string }[] = [
-  { name: 'hair', value: 'z-index: 999', x: 58, angle: -60 },
+  { name: 'hair', value: 'z-index: 999', x: 60, angle: -60 },
   { name: 'glasses', value: 'required', x: 35, angle: -29, left: true },
   { name: 'shirt', value: 'dark mode', x: 71, angle: 17 },
 ]
@@ -119,7 +119,10 @@ export default function HomeHeader() {
         <svg aria-hidden className="portrait-lines" viewBox="0 0 294 294">
           <path d="M45 147a102 102 0 0 1 204 0a102 102 0 0 1-204 0M70.5 147a76.5 76.5 0 0 1 153 0a76.5 76.5 0 0 1-153 0M18 147H276M75 75L147 147M219 75L147 147" />
         </svg>
-        {/* The notes come before the photo, so their lines run behind the head. */}
+        <span className="portrait-photo">
+          <img ref={fadeIn} alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
+        </span>
+        {/* The notes come after the photo, so their lines reach what they name. */}
         {notes.map(({ name, value, short, x, angle, left }) => (
           <span
             key={name}
@@ -139,9 +142,6 @@ export default function HomeHeader() {
             </span>
           </span>
         ))}
-        <span className="portrait-photo">
-          <img ref={fadeIn} alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
-        </span>
         </button>
       </div>
     </header>
