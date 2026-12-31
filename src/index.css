@@ -1319,7 +1319,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 }
 
-/* Scrolling down leaves only the icon of the Home button. */
+/* Scrolling down leaves only the icon of the Home button. The label comes back on hover. */
 nav[data-name='Navigation'] {
   p {
     max-width: 64px;
@@ -1333,13 +1333,15 @@ nav[data-name='Navigation'] {
   }
 }
 
-[data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) p {
-  max-width: 0;
-  opacity: 0;
-}
+[data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible, :hover) {
+  p {
+    max-width: 0;
+    opacity: 0;
+  }
 
-[data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) > div > div {
-  gap: 0;
+  > div > div {
+    gap: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
