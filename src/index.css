@@ -36,11 +36,11 @@
   font-display: swap;
 }
 
-/* The technical labels. One weight and width of Martian Mono, whose letters are larger than their size suggests. */
+/* The technical labels. Martian Mono in one width, from medium to bold. */
 @font-face {
   font-family: 'Martian Mono';
   src: url('/assets/fonts/MartianMono.woff2') format('woff2');
-  font-weight: 500;
+  font-weight: 500 700;
   font-display: swap;
 }
 
@@ -400,8 +400,10 @@
   /* The four whites used for text, and the shared colour of the crop marks. */
   --text-title: #ffffffe0;
   --text-body: #ffffffb8;
-  --text-muted: #ffffff8f;
-  --text-note: #ffffff80;
+  --text-muted: #ffffffa3;
+  --text-note: #ffffffa3;
+  /* Every technical label uses this size, the smallest text on the site. */
+  --font-label: 500 11px / 16px 'Martian Mono', monospace;
   --line-mark: #ffffff66;
 }
 
@@ -458,7 +460,7 @@
 .system-edge,
 .system-small {
   pointer-events: none;
-  font: 500 10px / 16px 'Martian Mono', monospace;
+  font: var(--font-label);
   font-variant-ligatures: none;
   color: var(--text-note);
 }
@@ -587,8 +589,15 @@ a:is(:hover, :focus-visible) .system-name {
   box-shadow: inset 0 0 0 var(--line) #ffffff3d;
 }
 
-@container (max-width: 356px) {
+/* Names only open when both fit whole, first with their values and then alone. */
+@container (max-width: 480px) {
   .system-value {
+    display: none;
+  }
+}
+
+@container (max-width: 380px) {
+  .system-name {
     display: none;
   }
 }
@@ -1280,8 +1289,8 @@ a:is(:hover, :focus-visible) .system-type svg {
   position: absolute;
   top: calc(100% - var(--circle) / 2 + sin(var(--angle)) * var(--reach) + var(--rise));
   width: calc(50% + cos(var(--angle)) * var(--reach) - var(--from));
-  font: 500 9px / 14px 'Martian Mono', monospace;
-  color: var(--text-muted);
+  font: var(--font-label);
+  color: var(--text-body);
 }
 
 /* The dashed line of a label. It starts at the text, turns twice and is cut where it reaches what it names. */
@@ -1317,8 +1326,8 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .portrait-note strong {
-  font-weight: inherit;
-  color: var(--text-body);
+  font-weight: 700;
+  color: #fffffff0;
 }
 
 .portrait-note-long {
@@ -1375,9 +1384,6 @@ a:is(:hover, :focus-visible) .system-type svg {
     --note-gap: 48px;
     --rise: 24px;
     --turn: 20px;
-
-    font-size: 10px;
-    line-height: 16px;
   }
 
   .portrait-note-line svg {
@@ -1436,8 +1442,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 /* Vertical notes in the page margins, clear of the content: breakpoint and screen size top right, page name bottom left. */
 .system-edge {
-  font-size: 11px;
-  color: #8f8f8f;
+  color: #a3a3a3;
   /* Turns dark over light images, so it can always be read. */
   mix-blend-mode: difference;
   position: fixed;
@@ -1518,11 +1523,6 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
   }
 
-  .system-small,
-  .system-edge {
-    font-size: 9px;
-  }
-
   .system-edge-left {
     left: 8px;
   }
@@ -1574,10 +1574,6 @@ a:is(:hover, :focus-visible) .system-type svg {
       margin-top: -80px;
       padding-bottom: 16px;
     }
-  }
-
-  .system-edge {
-    font-size: 9px;
   }
 
   .system-edge-left {
@@ -1686,9 +1682,9 @@ nav[data-name='Navigation'] {
   span {
     display: block;
     margin-top: 2px;
-    font: 500 10px / 16px 'Martian Mono', monospace;
+    font: var(--font-label);
     text-transform: lowercase;
-    color: #ffffff99;
+    color: var(--text-muted);
   }
 
   svg:not([data-name]) {
@@ -1909,7 +1905,7 @@ nav[data-name='Navigation'] {
   width: min(722px, 100vw - 2 * var(--page-margin, 20px));
   height: 80px;
   translate: -50% 0;
-  font: 500 10px / 16px 'Martian Mono', monospace;
+  font: var(--font-label);
   color: var(--text-muted);
 
   &::before {
