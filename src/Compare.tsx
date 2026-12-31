@@ -7,7 +7,7 @@ type CompareProps = {
   after: ReactNode
   /** The name of each step. With three, `before` is a drawing from LogoArtwork.tsx. With two, both sides can be anything that fills the frame. */
   steps?: [string, string] | [string, string, string]
-  /** What the ruler does, read out by screen readers. */
+  /** What the handle does, read out by screen readers. */
   action: string
   /** One description for all steps together. Leave it out when the content has its own, such as an image with alt text. */
   label?: string
@@ -49,7 +49,8 @@ function plotter(grid: Element, outline: Element) {
   }
 }
 
-/** The same thing from its construction to its finished form, with a ruler below it to drag through the steps. It moves with the scroll until someone takes it. */
+/** The same thing from its construction to its finished form. A logo has a ruler below it to drag through the steps, and two pictures
+    have a handle on the line between them. Both move with the scroll until someone takes them. */
 export default function Compare({ before, after, steps = ['grid', 'outline', 'colour'], action, label, zoom, className = '' }: CompareProps) {
   const frame = useRef<HTMLDivElement>(null)
   const drawing = steps.length === 3
@@ -58,7 +59,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
   useEffect(() => {
     const element = frame.current!
     const find = (name: string) => element.querySelector<HTMLElement>(`.compare-${name}`)!
-    const [layers, grid, finished, ruler, output] = [find('layers'), find('before'), find('after'), find('ruler'), element.querySelector('output')!]
+    const [layers, grid, finished, slider] = [find('layers'), find('before'), find('after'), find('slider')]
     const outline = drawing ? find('outline') : undefined
     const plot = outline && plotter(grid, outline)
     const labels = [...element.querySelectorAll<HTMLElement>('.compare-steps span')]
@@ -70,11 +71,10 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     /** Where the finished version starts and ends in the frame, in %, so every bit of the ruler shows something. */
     let [top, bottom] = [0, 100]
 
-    const draw = (next: number) => {
-      value = clamp(next, 100)
-      const part = value / 100 * (drawing ? 3 : 1)
+    const colour = () => {
+      const part = value / 100 * 3
       plot?.(clamp(part), clamp(part - 1))
-      const filled = clamp(drawing ? part - 2 : part)
+      const filled = clamp(part - 2)
       let shown = `#0000 0 ${top}%`
       let hidden = `#000 0 ${top}%`
       let traced = hidden
@@ -94,14 +94,18 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
         grid.style.mask = `linear-gradient(${hidden})`
         outline.style.mask = `linear-gradient(${traced},#000 0)`
       }
+    }
+
+    const draw = (next: number) => {
+      value = clamp(next, 100)
+      const read = Math.round(value)
+      element.style.setProperty('--at', String(value))
+      slider.setAttribute('aria-valuenow', String(read))
+      if (!drawing) return slider.setAttribute('aria-valuetext', `${read}% ${list[0]}, ${100 - read}% ${list[1]}`)
+      colour()
       const step = Math.min(Math.floor(value / 100 * list.length + .001), list.length - 1)
       labels.forEach((name, index) => name.toggleAttribute('data-current', index === step))
-      output.value = String(Math.round(value))
-      output.toggleAttribute('data-start', value === 0)
-      output.toggleAttribute('data-end', value === 100)
-      ruler.style.setProperty('--at', String(value))
-      ruler.setAttribute('aria-valuenow', output.value)
-      ruler.setAttribute('aria-valuetext', `${list[step]}, ${output.value}`)
+      slider.setAttribute('aria-valuetext', `${list[step]}, ${read}`)
     }
 
     const measure = () => {
@@ -120,8 +124,9 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       if (value >= 0) draw(value)
     }
 
-    // Until someone takes the ruler, it moves with the scroll. The grid starts as soon as the frame comes in, so it is never empty.
+    // Until someone takes the handle, it moves with the scroll. The grid starts as soon as the frame comes in, so it is never empty.
     // The outline waits until the middle of the logo is on the screen, and the colour ends a little above the middle of the screen.
+    // The line between two pictures comes in from the right and stops in the middle.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroll = () => {
       if (taken) return
@@ -131,49 +136,72 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       const seen = innerHeight * .8 - layers.clientHeight / 2
       const traced = seen + (end - seen) * .7
       const passed = (from: number, to: number) => clamp((from - box.top) / (from - to))
-      const next = still ? 100 : drawing ? (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100 : passed(seen, end) * 100
+      const next = !drawing ? 90 - 40 * (still ? 1 : passed(innerHeight * .75, (innerHeight - box.height) / 2)) : still ? 100 : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
       if (next !== value) draw(next)
     }
 
-    const take = () => {
-      taken = true
-      element.dataset.taken = ''
+    // The handle follows the hand while it is held. A press anywhere else makes it glide there, and the drawing with it.
+    let target = 0
+    let held = false
+    let offset = 0
+    let frameId = 0
+    let last = 0
+    const glide = (now: number) => {
+      const next = value + (target - value) * (1 - Math.exp((last - now) / 120))
+      last = now
+      const arrived = Math.abs(target - next) < .3
+      draw(arrived ? target : next)
+      if (arrived) held = start !== null
+      frameId = arrived ? 0 : requestAnimationFrame(glide)
+    }
+    const stop = () => {
+      cancelAnimationFrame(frameId)
+      frameId = 0
     }
     const follow = (event: PointerEvent) => {
-      const { left, width } = ruler.getBoundingClientRect()
-      take()
-      draw((event.clientX - left) / width * 100)
+      const { left, width } = (drawing ? slider : element).getBoundingClientRect()
+      taken = true
+      target = clamp((event.clientX + offset - left) / width * 100, 100)
+      if (held || still) return draw(target)
+      if (frameId) return
+      last = performance.now()
+      frameId = requestAnimationFrame(glide)
     }
 
     let start: number | null = null
     let dragging = false
-    ruler.addEventListener('pointerdown', event => {
+    slider.addEventListener('pointerdown', event => {
       if (event.button) return
+      stop()
       start = event.clientX
+      const handle = (event.target as Element).closest('.compare-handle')?.getBoundingClientRect()
+      held = !!handle
+      offset = handle ? handle.left + handle.width / 2 - event.clientX : 0
       // A finger may be about to scroll the page, so it only counts once it goes sideways or lets go.
       dragging = event.pointerType === 'mouse'
       if (!dragging) return
-      ruler.setPointerCapture(event.pointerId)
+      slider.setPointerCapture(event.pointerId)
       follow(event)
     }, { signal })
-    ruler.addEventListener('pointermove', event => {
+    slider.addEventListener('pointermove', event => {
       if (start === null) return
       if (!dragging && Math.abs(event.clientX - start) > 6) {
         dragging = true
-        ruler.setPointerCapture(event.pointerId)
+        slider.setPointerCapture(event.pointerId)
       }
       if (dragging) follow(event)
     }, { signal })
-    ruler.addEventListener('pointerup', event => {
+    slider.addEventListener('pointerup', event => {
       if (start !== null) follow(event)
       start = null
     }, { signal })
-    ruler.addEventListener('pointercancel', () => { start = null }, { signal })
-    ruler.addEventListener('keydown', event => {
+    slider.addEventListener('pointercancel', () => { start = null }, { signal })
+    slider.addEventListener('keydown', event => {
       const change = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2, PageDown: -10, PageUp: 10, Home: -100, End: 100 }[event.key]
       if (!change) return
       event.preventDefault()
-      take()
+      taken = true
+      stop()
       draw(value + change)
     }, { signal })
     addEventListener('scroll', scroll, { signal, passive: true })
@@ -186,6 +214,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     element.dataset.ready = ''
     return () => {
       events.abort()
+      stop()
       size.disconnect()
     }
   }, [drawing, names])
@@ -193,15 +222,17 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
   const enlarged = { '--zoom': zoom } as CSSProperties
 
   return (
-    <div ref={frame} className={`compare ${className}`} data-name="Compare">
+    <div ref={frame} className={`compare ${drawing ? '' : 'compare-pictures'} ${className}`} data-name="Compare">
       <div className="compare-layers" role={label && 'img'} aria-label={label}>
         <div className="compare-before"><div style={enlarged}>{before}</div></div>
         {drawing && <div className="compare-outline"><div style={enlarged}>{before}</div></div>}
         <div className="compare-after"><div style={enlarged}>{after}</div></div>
       </div>
-      <div className="compare-ruler" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100} style={{ '--steps': steps.length } as CSSProperties}>
-        <div className="compare-marker"><output>100</output></div>
-        <div className="compare-steps" aria-hidden>{steps.map(name => <span key={name}>{name}</span>)}</div>
+      <div className={`compare-slider ${drawing ? 'compare-ruler' : 'compare-divider'}`} role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={drawing ? 100 : 50} style={{ '--steps': steps.length } as CSSProperties}>
+        <span className="compare-handle" data-name="Button/Secondary">
+          <svg aria-hidden width="11" height="16" fill="currentColor" shapeRendering="crispEdges"><path d="M2 0H4V16H2ZM7 0H9V16H7Z" /></svg>
+        </span>
+        {drawing && <div className="compare-steps" aria-hidden>{steps.map(name => <span key={name}>{name}</span>)}</div>}
       </div>
     </div>
   )

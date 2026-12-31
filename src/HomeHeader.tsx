@@ -31,7 +31,7 @@ function ButtonArrow() {
   return (
     <span aria-hidden className="relative shrink-0 size-[12px]" data-name="Icon">
       <svg className="absolute block size-full" fill="none" viewBox="0 0 15.7797 15.7807">
-        <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="currentColor" />
+        <path d="M15.78 0V13.623H13.113V4.552L1.886 15.78L0 13.894L11.227 2.667H2.157V0H15.78Z" fill="currentColor" />
       </svg>
     </span>
   )
@@ -60,8 +60,7 @@ function fadeIn(photo: HTMLImageElement | null) {
 /** The compact Home button (Button/Secondary with only its icon), for the profiles beside the primary button. */
 function IconButton({ href, label, path }: { href: string; label: string; path: string }) {
   return (
-    <a className="backdrop-blur-[12px] bg-[#242424cc] flex items-center justify-center relative rounded-full size-[40px] text-[#ffffffe0] min-[1140px]:size-[48px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
-      <span aria-hidden="true" className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[inherit]" />
+    <a className="backdrop-blur-[12px] bg-[#242424cc] flex items-center justify-center relative rounded-md size-[40px] text-[#ffffffe0] min-[1140px]:size-[48px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
       <svg aria-hidden className="relative size-[16px] min-[1140px]:size-[18px]" fill="currentColor" viewBox="0 0 16 16" data-name="Icon">
         <path d={path} />
       </svg>
@@ -114,7 +113,7 @@ export default function HomeHeader() {
         </div>
         <div className="home-header-actions">
           <IconButton href="https://www.linkedin.com/in/rafaelmatosdasilva" label="LinkedIn" path={linkedInIcon} />
-          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[40px] rounded-xl text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px] min-[1140px]:rounded-xl" href="/book-a-session" data-name="Button/Primary">
+          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[40px] rounded-md text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px]" href="/book-a-session" data-name="Button/Primary">
             <ButtonLabel>Book a Session</ButtonLabel>
             <ButtonArrow />
           </a>

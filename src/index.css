@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
-/* The five corners of the site. Marks and dividers, crop marks and small videos, phone galleries and videos,
-   larger images and testimonials, cards and buttons. Only true circles are rounder. A shape inside another has a
-   smaller corner, so a card of 32px with 16px of space holds an image of 16px, and grid tiles scale with it. */
+/* The five corners of the site. Marks and dividers, crop marks and small videos, buttons and grid tiles, larger images
+   and testimonials, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
+   space between them, so a card of 24px with 16px of space holds a button or an image of 8px. */
 @theme static {
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-xl: 32px;
+  --radius-xl: 24px;
 }
 
 @font-face {
@@ -199,46 +199,9 @@
     }
   }
 
-  a[data-name='Button/Secondary'] {
-    transition: scale 300ms cubic-bezier(.215, .61, .355, 1), opacity 300ms cubic-bezier(.215, .61, .355, 1);
-  }
-
-  a[data-name='Button/Secondary']:active {
-    scale: .95;
-    opacity: .9;
-  }
-
-  a[data-name='Button/Secondary'] > [aria-hidden='true'] {
-    transition: border-color 300ms cubic-bezier(0, 0, .58, 1);
-  }
-
-  a[data-name='Button/Secondary']:hover:not(:focus-visible) > [aria-hidden='true'] {
-    border-color: #ffffffe0;
-  }
-
-  a[data-name='Button/Secondary'] [data-name='Icon'] {
-    transition: opacity 300ms cubic-bezier(0, 0, .58, 1);
-  }
-
-  a[data-name='Button/Secondary']:is(:hover, :focus-visible) [data-name='Icon'] {
-    opacity: 1;
-  }
-
-  :is(a[data-name='Button/Tertiary'], [data-name='Button/Primary']) [data-name='Icon'] {
+  [data-name='Button/Primary'] [data-name='Icon'] {
     width: 12px;
     height: 12px;
-  }
-
-  a[data-name='Button/Tertiary'] [data-name='Line'] {
-    width: 100%;
-    transform-origin: left center;
-    scale: 0 1;
-    transition: scale 300ms cubic-bezier(0, 0, .58, 1), opacity 300ms cubic-bezier(0, 0, .58, 1);
-  }
-
-  a[data-name='Button/Tertiary']:hover:not(:focus-visible) [data-name='Line'] {
-    opacity: 1;
-    scale: 1;
   }
 
   /* Trace the link itself, keeping the ring inside its edges to avoid clipping. */
@@ -1443,11 +1406,59 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Compare.tsx: the same thing from its construction to its finished form, with a ruler below it to drag through the steps. */
+/* The secondary button is one component, with a label, with only an icon, or as the handle of a comparison. */
+[data-name='Button/Secondary'] {
+  transition: background-color 200ms ease-out, scale 300ms cubic-bezier(.215, .61, .355, 1);
+
+  @media (hover: hover) {
+    &:hover,
+    .compare-slider:hover & {
+      background-color: #3a3a3ae6;
+    }
+  }
+
+  &:active,
+  .compare-slider:active & {
+    scale: .95;
+  }
+}
+
+/* The tertiary button is only its label between two corners, which get lighter on hover. */
+.button-corners {
+  --corner: linear-gradient(#000 0 0) no-repeat;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 6px;
+  padding: 0 20px;
+
+  @media (min-width: 1140px) {
+    height: 48px;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--line) solid #ffffff38;
+    border-radius: var(--radius-md);
+    mask: var(--corner) 0 0 / 14px 14px, var(--corner) 100% 100% / 14px 14px;
+    transition: border-color 200ms ease-out;
+  }
+
+  [data-name='Button/Tertiary']:is(:hover, :focus-visible) &::before {
+    border-color: #ffffff8f;
+  }
+}
+
+/* Compare.tsx: the same thing from its construction to its finished form, with a ruler below it to drag through the steps.
+   Two pictures sit side by side instead, with the handle on the line between them. */
 .compare {
   /* The room below the ruler, up to what comes next on the page. */
   --ruler-end: 32px;
-  --ruler-space: calc(76px + var(--ruler-end));
+  --ruler-space: calc(88px + var(--ruler-end));
 
   @media (min-width: 720px) {
     --ruler-end: 56px;
@@ -1491,7 +1502,7 @@ nav[data-name='Navigation'] {
   display: none;
 }
 
-/* Logos all have the same frame, so they stay equally large, and it never takes more than 90% of the height of the screen. Pictures keep their shape, and the ruler goes below them. */
+/* Logos all have the same frame, so they stay equally large, and it never takes more than 90% of the height of the screen. */
 .compare:has(.logo-grid) {
   aspect-ratio: 14 / 9;
   width: 100%;
@@ -1505,9 +1516,16 @@ nav[data-name='Navigation'] {
   }
 }
 
-.compare:not(:has(.logo-grid)) {
-  aspect-ratio: auto;
-  height: calc(56.25vw + var(--ruler-space));
+.compare-pictures {
+  max-height: 90svh;
+
+  .compare-layers {
+    bottom: 0;
+  }
+
+  .compare-after {
+    clip-path: inset(0 0 0 calc(var(--at, 50) * 1%));
+  }
 }
 
 /* The construction lines of every logo have one thickness on the page, whatever the size of the drawing. */
@@ -1524,72 +1542,93 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The ruler. One section for each step, and a plain line as the marker. */
-.compare-ruler {
+.compare-slider {
   position: absolute;
-  bottom: var(--ruler-end);
-  left: 50%;
-  width: min(720px, 100vw - 2 * var(--page-margin, 20px));
-  height: 68px;
-  translate: -50% 0;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
-  color: var(--text-muted);
   cursor: ew-resize;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+
+  /* The focus ring goes around the handle. */
+  &:focus-visible {
+    outline: none;
+    animation: none;
+
+    .compare-handle {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color);
+      outline-offset: var(--focus-ring-gap);
+    }
+  }
 }
 
-.compare-ruler::before {
-  --tick: var(--line-mark) 0 var(--line), #0000 0;
-
-  content: '';
+.compare-handle {
   position: absolute;
-  inset: 30px 0 auto;
-  height: 14px;
-  background:
-    linear-gradient(var(--line-mark) 0 0) 0 0 / 100% var(--line) no-repeat,
-    repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps))),
-    repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / 30)) 0 0 / 100% 6px no-repeat;
-}
-
-.compare-marker {
-  position: absolute;
-  top: 16px;
-  left: calc(var(--at, 100) * 1%);
-  width: var(--line);
-  height: 32px;
-  translate: -50% 0;
-  background: var(--text-title);
-}
-
-/* The arrows show that the marker can be dragged, until someone does. */
-.compare-marker output {
-  position: absolute;
-  bottom: 100%;
   left: 50%;
-  display: flex;
-  gap: 6px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   translate: -50% 0;
+  border-radius: var(--radius-md);
   color: var(--text-title);
+  background-color: #242424cc;
+  backdrop-filter: blur(12px);
+
+  @media (min-width: 1140px) {
+    width: 48px;
+    height: 48px;
+  }
 }
 
-.compare-marker output::before,
-.compare-marker output::after {
-  content: '\2039' / '';
+/* The line between two pictures. */
+.compare-divider {
+  inset: 0 auto 0 calc(var(--at, 50) * 1%);
+  width: 96px;
+  translate: -50% 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 calc(50% - var(--line) / 2);
+    width: var(--line);
+    background: var(--text-title);
+  }
+
+  .compare-handle {
+    top: 50%;
+    translate: -50% -50%;
+  }
+}
+
+/* The ruler, with one section for each step. */
+.compare-ruler {
+  bottom: var(--ruler-end);
+  left: 50%;
+  width: min(720px, 100vw - 2 * var(--page-margin, 20px));
+  height: 80px;
+  translate: -50% 0;
+  font: 600 11px / 16px 'JetBrains Mono', monospace;
   color: var(--text-muted);
-}
 
-.compare-marker output::after {
-  content: '\203a' / '';
-}
+  &::before {
+    --tick: var(--line-mark) 0 var(--line), #0000 0;
 
-.compare-marker output[data-start]::before,
-.compare-marker output[data-end]::after,
-.compare[data-taken] .compare-marker output::before,
-.compare[data-taken] .compare-marker output::after {
-  visibility: hidden;
+    content: '';
+    position: absolute;
+    inset: 23px 0 auto;
+    height: 14px;
+    background:
+      linear-gradient(var(--line-mark) 0 0) 0 0 / 100% var(--line) no-repeat,
+      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps))),
+      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / 30)) 0 0 / 100% 6px no-repeat;
+  }
+
+  .compare-handle {
+    top: 24px;
+    left: calc(var(--at, 100) * 1%);
+    translate: -50% -50%;
+  }
 }
 
 .compare-steps {

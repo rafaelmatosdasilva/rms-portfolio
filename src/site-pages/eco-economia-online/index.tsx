@@ -35,8 +35,7 @@ function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48821">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48821;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-md shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48821;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:48821;51:175550;29:284185">
@@ -302,22 +301,14 @@ function ContainerMobile2() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I51:94862;172:66103;65:875331">
         Widgilabs
       </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I51:94862;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94862;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerMobile1() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94862;172:66103;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94862;172:66103;65:972405">
       <ContainerMobile2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94862;172:66103;65:968120" />
     </div>
   );
 }
@@ -328,22 +319,14 @@ function ContainerMobile4() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I51:94862;172:66104;65:875331">
         Waterdog
       </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I51:94862;172:66104;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94862;172:66104;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerMobile3() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94862;172:66104;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94862;172:66104;65:972405">
       <ContainerMobile4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94862;172:66104;65:968120" />
     </div>
   );
 }
@@ -743,7 +726,7 @@ function HeaderMobile3() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6684;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-xl shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6684;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6684;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6684;13:7671;52:155568">
@@ -752,7 +735,7 @@ function ButtonMaskMobile() {
             <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I486:6684;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6684;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" />
+                  <path d="M11.835 0V10.217H9.835V3.414L1.414 11.835L0 10.421L8.421 2H1.618V0H11.835Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -832,8 +815,7 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48820">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48820;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-md shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48820;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:48820;51:175550;29:284185">
@@ -1099,22 +1081,14 @@ function ContainerTablet2() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I51:94836;172:66103;65:875331">
         Widgilabs
       </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I51:94836;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94836;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerTablet1() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94836;172:66103;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94836;172:66103;65:972405">
       <ContainerTablet2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94836;172:66103;65:968120" />
     </div>
   );
 }
@@ -1125,22 +1099,14 @@ function ContainerTablet4() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I51:94836;172:66104;65:875331">
         Waterdog
       </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I51:94836;172:66104;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94836;172:66104;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerTablet3() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94836;172:66104;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94836;172:66104;65:972405">
       <ContainerTablet4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94836;172:66104;65:968120" />
     </div>
   );
 }
@@ -1520,7 +1486,7 @@ function HeaderTablet3() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6683;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-xl shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6683;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-md shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6683;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6683;13:7671;52:155568">
@@ -1529,7 +1495,7 @@ function ButtonMaskTablet() {
             <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I486:6683;13:7671;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6683;13:7671;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" />
+                  <path d="M13.807 0V11.92H11.474V3.983L1.65 13.807L0 12.157L9.824 2.333H1.887V0H13.807Z" fill="#120D0D" />
                 </svg>
               </div>
             </div>
@@ -1609,8 +1575,7 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48819">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48819;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-md shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48819;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:48819;51:175550;29:284185">
@@ -1876,22 +1841,14 @@ function ContainerLaptop2() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:94810;172:66103;65:875331">
         Widgilabs
       </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:94810;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94810;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerLaptop1() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94810;172:66103;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94810;172:66103;65:972405">
       <ContainerLaptop2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94810;172:66103;65:968120" />
     </div>
   );
 }
@@ -1902,22 +1859,14 @@ function ContainerLaptop4() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:94810;172:66104;65:875331">
         Waterdog
       </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:94810;172:66104;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94810;172:66104;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerLaptop3() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94810;172:66104;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94810;172:66104;65:972405">
       <ContainerLaptop4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94810;172:66104;65:968120" />
     </div>
   );
 }
@@ -2289,7 +2238,7 @@ function DetailOutcomesLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-lg" data-name="Image Container" data-node-id="I486:6682;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-md" data-name="Image Container" data-node-id="I486:6682;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6682;161:26522">
         <AnimatedGrid grid="osm">
           <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -2323,18 +2272,18 @@ function HeaderLaptop3() {
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-xl shrink-0" data-name="ButtonMask" data-node-id="I486:6682;163:51263">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I486:6682;163:51263">
       <div className="bg-[#ff4747] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I486:6682;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-xl" data-name="Background" data-node-id="I486:6682;6:661;203:30074" />
+            <div className="absolute bg-[#ff4747] inset-0 rounded-md" data-name="Background" data-node-id="I486:6682;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#1d1616] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6682;6:661;52:155568">
               Inside the rebrand
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I486:6682;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6682;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" />
+                  <path d="M15.78 0V13.623H13.113V4.552L1.886 15.78L0 13.894L11.227 2.667H2.157V0H15.78Z" fill="#1D1616" />
                 </svg>
               </div>
             </div>
@@ -2395,8 +2344,7 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48818">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48818;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-md shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48818;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:48818;51:175550;29:284185">
@@ -2662,22 +2610,14 @@ function ContainerDesktop2() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:94784;172:66103;65:875331">
         Widgilabs
       </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:94784;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94784;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerDesktop1() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94784;172:66103;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94784;172:66103;65:972405">
       <ContainerDesktop2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94784;172:66103;65:968120" />
     </div>
   );
 }
@@ -2688,22 +2628,14 @@ function ContainerDesktop4() {
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:94784;172:66104;65:875331">
         Waterdog
       </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:94784;172:66104;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:94784;172:66104;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
     </div>
   );
 }
 
 function ContainerDesktop3() {
   return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:94784;172:66104;65:972405">
+    <div className="button-corners" data-name="Container" data-node-id="I51:94784;172:66104;65:972405">
       <ContainerDesktop4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:94784;172:66104;65:968120" />
     </div>
   );
 }
@@ -3075,7 +3007,7 @@ function DetailOutcomesDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-lg" data-name="Image Container" data-node-id="I486:6681;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-md" data-name="Image Container" data-node-id="I486:6681;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6681;161:26522">
         <AnimatedGrid grid="osm">
           <img alt="OSM system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -3109,18 +3041,18 @@ function HeaderDesktop3() {
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-xl shrink-0" data-name="ButtonMask" data-node-id="I486:6681;163:51263">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-md shrink-0" data-name="ButtonMask" data-node-id="I486:6681;163:51263">
       <div className="bg-[#ff4747] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I486:6681;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-xl" data-name="Background" data-node-id="I486:6681;6:661;203:30074" />
+            <div className="absolute bg-[#ff4747] inset-0 rounded-md" data-name="Background" data-node-id="I486:6681;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#1d1616] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6681;6:661;52:155568">
               Inside the rebrand
             </p>
             <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I486:6681;6:661;52:155569">
               <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6681;6:661;52:155569;90:39911">
                 <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" />
+                  <path d="M15.78 0V13.623H13.113V4.552L1.886 15.78L0 13.894L11.227 2.667H2.157V0H15.78Z" fill="#1D1616" />
                 </svg>
               </div>
             </div>
