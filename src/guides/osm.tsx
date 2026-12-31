@@ -67,7 +67,7 @@ const brand = (
 /** How the site presents a family of products. */
 const feature = (
   <div className="guide-card osm-card" style={{ fontFamily: text }}>
-    <div className="osm-card-image"><img src="/assets/optimized/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.webp" alt="Two OSM hammers on red" loading="lazy" decoding="async" /><Token>osm-primary</Token></div>
+    <div className="osm-card-image"><img src="/assets/optimized/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.webp" alt="Two OSM hammers on red" loading="lazy" decoding="async" /><Token>--osm-vital-red</Token></div>
     <p className="osm-card-title" style={{ fontFamily: title }}>Hammers<Token>type-display</Token></p>
     <p>High quality and performance.</p>
     <div className="osm-card-icons">
@@ -85,17 +85,14 @@ const feature = (
 
 export const osmGuide: Guide = {
   project: 'OSM',
-  // Close together, with the corner of the flags on the company history, 7 on a height of 48.
-  look: { corner: '7px', gap: '4px', radius: 7 },
+  // The corner of the flags on the company history, 7 on a height of 48.
+  look: { radius: 7 },
   colors: [
-    { name: 'Vital Red', token: 'osm-primary', light: red, dark: '#ff4747', pantone: '485', cmyk: '0 100 100 0' },
-    { name: 'Metal Black', token: 'osm-secondary', light: black, dark: '#1d1616', pantone: 'Black 6', cmyk: '60 30 30 100' },
-    { token: 'osm-tertiary', light: white, dark: '#120d0d' },
+    { token: '--osm-vital-red', light: red, dark: '#ff4747', pantone: '485', cmyk: '0 100 100 0' },
+    { token: '--osm-metal-black', light: black, dark: '#1d1616', pantone: 'Black 6', cmyk: '60 30 30 100' },
+    { token: '--osm-tertiary', light: white, dark: '#120d0d' },
   ],
-  scales: [
-    heat,
-    [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
-  ],
+  others: ['#4baff5', '#00be00', '#80cb00', '#ffd700', '#fa6c00', '#cb2c3d'],
   type: {
     background: white,
     title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },

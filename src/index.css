@@ -426,24 +426,30 @@
   }
 }
 
-/* Project colours, matching the Figma variables of the same name (OSM/Primary is --osm-primary). */
+/* Project colours, matching the Figma variables of the same name (OSM/Vital Red Dark is --osm-vital-red-dark). The site is dark, so it uses the dark values; the light ones are for the style guides. */
 :root {
   --background: #050505;
   --eco-primary: #18d818;
   --eco-secondary: #0f150f;
   --eco-tertiary: #090c09;
-  --osm-primary: #ff4747;
-  --osm-secondary: #1d1616;
-  --osm-tertiary: #120d0d;
-  --smartspanner-primary: #ffb92e;
-  --smartspanner-secondary: #171512;
-  --smartspanner-tertiary: #0e0d0b;
+  --osm-vital-red: #f50000;
+  --osm-vital-red-dark: #ff4747;
+  --osm-metal-black: #120d0d;
+  --osm-metal-black-dark: #1d1616;
+  --osm-tertiary: #fafafa;
+  --osm-tertiary-dark: #120d0d;
+  --smartspanner-primary: #f5af00;
+  --smartspanner-primary-dark: #ffb92e;
+  --smartspanner-secondary: #16140d;
+  --smartspanner-secondary-dark: #171512;
+  --smartspanner-tertiary: #fef9eb;
+  --smartspanner-tertiary-dark: #0e0d0b;
   --nebulae-primary: #f02da1;
   --nebulae-secondary: #131320;
   --nebulae-tertiary: #0a0b10;
-  --cpr-primary: var(--osm-primary);
-  --cpr-secondary: var(--osm-secondary);
-  --cpr-tertiary: var(--osm-tertiary);
+  --cpr-primary: var(--osm-vital-red-dark);
+  --cpr-secondary: var(--osm-metal-black-dark);
+  --cpr-tertiary: var(--osm-tertiary-dark);
   --slagen-zonen-primary: #5295ff;
   --slagen-zonen-secondary: #131820;
   --slagen-zonen-tertiary: #090c10;
@@ -592,6 +598,12 @@ a:is(:hover, :focus-visible) .system-name {
 /* Names only open when both fit whole, first with their values and then alone. */
 @container (max-width: 480px) {
   .system-value {
+    display: none;
+  }
+}
+
+@container (max-width: 560px) {
+  [data-long] .system-value {
     display: none;
   }
 }
@@ -2276,9 +2288,7 @@ nav[data-name='Navigation'] {
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--gap);
   width: 100%;
-  padding-block: var(--gap);
   flex-shrink: 0;
   color: #120d0d;
 }
@@ -2288,7 +2298,6 @@ nav[data-name='Navigation'] {
   min-width: 0;
   padding: clamp(28px, 2.6vw, 48px);
   overflow: hidden;
-  border-radius: var(--corner);
   background: #fff;
 }
 
@@ -2303,49 +2312,56 @@ nav[data-name='Navigation'] {
   filter: drop-shadow(0 2px 4px #0000004d);
 }
 
-/* The three colours of the brand, and the scales. */
+/* The three colours of the brand, each on light above and on dark below, and then the other colours. */
 .guide-wall {
   grid-column: 1 / -1;
   display: grid;
-  grid-template: 1fr .18fr / repeat(30, 1fr);
+  grid-template: 1fr .16fr / 14fr 8fr 8fr;
   height: clamp(600px, 44vw, 820px);
   padding: 0;
 }
 
 .guide-wall > div {
-  grid-column: span 3;
-}
-
-.guide-wall > :nth-child(-n + 3) {
   display: flex;
   flex-direction: column;
-  grid-column: span 8;
-}
-
-.guide-wall > :first-child {
-  flex-direction: row;
-  grid-column: span 14;
 }
 
 .guide-wall > div > div {
-  display: flex;
   flex: 1;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(14px, 1.7vw, 32px);
+  padding: clamp(16px, 1.7vw, 32px);
 }
 
-/* On light first, and on dark next to it. */
 .guide-wall > div > :first-child {
   flex: 2;
 }
 
+/* The name of the token with its square, as on the home page, but larger. */
 .guide-wall b {
-  margin-bottom: auto;
-  font-weight: 500;
-  font-size: clamp(32px, 3.6vw, 68px);
-  line-height: 1;
-  letter-spacing: -.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.guide-wall i {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 0 0 var(--line) currentColor;
+}
+
+.guide-wall > .guide-others {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.guide-wall > .guide-others > div {
+  flex: 1;
+  padding: 0;
 }
 
 /* Typography, one open composition with the words and figures of the project. */
@@ -2429,7 +2445,7 @@ nav[data-name='Navigation'] {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 5fr 7fr;
-  align-items: center;
+  align-content: center;
   gap: 7vw;
   /* As tall as the images of the project. */
   aspect-ratio: 16 / 9;
@@ -2462,16 +2478,20 @@ nav[data-name='Navigation'] {
 
 .guide-construction dl {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 2vw;
+  justify-content: center;
+  gap: clamp(16px, 2.2vw, 40px);
+  margin-top: 1.4vw;
   font: var(--font-label);
 }
 
 .guide-construction dt svg {
   width: 36px;
-  margin: 0 0 8px -4px;
+  margin: 0 auto 8px;
   stroke-width: 2;
+}
+
+.guide-construction dl > div {
+  text-align: center;
 }
 
 .guide-construction dd {
@@ -2482,7 +2502,7 @@ nav[data-name='Navigation'] {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-content: space-between;
-  gap: 2.4vw 20px;
+  gap: 0 20px;
 }
 
 .guide-icons li {
@@ -2490,8 +2510,8 @@ nav[data-name='Navigation'] {
 }
 
 .guide-icons svg {
-  width: 7.2vw;
-  margin: 0 auto 1vw;
+  width: 5.6vw;
+  margin: 0 auto calc(1vw - 8px);
 }
 
 .guide-icons [data-signal] {
@@ -3050,6 +3070,15 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 1139px) {
+  .guide-token {
+    max-width: 128px;
+    white-space: normal;
+  }
+
+  .guide-token::before {
+    flex-shrink: 0;
+  }
+
   .guide-feature,
   .guide-kit {
     grid-column: 1 / -1;
@@ -3065,24 +3094,45 @@ nav[data-name='Navigation'] {
 
 }
 
+/* Tablets: one colour per row, so the names of the tokens fit. */
+@media (min-width: 720px) and (max-width: 1139px) {
+  .guide-wall {
+    grid-template: 1.4fr 1fr 1fr .4fr / 1fr;
+  }
+
+  .guide-wall > div {
+    flex-direction: row;
+  }
+
+  .guide-wall > div > :first-child {
+    flex: 1;
+  }
+}
+
 @media (max-width: 719px) {
   .guide-tile {
     padding: 20px 16px;
   }
 
   .guide-wall {
-    grid-template: 280px 200px 200px 48px 48px / repeat(30, 1fr);
+    display: block;
     height: auto;
     padding: 0;
   }
 
-  .guide-wall > :nth-child(-n + 3) {
-    flex-direction: row;
-    grid-column: 1 / -1;
+  .guide-wall > div > div {
+    flex: none;
+    height: 96px;
+    padding: 16px;
   }
 
-  .guide-wall > :nth-child(n + 4) {
-    grid-column: span 6;
+  .guide-wall > div > :first-child {
+    height: 160px;
+  }
+
+  .guide-wall > .guide-others > div {
+    flex: 1;
+    height: 56px;
   }
 
   .guide-type {
@@ -3119,21 +3169,12 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons svg {
-    width: 58px;
-    margin-bottom: 10px;
+    width: 48px;
+    margin-bottom: 4px;
   }
 
   .guide-card {
     width: calc(100% - 118px);
-  }
-
-  .guide-token {
-    max-width: 110px;
-    white-space: normal;
-  }
-
-  .guide-token::before {
-    flex-shrink: 0;
   }
 
   .smart-card {

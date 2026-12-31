@@ -2,17 +2,14 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import DeviceOutline, { deviceOf, type Device } from './DeviceOutline'
 
-/** What each project colour is for, as in the names of its tokens. */
-const levels = ['primary', 'secondary']
-
-/** The colour tokens of each project in index.css, such as --osm-primary and --osm-secondary, and their values, in the order of the home page. */
-const projects: Record<string, { token: string; colors: string[] }> = {
-  '/eco-economia-online': { token: '--eco', colors: ['#18d818', '#0f150f'] },
-  '/osm-the-art-of-engineering': { token: '--osm', colors: ['#ff4747', '#1d1616'] },
-  '/smartspanner': { token: '--smartspanner', colors: ['#ffb92e', '#171512'] },
-  '/nebulae-software': { token: '--nebulae', colors: ['#f02da1', '#131320'] },
-  '/cpr-portuguese-resuscitation-council': { token: '--cpr', colors: ['#ff4747', '#1d1616'] },
-  '/slagen-and-zonen': { token: '--slagen-zonen', colors: ['#5295ff', '#131820'] },
+/** The two main colour tokens of each project in index.css, and their values, in the order of the home page. */
+const projects: Record<string, [token: string, value: string][]> = {
+  '/eco-economia-online': [['--eco-primary', '#18d818'], ['--eco-secondary', '#0f150f']],
+  '/osm-the-art-of-engineering': [['--osm-vital-red-dark', '#ff4747'], ['--osm-metal-black-dark', '#1d1616']],
+  '/smartspanner': [['--smartspanner-primary-dark', '#ffb92e'], ['--smartspanner-secondary-dark', '#171512']],
+  '/nebulae-software': [['--nebulae-primary', '#f02da1'], ['--nebulae-secondary', '#131320']],
+  '/cpr-portuguese-resuscitation-council': [['--cpr-primary', '#ff4747'], ['--cpr-secondary', '#1d1616']],
+  '/slagen-and-zonen': [['--slagen-zonen-primary', '#5295ff'], ['--slagen-zonen-secondary', '#131820']],
 }
 
 /** The full name shown in the corner of each project page. */
@@ -93,13 +90,12 @@ const px = (value: number) => Math.round(value)
 
 /** The project colours as small squares next to the image. On hover each one opens to show its token name. */
 function ColorSwatches({ href, style }: { href: string; style?: CSSProperties }) {
-  const { token, colors } = projects[href]
   return (
-    <div className="system-swatches" style={style}>
-      {colors.map((color, i) => (
-        <span key={color}>
-          <i style={{ background: `var(${token}-${levels[i]})` }} />
-          <span className="system-name"><span>{`${token}-${levels[i]}`}<span className="system-value"> {color}</span></span></span>
+    <div className="system-swatches" data-long={projects[href].map(([token]) => token).join('').length > 50 || undefined} style={style}>
+      {projects[href].map(([token, value]) => (
+        <span key={token}>
+          <i style={{ background: `var(${token})` }} />
+          <span className="system-name"><span>{token}<span className="system-value"> {value}</span></span></span>
         </span>
       ))}
     </div>
@@ -140,7 +136,7 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
     Math.round(lines[lines.length - 1].bottom) + margin,
   ]
   return (
-    <div aria-hidden className="system-type" style={{ '--project': `var(${token}-primary)` } as CSSProperties}>
+    <div aria-hidden className="system-type" style={{ '--project': `var(${token})` } as CSSProperties}>
       {rights.map((right, i) => {
         const [top, bottom] = [edges[i], edges[i + 1]]
         const last = i === rights.length - 1
@@ -163,7 +159,7 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
 }
 
 function CardDetails({ card }: { card: Card }) {
-  const { token } = projects[card.href]
+  const [[token]] = projects[card.href]
   const { image, title } = card
   // The number sits on the outer side and the colours on the side of the title, so both alternate with the image.
   const [number, colors] = image.x < title.x ? ['flex-start', 'flex-end'] : ['flex-end', 'flex-start']
@@ -175,7 +171,7 @@ function CardDetails({ card }: { card: Card }) {
         <i className="system-guide" style={{ left: title.x }} />
       </div>
       <div className="system-front">
-        <div className="system-crop system-card-crop" style={{ ...place(image), '--project': `var(${token}-primary)` } as CSSProperties}><i /><i /><i /><i /></div>
+        <div className="system-crop system-card-crop" style={{ ...place(image), '--project': `var(${token})` } as CSSProperties}><i /><i /><i /><i /></div>
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34, justifyContent: number }}>
           <span>{count(card.href)}</span>
         </div>

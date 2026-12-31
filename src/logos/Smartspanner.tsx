@@ -20,5 +20,5 @@ export function SmartspannerLogoConstruction() {
 }
 
 export function SmartspannerLogoFinished() {
-  return <LogoFrame color="var(--smartspanner-primary)"><path d={symbol} fill="currentColor" /></LogoFrame>
+  return <LogoFrame color="var(--smartspanner-primary-dark)"><path d={symbol} fill="currentColor" /></LogoFrame>
 }

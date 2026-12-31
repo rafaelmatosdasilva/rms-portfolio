@@ -84,7 +84,7 @@ const feature = (
         ))}
         <g fontFamily={font} fontWeight="500" fontSize="13" fill={black} textAnchor="middle">{['27/05', '28/05', '29/05', '30/05', '31/05', '01/06', '02/06'].map((day, index) => <text key={day} x={days[index]} y="200">{day}</text>)}</g>
       </svg>
-      <Token>smartspanner-primary</Token>
+      <Token>--smartspanner-primary</Token>
     </div>
     <div className="smart-card-rows">
       {[['Fix Gearbox', 'Normal', '#1b7f1b', '↓'], ['Repair Drive Belt', 'Urgent', '#d80000', '↑'], ['Oil Change', 'Normal', '#1b7f1b', '↓']].map(([task, priority, color, arrow]) => <p key={task}>{task}<span><i style={{ color }}>{arrow}</i> {priority}</span></p>)}
@@ -95,18 +95,14 @@ const feature = (
 
 export const smartspannerGuide: Guide = {
   project: 'Smartspanner',
-  // Straight corners and close together, like the panels of the product.
-  look: { corner: '0px', gap: '4px', radius: 0 },
-  // Named after their use until the names from the brand are known. CMYK is worked out from the screen colour.
+  look: { radius: 0 },
+  // CMYK is worked out from the screen colour. There is no Pantone yet.
   colors: [
-    { name: 'Signal Yellow', token: 'smartspanner-primary', light: yellow, dark: '#ffb92e', cmyk: '0 29 100 4' },
-    { name: 'Menu Black', token: 'smartspanner-secondary', light: black, dark: '#171512', cmyk: '0 9 41 91' },
-    { token: 'smartspanner-tertiary', light: cream, dark: '#0e0d0b' },
+    { token: '--smartspanner-primary', light: yellow, dark: '#ffb92e', cmyk: '0 29 100 4' },
+    { token: '--smartspanner-secondary', light: black, dark: '#171512', cmyk: '0 9 41 91' },
+    { token: '--smartspanner-tertiary', light: cream, dark: '#0e0d0b' },
   ],
-  scales: [
-    [cream, '#fdf1d4', '#f8bd00', yellow, '#f4a500'],
-    ['#fa0201', '#8c4600', grey, bright, '#31c22f'],
-  ],
+  others: ['#31c22f', bright, '#f4a500', '#fa0201', '#8c4600', grey],
   type: {
     background: black,
     title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky' },

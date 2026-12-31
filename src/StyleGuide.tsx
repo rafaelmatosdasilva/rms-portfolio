@@ -2,8 +2,8 @@ import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit from './ComponentKit'
 import CountUp from './CountUp'
 
-/** A colour of the brand, by the name it has in the brand and the name of its token in index.css. The dark value is the one this portfolio uses. */
-type Color = { name?: string; token: string; light: string; dark: string; pantone?: string; cmyk?: string }
+/** A colour of the brand, by its token in index.css. Its dark token has the same name with -dark at the end, and is the one this portfolio uses. */
+type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
 /** A word, a line or a figure of the project, set as large as it deserves. The size is a share of the width, 100 being all of it. */
 type Phrase = { text: string; size: number; weight: number; color?: 'signal' | 'note'; font?: 'text'; /** Counts up when it comes into view. */ counts?: boolean }
@@ -14,12 +14,11 @@ type Icon = { name: string; path: string; /** Asks for attention, so it takes th
 export type Guide = {
   /** The project, for screen readers. */
   project: string
-  /** The brand's own character, used by the panels themselves: how round and how far apart they are. */
-  look: { corner: string; gap: string; /** The corner of the brand on a shape 48 high, for the squares under the icon. */ radius: number }
+  look: { /** The corner of the brand on a shape 48 high, for the squares under the icon. */ radius: number }
   /** The primary, secondary and tertiary colours. */
   colors: [Color, Color, Color]
-  /** Two scales of five colours. */
-  scales: string[][]
+  /** The other colours, in the order of the spectrum. */
+  others: string[]
   type: {
     /** The font for titles. The CSS family has to be in index.css. */
     title: { name: string; family: string; credit: string }
@@ -56,8 +55,8 @@ const traits = {
   corners: { round: <path d="M12 28V14A10 10 0 0 1 22 4H38" />, square: <path d="M12 28V4H38" strokeLinejoin="miter" /> },
 }
 
-/** Names the token a part of the feature is made of, at the end of a line that starts at that part. */
-export const Token = ({ children }: { children: ReactNode }) => <span className="guide-token">{children}</span>
+/** Names the token a part of the feature is made of, at the end of a line that starts at that part. The two dashes stay with the word after them. */
+export const Token = ({ children }: { children: string }) => <span className="guide-token">{children.replace(/^--/, '--\u2060')}</span>
 
 const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
@@ -88,25 +87,25 @@ const Shape = ({ drawing, names, background, bleed, span }: Tile & { span: numbe
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography, shapes and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, scales, type, icon, ring = '', iconBackground, icons, shapes, feature } = guide
+  const { project, look, colors, others, type, icon, ring = '', iconBackground, icons, shapes, feature } = guide
   const { title, text } = type
   const chosen = guide.traits
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
   return (
-    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide" style={{ '--corner': look.corner, '--gap': look.gap } as CSSProperties}>
+    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
       <div className="guide-tile guide-wall">
-        {colors.map(({ name, token, light, dark, pantone, cmyk }) => (
+        {colors.map(({ token, light, dark, pantone, cmyk }) => (
           <div key={token}>
             <div style={{ background: light, color: labelOn(light) }}>
-              {name && <b style={{ fontFamily: type.title.family }}>{name}</b>}
-              <p>{token}{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
+              <b><i />{token}</b>
+              <p>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
             </div>
-            <div style={{ background: dark, color: labelOn(dark) }}><p>dark<span>{dark}</span></p></div>
+            <div style={{ background: dark, color: labelOn(dark) }}><b><i />{token}-dark</b><p><span>{dark}</span></p></div>
           </div>
         ))}
-        {scales.flat().map((value, index) => <div key={index} style={{ background: value }} />)}
+        <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
       <div className="guide-tile guide-type" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--signal': labelOn(type.background) === dark ? main.light : main.dark } as CSSProperties}>
         <p className="guide-fonts"><span>{title.name}, {title.credit}</span>{text && <span>{text.name}</span>}</p>

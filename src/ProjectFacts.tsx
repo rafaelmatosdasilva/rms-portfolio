@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react'
 
-type Facts = { token: string; role: string; scope: string; months: number }
+type Facts = { colors: [main: string, second: string]; role: string; scope: string; months: number }
 
 const projects = {
-  eco: { token: '--eco', role: 'Design System and Product UX Lead', scope: 'Design System and Product UX', months: 12 },
-  osm: { token: '--osm', role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 30 },
-  smartspanner: { token: '--smartspanner', role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 31 },
-  nebulae: { token: '--nebulae', role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
-  cpr: { token: '--cpr', role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 9 },
-  slagen: { token: '--slagen-zonen', role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 6 },
+  eco: { colors: ['--eco-primary', '--eco-secondary'], role: 'Design System and Product UX Lead', scope: 'Design System and Product UX', months: 12 },
+  osm: { colors: ['--osm-vital-red-dark', '--osm-metal-black-dark'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 30 },
+  smartspanner: { colors: ['--smartspanner-primary-dark', '--smartspanner-secondary-dark'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 31 },
+  nebulae: { colors: ['--nebulae-primary', '--nebulae-secondary'], role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
+  cpr: { colors: ['--cpr-primary', '--cpr-secondary'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 9 },
+  slagen: { colors: ['--slagen-zonen-primary', '--slagen-zonen-secondary'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 6 },
 } satisfies Record<string, Facts>
 
 /** Every ruler covers the same three years, so the lengths compare between projects. */
@@ -24,7 +24,7 @@ type Project = keyof typeof projects
 
 /** Role and duration under the title of a project, on top of a ruler in the project colours that is filled up to the duration. */
 export default function ProjectFacts({ project }: { project: Project }) {
-  const { token, role, months }: Facts = projects[project]
+  const { colors, role, months }: Facts = projects[project]
   const facts = [['Role', role], ['Duration', durationOf(months)]]
   return (
     <div className="project-room">
@@ -32,7 +32,7 @@ export default function ProjectFacts({ project }: { project: Project }) {
         <dl>
           {facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
         </dl>
-        <div aria-hidden className="project-ruler" style={{ '--project': `var(${token}-primary)`, '--track': `var(${token}-secondary)`, '--filled': months / scale } as CSSProperties} />
+        <div aria-hidden className="project-ruler" style={{ '--project': `var(${colors[0]})`, '--track': `var(${colors[1]})`, '--filled': months / scale } as CSSProperties} />
       </div>
     </div>
   )
