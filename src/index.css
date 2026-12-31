@@ -462,6 +462,15 @@
   --smartspanner-primary: #f5af00;
   --smartspanner-secondary: #16140d;
   --smartspanner-tertiary: #fef9eb;
+  --cpr-primary: #e70013;
+  --cpr-secondary: #171921;
+  --cpr-tertiary: #f7f7f7;
+  --slagen-zonen-primary: #084d9b;
+  --slagen-zonen-secondary: #000e19;
+  --slagen-zonen-tertiary: #cccfd1;
+  --nebulae-primary: #ec008c;
+  --nebulae-secondary: #000023;
+  --nebulae-tertiary: #ffffff;
   --eco-primary: #00ab00;
   --eco-secondary: #0d0d0d;
   --eco-tertiary: #f5f5f5;
@@ -645,37 +654,26 @@ a:is(:hover, :focus-visible) .system-type svg {
   transition: clip-path 240ms cubic-bezier(.3, 0, .3, 1) calc(var(--line-index) * 240ms);
 }
 
-/* ModularLayouts.tsx: the page layouts of ECO. Everything is sized from the width of the row, and only the share of each block changes. */
+/* ModularLayouts.tsx: the page layouts of ECO. Everything is sized from the width of a layout, and only the share of each block changes. */
 .modules {
-  position: absolute;
-  inset: 0;
-  container-type: size;
-}
-
-.modules > div {
-  --unit: calc(100cqw / 1950);
-  --gap: calc(8 * var(--unit));
-
-  display: flex;
-  justify-content: center;
-  gap: calc(48.6 * var(--unit));
-  height: 100%;
-  font: 600 calc(17 * var(--unit)) / 1 'Manrope:Bold', sans-serif;
-  color: #0f150fd9;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(16px, 2.4vw, 48px);
 }
 
 .module {
   display: flex;
-  width: calc(455 * var(--unit));
+  aspect-ratio: 3 / 2;
   contain: strict;
+  container-type: size;
 }
 
-.modules-small > div {
-  --gap: max(calc(3.4 * var(--unit)), 1.5px);
-}
+.module > * {
+  --unit: calc(100cqw / 300);
+  --gap: max(calc(3 * var(--unit)), 1.5px);
 
-.modules-small .module {
-  width: calc(252 * var(--unit));
+  font: 600 max(6cqw, 10px) / 1 'Manrope:Bold', sans-serif;
+  color: #0f150fd9;
 }
 
 .module-row {
@@ -2259,6 +2257,34 @@ nav[data-name='Navigation'] {
 }
 
 @font-face {
+  font-family: 'Zilla Slab';
+  src: url('/assets/fonts/ZillaSlab-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Zilla Slab';
+  src: url('/assets/fonts/ZillaSlab-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/assets/fonts/SpaceMono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/assets/fonts/SpaceMono-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Fira Sans';
   src: url('/assets/fonts/FiraSans-400.woff2') format('woff2');
   font-weight: 400;
@@ -2634,6 +2660,10 @@ nav[data-name='Navigation'] {
   margin: 0 auto calc(1vw - 8px);
 }
 
+.guide .guide-accent {
+  stroke: var(--accent);
+}
+
 .guide-icons [data-signal] {
   stroke: var(--signal);
 }
@@ -2644,6 +2674,11 @@ nav[data-name='Navigation'] {
   display: grid;
   grid-template-columns: 5fr 7fr;
   gap: 5vw;
+  padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
+}
+
+.guide-layouts {
+  grid-column: 1 / -1;
   padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
 }
 
@@ -2829,6 +2864,177 @@ nav[data-name='Navigation'] {
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* A course of CPR, with its name on the two joined labels. */
+.cpr-card {
+  justify-items: start;
+  padding: 32px 28px;
+  border-radius: 8px;
+}
+
+.cpr-card > * {
+  width: 100%;
+}
+
+.cpr-card span:not(.guide-token) {
+  letter-spacing: 0;
+}
+
+.cpr-card-title {
+  display: grid;
+  justify-items: start;
+}
+
+.cpr-card-title > b {
+  padding: 8px 18px;
+  border-radius: 8px 8px 8px 0;
+  background: var(--cpr-primary);
+  color: var(--cpr-tertiary);
+  font-weight: 100;
+  font-size: clamp(34px, 11cqw, 60px);
+  line-height: 1.2;
+}
+
+.cpr-card-title > span:not(.guide-token) {
+  padding: 8px 18px;
+  border-radius: 0 0 8px 8px;
+  background: var(--cpr-blue);
+  color: #f7f7f7;
+  font: 300 clamp(12px, 3.2cqw, 16px)/20px 'M PLUS Rounded 1c', sans-serif;
+}
+
+.cpr-card-fact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 26px;
+  color: var(--note);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.cpr-card-fact b {
+  color: var(--cpr-primary);
+  font-weight: 300;
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.cpr-card-fact svg {
+  flex-shrink: 0;
+  width: 44px;
+  fill: none;
+  stroke: #f7f7f7;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cpr-card-action {
+  margin-top: 30px;
+}
+
+.cpr-card-action > span:not(.guide-token) {
+  display: inline-block;
+  padding: 12px 36px;
+  border-radius: 8px;
+  background: var(--cpr-primary);
+  color: var(--cpr-tertiary);
+  font: 300 16px/24px 'M PLUS Rounded 1c', sans-serif;
+}
+
+/* The shirt customizer of Slägen & Zonen. */
+.slagen-card {
+  background: none;
+  box-shadow: none;
+}
+
+.slagen-card > div {
+  padding-inline: 24px;
+  border-inline: var(--line) solid var(--slagen-line);
+}
+
+.slagen-card span:not(.guide-token) {
+  letter-spacing: 0;
+}
+
+.slagen-card > .slagen-card-tabs {
+  display: flex;
+  padding: 0;
+  border: 0;
+}
+
+.slagen-card-tabs > span:not(.guide-token) {
+  flex: 1;
+  padding: 12px 4px;
+  border: var(--line) solid transparent;
+  border-bottom-color: var(--slagen-line);
+  color: var(--note);
+  font: 500 clamp(12px, 3.2cqw, 15px)/20px 'Zilla Slab', serif;
+  text-align: center;
+}
+
+.slagen-card-tabs > [data-on] {
+  border-color: var(--slagen-line) var(--slagen-line) transparent !important;
+  color: var(--slagen-green) !important;
+}
+
+.slagen-card-fabric {
+  padding-block: 24px 16px;
+}
+
+.slagen-card-fabric > i {
+  display: block;
+  aspect-ratio: 2 / 1;
+  background: repeating-linear-gradient(125deg, #cccfd1 0 9%, #193f97 0 14%);
+}
+
+.slagen-card-text b {
+  font-weight: 500;
+}
+
+.slagen-card-text {
+  color: var(--note);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.slagen-card-text b {
+  color: #cccfd1;
+}
+
+.slagen-card > .slagen-card-price {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-block: 24px;
+  border-bottom: var(--line) solid var(--slagen-line);
+  font-size: clamp(34px, 10cqw, 54px);
+  line-height: 1;
+}
+
+.slagen-card-price > span:not(.guide-token) {
+  padding: 10px 16px 10px 26px;
+  background: var(--slagen-green);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  color: #000e19;
+  font: 500 14px/20px 'Zilla Slab', serif;
+  white-space: nowrap;
+}
+
+/* The two sides of the business card of Nebulae. */
+.nebulae-cards {
+  gap: 20px;
+  background: none;
+  box-shadow: none;
+}
+
+.nebulae-cards > div > svg {
+  display: block;
+  width: 100%;
+  box-shadow: 0 14px 28px #000000b3;
 }
 
 /* The work report of Smartspanner, on straight corners. */
@@ -3461,6 +3667,78 @@ nav[data-name='Navigation'] {
   line-height: 16px;
 }
 
+/* Courses on their dates. */
+.kit .kit-schedule {
+  display: grid;
+  padding: 20px 24px 8px;
+}
+
+.kit .kit-schedule > span {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto 7em;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 13px 0;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.kit .kit-schedule > span + span {
+  border-top: 1px solid var(--off);
+}
+
+.kit .kit-schedule b {
+  color: var(--main-text);
+  font-size: 22px;
+}
+
+.kit .kit-schedule > span > span {
+  color: var(--muted);
+}
+
+.kit .kit-schedule > span > span:nth-child(2) {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Fabrics side by side, one of them picked. */
+.kit .kit-fabrics {
+  display: grid;
+  gap: 18px;
+  padding: 20px 24px 24px;
+}
+
+.kit .kit-fabrics > span {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kit .kit-fabrics i {
+  height: 88px;
+}
+
+.kit .kit-fabrics [data-on] {
+  outline: 2px solid var(--main);
+  outline-offset: 3px;
+}
+
+/* A brand pattern across the whole row. */
+.kit .kit-pattern {
+  overflow: hidden;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+
+.kit .kit-pattern svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .kit-bars {
   position: absolute;
   inset: 0 0 0 36px;
@@ -3638,6 +3916,7 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 1139px) {
+
   .guide-token {
     max-width: 128px;
     white-space: normal;
@@ -3662,6 +3941,24 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 719px) {
+  .kit .kit-schedule > span {
+    grid-template-columns: 1.6em minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .kit .kit-schedule > span > span:last-child {
+    display: none;
+  }
+
+  .kit .kit-fabrics > span {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .modules {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
   .kit {
     gap: 28px 16px;
   }
@@ -3717,6 +4014,18 @@ nav[data-name='Navigation'] {
 
   .guide-card {
     width: calc(100% - 118px);
+  }
+
+  .cpr-card {
+    padding: 24px 16px;
+  }
+
+  .slagen-card > div:not(.slagen-card-tabs) {
+    padding-inline: 14px;
+  }
+
+  .slagen-card-tabs > span:nth-of-type(4) {
+    display: none;
   }
 
   .eco-card > div {

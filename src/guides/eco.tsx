@@ -1,4 +1,5 @@
 import { BarChart } from '../BusinessKit'
+import ModularLayouts from '../ModularLayouts'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
@@ -140,4 +141,5 @@ export const ecoGuide: Guide = {
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-tip', shadow: '0 14px 28px #000000b3' }],
     kit,
   },
+  layouts: <ModularLayouts label="Ten page layouts of the same blocks, for articles, lists, charts, topics and ads." />,
 }

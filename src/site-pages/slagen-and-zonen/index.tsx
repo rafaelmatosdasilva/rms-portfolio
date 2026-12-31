@@ -1,3 +1,5 @@
+import StyleGuide from "../../StyleGuide";
+import { slagenGuide } from "../../guides/slagen";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import { SlagenLogoConstruction, SlagenLogoFinished } from "../../logos/Slagen";
@@ -275,6 +277,7 @@ function IdentityMobile() {
         before={<SlagenLogoConstruction />}
         after={<SlagenLogoFinished />}
       />
+      <StyleGuide guide={slagenGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3353">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -885,6 +888,7 @@ function IdentityTablet() {
         before={<SlagenLogoConstruction />}
         after={<SlagenLogoFinished />}
       />
+      <StyleGuide guide={slagenGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3332">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1475,6 +1479,7 @@ function IdentityLaptop() {
         before={<SlagenLogoConstruction />}
         after={<SlagenLogoFinished />}
       />
+      <StyleGuide guide={slagenGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3311">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2072,6 +2077,7 @@ function IdentityDesktop() {
         before={<SlagenLogoConstruction />}
         after={<SlagenLogoFinished />}
       />
+      <StyleGuide guide={slagenGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3290">
         <img alt="Collage of 'Slägen & Zonen' and 'Fine Shirt Tailors' logos, showcasing vibrant branding." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>

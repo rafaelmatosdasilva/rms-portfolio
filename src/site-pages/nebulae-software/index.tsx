@@ -1,3 +1,5 @@
+import StyleGuide from "../../StyleGuide";
+import { nebulaeGuide } from "../../guides/nebulae";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import { NebulaeLogoConstruction, NebulaeLogoFinished } from "../../logos/Nebulae";
@@ -397,6 +399,7 @@ function IdentityMobile() {
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316221">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1011,6 +1014,7 @@ function IdentityTablet() {
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316185">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1625,6 +1629,7 @@ function IdentityLaptop() {
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316149">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2228,6 +2233,7 @@ function IdentityDesktop() {
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316113">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>

@@ -5,7 +5,6 @@ import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
-import ModularLayouts from "../../ModularLayouts";
 import LoadingLogo from "../../LoadingLogo";
 import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
@@ -245,17 +244,8 @@ function HeaderMobile() {
 function ModulesMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[48px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60800">
-      <div className="h-[64.97px] opacity-88 relative shrink-0 w-[433.135px]" data-name="Big Modules 1" data-node-id="371:14134">
-        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
-      </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41672">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="h-[45.118px] opacity-88 relative shrink-0 w-[433.135px]" data-name="Small Modules" data-node-id="372:41667">
-        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
-      </div>
-      <div className="h-[64.97px] opacity-88 relative shrink-0 w-[433.135px]" data-name="Big Modules 2" data-node-id="371:14139">
-        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[177.396px] opacity-88 relative shrink-0 w-[316px]" data-name="Huge Example" data-node-id="374:6204">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -279,6 +269,10 @@ function ArquitectureMobile() {
           </div>
         </div>
       </div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95954">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
+      <StyleGuide guide={ecoGuide} />
       <ModulesMobile />
     </section>
   );
@@ -323,10 +317,6 @@ function VideoMobile() {
 function Frame12Mobile() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6213">
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95954">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
-      </div>
-      <StyleGuide guide={ecoGuide} />
       <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95960">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -961,17 +951,8 @@ function HeaderTablet() {
 function ModulesTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[64px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60799">
-      <div className="h-[119.822px] opacity-88 relative shrink-0 w-[798.811px]" data-name="Big Modules 1" data-node-id="371:14133">
-        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
-      </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41671">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="h-[83.209px] opacity-88 relative shrink-0 w-[798.811px]" data-name="Small Modules" data-node-id="372:41666">
-        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
-      </div>
-      <div className="h-[119.822px] opacity-88 relative shrink-0 w-[798.811px]" data-name="Big Modules 2" data-node-id="371:14138">
-        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[314.373px] opacity-88 relative shrink-0 w-[560px]" data-name="Huge Example" data-node-id="374:6203">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -995,6 +976,10 @@ function ArquitectureTablet() {
           </div>
         </div>
       </div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95953">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
+      <StyleGuide guide={ecoGuide} />
       <ModulesTablet />
     </section>
   );
@@ -1020,10 +1005,6 @@ function LinksTablet() {
 function Frame12Tablet() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6212">
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95953">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
-      </div>
-      <StyleGuide guide={ecoGuide} />
       <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95959">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -1657,17 +1638,8 @@ function HeaderLaptop() {
 function ModulesLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[104px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60801">
-      <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 1" data-node-id="371:14132">
-        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
-      </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41670">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="aspect-[3840/400] opacity-88 relative shrink-0 w-full" data-name="Small Modules" data-node-id="372:41665">
-        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
-      </div>
-      <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 2" data-node-id="371:14137">
-        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[456.965px] opacity-88 relative shrink-0 w-[814.004px]" data-name="Huge Example" data-node-id="374:6202">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -1691,6 +1663,10 @@ function ArquitectureLaptop() {
           </div>
         </div>
       </div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95952">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
+      <StyleGuide guide={ecoGuide} />
       <ModulesLaptop />
     </section>
   );
@@ -1734,10 +1710,6 @@ function VideoLaptop() {
 function Frame12Laptop() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6214">
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95952">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
-      </div>
-      <StyleGuide guide={ecoGuide} />
       <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95958">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -2362,17 +2334,8 @@ function HeaderDesktop() {
 function ModulesDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[112px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60802">
-      <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 1" data-node-id="371:14130">
-        <ModularLayouts set="big-1" label="Three page layouts of the same blocks, for articles and ads." />
-      </div>
       <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41668">
         <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="aspect-[3840/400] opacity-88 relative shrink-0 w-full" data-name="Small Modules" data-node-id="372:41663">
-        <ModularLayouts set="small" label="Four page layouts of the same blocks, for articles, lists, charts and ads." />
-      </div>
-      <div className="aspect-[3840/576] opacity-88 relative shrink-0 w-full" data-name="Big Modules 2" data-node-id="371:14135">
-        <ModularLayouts set="big-2" label="Three page layouts of the same blocks, for articles and topics." />
       </div>
       <div className="h-[663.551px] opacity-88 relative shrink-0 w-[1182px]" data-name="Huge Example" data-node-id="374:6201">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -2396,6 +2359,10 @@ function ArquitectureDesktop() {
           </div>
         </div>
       </div>
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95951">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
+      <StyleGuide guide={ecoGuide} />
       <ModulesDesktop />
     </section>
   );
@@ -2439,10 +2406,6 @@ function VideoDesktop() {
 function Frame12Desktop() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6215">
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95951">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
-      </div>
-      <StyleGuide guide={ecoGuide} />
       <div className="aspect-[1680/1680] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95957">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>

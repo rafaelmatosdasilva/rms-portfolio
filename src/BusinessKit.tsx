@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 /** The components that belong to the business of a project. A kit takes one of these for its last row, and dresses it like the rest. */
 
 type Bar = { label: string; value: number }
@@ -36,3 +38,21 @@ export function Temperature({ name, scale, now, limit }: { name: string; scale: 
     </span>
   )
 }
+
+/** Courses in the order of a calendar, with their price or, when it is full, a word for it. */
+export function Schedule({ name, rows }: { name: string; rows: { day: string; course: string; price: string; place: string }[] }) {
+  return (
+    <span className="kit-card kit-schedule">
+      <b>{name}</b>
+      {rows.map(({ day, course, price, place }) => <span key={day}><b>{day}</b><span>{course}</span><span>{price}</span><span>{place}</span></span>)}
+    </span>
+  )
+}
+
+/** Fabrics to choose from, each drawn from the colours of its threads. */
+export function Fabrics({ name, fabrics, picked }: { name: string; fabrics: string[]; picked: number }) {
+  return <span className="kit-card kit-fabrics"><b>{name}</b><span>{fabrics.map((background, index) => <i key={background} data-on={index === picked || undefined} style={{ background }} />)}</span></span>
+}
+
+/** A brand pattern, drawn as an image 960 wide. */
+export const Pattern = ({ height, children }: { height: number; children: ReactNode }) => <span className="kit-card kit-pattern"><svg viewBox={`0 0 960 ${height}`} aria-hidden>{children}</svg></span>

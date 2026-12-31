@@ -1,3 +1,5 @@
+import StyleGuide from "../../StyleGuide";
+import { cprGuide } from "../../guides/cpr";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import { CprLogoConstruction, CprLogoFinished } from "../../logos/Cpr";
@@ -280,6 +282,7 @@ function IdentityMobile() {
         before={<CprLogoConstruction />}
         after={<CprLogoFinished />}
       />
+      <StyleGuide guide={cprGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770289">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -919,6 +922,7 @@ function IdentityTablet() {
         before={<CprLogoConstruction />}
         after={<CprLogoFinished />}
       />
+      <StyleGuide guide={cprGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770258">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1538,6 +1542,7 @@ function IdentityLaptop() {
         before={<CprLogoConstruction />}
         after={<CprLogoFinished />}
       />
+      <StyleGuide guide={cprGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770227">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2161,6 +2166,7 @@ function IdentityDesktop() {
         before={<CprLogoConstruction />}
         after={<CprLogoFinished />}
       />
+      <StyleGuide guide={cprGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770196">
         <img alt="CPR logo displayed on various backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>

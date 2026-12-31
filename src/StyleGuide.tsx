@@ -5,7 +5,7 @@ import { Characters, Outline, type Mosaic } from './TypeMosaic'
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
-type Icon = { name: string; path: string; /** Asks for attention, so it takes the main colour. */ signal?: boolean }
+type Icon = { name: string; path: string; /** Asks for attention, so it takes the main colour. */ signal?: boolean; /** The part of the icon in the second colour. */ accent?: string }
 
 /** Everything a project has to give to fill the sheet. The layout is the same on every project; only this changes. */
 export type Guide = {
@@ -20,7 +20,7 @@ export type Guide = {
     /** A letter and some characters of the typeface, among the colours. */
     mosaic: Mosaic
     /** The font for titles. The CSS family has to be in index.css. */
-    title: { name: string; family: string; credit: string }
+    title: { name: string; family: string; /** Left out until the typeface is confirmed. */ credit?: string }
     /** The colour behind the composition. */
     background: string
     /** The font for the rest of the text, when it is another one. */
@@ -42,6 +42,8 @@ export type Guide = {
   iconBackground: string
   /** White or black by default, whichever reads better. */
   iconColor?: string
+  /** The second colour of icons with two. */
+  iconAccent?: string
   /** What the icons are like. */
   traits: { stroke: keyof typeof traits.stroke; outline: keyof typeof traits.outline; ends: keyof typeof traits.ends; corners: keyof typeof traits.corners }
   /** Icons on a 48px grid. */
@@ -56,6 +58,8 @@ export type Guide = {
     /** The small ones, which are the same on every project and dressed by its kit. */
     kit: Kit
   }
+  /** The page layouts of the project, when it has a system for them. They close the sheet. */
+  layouts?: ReactNode
 }
 
 /** The choices behind a set of icons, each drawn on 48 by 32. */
@@ -94,7 +98,7 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
+  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, components: { feature, corners, shadows, kit }, layouts } = guide
   const { title, text } = type
   const chosen = guide.traits
   const frame = useId()
@@ -140,7 +144,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             <Outline outline={type.mosaic.outline} />
             <div className="guide-foot">
               <div>{info(main, 'dark')}</div>
-              <p className="guide-credit"><span>{title.name} font by</span><span>{title.credit}</span></p>
+              <p className="guide-credit"><span>{title.name} font{title.credit && ' by'}</span>{title.credit && <span>{title.credit}</span>}</p>
             </div>
           </div>
           <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
@@ -158,7 +162,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-iconography" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--grid': colors[2].light, '--weight': strokeWidth[guide.traits.stroke],
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': colors[2].light, '--weight': strokeWidth[guide.traits.stroke],
         '--cap': guide.traits.ends === 'round' ? 'round' : 'butt', '--join': guide.traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">
@@ -171,7 +175,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             </g>
             <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
             <path d={ring + large.path} />
-            <path className="guide-center" d={ring + large.path} />
+            {large.accent && <path className="guide-accent" d={large.accent} />}
+            <path className="guide-center" d={ring + large.path + (large.accent ?? '')} />
           </svg>
           <dl>
             {([['stroke', traits.stroke[chosen.stroke], chosen.stroke], ['outline', traits.outline[chosen.outline], chosen.outline], ['ends', traits.ends[chosen.ends], chosen.ends], ['corners', traits.corners[chosen.corners], chosen.corners]] as const).map(([trait, drawing, choice]) => (
@@ -180,9 +185,9 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           </dl>
         </div>
         <ul className="guide-icons" data-wide={icons.length > 16 ? '' : undefined}>
-          {icons.map(({ name, path, signal }) => (
+          {icons.map(({ name, path, signal, accent }) => (
             <li key={name}>
-              <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} /></svg>
+              <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
               <span>{name}</span>
             </li>
           ))}
@@ -199,8 +204,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             {shadows.map(({ name, shadow }) => <li key={name} data-shadow><i style={{ boxShadow: shadow }} /><span>{name}</span></li>)}
           </ul>
         </div>
-        <ComponentKit kit={kit} label={`Components in the style of ${project}, such as buttons, fields, tabs and menus`} icon={name => ring + icons.find(drawing => drawing.name === name)!.path} />
+        <ComponentKit kit={kit} label={`Components in the style of ${project}, such as buttons, fields, tabs and menus`} icon={name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return ring + path + accent }} />
       </div>
+
+      {layouts && <div className="guide-tile guide-layouts" style={{ background: iconBackground }}>{layouts}</div>}
     </div>
   )
 }
