@@ -1,15 +1,15 @@
 @import 'tailwindcss';
 
-/* The six corners of the site. Marks and dividers, crop marks and small videos, grid tiles, buttons, larger images and
-   testimonials, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
-   space between them, so a card of 28px with 16px of space holds a button or an image of 12px. */
+/* The six corners of the site. Marks and dividers, crop marks and small videos, grid tiles, larger images and testimonials,
+   buttons, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
+   space between them, so a card of 36px with 16px of space holds a button or an image of 20px. */
 @theme static {
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-button: 12px;
   --radius-lg: 16px;
-  --radius-xl: 28px;
+  --radius-button: 20px;
+  --radius-xl: 36px;
 }
 
 /* The thickness of every line on the site: guides, borders, crop marks, highlights, arrows, focus rings, the ruler,
@@ -1657,7 +1657,7 @@ nav[data-name='Navigation'] {
     inset: 0;
     border: var(--line) solid #ffffff38;
     border-radius: var(--radius-button);
-    mask: var(--corner) 0 0 / 14px 14px, var(--corner) 100% 100% / 14px 14px;
+    mask: var(--corner) 0 0 / 18px 18px, var(--corner) 100% 100% / 18px 18px;
     transition: border-color 200ms ease-out;
   }
 
