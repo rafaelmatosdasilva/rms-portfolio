@@ -1269,8 +1269,8 @@ a:is(:hover, :focus-visible) .system-type svg {
     [data-name='Image Container'] {
       order: 1;
       width: calc(100% + 32px);
-      height: 274px;
-      margin: 0 -16px;
+      height: 266px;
+      margin: 8px -16px 0;
       border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 
       &::after {
