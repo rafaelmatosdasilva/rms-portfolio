@@ -1,5 +1,7 @@
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
+import StyleGuide from "../../StyleGuide";
+import { osmGuide } from "../../guides/osm";
 import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
 import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
@@ -289,6 +291,7 @@ function BrandMobile() {
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34105">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1103,6 +1106,7 @@ function BrandTablet() {
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34101">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1897,6 +1901,7 @@ function BrandLaptop() {
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34103">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2699,6 +2704,7 @@ function BrandDesktop() {
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34107">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
