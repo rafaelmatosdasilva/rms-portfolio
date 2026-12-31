@@ -1602,9 +1602,10 @@ nav[data-name='Navigation'] {
 
     dd {
       margin-top: 0;
-      font-size: 14px;
+      font-size: clamp(12px, 4.6cqw, 14px);
       line-height: 20px;
       text-align: right;
+      white-space: nowrap;
     }
   }
 }
