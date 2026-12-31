@@ -2406,6 +2406,18 @@ nav[data-name='Navigation'] {
   fill: var(--behind);
 }
 
+/* As thick as the lines of the buttons and the components. */
+.mosaic-box[data-line] {
+  fill: none !important;
+  stroke: currentColor;
+  stroke-width: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+
+.mosaic-box[data-line='signal'] {
+  stroke: var(--signal);
+}
+
 .mosaic-outline,
 .mosaic-point {
   fill: var(--main);
@@ -3676,14 +3688,16 @@ nav[data-name='Navigation'] {
     gap: var(--gap);
   }
 
-  .guide-wall > div > div,
-  .guide-scale,
-  .guide-iconography {
+  .guide-wall > div > div {
     border-radius: var(--corner);
   }
 
-  .guide-scale {
-    background: var(--box) !important;
+  /* Only the colours and some letters have a box. The rest sits straight on the background. */
+  .guide-scale,
+  .guide-iconography {
+    --behind: var(--sheet) !important;
+
+    background: none !important;
   }
 
   /* The box of the colour that is also behind everything. */

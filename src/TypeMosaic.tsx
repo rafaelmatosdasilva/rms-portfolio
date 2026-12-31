@@ -119,7 +119,7 @@ const shapeOf = (layout: keyof typeof sizes, ratio: number) => ({
   phone: { gap: 800 / 24, radius: 59.7 * ratio * 800 / 96 },
 })[layout]
 
-function Tile({ x, y, width, height, fill, children }: { x: number; y: number; width: number; height: number; fill?: string; children?: ReactNode }) {
+function Tile({ x, y, width, height, fill, box, children }: { x: number; y: number; width: number; height: number; fill?: string; /** With round boxes, some are only a line, in the colour of the text or in the main one, and some things have no box and sit straight on the background. */ box?: 'line' | 'signal' | 'none'; children?: ReactNode }) {
   const shape = useContext(Shape)
   const [left, top, w, h] = [x * cell, y * cell, width * cell, height * cell]
   if (shape) {
@@ -127,7 +127,7 @@ function Tile({ x, y, width, height, fill, children }: { x: number; y: number; w
     /** What is inside gets as much smaller as the box, from its middle. */
     const scale = 1 - gap / Math.min(w, h)
     return <>
-      <rect className="mosaic-box" x={left + gap / 2} y={top + gap / 2} width={w - gap} height={h - gap} rx={Math.min(radius, (w - gap) / 2, (h - gap) / 2)} style={{ fill }} />
+      {box !== 'none' && <rect className="mosaic-box" data-line={box} x={left + gap / 2} y={top + gap / 2} width={w - gap} height={h - gap} rx={Math.min(radius, (w - gap) / 2, (h - gap) / 2)} style={{ fill }} />}
       <g transform={`translate(${left + w * (1 - scale) / 2} ${top + h * (1 - scale) / 2}) scale(${scale})`}>{children}</g>
     </>
   }
@@ -149,7 +149,7 @@ export default function TypeMosaic({ mosaic, ratio, credit, styles, layout, labe
   const shape = ratio ? shapeOf(layout, ratio) : undefined
   const place: Record<keyof (typeof places)['wide'], Place> = { ...places[layout] }
   const { size: [columns, height] } = sizes[layout]
-  /** In a round box the three rows of characters need the height of four, so what is below them or next to them goes down or gets taller. */
+  /** With gaps the three rows of characters need the height of four, so what is below them or next to them goes down or gets taller. */
   const taller = shape && layout === 'wide' ? 1 : 0
   const rows = height + taller
   const end = place.table[1] + 3
@@ -163,8 +163,6 @@ export default function TypeMosaic({ mosaic, ratio, credit, styles, layout, labe
   const plain = Math.max(first, 300)
   const sign = used[used.length - 1][1]
   const seed = mosaic.name.length + mosaic.brand.length
-  /** The margin inside a round box with characters. */
-  const inset = layout === 'wide' ? 20 : 14
   /** Some cells are darker and some lighter, without a pattern, always in the neutral colours of the project. */
   const field = (characters: Cell[], columns: number, rows: number, [left, top]: Place, panelRows = rows) => scatter(characters, columns, rows, seed).map(({ x, y, span, character }, index) => {
     const tone = noise(index, seed + 7)
@@ -174,12 +172,12 @@ export default function TypeMosaic({ mosaic, ratio, credit, styles, layout, labe
     const tint = !character?.mark && !bright && tone > .6 ? tone > .8 ? .15 : .07 : undefined
     const label = character && <text className={character.mark ? 'mosaic-on' : bright ? 'mosaic-dark' : undefined} x={span * cell / 2} y={span * cell / 2 + size * .355} fontSize={size} fontWeight={character.weight} textAnchor="middle">{character.text}</text>
     if (shape) {
-      /** The corner is larger than half of a cell, so the coloured ones are circles. */
-      const [pitchX, pitchY] = [(columns * cell - shape.gap - 2 * inset) / columns, (panelRows * cell - shape.gap - 2 * inset) / rows]
+      /** They have no box around them. The coloured ones have their own, with the same corner. */
+      const [pitchX, pitchY] = [(columns * cell - shape.gap) / columns, (panelRows * cell - shape.gap) / rows]
       const scale = Math.min(pitchX, pitchY) / cell
       return (
-        <g key={`${x} ${y}`} transform={`translate(${left * cell + shape.gap / 2 + inset + pitchX * (x + span / 2)} ${top * cell + shape.gap / 2 + inset + pitchY * (y + span / 2)}) scale(${scale}) translate(${-span * cell / 2} ${-span * cell / 2})`}>
-          {(character?.mark || bright || tint) && <circle cx={span * cell / 2} cy={span * cell / 2} r={span * cell / 2 - 3} style={{ fill: tint ? 'var(--light)' : fill }} fillOpacity={tint} />}
+        <g key={`${x} ${y}`} transform={`translate(${left * cell + shape.gap / 2 + pitchX * (x + span / 2)} ${top * cell + shape.gap / 2 + pitchY * (y + span / 2)}) scale(${scale}) translate(${-span * cell / 2} ${-span * cell / 2})`}>
+          {(character?.mark || bright || tint) && <rect x="3" y="3" width={span * cell - 6} height={span * cell - 6} rx={Math.min(shape.radius / scale, span * cell / 2 - 3)} style={{ fill: tint ? 'var(--light)' : fill }} fillOpacity={tint} />}
           {label}
         </g>
       )
@@ -213,11 +211,11 @@ export default function TypeMosaic({ mosaic, ratio, credit, styles, layout, labe
       </Tile>
       <Tile x={place.first[0]} y={place.first[1]} width={8} height={8} fill={brightLetter === 'first' ? 'var(--main)' : undefined}><g className={brightLetter === 'first' ? 'mosaic-on' : undefined}><Large letter={large[0]} x={200} y={332} size={362} /></g></Tile>
       <Tile x={place.second[0]} y={place.second[1]} width={8} height={8} fill={brightLetter === 'second' ? 'var(--main)' : 'var(--low)'}><g className={brightLetter === 'second' ? 'mosaic-on' : undefined}><Large letter={large[1]} x={200} y={340} size={400} /></g></Tile>
-      <Tile x={place.third[0]} y={place.third[1]} width={layout !== 'phone' ? 6 : 10} height={6} fill="var(--low)"><Large letter={large[2]} x={layout !== 'phone' ? 150 : 250} y={254} size={284} /></Tile>
-      <Tile x={place.fourth[0]} y={place.fourth[1]} width={layout === 'wide' ? 6 : 8} height={layout === 'phone' ? 5 : 6}><g transform={layout === 'wide' ? 'translate(6 60) scale(.72)' : shape && layout === 'phone' ? 'translate(36 22.5) scale(.82)' : `translate(0 ${extra * 25})`}><Large letter={large[3]} x={200} y={236} size={300} /></g></Tile>
+      <Tile x={place.third[0]} y={place.third[1]} width={layout !== 'phone' ? 6 : 10} height={6} box="signal" fill="var(--low)"><Large letter={large[2]} x={layout !== 'phone' ? 150 : 250} y={254} size={284} /></Tile>
+      <Tile x={place.fourth[0]} y={place.fourth[1]} width={layout === 'wide' ? 6 : 8} height={layout === 'phone' ? 5 : 6} box="line"><g transform={layout === 'wide' ? 'translate(6 60) scale(.72)' : shape && layout === 'phone' ? 'translate(36 22.5) scale(.82)' : `translate(0 ${extra * 25})`}><Large letter={large[3]} x={200} y={236} size={300} /></g></Tile>
       {layout !== 'wide' && used.map(([title, weight], index) => (
         <g key={title} fontWeight={weight}>
-          <Tile x={place.weights[0]} y={place.weights[1] + index * row} width={8} height={row} fill="var(--low)">
+          <Tile x={place.weights[0]} y={place.weights[1] + index * row} width={8} height={row} box="none" fill="var(--low)">
             <text x="75" y={102 + drop} fontSize="116" textAnchor="middle">{sample}</text>
             <text x="174" y={76 + drop} fontSize="50">{title}</text>
             <text x="174" y={116 + drop} fontSize="31">0123456789</text>
@@ -225,7 +223,7 @@ export default function TypeMosaic({ mosaic, ratio, credit, styles, layout, labe
         </g>
       ))}
       {layout === 'wide' && (
-        <Tile x={place.weights[0]} y={place.weights[1]} width={16} height={10} fill="var(--low)">
+        <Tile x={place.weights[0]} y={place.weights[1]} width={16} height={10} box="none" fill="var(--low)">
           {styles.map(({ name: title, size, weight, tokens, short, family }, index) => {
             const middle = margin + heights.slice(0, index).reduce((sum, value) => sum + value, 0) + heights[index] / 2
             return (
@@ -238,8 +236,6 @@ export default function TypeMosaic({ mosaic, ratio, credit, styles, layout, labe
           })}
         </Tile>
       )}
-      {shape && layout === 'wide' && <Tile x={place.table[0]} y={place.table[1]} width={characters} height={3 + taller} />}
-      {shape && layout !== 'wide' && <><Tile x={place.table[0]} y={place.table[1]} width={6} height={6} /><Tile x={place.signs[0]} y={place.signs[1]} width={8} height={4} /></>}
       {layout === 'wide'
         ? field([...alphabet, ...cells('0123456789', plain), ...cells(signs, sign)].slice(0, characters * 3 - 18), characters, 3, place.table, 3 + taller)
         : <>{field(alphabet.slice(0, 30), 6, 6, place.table)}{field(cells(signs, sign).slice(0, 26), 8, 4, place.signs)}</>}

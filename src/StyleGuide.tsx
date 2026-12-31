@@ -103,7 +103,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
     tokens: [`${prefix}-font-size-${size} ${type.sizes[size]}px`, `${prefix}-font-weight-${size} ${type.weights[weight]}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
   }))
   return (
-    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide" data-round={look.radius ? '' : undefined} style={{ '--ratio': look.radius / 48, '--sheet': kit.style.background, '--box': colors[2].dark } as CSSProperties}>
+    <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide" data-round={look.radius ? '' : undefined} style={{ '--ratio': look.radius / 48, '--sheet': kit.style.background } as CSSProperties}>
       <div className="guide-tile guide-wall">
         {colors.map(({ token, light, dark, pantone, cmyk }) => (
           <div key={token}>
