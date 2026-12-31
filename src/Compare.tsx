@@ -160,13 +160,15 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
 
     // Until someone takes the handle, it moves with the scroll. The grid starts as soon as the frame comes in, so it is never empty.
     // The outline starts at the top of the logo, once that is on the screen, and the colour ends a little above the middle of the screen.
+    // On an upright phone it already ends in the middle, as the screen is tall and the frame would be nearly gone.
     // The line between two pictures comes in from the right and stops in the middle.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroll = () => {
       if (taken || !layers.clientHeight) return
       const box = element.getBoundingClientRect()
       const enter = innerHeight * .95
-      const end = (innerHeight - box.height) / 2 - innerHeight * .15
+      const upright = innerWidth < 720 && innerHeight > innerWidth
+      const end = (innerHeight - box.height) / 2 - (upright ? 0 : innerHeight * .15)
       const seen = innerHeight * .9 - layers.clientHeight * .35
       const traced = seen + (end - seen) * .75
       const passed = (from: number, to: number) => clamp((from - box.top) / (from - to))
