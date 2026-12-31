@@ -560,7 +560,7 @@ a:is(:hover, :focus-visible) .system-card-crop {
 a:is(:hover, :focus-visible) .system-type svg {
   clip-path: inset(0);
   opacity: 1;
-  transition: clip-path 700ms cubic-bezier(.5, 0, .1, 1) calc(var(--line-index) * 180ms);
+  transition: clip-path 500ms cubic-bezier(.5, 0, .1, 1) calc(var(--line-index) * 130ms);
 }
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
