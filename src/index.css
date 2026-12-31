@@ -2366,6 +2366,16 @@ nav[data-name='Navigation'] {
   fill-opacity: .72;
 }
 
+.mosaic-credit {
+  font: 500 13.8px 'Martian Mono', monospace;
+  letter-spacing: -.02em;
+}
+
+.mosaic[data-layout='tablet'] .mosaic-credit,
+.mosaic[data-layout='phone'] .mosaic-credit {
+  font-size: 22px;
+}
+
 .mosaic-label [data-name] {
   font-weight: 700;
   fill-opacity: 1;
@@ -2378,7 +2388,8 @@ nav[data-name='Navigation'] {
 }
 
 @media (min-width: 1440px) {
-  .mosaic-label {
+  .mosaic-label,
+  .mosaic-credit {
     font-size: 12.5px;
   }
 }

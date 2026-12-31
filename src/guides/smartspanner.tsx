@@ -41,6 +41,7 @@ const downtime = [11, 8.7, 18, 11, 9, 7.8, 6.2, 6.2, 5, 3.4, 8.3, 9].map((value,
 
 /** The words of the product, on the same tiles as every project. */
 const mosaic: Mosaic = {
+  arrangement: 'c',
   name: 'MONTSERRAT',
   outline: {
     path: 'M299.6 550Q244.9 550 194.7 532.1Q144.5 514.2 117.1 486.1L137.4 446.1Q163.4 471.3 207.3 488.6Q251.2 505.8 299.6 505.8Q346 505.8 375.1 494.2Q404.3 482.6 418 462.9Q431.7 443.3 431.7 419.4Q431.7 390.6 415.2 373Q398.7 355.5 372 345.3Q345.3 335.1 313 327.4Q280.7 319.7 248.4 310.9Q216.1 302.1 189 287.4Q162 272.6 145.5 248.4Q129 224.2 129 184.8Q129 148.3 148.3 117.8Q167.6 87.2 207.7 68.6Q247.7 50 310.2 50Q351.6 50 392.3 61.6Q433.1 73.2 462.6 93.5L445 135Q413.4 113.9 377.9 104.1Q342.5 94.2 309.5 94.2Q265.2 94.2 236.4 106.2Q207.7 118.1 194 138.1Q180.3 158.1 180.3 183.4Q180.3 212.2 196.8 229.8Q213.3 247.3 240.3 257.2Q267.3 267 299.6 274.7Q332 282.4 363.9 291.6Q395.9 300.7 422.9 315.1Q449.9 329.5 466.4 353.4Q482.9 377.2 482.9 415.9Q482.9 451.7 463.3 482.2Q443.6 512.8 403.2 531.4Q362.9 550 299.6 550Z',
@@ -119,7 +120,7 @@ export const smartspannerGuide: Guide = {
   others: ['#31c22f', '#b9bf76', bright, '#f8bd00', '#f4a500', '#8c4600', '#fa0201', grey],
   type: {
     background: raised,
-    title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky' },
+    title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky, 2011' },
     mosaic,
     sizes: { xxl: 64, xl: 48, l: 32, m: 24, s: 16, xs: 12 },
     weights: { regular: 400, bold: 700 },
