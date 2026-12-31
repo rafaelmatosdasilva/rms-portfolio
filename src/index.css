@@ -37,6 +37,18 @@
   font-display: swap;
 }
 
+@property --grid-hover {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --grid-sway {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 @property --header-color {
   syntax: '<color>';
   inherits: true;
@@ -267,16 +279,28 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
+      /* On hover the columns slide apart, then keep swaying slowly. The sway pauses instead of ending, so leaving is smooth too. */
+      a[data-name='Case Study Card'] div:has(> [data-grid-tile]) {
+        --grid-hover: 0;
+
+        transition: --grid-hover 900ms cubic-bezier(.22, 1, .36, 1);
+        animation: grid-sway 4.5s ease-in-out infinite alternate paused;
+      }
+
+      a[data-name='Case Study Card']:is(:hover, :focus-visible) div:has(> [data-grid-tile]) {
+        --grid-hover: 1;
+
+        animation-play-state: running;
+      }
+
       a[data-name='Case Study Card'] [data-grid-tile] {
-        transition: translate 900ms cubic-bezier(.22, 1, .36, 1);
+        --grid-slide: calc(var(--grid-hover) * (16px + var(--grid-sway) * 32px));
+
+        translate: 0 var(--grid-slide);
       }
 
-      a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='up'] {
-        translate: 0 -16px;
-      }
-
-      a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='down'] {
-        translate: 0 16px;
+      a[data-name='Case Study Card'] [data-grid-tile='up'] {
+        translate: 0 calc(-1 * var(--grid-slide));
       }
     }
   }
@@ -352,6 +376,10 @@
 
 @keyframes header-drift {
   to { transform: translateY(var(--header-drift)); }
+}
+
+@keyframes grid-sway {
+  to { --grid-sway: 1; }
 }
 
 @keyframes grid-drift {
@@ -1737,7 +1765,7 @@ nav[data-name='Navigation'] {
   dd {
     margin-top: 0;
     text-align: left;
-    font-size: 14px;
+    font-size: min(15px, 4.4vw); /* One line on the narrowest phones. */
     line-height: 20px;
     color: #ffffffa3;
   }
@@ -1750,7 +1778,7 @@ nav[data-name='Navigation'] {
     margin-left: 0;
 
     dd {
-      font-size: 15px;
+      font-size: 16px;
     }
 
     /* The guide of the strip already runs along this side. */
