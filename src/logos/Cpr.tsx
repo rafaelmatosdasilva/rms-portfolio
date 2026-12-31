@@ -10,14 +10,14 @@ const lungs = [
   'M1138.8 509.6H1026.8V622',
 ]
 const blue = '#0096ff'
-const edge = edgeAt(1.2)
+const edge = edgeAt(1.185)
 
 /** Every part of the logo with its own edge, over the diagonals that they follow. */
 export function CprLogoConstruction() {
   return (
-    <LogoFrame width={1680}>
+    <LogoFrame>
       <Grid
-        zoom={1.2}
+        zoom={1.185}
         x={[772.5, 800.7, 960, 1119.3, 1147.5]}
         y={[224.9, 602.4]}
         diagonals="M518 0L1598 1080M1402 0L322 1080M198.3 0L1278.3 1080M1721.7 0L641.7 1080"
@@ -36,7 +36,7 @@ export function CprLogoConstruction() {
 
 export function CprLogoFinished() {
   return (
-    <LogoFrame width={1680} color="var(--cpr-primary)">
+    <LogoFrame color="var(--cpr-primary)">
       <Strokes lines={[heart]} width={38} />
       <g color={blue}><Strokes lines={lungs} width={38} /></g>
       <Registered x={1131.5} y={831.4} />

@@ -1,10 +1,9 @@
 import { useId, type ReactNode } from 'react'
 
 /** The frame that the brand artwork is drawn on. All of it stays in view, and on a wide and low frame the lines run on to the sides.
-    `width` is the part of the drawing to show, around its centre.
     Construction drawings keep the light grey, and only the finished logo takes the brand colour. */
-export function LogoFrame({ color = '#c8c8c8', width = 1920, children }: { color?: string; width?: number; children: ReactNode }) {
-  return <svg aria-hidden className="absolute inset-0 size-full overflow-visible" viewBox={`${960 - width / 2} 0 ${width} 1080`} style={{ color }}>{children}</svg>
+export function LogoFrame({ color = '#c8c8c8', children }: { color?: string; children: ReactNode }) {
+  return <svg aria-hidden className="absolute inset-0 size-full overflow-visible" viewBox="0 0 1920 1080" style={{ color }}>{children}</svg>
 }
 
 const round = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -40,7 +39,7 @@ export function OutlinedShape({ d, edge }: { d: string; edge: number }) {
 }
 
 /** How thick an outline is on the drawing, so that every logo ends up with the same outline on the page.
-    `zoom` is the one given to Compare. */
+    `zoom` is the one given to Compare. It makes up for the shape of each logo, so that wide and tall ones look equally large. */
 export const edgeAt = (zoom: number) => 3.456 / zoom
 
 /** The construction grid. Every line on it has the same thickness and the same grey (see .logo-grid in index.css).

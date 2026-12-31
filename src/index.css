@@ -1482,8 +1482,11 @@ nav[data-name='Navigation'] {
   display: none;
 }
 
-/* Logos never take more than 90% of the height of the screen. Pictures keep their shape, and the ruler goes below them. */
+/* Logos all have the same frame, so they stay equally large, and it never takes more than 90% of the height of the screen. Pictures keep their shape, and the ruler goes below them. */
 .compare:has(.logo-grid) {
+  aspect-ratio: 14 / 9;
+  width: 100%;
+  min-width: 0;
   min-height: 0;
   max-height: 90svh;
 

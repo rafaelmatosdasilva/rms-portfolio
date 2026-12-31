@@ -120,12 +120,17 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       if (value >= 0) draw(value)
     }
 
-    // Until someone takes the ruler, it moves with the scroll and is at its end when the frame is in the middle of the screen.
+    // Until someone takes the ruler, it moves with the scroll. It starts once the middle of the content is on the screen,
+    // and ends with the frame a little above the middle of the screen.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroll = () => {
       if (taken) return
       const box = element.getBoundingClientRect()
-      const next = still ? 100 : clamp((innerHeight * .85 - box.top) / (innerHeight * .85 - (innerHeight - box.height) / 2)) * 100
+      const start = innerHeight * .85 - layers.clientHeight / 2
+      const end = (innerHeight - box.height) / 2 - innerHeight * .12
+      const passed = clamp((start - box.top) / (start - end))
+      // The outline takes more than half of the way, so there is time to see it being traced.
+      const next = still ? 100 : !drawing ? passed * 100 : (clamp(passed / .2) + clamp((passed - .2) / .55) + clamp((passed - .75) / .25)) / 3 * 100
       if (next !== value) draw(next)
     }
 
