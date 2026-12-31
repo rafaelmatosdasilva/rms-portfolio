@@ -673,23 +673,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   border-left: var(--line) solid var(--line-mark);
 }
 
-/* The square corners that the radius cuts away. */
-.marquee-notes em {
-  position: absolute;
-  background:
-    linear-gradient(#ffffff52 0 0) 0 0 / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 0 0 / var(--line) var(--r),
-    linear-gradient(#ffffff52 0 0) 100% 0 / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 100% 0 / var(--line) var(--r),
-    linear-gradient(#ffffff52 0 0) 0 100% / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 0 100% / var(--line) var(--r),
-    linear-gradient(#ffffff52 0 0) 100% 100% / var(--r) var(--line), linear-gradient(#ffffff52 0 0) 100% 100% / var(--line) var(--r);
-  background-repeat: no-repeat;
-  top: 21px;
-}
-
-[data-marquee-direction='right'] .marquee-notes em {
-  top: auto;
-  bottom: 21px;
-}
-
 @media (max-width: 719px) {
   [data-name='Marquee'] {
     margin-top: 20px;
@@ -815,6 +798,18 @@ a:is(:hover, :focus-visible) .system-type svg {
 .home-header-line + .home-header-line::after {
   top: -9px;
   bottom: auto;
+}
+
+/* On phones they run in the page margins, clear of the title. */
+@media (max-width: 719px) {
+  .home-header > .home-header-line {
+    left: calc(var(--page-margin) - 7px);
+  }
+
+  .home-header > .home-header-line + .home-header-line {
+    left: auto;
+    right: calc(var(--page-margin) - 7px);
+  }
 }
 
 @media (min-width: 1140px) {
@@ -1170,7 +1165,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 /* Phones and tablets: each card is the desktop strip in one column, with the image first and the text centred.
-   The number and the colours share a row above the image. */
+   The number and the colours share a row below the image. */
 .system-small {
   position: absolute;
   z-index: 3;
@@ -1209,7 +1204,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Card'] {
-      padding: 44px 16px 16px;
+      padding: 16px;
     }
 
     [data-name='Container'] {
@@ -1219,6 +1214,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Image Container'] {
+      margin-bottom: 20px; /* Room for the row with the number and the colours. */
       border-radius: var(--radius-lg);
       overflow: hidden;
     }
@@ -1566,11 +1562,48 @@ nav[data-name='Navigation'] {
   position: absolute;
   inset: 8px calc(-1 * var(--line)) auto 0;
   height: 6px;
-  background: repeating-linear-gradient(90deg, var(--line-mark) 0 var(--line), #0000 var(--line) calc((100% - var(--line)) / 28));
+  background: repeating-linear-gradient(90deg, var(--line-mark) 0 var(--line), #0000 var(--line) calc((100% - var(--line)) / var(--ticks, 28)));
 }
 
 .project-facts .project-ruler {
   margin-top: -2px;
+}
+
+/* On narrow screens the facts are a list, with each name on the left and its value on the right. */
+@container (max-width: 639.98px) {
+  .project-facts:not(.project-scope) {
+    --ticks: 12;
+    margin-top: 24px;
+
+    dl {
+      grid-template-columns: 1fr;
+    }
+
+    dl > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 12px;
+    }
+
+    dl > div + div {
+      border-top: var(--line) solid #ffffff2e;
+    }
+
+    dl > div + div::before {
+      top: 0;
+      mask: none;
+    }
+
+    dd {
+      margin-top: 0;
+      font-size: clamp(12px, 4.6cqw, 14px);
+      line-height: 20px;
+      text-align: right;
+      white-space: nowrap;
+    }
+  }
 }
 
 /* Three facts next to each other where they fit. */
@@ -1643,7 +1676,13 @@ nav[data-name='Navigation'] {
   dd {
     margin-top: 0;
     text-align: left;
-    color: var(--text-body);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 719px) {
+    margin-top: -4px;
   }
 
   @media (min-width: 1140px) {
