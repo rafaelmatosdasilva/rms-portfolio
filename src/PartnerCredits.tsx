@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ButtonArrow from './ButtonArrow'
-import { deviceFoot, deviceOf } from './DeviceOutline'
+import { deviceOf, outlineGap } from './DeviceOutline'
 
 /** The space between a line and its label. */
 const space = 10
@@ -30,9 +30,9 @@ export default function PartnerCredits({ partners }: { partners: Partner[] }) {
 
     const measure = () => {
       const box = frame.getBoundingClientRect()
-      const device = deviceOf(video, box.width, box.height)
+      const device = deviceOf(box.width, box.height)
       const labels = Array.from(element.children)
-      const foot = box.bottom + deviceFoot(device, box.width)
+      const foot = box.bottom + outlineGap(device, box.width)
       // The room below a video varies, so the labels move to keep every line the same length.
       const style = getComputedStyle(element)
       const reach = parseFloat(style.getPropertyValue('--reach')) + space

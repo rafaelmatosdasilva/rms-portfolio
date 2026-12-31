@@ -196,7 +196,7 @@ function measurePage(): Page {
     const frame = video.parentElement!
     const box = boxOf(frame, host)
     const radius = parseFloat(getComputedStyle(frame).borderRadius)
-    const device = deviceOf(video, box.w, box.h)
+    const device = deviceOf(box.w, box.h)
     const framed = radius > 0 && box.w > 120 && box.x > 14 && box.x + box.w < host.clientWidth - 14
     return framed && !frame.closest('[data-name="Marquee"]') ? [{ host, box, radius, device }] : []
   }))
@@ -249,7 +249,18 @@ export default function SystemDetails({ path }: { path?: string }) {
     update()
     void document.fonts.ready.then(update)
     addEventListener('resize', update)
-    return () => removeEventListener('resize', update)
+    // Sections can change height after loading, for example when a font or the partner labels settle.
+    let frame = 0
+    const sizes = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    })
+    document.querySelectorAll('#main-content > *').forEach(section => sizes.observe(section))
+    return () => {
+      removeEventListener('resize', update)
+      sizes.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [path])
 
   const small = view.width < 1140
