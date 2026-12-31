@@ -29,7 +29,7 @@ export type Guide = {
     sizes: Record<string, number>
     weights: Record<string, number>
     /** The text styles, from the largest, each with words of the project. */
-    styles: { size: string; weight: string; text: string; font?: 'text' }[]
+    styles: { size: string; weight: string; text: string; /** For the mosaic. */ short: string; font?: 'text' }[]
   }
   /** The icon that is drawn large, over its construction. */
   icon: string
@@ -94,7 +94,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
   const prefix = main.token.split('-').slice(0, 3).join('-')
-  const tokens = Object.fromEntries([...Object.entries(type.sizes).map(([name, value]) => [`${prefix}-text-${name}`, `${value}px`]), ...Object.entries(type.weights).map(([name, value]) => [`${prefix}-font-weight-${name}`, value])])
+  const styles = type.styles.map(({ size, weight, text: words, short, font }) => ({
+    name: `${size.toUpperCase()} ${weight[0].toUpperCase()}${weight.slice(1)}`, size: type.sizes[size], weight: type.weights[weight],
+    tokens: [`${prefix}-text-${size}`, `${prefix}-weight-${weight}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
+  }))
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
       <div className="guide-tile guide-wall">
@@ -110,13 +113,13 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
       <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 3 ? light : dark, '--signal': main.dark, '--behind': type.background, '--opposite': labelOn(type.background) } as CSSProperties}>
-        {(['wide', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
+        {(['wide', 'tablet', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} styles={styles} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
       </div>
-      <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background), ...tokens } as CSSProperties}>
-        {type.styles.map(({ size, weight, text: words, font }) => (
-          <p key={size}>
-            <span className="guide-style"><b>{size.toUpperCase()} {weight[0].toUpperCase() + weight.slice(1)}</b><span>{prefix}-text-{size} {type.sizes[size]}px</span><span>{prefix}-font-weight-{weight} {type.weights[weight]}</span></span>
-            <span className="guide-sample" style={{ '--size': `var(${prefix}-text-${size})`, fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: `var(${prefix}-font-weight-${weight})` } as CSSProperties}>{words}</span>
+      <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background) }}>
+        {styles.map(({ name, size, weight, tokens: [sizeToken, weightToken], text: words, family }) => (
+          <p key={name}>
+            <span className="guide-style"><b>{name}</b><span>{sizeToken} {size}px</span><span>{weightToken} {weight}</span></span>
+            <span className="guide-sample" style={{ '--size': `${size}px`, fontFamily: family, fontWeight: weight } as CSSProperties}>{words}</span>
           </p>
         ))}
       </div>
