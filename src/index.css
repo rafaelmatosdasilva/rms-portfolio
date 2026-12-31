@@ -2339,7 +2339,7 @@ nav[data-name='Navigation'] {
   color: var(--icon, currentColor);
 }
 
-/* Grids are always neutral greys. The colours are for what is drawn on them. */
+/* Grids take the neutral colour of the project. Its main colour is for what is drawn on them. */
 .guide-iconography .guide-fine,
 .guide-iconography .guide-keys {
   stroke: var(--grid);

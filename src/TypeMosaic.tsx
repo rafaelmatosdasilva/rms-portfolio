@@ -14,7 +14,7 @@ export type Mosaic = {
   sample: string
   /** Its letters have a coloured square in the table. */
   brand: string
-  /** One character per cell. Letters are in the first weight, letters with accents in the second and signs in the third: 36 for the first two together, and 38 signs, of which smaller screens show the first 26. */
+  /** One character per cell. Letters are in the first weight, letters with accents in the second and signs in the third: 36 for the first two together, and 38 signs, of which every screen shows as many of the first ones as fit. */
   letters: string
   accents: string
   signs: string
@@ -30,15 +30,15 @@ type Place = [x: number, y: number]
 const arrangements = {
   /** The name on the left and the letters on top, with the text styles below them. */
   a: {
-    nameOn: 'main', bright: 'second', nameRows: 22, columns: 28,
+    nameOn: 'main', bright: 'second', nameRows: 21, columns: 28,
     wide: { name: [0, 0], outline: [4, 0], first: [16, 0], second: [24, 0], third: [4, 12], fourth: [10, 12], weights: [16, 8], table: [4, 18], signs: [4, 18] },
     tablet: { name: [0, 0], outline: [4, 0], first: [16, 0], second: [24, 0], third: [4, 12], fourth: [24, 8], weights: [16, 8], table: [10, 12], signs: [24, 14] },
     phone: { name: [0, 0], outline: [4, 0], first: [0, 12], second: [8, 12], third: [0, 29], fourth: [8, 20], weights: [0, 20], table: [10, 29], signs: [8, 25] },
   },
   /** The characters on top and the name on the right. */
   b: {
-    nameOn: 'dark', bright: 'second', nameRows: 22, columns: 28,
-    wide: { name: [28, 0], outline: [0, 4], first: [12, 4], second: [20, 4], third: [0, 16], fourth: [6, 16], weights: [12, 12], table: [0, 0], signs: [0, 0] },
+    nameOn: 'dark', bright: 'second', nameRows: 21, columns: 28,
+    wide: { name: [28, 0], outline: [0, 3], first: [12, 3], second: [20, 3], third: [0, 15], fourth: [6, 15], weights: [12, 11], table: [0, 0], signs: [0, 0] },
     tablet: { name: [28, 0], outline: [0, 0], first: [12, 0], second: [20, 0], third: [6, 12], fourth: [20, 8], weights: [12, 8], table: [0, 12], signs: [20, 14] },
     phone: { name: [12, 0], outline: [0, 0], first: [0, 12], second: [8, 12], third: [6, 29], fourth: [0, 20], weights: [8, 20], table: [0, 29], signs: [0, 25] },
   },
@@ -51,7 +51,7 @@ const arrangements = {
   },
   /** The text styles on top and the name on the right. */
   d: {
-    nameOn: 'dark', bright: 'second', nameRows: 22, columns: 28,
+    nameOn: 'dark', bright: 'second', nameRows: 21, columns: 28,
     wide: { name: [28, 0], outline: [0, 0], first: [12, 10], second: [20, 10], third: [0, 12], fourth: [6, 12], weights: [12, 0], table: [0, 18], signs: [0, 18] },
     tablet: { name: [28, 0], outline: [0, 0], first: [12, 10], second: [20, 10], third: [0, 12], fourth: [20, 0], weights: [12, 0], table: [6, 12], signs: [20, 6] },
     phone: { name: [12, 0], outline: [0, 0], first: [0, 21], second: [8, 21], third: [6, 29], fourth: [0, 12], weights: [8, 12], table: [0, 29], signs: [0, 17] },
@@ -59,7 +59,7 @@ const arrangements = {
 } satisfies Record<string, { nameOn: 'main' | 'dark'; bright: 'first' | 'second'; /** How tall the name is and how many characters fit in a row, on wide screens. */ nameRows: number; columns: number } & Record<'wide' | 'tablet' | 'phone', Record<string, Place>>>
 
 /** Columns and rows, and how tall the name is. */
-const sizes = { wide: { size: [32, 22], name: 22 }, tablet: { size: [32, 18], name: 18 }, phone: { size: [16, 35], name: 12 } } as const
+const sizes = { wide: { size: [32, 21], name: 21 }, tablet: { size: [32, 18], name: 18 }, phone: { size: [16, 35], name: 12 } } as const
 
 /** A text style: its step, the size and weight of the sample, the tokens with their values, a sample and a shorter one for the mosaic. */
 export type Style = { name: string; size: number; weight: number; tokens: [string, string]; text: string; short: string; family: string }
@@ -135,18 +135,19 @@ export default function TypeMosaic({ mosaic, credit, styles, layout, label }: { 
   const plain = Math.max(first, 300)
   const sign = used[used.length - 1][1]
   const seed = mosaic.name.length + mosaic.brand.length
-  /** Some cells are darker and some lighter, without a pattern, in neutral greys. */
+  /** Some cells are darker and some lighter, without a pattern, always in the neutral colours of the project. */
   const field = (characters: Cell[], columns: number, rows: number, [left, top]: Place) => scatter(characters, columns, rows, seed).map(({ x, y, span, character }, index) => {
     const tone = noise(index, seed + 7)
     const bright = !character?.mark && character && tone > .95
     const size = span === 2 ? 60 : layout === 'wide' ? 20 : 24
     return (
-      <Tile key={`${x} ${y}`} x={left + x} y={top + y} width={span} height={span} fill={character?.mark ? 'var(--main)' : bright ? '#fff' : tone < .36 ? 'var(--low)' : undefined}>
-        {!character?.mark && !bright && tone > .6 && <rect width="100%" height="100%" fill="#fff" fillOpacity={tone > .8 ? .15 : .07} />}
+      <Tile key={`${x} ${y}`} x={left + x} y={top + y} width={span} height={span} fill={character?.mark ? 'var(--main)' : bright ? 'var(--light)' : tone < .36 ? 'var(--low)' : undefined}>
+        {!character?.mark && !bright && tone > .6 && <rect width="100%" height="100%" fill="var(--light)" fillOpacity={tone > .8 ? .15 : .07} />}
         {character && <text className={character.mark ? 'mosaic-on' : bright ? 'mosaic-dark' : undefined} x={span * cell / 2} y={span * cell / 2 + size * .355} fontSize={size} fontWeight={character.weight} textAnchor="middle">{character.text}</text>}
       </Tile>
     )
   })
+  /** Wide screens leave 18 cells free, which make room for six large characters. */
   const cells = (text: string, weight: number): Cell[] => [...text].map(letter => ({ text: letter, weight }))
   const alphabet = [...cells(letters, plain).map(cell => ({ ...cell, mark: brand.includes(cell.text) })), ...cells(accents, accented)]
   const [columns, rows] = size
@@ -191,7 +192,7 @@ export default function TypeMosaic({ mosaic, credit, styles, layout, label }: { 
         </Tile>
       )}
       {layout === 'wide'
-        ? field([...alphabet, ...cells('0123456789', plain), ...cells(signs, sign)], characters, 4, place.table as Place)
+        ? field([...alphabet, ...cells('0123456789', plain), ...cells(signs, sign)].slice(0, characters * 3 - 18), characters, 3, place.table as Place)
         : <>{field(alphabet.slice(0, 30), 6, 6, place.table as Place)}{field(cells(signs, sign).slice(0, 26), 8, 4, place.signs as Place)}</>}
     </svg>
   )
