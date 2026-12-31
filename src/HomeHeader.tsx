@@ -127,10 +127,7 @@ export default function HomeHeader() {
         <span aria-hidden className="portrait-tones">
           {tones.map((style, index) => <i key={index} style={style as CSSProperties} />)}
         </span>
-        <span className="portrait-photo">
-          <img ref={fadeIn} alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
-        </span>
-        </button>
+        {/* The notes come before the photo, so their lines run behind the head. */}
         {notes.map(({ name, value, short, x, y, edge, left }) => (
           <span
             key={name}
@@ -146,6 +143,10 @@ export default function HomeHeader() {
             </span>
           </span>
         ))}
+        <span className="portrait-photo">
+          <img ref={fadeIn} alt="" data-name="Picture" src={homepagePortrait} srcSet={homepagePortraitSet} sizes={homepagePortraitSizes} width="720" height="720" />
+        </span>
+        </button>
       </div>
     </header>
   )
