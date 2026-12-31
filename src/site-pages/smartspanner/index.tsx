@@ -352,7 +352,7 @@ function ContextMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20807">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[var(--page-margin)] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[24px] px-[var(--page-margin)] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63095">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[24px] relative size-full">
@@ -1288,7 +1288,7 @@ function ContextTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20805">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[28px] px-[32px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63094">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[36px] relative size-full">
@@ -2200,7 +2200,7 @@ function ContextLaptop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20803">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[48px] px-[40px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[20px] px-[40px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63093">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[84px] relative size-full">
@@ -3124,7 +3124,7 @@ function ContextDesktop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20801">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[48px] px-[48px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[28px] px-[48px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63092">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[84px] relative size-full">

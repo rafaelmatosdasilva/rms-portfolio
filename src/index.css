@@ -488,6 +488,21 @@
 .system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 var(--line) var(--line) 0; border-bottom-right-radius: var(--radius-sm); }
 .system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 var(--line) var(--line); border-bottom-left-radius: var(--radius-sm); }
 
+.system-card-crop {
+  scale: .985;
+  opacity: 0;
+  transition: scale 500ms cubic-bezier(.22, 1, .36, 1), opacity 250ms ease-out;
+}
+
+.system-card-crop i {
+  border-color: var(--project);
+}
+
+a:is(:hover, :focus-visible) .system-card-crop {
+  scale: 1;
+  opacity: 1;
+}
+
 .system-row {
   position: absolute;
   display: flex;
@@ -1121,7 +1136,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 @media (min-width: 1140px) {
   .home-header {
-    --photo: calc(clamp(255px, 20vw, 323px) - 16px);
+    --photo: calc(clamp(255px, 20vw, 323px) - 32px);
 
     gap: 8px;
   }

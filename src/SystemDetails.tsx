@@ -175,6 +175,7 @@ function CardDetails({ card }: { card: Card }) {
         <i className="system-guide" style={{ left: title.x }} />
       </div>
       <div className="system-front">
+        <div className="system-crop system-card-crop" style={{ ...place(image), '--project': `var(${token}-1)` } as CSSProperties}><i /><i /><i /><i /></div>
         <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
           <span>{count(card.href)}</span>
         </div>

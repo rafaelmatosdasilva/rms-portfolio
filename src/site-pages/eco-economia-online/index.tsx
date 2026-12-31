@@ -423,7 +423,7 @@ function InterfacesMobile() {
     <section className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[3]" data-name="Interfaces" data-node-id="51:94861">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:94862">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
+          <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94862;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
@@ -434,7 +434,7 @@ function InterfacesMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="57:544206">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -1200,7 +1200,7 @@ function InterfacesTablet() {
     <section className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[3]" data-name="Interfaces" data-node-id="51:94835">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:94836">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94836;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
@@ -1994,7 +1994,7 @@ function InterfacesLaptop() {
     <section className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[3]" data-name="Interfaces" data-node-id="51:94809">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:94810">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94810;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
@@ -2779,7 +2779,7 @@ function InterfacesDesktop() {
     <section className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[3]" data-name="Interfaces" data-node-id="51:94783">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:94784">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94784;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
@@ -2790,7 +2790,7 @@ function InterfacesDesktop() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="57:544203">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[120px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[96px] relative size-full">
             <ImgDesktop />
             <VideoDesktop />
           </div>

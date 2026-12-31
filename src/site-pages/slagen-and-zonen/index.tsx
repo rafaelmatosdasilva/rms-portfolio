@@ -258,7 +258,7 @@ function IdentityMobile() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3347">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3348">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3348;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -913,7 +913,7 @@ function IdentityTablet() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3326">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3327">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3327;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -1548,7 +1548,7 @@ function IdentityLaptop() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3305">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3306">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3306;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -2190,7 +2190,7 @@ function IdentityDesktop() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3284">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3285">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3285;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
