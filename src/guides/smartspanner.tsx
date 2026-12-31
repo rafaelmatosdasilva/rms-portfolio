@@ -3,9 +3,10 @@ import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
-const yellow = '#f5af00'
-const cream = '#fef9eb'
-const black = '#16140d'
+/** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
+const yellow = '#ffb92e'
+const raised = '#171512'
+const black = '#0e0d0b'
 const bright = '#ffd900'
 const grey = '#808080'
 
@@ -41,21 +42,25 @@ const downtime = [11, 8.7, 18, 11, 9, 7.8, 6.2, 6.2, 5, 3.4, 8.3, 9].map((value,
 const mosaic: Mosaic = {
   name: 'MONTSERRAT',
   outline: {
-    path: 'M436.8 535.5V461.6Q418.5 491.9 386.1 512.2Q341.7 540 274.4 540Q221.5 540 182.5 522.5Q143.4 505 122.8 474.1Q102.2 443.1 102.2 402.7Q102.2 365.9 119.7 335.9Q137.2 305.8 177.1 287.4Q217 269 284.3 269H434.1V240.3Q434.1 180.2 400.5 147.9Q366.8 115.6 300.4 115.6Q254.7 115.6 213.4 130.9Q172.1 146.1 143.4 171.3L114.7 123.7Q150.6 93.2 200.9 76.6Q251.1 60 306.7 60Q398.2 60 448 105.3Q497.8 150.6 497.8 243V535.5ZM434.1 393.8V316.6H286.1Q217.9 316.6 191.4 340.8Q165 365 165 400.9Q165 441.3 196.4 465.5Q227.8 489.8 284.3 489.8Q338.1 489.8 377.2 465.1Q416.2 440.4 434.1 393.8Z',
-    points: [[437, 536], [437, 462], [274, 540], [102, 403], [284, 269], [434, 269], [300, 116], [143, 171], [498, 243], [434, 394], [165, 401]],
+    path: 'M299.6 550Q244.9 550 194.7 532.1Q144.5 514.2 117.1 486.1L137.4 446.1Q163.4 471.3 207.3 488.6Q251.2 505.8 299.6 505.8Q346 505.8 375.1 494.2Q404.3 482.6 418 462.9Q431.7 443.3 431.7 419.4Q431.7 390.6 415.2 373Q398.7 355.5 372 345.3Q345.3 335.1 313 327.4Q280.7 319.7 248.4 310.9Q216.1 302.1 189 287.4Q162 272.6 145.5 248.4Q129 224.2 129 184.8Q129 148.3 148.3 117.8Q167.6 87.2 207.7 68.6Q247.7 50 310.2 50Q351.6 50 392.3 61.6Q433.1 73.2 462.6 93.5L445 135Q413.4 113.9 377.9 104.1Q342.5 94.2 309.5 94.2Q265.2 94.2 236.4 106.2Q207.7 118.1 194 138.1Q180.3 158.1 180.3 183.4Q180.3 212.2 196.8 229.8Q213.3 247.3 240.3 257.2Q267.3 267 299.6 274.7Q332 282.4 363.9 291.6Q395.9 300.7 422.9 315.1Q449.9 329.5 466.4 353.4Q482.9 377.2 482.9 415.9Q482.9 451.7 463.3 482.2Q443.6 512.8 403.2 531.4Q362.9 550 299.6 550Z',
+    points: [[300, 550], [117, 486], [432, 419], [129, 185], [310, 50], [463, 94]],
   },
-  large: [{ text: 'R', weight: 400 }, { text: 'S', weight: 400 }, { text: 'M', weight: 400, color: 'signal' }, { text: '6', weight: 700 }],
+  large: [{ text: 'M', weight: 400, size: 330 }, { text: 'A', weight: 400, x: 236, y: 420, size: 540 }, { text: 'R', weight: 400, color: 'signal' }, { text: 'T', weight: 700, x: 200, y: 262, size: 360 }],
   weights: [['Regular', 400], ['Medium', 500], ['Bold', 700]],
-  table: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-  words: { long: 'MAINTENANCE 6172', short: ['SPARE ', 'PARTS ', 'ASSETS'] },
+  sample: 'e',
+  brand: 'SMART',
+  letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  accents: 'ÁÃÇÉÑØŒßæü',
+  signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª',
+  phrase: 'MAINTENANCE 6172',
 }
 
 /** Straight corners, a yellow line around every field and the dark menu, as in the product. */
 const kit: Kit = {
   style: {
-    title: font, text: font, strong: 700, uppercase: true, background: cream, surface: '#ffffff', ink: '#2f2c26', muted: '#6b665c', line: '#d9d2bf',
-    main: yellow, onMain: black, mainText: '#8f6400',
-    corners: { button: '0px', field: '0px', card: '0px' }, shadow: '0 1px 6px #0000002e',
+    title: font, text: font, strong: 700, uppercase: true, background: raised, surface: '#26231d', ink: '#f7f4ec', muted: '#b8b2a4', line: '#575145',
+    main: yellow, onMain: black, mainText: yellow,
+    corners: { button: '0px', field: '0px', card: '0px' }, shadow: '0 2px 8px #00000080',
     field: 'box', arrows: 'filled', tabs: 'filled',
     menu: { background: black, ink: '#a3a09a', on: '#000000', onInk: '#ffffff' },
     icon: { weight: 3, cap: 'butt' },
@@ -65,7 +70,7 @@ const kit: Kit = {
     select: { label: 'Task type', value: 'All' }, search: { label: 'Search', value: 'Type Keywords' }, stepper: { label: 'Users', value: '5' },
     tabs: ['Profile', 'Schedule', 'Labour logs'], tag: 'Urgent', count: '13', tip: { title: 'Tasks: 5', note: 'March 24, 2018' },
     menu: [{ name: 'Dashboard', icon: 'dashboard' }, { name: 'Statistics', icon: 'statistics' }, { name: 'Tasks', icon: 'tasks' }, { name: 'Procedures', icon: 'procedures' }],
-    reading: { name: 'Active tasks', value: '13', color: '#b37f00', scale: ['#b9bf76', '#8c4600', bright, '#31c22f', '#d80000'], at: 2, action: 'Export' },
+    reading: { name: 'Active tasks', value: '13', color: yellow, scale: ['#b9bf76', '#8c4600', bright, '#31c22f', '#d80000'], at: 2, action: 'Export' },
     rows: [{ name: 'Change Oil', note: 'Active', color: bright }, { name: 'Forklift Error', note: 'Planned', color: '#8c4600' }, { name: 'Extruder Servicing', note: 'Completed', color: '#31c22f' }],
   },
   business: <BarChart name="Downtime" unit="h" bars={downtime} steps={[5, 10, 15, 20]} picked={11} tip={{ title: 'Hours: 9', note: 'November 2017' }} />,
@@ -96,7 +101,7 @@ const feature = (
       <Token>--smartspanner-primary</Token>
     </div>
     <div className="smart-card-rows">
-      {[['Fix Gearbox', 'Normal', '#1b7f1b', '↓'], ['Repair Drive Belt', 'Urgent', '#d80000', '↑'], ['Oil Change', 'Normal', '#1b7f1b', '↓']].map(([task, priority, color, arrow]) => <p key={task}>{task}<span><i style={{ color }}>{arrow}</i> {priority}</span></p>)}
+      {[['Fix Gearbox', 'Normal', '#31c22f', '↓'], ['Repair Drive Belt', 'Urgent', '#ff7a70', '↑'], ['Oil Change', 'Normal', '#31c22f', '↓']].map(([task, priority, color, arrow]) => <p key={task}>{task}<span><i style={{ color }}>{arrow}</i> {priority}</span></p>)}
       <Token>surface-raised</Token>
     </div>
   </div>
@@ -107,15 +112,25 @@ export const smartspannerGuide: Guide = {
   look: { radius: 0 },
   // CMYK is worked out from the screen colour. There is no Pantone yet.
   colors: [
-    { token: '--smartspanner-primary', light: yellow, dark: '#ffb92e', cmyk: '0 29 100 4' },
-    { token: '--smartspanner-secondary', light: black, dark: '#171512', cmyk: '0 9 41 91' },
-    { token: '--smartspanner-tertiary', light: cream, dark: '#0e0d0b' },
+    { token: '--smartspanner-primary', light: '#f5af00', dark: yellow, cmyk: '0 29 100 4' },
+    { token: '--smartspanner-secondary', light: '#16140d', dark: raised, cmyk: '0 9 41 91' },
+    { token: '--smartspanner-tertiary', light: '#fef9eb', dark: black },
   ],
   others: ['#31c22f', '#b9bf76', bright, '#f8bd00', '#f4a500', '#8c4600', '#fa0201', grey],
   type: {
-    background: black,
+    background: raised,
     title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky' },
     mosaic,
+    sizes: { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 },
+    weights: { regular: 400, medium: 500, bold: 700 },
+    styles: [
+      { size: 'xxl', weight: 'bold', text: '6172 tasks' },
+      { size: 'xl', weight: 'regular', text: 'Take control' },
+      { size: 'l', weight: 'bold', text: 'Preventative maintenance' },
+      { size: 'm', weight: 'medium', text: 'Gear up your maintenance team' },
+      { size: 's', weight: 'regular', text: 'Repair Drive Belt, 11.5 hours' },
+      { size: 'xs', weight: 'medium', text: 'Tasks, spare parts and assets' },
+    ],
   },
   icon: 'tasks',
   iconBackground: yellow,
@@ -124,7 +139,7 @@ export const smartspannerGuide: Guide = {
   components: {
     feature,
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-cut', path: 'M0 12L24 0H72L96 12V52L72 64H24L0 52Z' }, { name: 'corner-round', radius: '99px' }],
-    shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 1px 6px #0000002e' }, { name: 'shadow-action', shadow: '0 6px 16px #00000047' }],
+    shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-action', shadow: '0 14px 28px #000000b3' }],
     kit,
   },
 }

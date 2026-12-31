@@ -3,9 +3,10 @@ import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import { Token, type Guide } from '../StyleGuide'
 
-const red = '#f50000'
+/** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
+const red = '#ff4747'
+const raised = '#1d1616'
 const black = '#120d0d'
-const white = '#fafafa'
 
 /** Chevin is a paid font. Until its web files are here, the closest free one stands in for it. */
 const [title, text] = ["Chevin, 'M PLUS Rounded 1c'", 'Roboto']
@@ -17,13 +18,17 @@ const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
 const mosaic: Mosaic = {
   name: 'CHEVIN',
   outline: {
-    path: 'M378.7 274.1Q161.1 274.1 161.1 404.6Q161.1 453.7 189.4 482.4Q217.6 511.1 264.8 511.1Q337 511.1 388 460.6Q438.9 410.2 438.9 330.6V282.4Q438.9 274.1 430.6 274.1ZM256.5 550Q192.6 550 154.6 511.6Q116.7 473.1 116.7 408.3Q116.7 374.1 129.2 345.8Q141.7 317.6 169.9 292.6Q198.1 267.6 251.4 253.7Q304.6 239.8 378.7 239.8H430.6Q438.9 239.8 438.9 231.5V204.6Q438.9 140.7 410.6 114.8Q382.4 88.9 311.1 88.9Q235.2 88.9 161.1 114.8Q153.7 117.6 147.2 113.4Q140.7 109.3 140.7 101.9Q140.7 80.6 161.1 74.1Q235.2 50 311.1 50Q406.5 50 444.9 86.6Q483.3 123.1 483.3 213.9V519.4Q483.3 528.7 477.3 534.7Q471.3 540.7 462 540.7Q452.8 540.7 446.8 534.7Q440.7 528.7 440.7 519.4V447.2Q440.7 446.3 439.8 446.3Q438 446.3 438 447.2Q412 495.4 364.8 522.7Q317.6 550 256.5 550Z',
-    points: [[379, 274], [161, 405], [265, 511], [311, 89], [161, 115], [483, 214], [483, 519]],
+    path: 'M451 484.7Q396.7 550 300 550Q203.3 550 149 484.7Q94.7 419.3 94.7 300Q94.7 180.7 149 115.3Q203.3 50 300 50Q396.7 50 451 115.3Q505.3 180.7 505.3 300Q505.3 419.3 451 484.7ZM427.3 135.3Q382.7 78.7 300 78.7Q217.3 78.7 172.7 135.3Q128 192 128 300Q128 408 172.7 464.7Q217.3 521.3 300 521.3Q382.7 521.3 427.3 464.7Q472 408 472 300Q472 192 427.3 135.3Z',
+    points: [[300, 550], [149, 485], [95, 300], [149, 115], [300, 50], [451, 115], [505, 300], [451, 485]],
   },
-  large: [{ text: 'O', weight: 100 }, { text: 'S', weight: 300 }, { text: 'M', weight: 100, color: 'signal' }, { text: '8', weight: 500 }],
+  large: [{ text: 'S', weight: 300 }, { text: 'M', weight: 100, x: 262, y: 402, size: 470 }, { text: 'Ø', weight: 100, color: 'signal' }, { text: '15', weight: 500, x: 200, y: 236, size: 300 }],
   weights: [['Thin', 100], ['Light', 300], ['Medium', 500]],
-  table: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-  words: { long: 'ENGINEERING 1500', short: ['THE   ', 'ART OF', 'DRILL '] },
+  sample: 'g',
+  brand: 'OSM',
+  letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+  accents: 'ÁÃÇÉÑØŒßæü',
+  signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª',
+  phrase: 'ENGINEERING 1500',
 }
 
 /** Icons are thin lines that never close, like the lines of the logo. So is the ring around them. */
@@ -53,11 +58,11 @@ const iconPath = (name: string) => icons.find(icon => icon.name === name)!.path
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
 const kit: Kit = {
   style: {
-    title, text, strong: 500, uppercase: true, background: '#f5f5f5', surface: '#ffffff', ink: '#2e2828', muted: '#6b6462', line: '#cfcbc8',
-    main: red, onMain: '#ffffff', mainText: '#d40000',
-    corners: { button: '99px', field: '3px', card: '3px' }, shadow: '0 1px 5px #00000038',
+    title, text, strong: 500, uppercase: true, background: raised, surface: '#2c2424', ink: '#f7f2f2', muted: '#bdb3b3', line: '#5c5050',
+    main: red, onMain: black, mainText: red,
+    corners: { button: '99px', field: '3px', card: '3px' }, shadow: '0 2px 8px #00000080',
     field: 'line', arrows: 'outline', tabs: 'outline',
-    menu: { background: '#ffffff', ink: '#2e2828', on: red, onInk: '#ffffff' },
+    menu: { background: '#2c2424', ink: '#f7f2f2', on: red, onInk: black },
     icon: { weight: 1.8, cap: 'round' },
   },
   words: {
@@ -65,8 +70,8 @@ const kit: Kit = {
     select: { label: 'Machine', value: 'Veloster A1' }, search: { label: 'Products', value: 'Explore catalog' }, stepper: { label: 'Speed', value: '43' },
     tabs: ['Machines', 'Hammers', 'Spare parts'], tag: 'October, 2013', count: '2', tip: { title: '28 M/S', note: 'Speed' },
     menu: [{ name: 'Discovery', icon: 'discovery' }, { name: 'Manual', icon: 'manual' }, { name: 'Statistics', icon: 'statistics' }, { name: 'Alarm logs', icon: 'alarm' }],
-    reading: { name: 'Filter condition', value: '50%', color: '#8f7800', scale: [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'], at: 2, action: 'Test filter' },
-    rows: [{ name: 'Veloster A1', note: 'Connected', color: '#00be00' }, { name: 'Veloster 2000', note: 'Yesterday, 12:49', color: '#cfcbc8' }, { name: 'Veloster 3000', note: 'Other machines', color: '#cfcbc8' }],
+    reading: { name: 'Filter condition', value: '50%', color: '#ffd700', scale: [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'], at: 2, action: 'Test filter' },
+    rows: [{ name: 'Veloster A1', note: 'Connected', color: '#00be00' }, { name: 'Veloster 2000', note: 'Yesterday, 12:49', color: '#8f8383' }, { name: 'Veloster 3000', note: 'Other machines', color: '#8f8383' }],
   },
   business: <Temperature name="Electric board temperature" scale={heat} now={{ value: '12ºC', note: 'Now', at: 1 }} limit={{ value: '130ºC', note: 'High temperature', at: 4 }} />,
 }
@@ -95,16 +100,26 @@ export const osmGuide: Guide = {
   // The corner of the flags on the company history, 7 on a height of 48.
   look: { radius: 7 },
   colors: [
-    { token: '--osm-vital-red', light: red, dark: '#ff4747', pantone: '485', cmyk: '0 100 100 0' },
-    { token: '--osm-metal-black', light: black, dark: '#1d1616', pantone: 'Black 6', cmyk: '60 30 30 100' },
-    { token: '--osm-tertiary', light: white, dark: '#120d0d' },
+    { token: '--osm-vital-red', light: '#f50000', dark: red, pantone: '485', cmyk: '0 100 100 0' },
+    { token: '--osm-metal-black', light: black, dark: raised, pantone: 'Black 6', cmyk: '60 30 30 100' },
+    { token: '--osm-tertiary', light: '#fafafa', dark: black },
   ],
   others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {
-    background: black,
+    background: raised,
     title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },
     text: { name: 'Roboto', family: text },
     mosaic,
+    sizes: { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 },
+    weights: { thin: 100, light: 300, regular: 400, medium: 500 },
+    styles: [
+      { size: 'xxl', weight: 'thin', text: 'The Art of Engineering' },
+      { size: 'xl', weight: 'light', text: '1500 impacts per minute' },
+      { size: 'l', weight: 'thin', text: 'Ø24x74mm 42.5mm 13kg' },
+      { size: 'm', weight: 'medium', text: 'Precision. It’s our DNA.' },
+      { size: 's', weight: 'regular', text: 'High quality and performance, for super sized productions.', font: 'text' },
+      { size: 'xs', weight: 'regular', text: 'Revolutionary and best-seller.', font: 'text' },
+    ],
   },
   icon: 'safety',
   ring,
@@ -114,7 +129,7 @@ export const osmGuide: Guide = {
   components: {
     feature,
     corners: [{ name: 'corner-card', radius: '3px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
-    shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 1px 5px #00000038' }, { name: 'shadow-alert', shadow: '0 12px 24px #00000047' }],
+    shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-alert', shadow: '0 14px 28px #000000b3' }],
     kit,
   },
 }

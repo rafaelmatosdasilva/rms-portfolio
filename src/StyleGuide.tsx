@@ -1,13 +1,9 @@
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
 import TypeMosaic, { type Mosaic } from './TypeMosaic'
-import CountUp from './CountUp'
 
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
-
-/** A word, a line or a figure of the project, set as large as it deserves. The size is a share of the width, 100 being all of it. */
-type Phrase = { text: string; size: number; weight: number; color?: 'signal' | 'note'; font?: 'text'; /** Counts up when it comes into view. */ counts?: boolean }
 
 type Icon = { name: string; path: string; /** Asks for attention, so it takes the main colour. */ signal?: boolean }
 
@@ -21,16 +17,19 @@ export type Guide = {
   /** The other colours, in the order of the spectrum. */
   others: string[]
   type: {
-    /** Letters of every size from edge to edge, in place of the lines. */
-    mosaic?: Mosaic
+    /** Letters of every size from edge to edge. */
+    mosaic: Mosaic
     /** The font for titles. The CSS family has to be in index.css. */
     title: { name: string; family: string; credit: string }
     /** The colour behind the composition. */
     background: string
     /** The font for the rest of the text, when it is another one. */
     text?: { name: string; family: string }
-    /** What the project says, line by line, as one composition. Lines drift sideways while the page scrolls, by a share of the width. */
-    lines?: { align: 'start' | 'center' | 'end' | 'between'; drift: number; phrases: Phrase[] }[]
+    /** Sizes in pixels and weights, by the name of their tokens. */
+    sizes: Record<string, number>
+    weights: Record<string, number>
+    /** The text styles, from the largest, each with words of the project. */
+    styles: { size: string; weight: string; text: string; font?: 'text' }[]
   }
   /** The icon that is drawn large, over its construction. */
   icon: string
@@ -94,6 +93,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
+  const prefix = main.token.split('-').slice(0, 3).join('-')
+  const tokens = Object.fromEntries([...Object.entries(type.sizes).map(([name, value]) => [`${prefix}-text-${name}`, `${value}px`]), ...Object.entries(type.weights).map(([name, value]) => [`${prefix}-font-weight-${name}`, value])])
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
       <div className="guide-tile guide-wall">
@@ -108,21 +109,17 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         ))}
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
-      {type.mosaic && (
-        <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.light, '--on-main': contrast(main.light, light) >= 3 ? light : dark, '--signal': main.dark, '--behind': type.background, '--opposite': labelOn(type.background) } as CSSProperties}>
-          {(['wide', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic!} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic!.weights[0][0]} and ${type.mosaic!.weights[1][0]}`} />)}
-        </div>
-      )}
-      {type.lines && <div className="guide-tile guide-type" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--signal': labelOn(type.background) === dark ? main.light : main.dark } as CSSProperties}>
-        <p className="guide-fonts"><span>{title.name}, {title.credit}</span>{text && <span>{text.name}</span>}</p>
-        {type.lines.map(({ align, drift, phrases }, index) => (
-          <p key={index} className="guide-line" data-align={align} style={{ '--drift': `${drift}cqw` } as CSSProperties}>
-            {phrases.map(({ text: words, size, weight, color, font, counts }) => (
-              <span key={words} data-color={color} data-small={size < 6 || undefined} style={{ '--size': size, fontWeight: weight, fontFamily: font && text?.family } as CSSProperties}>{counts ? <CountUp>{words}</CountUp> : words}</span>
-            ))}
+      <div className="guide-tile guide-mosaic" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--main': main.dark, '--on-main': contrast(main.dark, light) >= 3 ? light : dark, '--signal': main.dark, '--behind': type.background, '--opposite': labelOn(type.background) } as CSSProperties}>
+        {(['wide', 'phone'] as const).map(layout => <TypeMosaic key={layout} mosaic={type.mosaic} layout={layout} label={`${title.name}, ${title.credit}, mostly in ${type.mosaic.weights[0][0]} and ${type.mosaic.weights[1][0]}`} />)}
+      </div>
+      <div className="guide-tile guide-scale" style={{ background: type.background, color: labelOn(type.background), ...tokens } as CSSProperties}>
+        {type.styles.map(({ size, weight, text: words, font }) => (
+          <p key={size}>
+            <span className="guide-style"><b>{size.toUpperCase()} {weight[0].toUpperCase() + weight.slice(1)}</b><span>{prefix}-text-{size} {type.sizes[size]}px</span><span>{prefix}-font-weight-{weight} {type.weights[weight]}</span></span>
+            <span className="guide-sample" style={{ '--size': `var(${prefix}-text-${size})`, fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: `var(${prefix}-font-weight-${weight})` } as CSSProperties}>{words}</span>
           </p>
         ))}
-      </div>}
+      </div>
 
       <div className="guide-tile guide-iconography" style={{
         '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--weight': strokeWidth[guide.traits.stroke],
@@ -155,7 +152,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         </ul>
       </div>
 
-      <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background) }}>
+      <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
         <div className="guide-looks">
           {feature}
           <ul>
