@@ -37,6 +37,8 @@ export type Guide = {
   ring?: string
   /** The colour behind the icons. */
   iconBackground: string
+  /** White or black by default, whichever reads better. */
+  iconColor?: string
   /** What the icons are like. */
   traits: { stroke: keyof typeof traits.stroke; outline: keyof typeof traits.outline; ends: keyof typeof traits.ends; corners: keyof typeof traits.corners }
   /** Icons on a 48px grid. */
@@ -89,7 +91,7 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, ring = '', iconBackground, icons, components: { feature, corners, shadows, kit } } = guide
+  const { project, look, colors, others, type, icon, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
   const { title, text } = type
   const chosen = guide.traits
   const frame = useId()
@@ -127,7 +129,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-iconography" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--weight': strokeWidth[guide.traits.stroke],
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--weight': strokeWidth[guide.traits.stroke],
         '--cap': guide.traits.ends === 'round' ? 'round' : 'butt', '--join': guide.traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">

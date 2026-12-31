@@ -48,7 +48,7 @@ const mosaic: Mosaic = {
     points: [[296, 545], [103, 490], [388, 406], [113, 203], [312, 55], [477, 97], [221, 197], [497, 398]],
   },
   large: [{ text: 'M', weight: 700, size: 330 }, { text: 'A', weight: 700 }, { text: 'R', weight: 700, color: 'signal' }, { text: 'T', weight: 700 }],
-  weights: [['Bold', 700], ['Regular', 400]],
+  weights: [['Bold', 700], ['Medium', 500]],
   sample: 'e',
   brand: 'SMART',
   letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
@@ -97,7 +97,7 @@ const feature = (
             {values.map((y, index) => <circle key={index} cx={days[index]} cy={y} r="5" stroke="#fff" />)}
           </g>
         ))}
-        <g fontFamily={font} fontWeight="400" fontSize="13" fill={black} textAnchor="middle">{['27/05', '28/05', '29/05', '30/05', '31/05', '01/06', '02/06'].map((day, index) => <text key={day} x={days[index]} y="200">{day}</text>)}</g>
+        <g fontFamily={font} fontWeight="500" fontSize="13" fill={black} textAnchor="middle">{['27/05', '28/05', '29/05', '30/05', '31/05', '01/06', '02/06'].map((day, index) => <text key={day} x={days[index]} y="200">{day}</text>)}</g>
       </svg>
       <Token>--smartspanner-primary</Token>
     </div>
@@ -123,18 +123,19 @@ export const smartspannerGuide: Guide = {
     title: { name: 'Montserrat', family: font, credit: 'Julieta Ulanovsky, ZkySky' },
     mosaic,
     sizes: { xxl: 64, xl: 48, l: 32, m: 24, s: 16, xs: 12 },
-    weights: { regular: 400, bold: 700 },
+    weights: { medium: 500, bold: 700 },
     styles: [
       { size: 'xxl', weight: 'bold', text: '6172 tasks', short: 'Control' },
       { size: 'xl', weight: 'bold', text: 'Take control', short: 'Take control' },
       { size: 'l', weight: 'bold', text: 'Preventative maintenance', short: 'Maintenance' },
       { size: 'm', weight: 'bold', text: 'Gear up your maintenance team', short: 'Gear up your team' },
-      { size: 's', weight: 'regular', text: 'Repair Drive Belt, 11.5 hours', short: 'Repair Drive Belt, 11.5 hours' },
-      { size: 'xs', weight: 'regular', text: 'Tasks, spare parts and assets', short: 'Tasks, spare parts and assets' },
+      { size: 's', weight: 'medium', text: 'Repair Drive Belt, 11.5 hours', short: 'Repair Drive Belt, 11.5 hours' },
+      { size: 'xs', weight: 'medium', text: 'Tasks, spare parts and assets', short: 'Tasks, spare parts and assets' },
     ],
   },
   icon: 'tasks',
-  iconBackground: yellow,
+  iconBackground: black,
+  iconColor: yellow,
   traits: { stroke: 'regular', outline: 'closed', ends: 'square', corners: 'square' },
   icons,
   components: {
