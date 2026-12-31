@@ -2622,6 +2622,11 @@ nav[data-name='Navigation'] {
     line-height: 20px;
   }
 
+  .guide-letter > .guide-box {
+    aspect-ratio: auto;
+    height: calc(6 * var(--cell));
+  }
+
   .guide-foot > div {
     display: none;
   }
