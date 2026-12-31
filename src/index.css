@@ -1582,7 +1582,7 @@ nav[data-name='Navigation'] {
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      padding: 7px 12px;
+      padding: 9px 12px;
     }
 
     dl > div + div {
@@ -1620,6 +1620,12 @@ nav[data-name='Navigation'] {
     grid-column: auto;
     border: 0;
     padding: 20px;
+  }
+
+  @media (max-width: 1139px) {
+    .project-facts:not(.project-scope) dl > div {
+      padding-block: 22px;
+    }
   }
 
   .project-facts dl > div:last-child::before {
