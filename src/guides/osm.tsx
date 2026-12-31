@@ -109,8 +109,8 @@ export const osmGuide: Guide = {
     sizes: { xxl: 120, xl: 80, l: 56, m: 32, s: 18, xs: 14 },
     weights: { thin: 100, light: 300, regular: 400 },
     styles: [
-      { size: 'xxl', weight: 'thin', text: 'Hammer' },
-      { size: 'xl', weight: 'light', text: 'Engineering' },
+      { size: 'xxl', weight: 'thin', text: 'HAMMER' },
+      { size: 'xl', weight: 'light', text: 'ENGINEERING' },
       { size: 'l', weight: 'thin', text: 'Ø24x74mm 42.5mm' },
       { size: 'm', weight: 'light', text: 'Precision. It’s our DNA.' },
       { size: 's', weight: 'regular', text: 'High quality and performance.', font: 'text' },

@@ -260,7 +260,9 @@ export default function SystemDetails({ path }: { path?: string }) {
   }, [path])
 
   const small = view.width < 1140
-  const breakpoint = view.width < 720 ? 'mobile' : small ? 'tablet' : view.width < 1680 ? 'laptop' : 'desktop'
+  // A tablet on its side is as wide as a laptop, so a touch screen decides the name. The layout still follows the width.
+  const touch = matchMedia('(pointer: coarse)').matches
+  const breakpoint = view.width < 720 || touch && view.height < 500 ? 'mobile' : small || touch ? 'tablet' : view.width < 1680 ? 'laptop' : 'desktop'
   if (!view.width) return null
 
   return (

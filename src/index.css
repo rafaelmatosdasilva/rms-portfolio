@@ -462,6 +462,9 @@
   --smartspanner-primary: #f5af00;
   --smartspanner-secondary: #16140d;
   --smartspanner-tertiary: #fef9eb;
+  --eco-primary: #00ab00;
+  --eco-secondary: #0d0d0d;
+  --eco-tertiary: #f5f5f5;
 }
 
 /* System details: the tokens and guides behind the home page.
@@ -2256,6 +2259,20 @@ nav[data-name='Navigation'] {
 }
 
 @font-face {
+  font-family: 'Fira Sans';
+  src: url('/assets/fonts/FiraSans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('/assets/fonts/FiraSans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Montserrat';
   src: url('/assets/fonts/Montserrat-500.woff2') format('woff2');
   font-weight: 500;
@@ -2718,6 +2735,100 @@ nav[data-name='Navigation'] {
 
 .osm-card > * {
   margin-inline: 28px;
+}
+
+/* A company on the stock market, as ECO follows it. */
+.eco-card {
+  --eco-ink: #f5f5f5;
+
+  border-radius: 8px;
+}
+
+.eco-card > div {
+  margin-inline: 28px;
+}
+
+.eco-card-top {
+  display: grid;
+  gap: 14px;
+  padding-block: 28px 20px;
+  font-size: clamp(14px, 4cqw, 20px);
+  line-height: 24px;
+}
+
+.eco-card-top p {
+  color: var(--note);
+  white-space: nowrap;
+}
+
+.eco-card-top b,
+.eco-card-top p:nth-child(2) {
+  color: var(--eco-ink);
+  font-weight: 500;
+}
+
+.eco-card-top p:nth-child(2) {
+  display: flex;
+  align-items: center;
+  font-size: clamp(26px, 8cqw, 40px);
+  line-height: 40px;
+}
+
+.eco-card .eco-card-value {
+  margin-left: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--eco-primary);
+  color: var(--eco-tertiary);
+  font: 500 clamp(14px, 4cqw, 20px)/24px 'Fira Sans', sans-serif;
+  letter-spacing: 0;
+}
+
+.eco-card-periods {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 4px 20px;
+}
+
+.eco-card-periods > span:not(.guide-token) {
+  padding: 4px 12px;
+  border: var(--line) solid transparent;
+  border-radius: 6px;
+  color: var(--note);
+  font: 400 15px/20px 'Fira Sans', sans-serif;
+  letter-spacing: 0;
+}
+
+.eco-card-periods > [data-on] {
+  border-color: currentColor !important;
+  color: var(--eco-ink) !important;
+}
+
+.eco-card-chart svg {
+  display: block;
+  width: 100%;
+}
+
+.eco-card-bottom {
+  padding-block: 16px 24px;
+}
+
+.eco-card-bottom > span:not(.guide-token) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--eco-primary);
+  font: 500 17px/24px 'Fira Sans', sans-serif;
+  letter-spacing: 0;
+}
+
+.eco-card-bottom svg {
+  width: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* The work report of Smartspanner, on straight corners. */
@@ -3606,6 +3717,14 @@ nav[data-name='Navigation'] {
 
   .guide-card {
     width: calc(100% - 118px);
+  }
+
+  .eco-card > div {
+    margin-inline: 16px;
+  }
+
+  .eco-card-periods > span:not(.guide-token) {
+    padding-inline: 6px;
   }
 
   .smart-card {
