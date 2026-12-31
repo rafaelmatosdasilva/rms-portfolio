@@ -165,8 +165,8 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
 function CardDetails({ card }: { card: Card }) {
   const { token } = projects[card.href]
   const { image, title } = card
-  // The number sits on the side of the title and the colours on the outer side, so both alternate with the image.
-  const [number, colors] = image.x < title.x ? ['flex-end', 'flex-start'] : ['flex-start', 'flex-end']
+  // The number sits on the outer side and the colours on the side of the title, so both alternate with the image.
+  const [number, colors] = image.x < title.x ? ['flex-start', 'flex-end'] : ['flex-end', 'flex-start']
   return (
     <>
       <div className="system-back">
