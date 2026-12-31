@@ -2624,7 +2624,10 @@ nav[data-name='Navigation'] {
   font: var(--font-label);
 }
 
+/* The legend is neutral, so its samples do not read as icons. */
 .guide-construction dt svg {
+  color: var(--grid);
+  opacity: .55;
   width: 36px;
   margin: 0 auto 8px;
   stroke-width: 2;
