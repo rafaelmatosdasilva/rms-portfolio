@@ -4075,7 +4075,20 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons[data-wide] {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 12px;
+  }
+
+  /* Four rows of four. Any other icons take turns in them. */
+  .guide-icons li {
+    order: var(--place);
+    transition: opacity 300ms ease;
+
+    @starting-style { opacity: 0; }
+
+    &[data-leaving] { opacity: 0; }
+
+    &[data-waiting] { display: none; }
   }
 
   /* The icons stand alone here. Screen readers still get their names. */

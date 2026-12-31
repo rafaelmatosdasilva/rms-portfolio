@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
@@ -118,6 +118,61 @@ function leader({ at: [x, y], to: [labelX, labelY] }: Detail) {
 /** The label colour that reads best on a background. */
 const labelOn = (background: string) => contrast(background, light) >= 4.5 || contrast(background, light) > contrast(background, dark) ? light : dark
 
+/** How many icons phones show at a time, in four rows of four. */
+const shown = 16
+
+/** The icons. When there are more than phones show, those take turns there, one place at a time. */
+function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
+  const list = useRef<HTMLUListElement>(null)
+  /** The icon in every place. The ones after the last place shown are waiting. */
+  const [order, setOrder] = useState(() => icons.map((_, index) => index))
+  const [leaving, setLeaving] = useState<number>()
+
+  useEffect(() => {
+    if (icons.length <= shown || !matchMedia('(max-width: 719px) and (prefers-reduced-motion: no-preference)').matches) return
+    let place = 5
+    let turn = 0
+    let swap = 0
+    const observer = new IntersectionObserver(([{ isIntersecting }]) => {
+      clearInterval(turn)
+      if (isIntersecting) turn = window.setInterval(() => {
+        const current = place
+        /* Seven further each time, so it gets to all places without a visible order. */
+        place = (place + 7) % shown
+        setLeaving(current)
+        swap = window.setTimeout(() => {
+          setOrder(([...next]) => {
+            next.push(next[current])
+            next[current] = next.splice(shown, 1)[0]
+            return next
+          })
+          setLeaving(undefined)
+        }, 300)
+      }, 1600)
+    })
+    observer.observe(list.current!)
+    return () => {
+      observer.disconnect()
+      clearInterval(turn)
+      clearTimeout(swap)
+    }
+  }, [icons.length])
+
+  return (
+    <ul ref={list} className="guide-icons" data-wide={icons.length > shown ? '' : undefined}>
+      {icons.map(({ name, path, signal, accent }, index) => {
+        const place = order.indexOf(index)
+        return (
+          <li key={name} style={{ '--place': place } as CSSProperties} data-waiting={place >= shown ? '' : undefined} data-leaving={place === leaving ? '' : undefined}>
+            <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
+            <span>{name}</span>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
   const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, components: { feature, corners, shadows, kit }, layouts } = guide
@@ -217,14 +272,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
           {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
         </div>
-        <ul className="guide-icons" data-wide={icons.length > 16 ? '' : undefined}>
-          {icons.map(({ name, path, signal, accent }) => (
-            <li key={name}>
-              <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
-              <span>{name}</span>
-            </li>
-          ))}
-        </ul>
+        <Icons icons={icons} ring={ring} />
       </div>
 
       <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
