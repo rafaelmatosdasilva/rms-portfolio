@@ -96,7 +96,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const styles = type.styles.map(({ size, weight, text: words, short, font }) => ({
     name: `${size.toUpperCase()} ${weight[0].toUpperCase()}${weight.slice(1)}`, size: type.sizes[size], weight: type.weights[weight],
-    tokens: [`${prefix}-text-${size}`, `${prefix}-weight-${weight}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
+    tokens: [`${prefix}-text-${size}`, `${prefix}-font-weight-${weight}`] as [string, string], text: words, short, family: font === 'text' && text ? text.family : title.family,
   }))
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">

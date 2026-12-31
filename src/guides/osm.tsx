@@ -27,7 +27,7 @@ const mosaic: Mosaic = {
   brand: 'OSM',
   letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   accents: 'ÁÃÇÉÑØŒßæü',
-  signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª',
+  signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª()[]<>',
   phrase: 'ENGINEERING 1500',
 }
 
@@ -113,12 +113,12 @@ export const osmGuide: Guide = {
     sizes: { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 },
     weights: { thin: 100, light: 300, regular: 400, medium: 500 },
     styles: [
-      { size: 'xxl', weight: 'thin', text: 'The Art of Engineering', short: 'Aa' },
-      { size: 'xl', weight: 'light', text: '1500 impacts per minute', short: 'Aa' },
-      { size: 'l', weight: 'thin', text: 'Ø24x74mm 42.5mm 13kg', short: 'Ø24' },
-      { size: 'm', weight: 'medium', text: 'Precision. It’s our DNA.', short: 'Precision' },
-      { size: 's', weight: 'regular', text: 'High quality and performance, for super sized productions.', short: 'Super sized', font: 'text' },
-      { size: 'xs', weight: 'regular', text: 'Revolutionary and best-seller.', short: 'Revolutionary', font: 'text' },
+      { size: 'xxl', weight: 'thin', text: 'The Art of Engineering', short: 'Hammer' },
+      { size: 'xl', weight: 'light', text: '1500 impacts per minute', short: 'Engineering' },
+      { size: 'l', weight: 'thin', text: 'Ø24x74mm 42.5mm 13kg', short: 'Ø24x74mm 42.5mm' },
+      { size: 'm', weight: 'medium', text: 'Precision. It’s our DNA.', short: 'Precision. It’s our DNA.' },
+      { size: 's', weight: 'regular', text: 'High quality and performance, for super sized productions.', short: 'High quality and performance.', font: 'text' },
+      { size: 'xs', weight: 'regular', text: 'Revolutionary and best-seller.', short: 'Revolutionary and best-seller.', font: 'text' },
     ],
   },
   icon: 'safety',

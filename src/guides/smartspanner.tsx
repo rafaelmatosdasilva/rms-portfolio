@@ -51,7 +51,7 @@ const mosaic: Mosaic = {
   brand: 'SMART',
   letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   accents: 'ÁÃÇÉÑØŒßæü',
-  signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª',
+  signs: '&@§©®«»¿¡%#±µ¼½¾¶£€$*!?{}/=+÷×¥ª()[]<>',
   phrase: 'MAINTENANCE 6172',
 }
 
@@ -124,12 +124,12 @@ export const smartspannerGuide: Guide = {
     sizes: { xxl: 96, xl: 72, l: 48, m: 32, s: 20, xs: 14 },
     weights: { regular: 400, medium: 500, bold: 700 },
     styles: [
-      { size: 'xxl', weight: 'bold', text: '6172 tasks', short: 'Aa' },
-      { size: 'xl', weight: 'regular', text: 'Take control', short: 'Aa' },
-      { size: 'l', weight: 'bold', text: 'Preventative maintenance', short: '6172' },
-      { size: 'm', weight: 'medium', text: 'Gear up your maintenance team', short: 'Tasks' },
-      { size: 's', weight: 'regular', text: 'Repair Drive Belt, 11.5 hours', short: 'Drive Belt' },
-      { size: 'xs', weight: 'medium', text: 'Tasks, spare parts and assets', short: 'Spare parts' },
+      { size: 'xxl', weight: 'bold', text: '6172 tasks', short: 'Control' },
+      { size: 'xl', weight: 'regular', text: 'Take control', short: 'Take control' },
+      { size: 'l', weight: 'bold', text: 'Preventative maintenance', short: 'Maintenance' },
+      { size: 'm', weight: 'medium', text: 'Gear up your maintenance team', short: 'Gear up your team' },
+      { size: 's', weight: 'regular', text: 'Repair Drive Belt, 11.5 hours', short: 'Repair Drive Belt, 11.5 hours' },
+      { size: 'xs', weight: 'medium', text: 'Tasks, spare parts and assets', short: 'Tasks, spare parts and assets' },
     ],
   },
   icon: 'tasks',
