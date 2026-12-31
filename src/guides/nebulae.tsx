@@ -129,7 +129,8 @@ export const nebulaeGuide: Guide = {
   iconLines: { squares: 1, x: [], y: [], circles: [[0, 0, 1.22], [0, 0, 4.6]] },
   iconBackground: black,
   iconColor: magenta,
-  traits: { stroke: 'bold', outline: 'open', ends: 'square', corners: 'round' },
+  traits: { stroke: 'bold', ends: 'square', corners: 'round' },
+  callouts: { stroke: { is: 'open', at: [[28.2, 9]] }, ends: { at: [27.4, 40], to: [32.4, 45] }, corners: { at: [32.7, 13], to: [36.6, 9.5] } },
   icons,
   components: {
     feature,

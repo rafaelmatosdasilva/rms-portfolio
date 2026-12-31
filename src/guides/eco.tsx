@@ -133,7 +133,8 @@ export const ecoGuide: Guide = {
   iconLines: { squares: 1, x: [0], y: [-1], circles: [[0, -1, 6.5]] },
   iconBackground: black,
   iconColor: green,
-  traits: { stroke: 'regular', outline: 'open', ends: 'round', corners: 'round' },
+  traits: { stroke: 'regular', ends: 'round', corners: 'round' },
+  callouts: { stroke: { is: 'closed', at: [[24, 6]] }, ends: { at: [24, 27.6], to: [38, 38] }, corners: { at: [24, 42], to: [30, 46] } },
   icons,
   components: {
     feature,

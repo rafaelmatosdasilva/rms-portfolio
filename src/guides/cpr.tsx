@@ -115,7 +115,8 @@ export const cprGuide: Guide = {
   iconBackground: black,
   iconColor: red,
   iconAccent: blue,
-  traits: { stroke: 'regular', outline: 'open', ends: 'round', corners: 'round' },
+  traits: { stroke: 'regular', ends: 'round', corners: 'round' },
+  callouts: { stroke: { is: 'closed', at: [[24, 7.2]] }, ends: { at: [33.6, 33.2], to: [39.6, 37] }, corners: { at: [9.6, 40.8], to: [16, 46] } },
   icons,
   components: {
     feature,

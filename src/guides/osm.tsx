@@ -121,7 +121,8 @@ export const osmGuide: Guide = {
   iconLines: { squares: 1, x: [-6, 0, 6], y: [0], circles: [[0, 0, 13], [-9, -4, 15], [9, -4, 15]] },
   ring,
   iconBackground: raised,
-  traits: { stroke: 'thin', outline: 'open', ends: 'round', corners: 'round' },
+  traits: { stroke: 'thin', ends: 'round', corners: 'round' },
+  callouts: { stroke: { is: 'open', at: [[32.29, 6.35], [40.88, 14.24]] }, ends: { at: [24, 12], to: [12.6, 1.8] }, corners: { at: [24, 36], to: [33.6, 45] } },
   icons,
   components: {
     feature,

@@ -2,6 +2,8 @@ import { useId, type CSSProperties, type ReactNode } from 'react'
 import ComponentKit, { type Kit } from './ComponentKit'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
+type Detail = { at: [number, number]; to: [number, number] }
+
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
@@ -45,7 +47,15 @@ export type Guide = {
   /** The second colour of icons with two. */
   iconAccent?: string
   /** What the icons are like. */
-  traits: { stroke: keyof typeof traits.stroke; outline: keyof typeof traits.outline; ends: keyof typeof traits.ends; corners: keyof typeof traits.corners }
+  traits: { stroke: keyof typeof strokeWidth; ends: 'round' | 'square'; corners: 'round' | 'square' }
+  /** What the large icon shows of that, on its 48px grid. */
+  callouts: {
+    /** Whether its line comes back to where it starts. An open one can have both ends of the gap, to measure it. */
+    stroke: { is: 'open' | 'closed'; at: [number, number][] }
+    /** Details with a circle around them: where they are, and where their label starts. */
+    ends: Detail
+    corners?: Detail
+  }
   /** Icons on a 48px grid. */
   icons: Icon[]
   /** The components, on one background. */
@@ -63,13 +73,6 @@ export type Guide = {
 }
 
 /** The choices behind a set of icons, each drawn on 48 by 32. */
-const traits = {
-  stroke: { thin: <path d="M6 16H42" strokeWidth="1.5" />, regular: <path d="M6 16H42" strokeWidth="3.5" />, bold: <path d="M6 16H42" strokeWidth="7" /> },
-  outline: { closed: <circle cx="24" cy="16" r="11" />, open: <path d="M32 8.4A11 11 0 1 0 35 16" />, solid: <circle cx="24" cy="16" r="11" fill="currentColor" /> },
-  ends: { round: <path d="M10 16H38" strokeWidth="9" strokeLinecap="round" />, square: <path d="M8 16H40" strokeWidth="9" strokeLinecap="butt" /> },
-  corners: { round: <path d="M12 28V14A10 10 0 0 1 22 4H38" />, square: <path d="M12 28V4H38" strokeLinejoin="miter" /> },
-}
-
 /** Names the token a part of the feature is made of, at the end of a line that starts at that part. The two dashes stay with the word after them. */
 export const Token = ({ children }: { children: string }) => <span className="guide-token">{children.replace(/^--/, '-\u2060-\u2060')}</span>
 
@@ -104,6 +107,14 @@ function contrast(a: string, b: string) {
   return (high + .05) / (low + .05)
 }
 
+/** From the circle around a detail, slanted to the height of the label and then level to where that starts. */
+const reach = 2.4
+function leader({ at: [x, y], to: [labelX, labelY] }: Detail) {
+  const [right, down] = [Math.sign(labelX - x), Math.sign(labelY - y)]
+  const [startX, startY] = [x + right * reach * Math.SQRT1_2, y + down * reach * Math.SQRT1_2]
+  return `M${startX} ${startY}L${startX + right * Math.abs(labelY - startY)} ${labelY}H${labelX}`
+}
+
 /** The label colour that reads best on a background. */
 const labelOn = (background: string) => contrast(background, light) >= 4.5 || contrast(background, light) > contrast(background, dark) ? light : dark
 
@@ -111,16 +122,20 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 export default function StyleGuide({ guide }: { guide: Guide }) {
   const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, components: { feature, corners, shadows, kit }, layouts } = guide
   const { title, text } = type
-  const chosen = guide.traits
+  const { traits, callouts } = guide
+  const details = ([['ends', callouts.ends], ['corners', callouts.corners]] as const).flatMap(([name, detail]) => detail ? [{ ...detail, label: `${traits[name]} ${name}` }] : [])
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
-  const square = strokeWidth[chosen.stroke] / iconLines.squares
+  const square = strokeWidth[traits.stroke] / iconLines.squares
   /** A stroke of one square has its middle in the middle of a square, and one of two squares has it on a line. */
   const squares = 2 * Math.round(24 / square) + iconLines.squares % 2
   const half = iconLines.squares / 2
   const start = 24 - squares * square / 2
   const end = 48 - start
+  /** The height of the label above the grid, and any point of the drawing in % of it. */
+  const top = start - 3.4
+  const place = (x: number, y: number) => ({ left: `${(x + 3) / .54}%`, top: `${(y + 7) / .58}%` })
   const edges = (place: number) => [place - half, place + half].map(edge => 24 + edge * square)
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const { arrangement } = type.mosaic
@@ -176,11 +191,11 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-iconography" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': colors[2].light, '--weight': strokeWidth[guide.traits.stroke],
-        '--cap': guide.traits.ends === 'round' ? 'round' : 'butt', '--join': guide.traits.corners === 'round' ? 'round' : 'miter',
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': colors[2].light, '--weight': strokeWidth[traits.stroke],
+        '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">
-          <svg viewBox="-3 -3 54 54" role="img" aria-label={`The ${icon} icon over its construction, on a grid of ${squares} by ${squares} squares`}>
+          <svg viewBox="-3 -7 54 58" role="img" aria-label={`The ${icon} icon over its construction, on a grid of ${squares} by ${squares} squares`}>
             <clipPath id={frame}><rect x={start} y={start} width={end - start} height={end - start} rx={look.radius} /></clipPath>
             <g clipPath={`url(#${frame})`}>
               <path className="guide-fine" d={Array.from({ length: squares - 1 }, (_, index) => start + (index + 1) * square).map(line => `M${line} ${start}V${end}M${start} ${line}H${end}`).join('')} />
@@ -191,12 +206,16 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             <path d={ring + large.path} />
             {large.accent && <path className="guide-accent" d={large.accent} />}
             <path className="guide-center" d={ring + large.path + (large.accent ?? '')} />
+            <g className="guide-callouts">
+              <path d={callouts.stroke.at.map(([x, y], index) => `M${x} ${y}V${top - .8}M${x} ${top}${index ? 'h1.6' : 'h-1.2'}`).join('')} />
+              {callouts.stroke.at.length < 2 && <circle cx={callouts.stroke.at[0][0]} cy={callouts.stroke.at[0][1]} r=".6" />}
+              {details.map(detail => <path key={detail.label} d={leader(detail)} />)}
+              {details.map(({ label, at: [x, y] }) => <circle key={label} cx={x} cy={y} r={reach} />)}
+            </g>
           </svg>
-          <dl>
-            {([['stroke', traits.stroke[chosen.stroke], chosen.stroke], ['outline', traits.outline[chosen.outline], chosen.outline], ['ends', traits.ends[chosen.ends], chosen.ends], ['corners', traits.corners[chosen.corners], chosen.corners]] as const).map(([trait, drawing, choice]) => (
-              <div key={trait}><dt><svg viewBox="0 0 48 32" aria-hidden>{drawing}</svg>{trait}</dt><dd>{choice}</dd></div>
-            ))}
-          </dl>
+          {/* The details of the drawing, called out as on a technical one. */}
+          <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
+          {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
         </div>
         <ul className="guide-icons" data-wide={icons.length > 16 ? '' : undefined}>
           {icons.map(({ name, path, signal, accent }) => (

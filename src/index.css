@@ -2695,29 +2695,39 @@ nav[data-name='Navigation'] {
   stroke-dasharray: .8 .7;
 }
 
-.guide-construction dl {
-  display: flex;
-  justify-content: center;
-  gap: clamp(16px, 2.2vw, 40px);
-  margin-top: 1.4vw;
+.guide-construction {
+  position: relative;
+}
+
+/* The callouts are neutral, so they do not read as part of the icon. */
+.guide-callouts {
+  stroke: var(--grid);
+  opacity: .64;
+}
+
+.guide-callouts * {
+  stroke-width: var(--line);
+  stroke-linecap: butt;
+  vector-effect: non-scaling-stroke;
+}
+
+.guide-construction p {
+  position: absolute;
+  padding-inline: 6px;
   font: var(--font-label);
-}
+  white-space: nowrap;
+  translate: 0 -50%;
 
-/* The legend is neutral, so its samples do not read as icons. */
-.guide-construction dt svg {
-  color: var(--grid);
-  opacity: .55;
-  width: 36px;
-  margin: 0 auto 8px;
-  stroke-width: 2;
-}
+  &[data-side='left'] {
+    text-align: right;
+    translate: -100% -50%;
+  }
 
-.guide-construction dl > div {
-  text-align: center;
-}
-
-.guide-construction dd {
-  font-weight: 700;
+  /* One word on each line where the drawing is too small for both. */
+  @media (max-width: 359px) {
+    width: min-content;
+    white-space: normal;
+  }
 }
 
 .guide-icons {
@@ -4083,10 +4093,6 @@ nav[data-name='Navigation'] {
     gap: 40px;
     aspect-ratio: auto;
     padding: 24px var(--site-margin) 32px;
-  }
-
-  .guide-construction dl {
-    margin-top: 16px;
   }
 
   .guide-icons svg {
