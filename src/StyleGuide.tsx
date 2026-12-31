@@ -31,6 +31,9 @@ export type Guide = {
     /** The text styles, from the largest, each with words of the project. */
     styles: { size: string; weight: string; text: string; font?: 'text' }[]
   }
+  /** The lines and circles that the large icon really follows, as [x, y, radius] for the circles. They are counted in squares from the
+      middle of the grid, and a square is as wide as the stroke, so the stroke always fills whole squares. */
+  iconLines: { x: number[]; y: number[]; circles: [number, number, number][] }
   /** The icon that is drawn large, over its construction. */
   icon: string
   /** The line around every icon, if there is one. */
@@ -91,12 +94,18 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
+  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, icons, components: { feature, corners, shadows, kit } } = guide
   const { title, text } = type
   const chosen = guide.traits
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
+  /** The middle of the icon is the middle of a square, so there is an odd number of them. */
+  const square = strokeWidth[chosen.stroke]
+  const squares = 2 * Math.round(24 / square) + 1
+  const start = 24 - squares * square / 2
+  const end = 48 - start
+  const edges = (place: number) => [place - .5, place + .5].map(edge => 24 + edge * square)
   const prefix = main.token.split('-').slice(0, 3).join('-')
   const { arrangement } = type.mosaic
   /** The name of a token with its values in one of the modes. */
@@ -133,7 +142,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
               <p className="guide-credit"><span>{title.name} font by</span><span>{title.credit}</span></p>
             </div>
           </div>
-          <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} name={title.name} /></div>
+          <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
         </div>
         <div className="guide-scale">
           {type.styles.map(({ size, weight, text: words, font }) => (
@@ -152,13 +161,14 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         '--cap': guide.traits.ends === 'round' ? 'round' : 'butt', '--join': guide.traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">
-          <svg viewBox="-3 -3 54 54" role="img" aria-label={`The ${icon} icon over its construction, on a grid of 48 by 48`}>
-            <clipPath id={frame}><rect width="48" height="48" rx={look.radius} /></clipPath>
-            <path className="guide-fine" clipPath={`url(#${frame})`} d={Array.from({ length: 25 }, (_, index) => `M${index * 2} 0V48M0 ${index * 2}H48`).join('')} />
-            <path className="guide-keys" d="M24 -3V51M-3 24H51" />
-            <path className="guide-keys" clipPath={`url(#${frame})`} d="M0 0L48 48M48 0L0 48" />
-            {[48, 32].map(size => <rect key={size} className="guide-keys" x={24 - size / 2} y={24 - size / 2} width={size} height={size} rx={look.radius * size / 48} />)}
-            {[4, 8, 12, 16, 20].map(radius => <circle key={radius} className="guide-keys" cx="24" cy="24" r={radius} />)}
+          <svg viewBox="-3 -3 54 54" role="img" aria-label={`The ${icon} icon over its construction, on a grid of ${squares} by ${squares} squares`}>
+            <clipPath id={frame}><rect x={start} y={start} width={end - start} height={end - start} rx={look.radius} /></clipPath>
+            <g clipPath={`url(#${frame})`}>
+              <path className="guide-fine" d={Array.from({ length: squares - 1 }, (_, index) => start + (index + 1) * square).map(line => `M${line} ${start}V${end}M${start} ${line}H${end}`).join('')} />
+              <path className="guide-keys" d={[...iconLines.x.flatMap(edges).map(x => `M${x} ${start}V${end}`), ...iconLines.y.flatMap(edges).map(y => `M${start} ${y}H${end}`)].join('')} />
+              {iconLines.circles.flatMap(([x, y, radius]) => [radius - .5, radius + .5].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
+            </g>
+            <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
             <path d={ring + large.path} />
             <path className="guide-center" d={ring + large.path} />
           </svg>

@@ -7,10 +7,10 @@ export type Mosaic = {
   outline: { path: string; points: [number, number][] }
   /** The weight of the capitals and figures, and the one of everything else. */
   weights: [number, number]
-  /** Its letters have a coloured box among the characters. */
+  /** Its letters are always among the characters, in a coloured box. */
   brand: string
-  /** A few characters, 31 of them. They fill 40 cells together with three large ones. */
-  characters: string
+  /** Any number. It decides which characters there are, in which order and which are large, so every project needs its own. */
+  seed: number
 }
 
 /** The first letter of the brand over its points. */
@@ -31,17 +31,48 @@ const noise = (index: number, seed: number) => {
   return ((value ^ value >>> 15) >>> 0) / 2 ** 32
 }
 
+const pool = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabdefghkrwy0123456789ÁÃÇÉÑØÆŒÜßæçêõ&@§%±½¼€£?!#¶©{}«»']
+const cells = 40
+
+/** Whether the cells are all taken, without holes, when the large characters are at these places in the order. */
+const fills = (large: number[], columns: number) => {
+  const rows = cells / columns
+  const taken = new Set<number>()
+  for (let index = 0; index < cells - 3 * large.length; index++) {
+    const shape = large.includes(index) ? [0, 1, columns, columns + 1] : [0]
+    let cell = 0
+    while (shape.some(step => taken.has(cell + step)) || (shape.length > 1 && cell % columns === columns - 1)) cell++
+    if (cell + shape[shape.length - 1] >= columns * rows) return false
+    shape.forEach(step => taken.add(cell + step))
+  }
+  return true
+}
+
+/** Which characters are large, two or three of them, away from each other. */
+const pickLarge = (seed: number) => {
+  const count = 2 + seed % 2
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const large = Array.from({ length: count }, (_, index) => Math.floor(noise(attempt * 3 + index, seed) * (cells - 3 * count))).sort((a, b) => a - b)
+    if (large.every((place, index) => !index || place - large[index - 1] > 5) && fills(large, 4) && fills(large, 8)) return large
+  }
+  return []
+}
+
+const pickCharacters = (seed: number, brand: string, count: number) => {
+  const shuffle = (list: string[], turn: number) => list.map((character, index) => ({ character, place: noise(index, seed + turn) })).sort((a, b) => a.place - b.place).map(({ character }) => character)
+  const letters = [...new Set(brand)]
+  return shuffle([...letters, ...shuffle(pool.filter(character => !letters.includes(character)), 11).slice(0, count - letters.length)], 23)
+}
+
 /** Some characters of the typeface. Some have a darker or lighter box behind, without a pattern, always in the neutral colours of the project. */
-export function Characters({ mosaic: { characters, brand, weights: [first, second] }, name }: { mosaic: Mosaic; name: string }) {
-  const seed = name.length + brand.length
+export function Characters({ mosaic: { brand, seed, weights: [first, second] } }: { mosaic: Mosaic }) {
+  const large = pickLarge(seed)
   return (
     <div className="mosaic-characters" aria-hidden>
-      {[...characters].map((character, index) => {
+      {pickCharacters(seed, brand, cells - 3 * large.length).map((character, index) => {
         const tone = noise(index, seed + 7)
         const kind = brand.includes(character) ? 'main' : tone > .93 ? 'light' : tone > .6 ? 'tint' : tone < .3 ? 'low' : undefined
-        /** Spread out, so that they fit with four and with eight columns. */
-        const large = index === 5 || index === 14 || index === 24
-        return <span key={character} data-kind={kind} data-large={large ? '' : undefined} style={{ fontWeight: /[A-Z0-9]/.test(character) ? first : second, '--tone': tone > .8 ? '15%' : '7%' } as CSSProperties}>{character}</span>
+        return <span key={character} data-kind={kind} data-large={large.includes(index) ? '' : undefined} style={{ fontWeight: /[A-Z0-9]/.test(character) ? first : second, '--tone': tone > .8 ? '15%' : '7%' } as CSSProperties}>{character}</span>
       })}
     </div>
   )

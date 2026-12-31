@@ -24,18 +24,18 @@ const mosaic: Mosaic = {
   },
   weights: [300, 300],
   brand: 'OSM',
-  characters: 'ABCEGÑMOSRTØ&1Æ2@3§5ßæ8Ü9%±½€?Ç',
+  seed: 2,
 }
 
 /** Icons are thin lines that never close, like the lines of the logo. So is the ring around them. */
-const ring = 'M41.3 14A20 20 0 1 1 32.5 5.9'
+const ring = 'M40.88 14.24A19.5 19.5 0 1 1 32.29 6.35'
 
 const icons = [
   { name: 'play', path: 'M20 21.5V17L31 24L20 31V26.5' },
   { name: 'list', path: 'M16.5 18.5H31.5M16.5 24H31.5M16.5 29.5H31.5' },
   { name: 'price', path: 'M24 13.5V34.5M29 19a5 4 0 0 0 -5 -2.5h-1a3.7 3.7 0 0 0 0 7.5h2a3.7 3.7 0 0 1 0 7.5h-1a5 4 0 0 1 -5 -2.5' },
   { name: 'quality', path: 'M24 13.8L26.8 20.9L34.5 21.4L28.6 26.3L30.5 33.7L24 29.6L17.5 33.7L19.4 26.3L13.5 21.4L19 21' },
-  { name: 'safety', path: 'M28 14.3L33 16V24c0 5.5 -4 9 -9 11c-5 -2 -9 -5.5 -9 -11V16L24 13M24 19.5v8M20 23.5h8' },
+  { name: 'safety', path: 'M28.5 13.5L33 15V18A22.5 22.5 0 0 1 24 36A22.5 22.5 0 0 1 15 18V15L24 12M24 19.5V28.5M19.5 24H28.5' },
   { name: 'quiet', path: 'M24 20.5V16L18 21H14V27H18L24 32V27.5M28.5 21l5.5 6M34 21l-5.5 6' },
   { name: 'treatment', path: 'M24 12.5c1 5 8 8 8 14.5a8 8 0 0 1 -16 0c0 -4 2 -6 4 -8c0 3 1 4 2 4.5c1 -1.5 1.6 -3 1.9 -4.7' },
   { name: 'cnc', path: 'M20 19V22.5L24 28.5L28 22.5V12.5H20V15M23.5 18H28M15.5 33.5h17' },
@@ -118,6 +118,7 @@ export const osmGuide: Guide = {
     ],
   },
   icon: 'safety',
+  iconLines: { x: [-6, 0, 6], y: [0], circles: [[0, 0, 13], [-9, -4, 15], [9, -4, 15]] },
   ring,
   iconBackground: raised,
   traits: { stroke: 'thin', outline: 'open', ends: 'round', corners: 'round' },

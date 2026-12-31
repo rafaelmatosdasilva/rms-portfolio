@@ -2416,7 +2416,7 @@ nav[data-name='Navigation'] {
 
   &[data-large] {
     grid-area: span 2 / span 2;
-    font-size: 3em;
+    font-size: 2.4em;
   }
 
   &[data-kind='main'] { background: var(--signal); color: var(--on-signal); }

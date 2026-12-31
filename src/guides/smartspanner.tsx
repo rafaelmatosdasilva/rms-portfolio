@@ -14,7 +14,7 @@ const grey = '#808080'
 const font = 'Montserrat'
 
 const icons = [
-  { name: 'tasks', path: 'M24 15A12 12 0 1 0 24 39A12 12 0 1 0 24 15M24 20V27H29.5M19 9H29M24 9V15M33.5 14.5L37 18' },
+  { name: 'tasks', path: 'M24 14.4A12 12 0 1 0 24 38.4A12 12 0 1 0 24 14.4M24 20.4V26.4H30M18 9.6H30M24 9.6V14.4M34.18 12.82L37.58 16.22' },
   { name: 'spare-parts', path: 'M31 9A7.5 7.5 0 0 0 25.5 19L19 25.5A7.5 7.5 0 1 0 22.5 29L29 22.5A7.5 7.5 0 0 0 39 17L34 19L29 14ZM10 10L19.5 19.5M28.5 28.5L31.5 31.5M29 34L34 29L40 35L35 40Z' },
   { name: 'assets', path: 'M9 39V20L17 25V20L25 25V20L30.5 23.5L31.5 10H36.5L39 39ZM16 32H20M25 32H29' },
   { name: 'stock', path: 'M8 10H14V34H40M19 22H34V34H19ZM22 12H31V22H22ZM19 35A3 3 0 1 0 19 41A3 3 0 1 0 19 35M33 35A3 3 0 1 0 33 41A3 3 0 1 0 33 35' },
@@ -48,7 +48,7 @@ const mosaic: Mosaic = {
   },
   weights: [700, 500],
   brand: 'SMART',
-  characters: 'ABCEGKMNSRTØ&1Æ2@3§5ßæ8Ü9%±½€?Ç',
+  seed: 17,
 }
 
 /** Straight corners, a yellow line around every field and the dark menu, as in the product. */
@@ -129,6 +129,7 @@ export const smartspannerGuide: Guide = {
     ],
   },
   icon: 'tasks',
+  iconLines: { x: [0], y: [-6, 1], circles: [[0, 1, 5], [0, 1, 7]] },
   iconBackground: black,
   iconColor: yellow,
   traits: { stroke: 'regular', outline: 'closed', ends: 'square', corners: 'square' },
