@@ -634,7 +634,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* The loading animation of the ECO logo. */
 .loading-logo {
   fill: none;
-  stroke: #fff;
+  stroke: var(--eco-1);
   stroke-width: 33px;
   stroke-linecap: round;
 }
