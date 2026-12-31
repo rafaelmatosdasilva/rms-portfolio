@@ -22,15 +22,19 @@ export type Guide = {
   type: {
     /** The font for titles. The CSS family has to be in index.css. */
     title: { name: string; family: string; credit: string }
-    /** The font for the rest of the text. */
-    text: { name: string; family: string }
+    /** The colour behind the composition. */
+    background: string
+    /** The font for the rest of the text, when it is another one. */
+    text?: { name: string; family: string }
     /** What the project says, line by line, as one composition. Lines drift sideways while the page scrolls, by a share of the width. */
     lines: { align: 'start' | 'center' | 'end' | 'between'; drift: number; phrases: Phrase[] }[]
   }
   /** The icon that is drawn large, over its construction. */
   icon: string
-  /** The line around every icon. */
-  ring: string
+  /** The line around every icon, if there is one. */
+  ring?: string
+  /** The colour behind the icons. */
+  iconBackground: string
   /** What the icons are like. */
   traits: { stroke: keyof typeof traits.stroke; outline: keyof typeof traits.outline; ends: keyof typeof traits.ends; corners: keyof typeof traits.corners }
   /** Icons on a 48px grid. */
@@ -53,6 +57,8 @@ const traits = {
 
 /** Names the token a part of the feature is made of, at the end of a line that starts at that part. */
 export const Token = ({ children }: { children: ReactNode }) => <span className="guide-token">{children}</span>
+
+const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
 const dark = '#120d0d'
 const light = '#ffffff'
@@ -83,7 +89,7 @@ const rgb = (hex: string) => [1, 3, 5].map(start => parseInt(hex.slice(start, st
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography, shapes and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, scales, type, icon, ring, icons, shapes, feature } = guide
+  const { project, look, colors, scales, type, icon, ring = '', iconBackground, icons, shapes, feature } = guide
   const { title, text } = type
   const large = icons.find(({ name }) => name === icon)!
   const [main] = colors
@@ -112,18 +118,21 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           <div key={name + index} style={{ background: value, color: labelOn(value) }}><b>{name}-{index + 1}</b><span>{value}</span></div>
         )))}
       </div>
-      <div className="guide-tile guide-type" style={{ fontFamily: title.family, '--signal': main.light } as CSSProperties}>
-        <p className="guide-fonts"><span>{title.name}, {title.credit}</span><span>{text.name}</span></p>
+      <div className="guide-tile guide-type" style={{ fontFamily: title.family, background: type.background, color: labelOn(type.background), '--signal': labelOn(type.background) === dark ? main.light : main.dark } as CSSProperties}>
+        <p className="guide-fonts"><span>{title.name}, {title.credit}</span>{text && <span>{text.name}</span>}</p>
         {type.lines.map(({ align, drift, phrases }, index) => (
           <p key={index} className="guide-line" data-align={align} style={{ '--drift': `${drift}cqw` } as CSSProperties}>
             {phrases.map(({ text: words, size, weight, color, font, counts }) => (
-              <span key={words} data-color={color} data-small={size < 6 || undefined} style={{ '--size': size, fontWeight: weight, fontFamily: font && text.family } as CSSProperties}>{counts ? <CountUp>{words}</CountUp> : words}</span>
+              <span key={words} data-color={color} data-small={size < 6 || undefined} style={{ '--size': size, fontWeight: weight, fontFamily: font && text?.family } as CSSProperties}>{counts ? <CountUp>{words}</CountUp> : words}</span>
             ))}
           </p>
         ))}
       </div>
 
-      <div className="guide-tile guide-iconography" style={{ '--signal': main.dark } as CSSProperties}>
+      <div className="guide-tile guide-iconography" style={{
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--weight': strokeWidth[guide.traits.stroke],
+        '--cap': guide.traits.ends === 'round' ? 'round' : 'butt', '--join': guide.traits.corners === 'round' ? 'round' : 'miter',
+      } as CSSProperties}>
         <div className="guide-construction">
           <svg viewBox="-3 -3 54 54" role="img" aria-label={`The ${icon} icon over its construction, on a grid of 48 by 48`}>
             <path className="guide-fine" d={Array.from({ length: 25 }, (_, index) => `M${index * 2} 0V48M0 ${index * 2}H48`).join('')} />

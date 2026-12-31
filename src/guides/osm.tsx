@@ -67,7 +67,7 @@ const brand = (
 
 /** How the site presents a family of products. */
 const feature = (
-  <div className="osm-card" style={{ fontFamily: text }}>
+  <div className="guide-card osm-card" style={{ fontFamily: text }}>
     <div className="osm-card-image"><img src="/assets/optimized/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.webp" alt="Two OSM hammers on red" loading="lazy" decoding="async" /><Token>surface-hammer</Token></div>
     <p className="osm-card-title" style={{ fontFamily: title }}>Hammers<Token>type-display</Token></p>
     <p>High quality and performance.</p>
@@ -102,6 +102,7 @@ export const osmGuide: Guide = {
     { name: 'condition', values: [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'] },
   ],
   type: {
+    background: white,
     title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },
     text: { name: 'Roboto', family: text },
     // Everything here is on the site or in the machine app: the claim, the products, the MC13 hammer's figures and the company's history.
@@ -118,6 +119,7 @@ export const osmGuide: Guide = {
   },
   icon: 'safety',
   ring,
+  iconBackground: black,
   traits: { stroke: 'thin', outline: 'open', ends: 'round', corners: 'round' },
   icons,
   shapes: [

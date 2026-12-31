@@ -2250,6 +2250,27 @@ nav[data-name='Navigation'] {
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 .guide {
   --note: #5e5555;
   position: relative;
@@ -2344,7 +2365,6 @@ nav[data-name='Navigation'] {
   flex-direction: column;
   gap: 1.5vw;
   padding-block: clamp(32px, 3vw, 56px) clamp(56px, 7vw, 128px);
-  background: #fafafa;
 }
 
 .guide-fonts {
@@ -2356,7 +2376,7 @@ nav[data-name='Navigation'] {
 
 .guide-type .guide-fonts span,
 .guide-line [data-color='note'] {
-  color: var(--note);
+  opacity: .72;
 }
 
 .guide-line {
@@ -2421,16 +2441,14 @@ nav[data-name='Navigation'] {
   grid-template-columns: 5fr 7fr;
   gap: clamp(40px, 6vw, 112px);
   padding-block: clamp(48px, 5vw, 96px);
-  background: #120d0d;
-  color: #fff;
 }
 
 .guide-iconography svg {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: var(--weight);
+  stroke-linecap: var(--cap);
+  stroke-linejoin: var(--join);
 }
 
 .guide-construction .guide-fine {
@@ -2444,7 +2462,7 @@ nav[data-name='Navigation'] {
 }
 
 .guide-construction .guide-center {
-  stroke: #120d0d;
+  stroke: var(--behind);
   stroke-width: .16;
   stroke-dasharray: .8 .7;
 }
@@ -2467,7 +2485,7 @@ nav[data-name='Navigation'] {
   display: flex;
   align-items: center;
   gap: 10px;
-  opacity: .42;
+  opacity: .5;
 }
 
 .guide-construction dd[data-chosen] {
@@ -2569,21 +2587,120 @@ nav[data-name='Navigation'] {
   grid-column: span 7;
 }
 
-.osm-card {
+.guide-card {
   display: grid;
-  gap: 18px;
   width: calc(100% - 150px);
-  padding-bottom: 32px;
-  border-radius: 3px;
   background: #fff;
   box-shadow: 0 2px 8px #0000004d;
+}
+
+.guide-card > * {
+  position: relative;
+}
+
+.osm-card {
+  gap: 18px;
+  padding-bottom: 32px;
+  border-radius: 3px;
   font-size: 17px;
   line-height: 24px;
 }
 
 .osm-card > * {
-  position: relative;
   margin-inline: 28px;
+}
+
+/* The work report of Smartspanner, on straight corners. */
+.smart-card {
+  --reach: 32px;
+
+  color: #16140d;
+}
+
+.smart-card > div {
+  padding: 24px 28px;
+}
+
+.smart-card > :first-child,
+.smart-card > :nth-child(2),
+.smart-card > :nth-child(3) {
+  background: #f5af00;
+}
+
+.smart-card span:not(.guide-token) {
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.smart-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.smart-card-top > span:not(.guide-token) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  border: var(--line) solid #fff;
+  color: #16140d;
+  font: 500 17px/24px Montserrat, sans-serif;
+}
+
+.smart-card-top svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.smart-card > .smart-card-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-block: 0;
+}
+
+.smart-card-figures b {
+  font-size: clamp(30px, 9cqw, 52px);
+  line-height: 1;
+}
+
+.smart-card-figures p {
+  font: 700 12px/18px Montserrat, sans-serif;
+  text-transform: uppercase;
+}
+
+.smart-card > .smart-card-chart {
+  padding: 20px 28px 24px;
+}
+
+.smart-card-chart svg {
+  display: block;
+  width: 100%;
+}
+
+.smart-card > .smart-card-rows {
+  padding: 0;
+  font: 500 15px/22px Montserrat, sans-serif;
+}
+
+.smart-card-rows > p {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 16px 28px;
+}
+
+.smart-card-rows > p:nth-child(odd) {
+  background: #fef9eb;
+}
+
+.smart-card-rows i {
+  color: var(--status);
+  font-style: normal;
+  font-weight: 700;
 }
 
 .osm-card .osm-card-image {
@@ -3047,8 +3164,30 @@ nav[data-name='Navigation'] {
     gap: 6px;
   }
 
-  .osm-card {
+  .guide-card {
     width: calc(100% - 118px);
+  }
+
+  .smart-card {
+    --reach: 8px;
+  }
+
+  .smart-card > div {
+    padding-inline: 14px !important;
+  }
+
+  .smart-card > .smart-card-rows {
+    padding: 0 !important;
+    font-size: 12px;
+  }
+
+  .smart-card-rows > p {
+    gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .smart-card-top > span:nth-of-type(2) {
+    display: none;
   }
 
   .osm-card > :not(.osm-card-image) {

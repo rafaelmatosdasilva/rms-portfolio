@@ -1,3 +1,5 @@
+import StyleGuide from "../../StyleGuide";
+import { smartspannerGuide } from "../../guides/smartspanner";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import { SmartspannerLogoConstruction, SmartspannerLogoFinished } from "../../logos/Smartspanner";
@@ -409,6 +411,7 @@ function BrandMobile() {
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589421">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -1261,6 +1264,7 @@ function BrandTablet() {
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589398">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -2089,6 +2093,7 @@ function BrandLaptop() {
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589375">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -2929,6 +2934,7 @@ function BrandDesktop() {
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589352">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
