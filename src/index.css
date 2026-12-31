@@ -4075,8 +4075,7 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons[data-wide] {
-    grid-template-columns: repeat(6, 1fr);
-    column-gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   /* The icons stand alone here. Screen readers still get their names. */
@@ -4096,7 +4095,7 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons svg {
-    width: 40px;
+    width: 56px;
     margin-bottom: 0;
   }
 }
