@@ -304,16 +304,14 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
-        <div className="guide-looks">
-          {feature}
-          <ul>
-            {corners.map(({ name, radius, path }) => (
-              <li key={name}>{path ? <svg viewBox="-1 -1 98 66" aria-hidden><path d={path} /></svg> : <i style={{ borderRadius: radius }} />}<span>{name}</span></li>
-            ))}
-            {shadows.map(({ name, shadow }) => <li key={name} data-shadow><i style={{ boxShadow: shadow }} /><span>{name}</span></li>)}
-          </ul>
-        </div>
-        <ComponentKit kit={kit} label={`Components in the style of ${project}, such as buttons, fields, tabs and menus`} icon={name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return ring + path + accent }} />
+        <div className="guide-feature">{feature}</div>
+        <ComponentKit kit={kit} label={`Components in the style of ${project}, such as a menu, a reading and a list`} icon={name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return ring + path + accent }} />
+        <ul className="guide-looks">
+          {corners.map(({ name, radius, path }) => (
+            <li key={name}>{path ? <svg viewBox="-1 -1 98 66" aria-hidden><path d={path} /></svg> : <i style={{ borderRadius: radius }} />}<span>{name}</span></li>
+          ))}
+          {shadows.map(({ name, shadow }) => <li key={name} data-shadow><i style={{ boxShadow: shadow }} /><span>{name}</span></li>)}
+        </ul>
       </div>
 
       {layouts && <div className="guide-tile guide-layouts" style={{ background: iconBackground }}>{layouts}</div>}

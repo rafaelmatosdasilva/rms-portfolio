@@ -2851,7 +2851,7 @@ nav[data-name='Navigation'] {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: 5vw;
+  gap: 64px 40px;
   padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
 }
 
@@ -2860,21 +2860,22 @@ nav[data-name='Navigation'] {
   padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
 }
 
-.guide-looks,
+.guide-feature,
 .guide-components > .kit {
   container-type: inline-size;
 }
 
-.guide-looks {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 56px;
+/* The large component ends where the grid next to it does. */
+.guide-feature > .guide-card {
+  align-content: space-between;
+  height: 100%;
 }
 
-.guide-looks ul {
+/* The corners and the shadows, on one line below everything. */
+.guide-looks {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(6, 1fr);
   gap: 32px 24px;
 }
 
@@ -2906,6 +2907,7 @@ nav[data-name='Navigation'] {
 
 .guide-looks [data-shadow] > i {
   border-color: transparent;
+  background: color-mix(in srgb, currentColor 14%, var(--surface));
 }
 
 .guide-token {
@@ -3124,6 +3126,7 @@ nav[data-name='Navigation'] {
 
 /* The shirt customizer of Slägen & Zonen. */
 .slagen-card {
+  grid-template-rows: auto auto 1fr auto;
   background: none;
   box-shadow: none;
 }
@@ -3218,6 +3221,8 @@ nav[data-name='Navigation'] {
 /* The work report of Smartspanner, on straight corners. */
 .smart-card {
   --reach: 32px;
+
+  grid-template-rows: auto auto 1fr auto;
 }
 
 .smart-card > div {
@@ -3277,6 +3282,8 @@ nav[data-name='Navigation'] {
 }
 
 .smart-card > .smart-card-chart {
+  display: grid;
+  align-content: end;
   padding: 20px 28px 24px;
 }
 
@@ -3373,9 +3380,9 @@ nav[data-name='Navigation'] {
 /* The basic components, plain and the same on every project. */
 .kit {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-content: space-between;
-  gap: 36px 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  gap: 24px;
   color: var(--ink);
 }
 
@@ -3385,10 +3392,7 @@ nav[data-name='Navigation'] {
   gap: 12px;
 }
 
-.kit > [data-columns='3'] { grid-column: span 3; }
-.kit > [data-columns='4'] { grid-column: span 4; }
-.kit > [data-columns='6'] { grid-column: span 6; }
-.kit > [data-columns='12'] { grid-column: 1 / -1; }
+.kit > [data-wide] { grid-column: 1 / -1; }
 
 .kit span,
 .kit b {
@@ -3430,11 +3434,6 @@ nav[data-name='Navigation'] {
   white-space: nowrap;
 }
 
-.kit .kit-button[data-kind='primary'] {
-  background: var(--main);
-  color: var(--on-main);
-}
-
 .kit .kit-button[data-kind='small'] {
   height: 36px;
   border: 0;
@@ -3444,138 +3443,6 @@ nav[data-name='Navigation'] {
   color: var(--ink);
   font-family: var(--text);
   font-size: 13px;
-}
-
-.kit .kit-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--main-text);
-  font-family: var(--title);
-  font-weight: 700;
-  text-transform: var(--case);
-  white-space: nowrap;
-}
-
-.kit-link svg {
-  color: var(--main);
-}
-
-.kit .kit-arrow {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: var(--line) solid var(--main);
-  border-radius: var(--button);
-  color: var(--main);
-}
-
-[data-arrows='filled'] .kit-arrow {
-  background: var(--main);
-  color: var(--on-main);
-}
-
-.kit .kit-field {
-  width: 100%;
-}
-
-.kit .kit-field > b {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--main-text);
-  font-size: 13px;
-  text-transform: var(--case);
-}
-
-.kit .kit-field > span {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 44px;
-  white-space: nowrap;
-}
-
-.kit .kit-field > span:not(.kit-stepper) {
-  padding-inline: 14px 10px;
-  background: var(--surface);
-  border: var(--line) solid var(--main);
-  border-radius: var(--field);
-}
-
-[data-field='line'] .kit-field > span:not(.kit-stepper) {
-  background: none;
-  padding-inline: 0;
-  border-width: 0 0 var(--line);
-  border-color: var(--off);
-  border-radius: 0;
-}
-
-.kit [data-empty] {
-  color: var(--muted);
-}
-
-.kit-field svg {
-  color: var(--main);
-}
-
-.kit-stepper i {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--button);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
-.kit .kit-stepper svg {
-  color: var(--ink);
-}
-
-.kit .kit-stepper b {
-  font-size: 20px;
-}
-
-.kit .kit-tabs {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 48px;
-  white-space: nowrap;
-}
-
-.kit .kit-tabs > * {
-  flex: 1 0 auto;
-  padding: 9px 12px;
-  border: var(--line) solid transparent;
-  border-radius: var(--button);
-  font-family: var(--title);
-  font-weight: 500;
-  text-align: center;
-  text-transform: var(--case);
-}
-
-.kit .kit-tabs b {
-  border-color: var(--main);
-  color: var(--main-text);
-  font-weight: 700;
-}
-
-.kit[data-tabs='filled'] .kit-tabs {
-  align-items: stretch;
-  background: var(--main);
-  color: var(--on-main);
-}
-
-.kit[data-tabs='filled'] .kit-tabs > * {
-  padding-block: 12px 8px;
-  border-width: 0 0 4px;
-}
-
-.kit[data-tabs='filled'] .kit-tabs b {
-  border-color: var(--on-main);
-  color: inherit;
 }
 
 .kit .kit-box {
@@ -3685,35 +3552,6 @@ nav[data-name='Navigation'] {
 .kit .kit-tip span,
 .kit .kit-rows span span {
   color: var(--muted);
-}
-
-.kit-dots {
-  position: relative;
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.kit-dots::before {
-  content: '';
-  position: absolute;
-  inset: calc(50% - 1px) 0 auto;
-  border-top: 2px dotted var(--off);
-}
-
-.kit-dots i {
-  position: relative;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--off);
-  border-radius: var(--button);
-  background: #fff;
-}
-
-.kit-dots [data-on] {
-  border-color: var(--main);
-  background: var(--main);
 }
 
 .kit > div:has(> .kit-menu, > .kit-card) {
@@ -3884,6 +3722,7 @@ nav[data-name='Navigation'] {
 /* Fabrics side by side, one of them picked. */
 .kit .kit-fabrics {
   display: grid;
+  grid-template-rows: auto 1fr;
   gap: 18px;
   padding: 20px 24px 24px;
 }
@@ -3895,7 +3734,7 @@ nav[data-name='Navigation'] {
 }
 
 .kit .kit-fabrics i {
-  height: 88px;
+  min-height: 88px;
 }
 
 .kit .kit-fabrics [data-on] {
@@ -3974,6 +3813,7 @@ nav[data-name='Navigation'] {
 
 .kit-heat-values {
   position: relative;
+  margin-top: auto;
   height: 96px;
 }
 
@@ -4072,11 +3912,6 @@ nav[data-name='Navigation'] {
     padding-inline: 14px;
   }
 
-  .kit .kit-tabs > * {
-    padding-inline: 6px;
-    font-size: 12px;
-  }
-
   .kit .kit-tag {
     padding-inline: 8px;
     font-size: 11px;
@@ -4105,8 +3940,8 @@ nav[data-name='Navigation'] {
   }
 
   .guide-components {
-    grid-template-columns: 1fr;
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
   }
 
 }
@@ -4138,12 +3973,17 @@ nav[data-name='Navigation'] {
   }
 
   .kit {
-    gap: 28px 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
   }
 
-  .kit > [data-columns='3'] { grid-column: span 6; }
-  .kit > [data-columns='4'],
-  .kit > [data-columns='6'] { grid-column: 1 / -1; }
+  .kit > :first-child,
+  .kit > :nth-child(n + 4) { grid-column: 1 / -1; }
+
+  .guide-looks {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 16px;
+  }
 
   .guide-tile {
     padding: 20px var(--site-margin);
