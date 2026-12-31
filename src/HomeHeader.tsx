@@ -16,8 +16,11 @@ const notes: { name: string; value: string; x: number; angle: number; left?: boo
   { name: 'shirt', value: 'dark mode', x: 71, angle: 17 },
 ]
 
-/** How strong each bar behind the photo is, from top to bottom. They fade out towards the top, where the construction lines take over. */
-const tones = [.14, .32, .56, .82, 1, 1, 1]
+/**
+ * How strong each bar behind the photo is, from top to bottom. A bar is an eighth of the circle, so one of their edges is on its middle line.
+ * The construction lines do the opposite, and fade out as the colour gets stronger.
+ */
+const tones = [.14, .32, .56, .82, 1, 1]
 
 /* The label, arrow and sizes of Button/Primary, as used on the project cards and pages. */
 function ButtonLabel({ children }: { children: string }) {
@@ -124,7 +127,7 @@ export default function HomeHeader() {
           {tones.map((opacity, index) => <i key={index} style={{ opacity }} />)}
         </span>
         <svg aria-hidden className="portrait-lines" viewBox="0 0 294 294">
-          <path d="M45 147a102 102 0 0 1 204 0M74 147a73 73 0 0 1 146 0M44 111V183M250 111V183M18 147H276M75 75L147 147M219 75L147 147" strokeDasharray="5 5" />
+          <path d="M45 147a102 102 0 0 1 204 0a102 102 0 0 1-204 0M70.5 147a76.5 76.5 0 0 1 153 0a76.5 76.5 0 0 1-153 0M45 121.5V172.5M249 121.5V172.5M18 147H276M75 75L147 147M219 75L147 147" strokeDasharray="5 5" />
         </svg>
         {/* The notes come before the photo, so their lines run behind the head. */}
         {notes.map(({ name, value, short, x, angle, left }) => (

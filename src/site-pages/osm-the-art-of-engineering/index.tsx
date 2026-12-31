@@ -282,7 +282,7 @@ function BrandMobile() {
       </div>
       <Compare
         zoom={1.5}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
@@ -323,7 +323,8 @@ function RenderingsMobile() {
         </div>
       </div>
       <Compare
-        action="Compare the 3D model with the finished render"
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}
@@ -1179,7 +1180,7 @@ function BrandTablet() {
       </div>
       <Compare
         zoom={1.5}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
@@ -1220,7 +1221,8 @@ function RenderingsTablet() {
         </div>
       </div>
       <Compare
-        action="Compare the 3D model with the finished render"
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}
@@ -2056,7 +2058,7 @@ function BrandLaptop() {
       </div>
       <Compare
         zoom={1.5}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
@@ -2097,7 +2099,8 @@ function RenderingsLaptop() {
         </div>
       </div>
       <Compare
-        action="Compare the 3D model with the finished render"
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}
@@ -2941,7 +2944,7 @@ function BrandDesktop() {
       </div>
       <Compare
         zoom={1.5}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
@@ -2982,7 +2985,8 @@ function RenderingsDesktop() {
         </div>
       </div>
       <Compare
-        action="Compare the 3D model with the finished render"
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
         label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}

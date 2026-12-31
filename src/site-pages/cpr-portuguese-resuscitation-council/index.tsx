@@ -273,7 +273,7 @@ function IdentityMobile() {
       </div>
       <Compare
         zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="CPR logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<CprLogoConstruction />}
@@ -957,7 +957,7 @@ function IdentityTablet() {
       </div>
       <Compare
         zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="CPR logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<CprLogoConstruction />}
@@ -1621,7 +1621,7 @@ function IdentityLaptop() {
       </div>
       <Compare
         zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="CPR logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<CprLogoConstruction />}
@@ -2289,7 +2289,7 @@ function IdentityDesktop() {
       </div>
       <Compare
         zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        action="Go from the construction of the logo to the finished logo"
         label="CPR logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<CprLogoConstruction />}

@@ -1049,11 +1049,11 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .portrait-tones i {
-  flex: 0 0 9.5%;
+  flex: 0 0 12.5%;
   background: var(--brand-500);
 }
 
-/* The top half is drawn with construction lines. All of them are dashed, so only the lines of the labels are solid. */
+/* The construction lines fade out from the first bar to the fourth. All of them are dashed, so only the lines of the labels are solid. */
 .portrait-lines {
   position: absolute;
   bottom: calc(var(--circle) * -.22);
@@ -1063,6 +1063,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   fill: none;
   stroke: #ffffff4d;
   stroke-width: var(--line);
+  mask: linear-gradient(#000 32.65%, #0000 67.35%);
   pointer-events: none;
 }
 
@@ -1442,23 +1443,22 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Compare.tsx: two versions of the same thing, with a line to drag between them. Dragging up or down still scrolls the page.
-   A click sends the line there, and the handle follows the pointer up and down. */
-@property --split {
-  syntax: '<percentage>';
+/* Compare.tsx: the same thing from its construction to its finished form, with a control at the bottom to drag through the steps. */
+@property --step {
+  syntax: '<number>';
   inherits: true;
-  initial-value: 50%;
+  initial-value: 0;
 }
 
 .compare {
+  /* How far the outline and the finished version have come in, from left to right. */
+  --drawn: calc(min(var(--step), 1) * 100%);
+  --done: calc(clamp(0, var(--step) - (var(--steps) - 2), 1) * 100%);
+
   overflow: clip;
-  cursor: ew-resize;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
+.compare-layers,
 .compare-before,
 .compare-after,
 :is(.compare-before, .compare-after) > div {
@@ -1475,17 +1475,40 @@ nav[data-name='Navigation'] {
 }
 
 .compare-before {
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  clip-path: inset(0 0 0 var(--done));
 }
 
 .compare-after {
-  clip-path: inset(0 0 0 var(--split));
+  clip-path: inset(0 calc(100% - var(--done)) 0 0);
 }
 
-/* The logos never take more than 90% of the height of the screen. */
+/* The drawing of a logo is there twice, once for its grid and once for its outline. */
+.compare-outline {
+  clip-path: inset(0 calc(100% - var(--drawn)) 0 var(--done));
+}
+
+.compare-grid svg > :not(.logo-grid),
+.compare-outline .logo-grid {
+  display: none;
+}
+
+/* The logos never take more than 90% of the height of the screen, and stay clear of the control. */
 .compare:has(.logo-grid) {
   min-height: 0;
   max-height: 90svh;
+
+  .compare-layers {
+    bottom: 72px;
+  }
+
+  @media (max-width: 719px) {
+    aspect-ratio: auto;
+    height: calc(64vw + 60px);
+
+    .compare-layers {
+      bottom: 60px;
+    }
+  }
 }
 
 /* The construction lines of every logo have one thickness on the page, whatever the size of the drawing. */
@@ -1502,95 +1525,81 @@ nav[data-name='Navigation'] {
   }
 }
 
-.compare-line {
-  position: absolute;
-  inset: 0 auto 0 var(--split);
-  width: var(--line);
-  translate: -50% 0;
-  background: var(--line-mark);
-}
+/* The control has one place for each step, and a round marker that is dragged between them. It looks like Button/Secondary. */
+.compare-control {
+  --cell: 88px;
 
-/* The handle is the round Button/Secondary, like the profile links in the header. */
-.compare-line [role='slider'] {
   position: absolute;
-  top: var(--handle, calc(100% - 28px));
+  bottom: 16px;
   left: 50%;
   display: grid;
-  place-items: center;
-  width: 40px;
+  grid-auto-columns: var(--cell);
+  grid-auto-flow: column;
   height: 40px;
-  translate: -50% -50%;
-  color: #ffffffe0;
+  padding: 4px;
+  translate: -50% 0;
   background: #242424cc;
-  border-radius: 50%;
+  border-radius: 99px;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.compare-line [role='slider']::before {
+.compare-control::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border: var(--line) solid #242424cc;
+  inset: 4px auto 4px 4px;
+  width: var(--cell);
+  translate: calc(var(--step) * 100%) 0;
+  background: #ffffff24;
+  border: var(--line) solid #ffffff3d;
   border-radius: inherit;
   transition: border-color 300ms cubic-bezier(0, 0, .58, 1);
 }
 
+.compare-control span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font: 700 14px / 20px 'Manrope:Bold', sans-serif;
+  color: var(--text-muted);
+  transition: color 300ms cubic-bezier(0, 0, .58, 1);
+}
+
+.compare-control [data-current] {
+  color: var(--text-title);
+}
+
+.compare[data-dragging] .compare-control {
+  cursor: grabbing;
+}
+
 @media (hover: hover) {
-  .compare:hover [role='slider']:not(:focus-visible)::before {
+  .compare-control:hover::before {
     border-color: #ffffffe0;
   }
 }
 
-.compare-line svg {
-  position: relative;
-  width: 16px;
-  height: 16px;
-}
-
 @media (min-width: 1140px) {
-  .compare-line [role='slider'] {
-    width: 48px;
+  .compare-control {
+    --cell: 104px;
+
     height: 48px;
   }
 
-  .compare-line svg {
-    width: 18px;
-    height: 18px;
+  .compare-control span {
+    font-size: 15px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .compare {
-    transition: --split 300ms cubic-bezier(.215, .61, .355, 1);
+  .compare:not([data-dragging]) {
+    transition: --step 700ms cubic-bezier(.4, 0, .2, 1);
   }
-
-  .compare-line [role='slider'] {
-    transition: top 150ms cubic-bezier(.215, .61, .355, 1), scale 300ms cubic-bezier(.215, .61, .355, 1);
-  }
-
-  .compare:active [role='slider'] {
-    scale: .95;
-  }
-
-  /* The handle stays right on the pointer, and while dragging so does the line. */
-  .compare[data-dragging] {
-    transition: none;
-  }
-
-  .compare:is([data-dragging], [data-following]) [role='slider'] {
-    transition-property: scale;
-  }
-
-  /* The first time the frame is in view, the line goes to each side once and stops in the middle. */
-  .compare[data-hint] {
-    animation: compare-sides 2200ms ease-in-out;
-  }
-}
-
-@keyframes compare-sides {
-  30% { --split: 36%; }
-  70% { --split: 64%; }
 }
 
 /* The table under the title has its own guides, and on narrow screens these would run through it. */
