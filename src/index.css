@@ -2734,7 +2734,7 @@ nav[data-name='Navigation'] {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-content: center;
-  gap: calc(2.4vw + 11px) 20px;
+  gap: calc(3vw + 11px) 20px;
 }
 
 /* 18 icons, in three rows. */
@@ -2745,13 +2745,20 @@ nav[data-name='Navigation'] {
 
 .guide-icons li {
   position: relative;
-  text-align: center;
-  white-space: nowrap;
 }
 
 .guide-icons svg {
   width: calc(5.6vw - 8px);
-  margin: 0 auto calc(1vw - 8px);
+  margin-inline: auto;
+}
+
+/* The icons stand alone. Screen readers still get their names. */
+.guide-icons span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .guide .guide-accent {
@@ -4091,15 +4098,6 @@ nav[data-name='Navigation'] {
     &[data-waiting] { display: none; }
   }
 
-  /* The icons stand alone here. Screen readers still get their names. */
-  .guide-icons span {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
   .guide-iconography {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -4109,7 +4107,6 @@ nav[data-name='Navigation'] {
 
   .guide-icons svg {
     width: 56px;
-    margin-bottom: 0;
   }
 }
 
