@@ -1229,7 +1229,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 @media (min-width: 1140px) {
   .home-header {
-    --photo: calc(clamp(255px, 20vw, 323px) - 32px);
+    --photo: calc(clamp(255px, 20vw, 323px) - 40px);
 
     gap: 8px;
   }
