@@ -2734,6 +2734,7 @@ nav[data-name='Navigation'] {
 }
 
 .guide-icons li {
+  position: relative;
   text-align: center;
   white-space: nowrap;
 }
@@ -4060,11 +4061,21 @@ nav[data-name='Navigation'] {
 
   .guide-icons {
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px 12px;
+    gap: 28px 12px;
   }
 
   .guide-icons[data-wide] {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: 8px;
+  }
+
+  /* The icons stand alone here. Screen readers still get their names. */
+  .guide-icons span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .guide-iconography {
@@ -4080,7 +4091,7 @@ nav[data-name='Navigation'] {
 
   .guide-icons svg {
     width: 40px;
-    margin-bottom: 4px;
+    margin-bottom: 0;
   }
 }
 
