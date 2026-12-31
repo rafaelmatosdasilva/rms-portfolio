@@ -20,7 +20,7 @@ export type Guide = {
     /** A letter and some characters of the typeface, among the colours. */
     mosaic: Mosaic
     /** The font for titles. The CSS family has to be in index.css. */
-    title: { name: string; /** How wide the name is, in times its size, so that it can fill its box. */ width: number; family: string; credit: string }
+    title: { name: string; family: string; credit: string }
     /** The colour behind the composition. */
     background: string
     /** The font for the rest of the text, when it is another one. */
@@ -112,11 +112,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   })
   return (
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
-      {/* The colours and the typography together: the main colour carries the name and a letter of the typeface. */}
+      {/* The colours and the typography together: the main colour carries a letter of the typeface and who drew it. */}
       <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': colors[2].light, '--low': colors[2].dark } as CSSProperties}>
-        <div className="guide-box guide-name" {...box(main, 'light')}>
-          <p className="guide-title" style={{ '--name': title.width, fontFamily: title.family, fontWeight: type.mosaic.weights[0] } as CSSProperties}>{title.name}</p>
-          <div>{info(main, 'light')}</div>
+        <div className="guide-box guide-main" {...box(main, 'light')}>
+          {info(main, 'light')}
         </div>
         <div className="guide-pairs">
           {colors.slice(1).map(color => (
@@ -131,7 +130,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             <Outline outline={type.mosaic.outline} />
             <div className="guide-foot">
               <div>{info(main, 'dark')}</div>
-              <p className="guide-credit"><span>Design by</span><span>{title.credit}</span></p>
+              <p className="guide-credit"><span>{title.name} font by</span><span>{title.credit}</span></p>
             </div>
           </div>
           <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} name={title.name} /></div>

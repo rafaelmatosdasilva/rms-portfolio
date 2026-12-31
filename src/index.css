@@ -2303,12 +2303,12 @@ nav[data-name='Navigation'] {
 .guide-identity {
   grid-column: 1 / -1;
   display: grid;
-  grid-template: 'name pairs' 27vw 'letter scale' 33vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr);
+  grid-template: 'main pairs' 22vw 'letter scale' 33vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr);
   padding: 0;
 
-  &[data-arrangement='right-top'] { grid-template-areas: 'pairs name' 'scale letter' 'others others'; }
-  &[data-arrangement='left-bottom'] { grid-template: 'letter scale' 33vw 'name pairs' 27vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr); }
-  &[data-arrangement='right-bottom'] { grid-template: 'scale letter' 33vw 'pairs name' 27vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr); }
+  &[data-arrangement='right-top'] { grid-template-areas: 'pairs main' 'scale letter' 'others others'; }
+  &[data-arrangement='left-bottom'] { grid-template: 'letter scale' 33vw 'main pairs' 22vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr); }
+  &[data-arrangement='right-bottom'] { grid-template: 'scale letter' 33vw 'pairs main' 22vw 'others others' 6vw / minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 /* The secondary colours, as a strip along the bottom. */
@@ -2321,7 +2321,7 @@ nav[data-name='Navigation'] {
   flex: 1;
 }
 
-.guide-name { grid-area: name; }
+.guide-main { grid-area: main; }
 .guide-pairs { grid-area: pairs; }
 .guide-letter { grid-area: letter; }
 .guide-scale { grid-area: scale; }
@@ -2341,20 +2341,6 @@ nav[data-name='Navigation'] {
   font-weight: 700;
   font-size: clamp(14px, 1.12vw, 18px);
   line-height: 24px;
-  white-space: nowrap;
-}
-
-.guide-name {
-  justify-content: space-between;
-}
-
-.guide-title {
-  --width: 43vw;
-
-  margin-top: 1vw;
-  font-size: min(12.5vw, calc(var(--width) / var(--name)));
-  line-height: 1.1;
-  letter-spacing: -.02em;
   white-space: nowrap;
 }
 
@@ -2516,7 +2502,7 @@ nav[data-name='Navigation'] {
 
 @media (max-width: 719px) {
   .guide-identity {
-    grid-template: 'name' auto 'letter' auto 'pairs' auto 'scale' auto 'others' 48px / minmax(0, 1fr) !important;
+    grid-template: 'main' auto 'letter' auto 'pairs' auto 'scale' auto 'others' 48px / minmax(0, 1fr) !important;
   }
 
   .guide-box,
@@ -2524,14 +2510,8 @@ nav[data-name='Navigation'] {
     padding-inline: var(--site-margin);
   }
 
-  .guide-name {
-    gap: 24px;
-  }
-
-  .guide-title {
-    --width: 80vw;
-
-    font-size: calc(var(--width) / var(--name));
+  .guide-main {
+    min-height: 184px;
   }
 
   .mosaic-characters {
