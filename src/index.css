@@ -2588,7 +2588,7 @@ nav[data-name='Navigation'] {
     padding-inline: var(--site-margin);
   }
 
-  /* Mode Light fills the whole box of a colour, and Mode Dark is set into its bottom right corner, one cell lower. So the texts of
+  /* Mode Light fills the whole box of a colour, and Mode Dark is set into its bottom right corner, two cells lower. So the texts of
      both stand on the same line. The main colour runs on into the box of the letter. */
   .guide-box.guide-main-dark {
     display: flex;
@@ -2597,11 +2597,11 @@ nav[data-name='Navigation'] {
   .guide-main,
   .guide-pairs > div {
     grid-auto-flow: row;
-    grid-template: var(--cell) minmax(80px, auto) / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template: calc(2 * var(--cell)) calc(2 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .guide-main {
-    grid-template-rows: var(--cell) minmax(112px, auto);
+    grid-template-rows: calc(2 * var(--cell)) calc(3 * var(--cell));
   }
 
   :is(.guide-main, .guide-pairs > div) > .guide-box:first-child {
@@ -2615,6 +2615,7 @@ nav[data-name='Navigation'] {
   .guide-main .guide-box,
   .guide-pairs .guide-box {
     min-height: 0;
+    padding-block: 20px;
     padding-right: 8px;
   }
 
