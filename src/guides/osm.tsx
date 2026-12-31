@@ -7,6 +7,7 @@ import { Token, type Guide } from '../StyleGuide'
 const red = '#ff4747'
 const raised = '#1d1616'
 const black = '#120d0d'
+const light = '#fafafa'
 
 /** Chevin is a paid font. Until its web files are here, the closest free one stands in for it. */
 const [title, text] = ["Chevin, 'M PLUS Rounded 1c'", 'Roboto']
@@ -58,11 +59,11 @@ const iconPath = (name: string) => icons.find(icon => icon.name === name)!.path
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
 const kit: Kit = {
   style: {
-    title, text, strong: 500, uppercase: true, background: raised, surface: '#2c2424', ink: '#f7f2f2', muted: '#bdb3b3', line: '#5c5050',
+    title, text, strong: 500, uppercase: true, background: raised, surface: black, ink: light, muted: `${light}b8`, line: `${light}4d`,
     main: red, onMain: black, mainText: red,
     corners: { button: '99px', field: '3px', card: '3px' }, shadow: '0 2px 8px #00000080',
     field: 'line', arrows: 'outline', tabs: 'outline',
-    menu: { background: '#2c2424', ink: '#f7f2f2', on: red, onInk: black },
+    menu: { background: black, ink: light, on: red, onInk: black },
     icon: { weight: 1.8, cap: 'round' },
   },
   words: {
@@ -71,7 +72,7 @@ const kit: Kit = {
     tabs: ['Machines', 'Hammers', 'Spare parts'], tag: 'October, 2013', count: '2', tip: { title: '28 M/S', note: 'Speed' },
     menu: [{ name: 'Discovery', icon: 'discovery' }, { name: 'Manual', icon: 'manual' }, { name: 'Statistics', icon: 'statistics' }, { name: 'Alarm logs', icon: 'alarm' }],
     reading: { name: 'Filter condition', value: '50%', color: '#ffd700', scale: [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'], at: 2, action: 'Test filter' },
-    rows: [{ name: 'Veloster A1', note: 'Connected', color: '#00be00' }, { name: 'Veloster 2000', note: 'Yesterday, 12:49', color: '#8f8383' }, { name: 'Veloster 3000', note: 'Other machines', color: '#8f8383' }],
+    rows: [{ name: 'Veloster A1', note: 'Connected', color: '#00be00' }, { name: 'Veloster 2000', note: 'Yesterday, 12:49', color: `${light}8c` }, { name: 'Veloster 3000', note: 'Other machines', color: `${light}8c` }],
   },
   business: <Temperature name="Electric board temperature" scale={heat} now={{ value: '12ºC', note: 'Now', at: 1 }} limit={{ value: '130ºC', note: 'High temperature', at: 4 }} />,
 }
@@ -102,7 +103,7 @@ export const osmGuide: Guide = {
   colors: [
     { token: '--osm-vital-red', light: '#f50000', dark: red, pantone: '485', cmyk: '0 100 100 0' },
     { token: '--osm-metal-black', light: black, dark: raised, pantone: 'Black 6', cmyk: '60 30 30 100' },
-    { token: '--osm-tertiary', light: '#fafafa', dark: black },
+    { token: '--osm-tertiary', light, dark: black },
   ],
   others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {

@@ -7,6 +7,7 @@ import { Token, type Guide } from '../StyleGuide'
 const yellow = '#ffb92e'
 const raised = '#171512'
 const black = '#0e0d0b'
+const light = '#fef9eb'
 const bright = '#ffd900'
 const grey = '#808080'
 
@@ -58,11 +59,11 @@ const mosaic: Mosaic = {
 /** Straight corners, a yellow line around every field and the dark menu, as in the product. */
 const kit: Kit = {
   style: {
-    title: font, text: font, strong: 700, uppercase: true, background: raised, surface: '#26231d', ink: '#f7f4ec', muted: '#b8b2a4', line: '#575145',
+    title: font, text: font, strong: 700, uppercase: true, background: raised, surface: black, ink: light, muted: `${light}b8`, line: `${light}4d`,
     main: yellow, onMain: black, mainText: yellow,
     corners: { button: '0px', field: '0px', card: '0px' }, shadow: '0 2px 8px #00000080',
     field: 'box', arrows: 'filled', tabs: 'filled',
-    menu: { background: black, ink: '#a3a09a', on: '#000000', onInk: '#ffffff' },
+    menu: { background: black, ink: `${light}b8`, on: yellow, onInk: black },
     icon: { weight: 3, cap: 'butt' },
   },
   words: {
@@ -70,7 +71,7 @@ const kit: Kit = {
     select: { label: 'Task type', value: 'All' }, search: { label: 'Search', value: 'Type Keywords' }, stepper: { label: 'Users', value: '5' },
     tabs: ['Profile', 'Schedule', 'Labour logs'], tag: 'Urgent', count: '13', tip: { title: 'Tasks: 5', note: 'March 24, 2018' },
     menu: [{ name: 'Dashboard', icon: 'dashboard' }, { name: 'Statistics', icon: 'statistics' }, { name: 'Tasks', icon: 'tasks' }, { name: 'Procedures', icon: 'procedures' }],
-    reading: { name: 'Active tasks', value: '13', color: yellow, scale: ['#b9bf76', '#8c4600', bright, '#31c22f', '#d80000'], at: 2, action: 'Export' },
+    reading: { name: 'Active tasks', value: '13', color: yellow, scale: ['#b9bf76', '#8c4600', bright, '#31c22f', '#fa0201'], at: 2, action: 'Export' },
     rows: [{ name: 'Change Oil', note: 'Active', color: bright }, { name: 'Forklift Error', note: 'Planned', color: '#8c4600' }, { name: 'Extruder Servicing', note: 'Completed', color: '#31c22f' }],
   },
   business: <BarChart name="Downtime" unit="h" bars={downtime} steps={[5, 10, 15, 20]} picked={11} tip={{ title: 'Hours: 9', note: 'November 2017' }} />,
@@ -101,7 +102,7 @@ const feature = (
       <Token>--smartspanner-primary</Token>
     </div>
     <div className="smart-card-rows">
-      {[['Fix Gearbox', 'Normal', '#31c22f', '↓'], ['Repair Drive Belt', 'Urgent', '#ff7a70', '↑'], ['Oil Change', 'Normal', '#31c22f', '↓']].map(([task, priority, color, arrow]) => <p key={task}>{task}<span><i style={{ color }}>{arrow}</i> {priority}</span></p>)}
+      {[['Fix Gearbox', 'Normal', '#31c22f', '↓'], ['Repair Drive Belt', 'Urgent', '#fa0201', '↑'], ['Oil Change', 'Normal', '#31c22f', '↓']].map(([task, priority, color, arrow]) => <p key={task}>{task}<span><i style={{ color }}>{arrow}</i> {priority}</span></p>)}
       <Token>surface-raised</Token>
     </div>
   </div>
@@ -114,7 +115,7 @@ export const smartspannerGuide: Guide = {
   colors: [
     { token: '--smartspanner-primary', light: '#f5af00', dark: yellow, cmyk: '0 29 100 4' },
     { token: '--smartspanner-secondary', light: '#16140d', dark: raised, cmyk: '0 9 41 91' },
-    { token: '--smartspanner-tertiary', light: '#fef9eb', dark: black },
+    { token: '--smartspanner-tertiary', light, dark: black },
   ],
   others: ['#31c22f', '#b9bf76', bright, '#f8bd00', '#f4a500', '#8c4600', '#fa0201', grey],
   type: {

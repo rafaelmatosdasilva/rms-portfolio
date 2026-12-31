@@ -2360,9 +2360,6 @@ nav[data-name='Navigation'] {
   width: 100%;
   height: auto;
   fill: currentColor;
-
-  --main-low: color-mix(in srgb, var(--main), #000 8%);
-  --middle: color-mix(in srgb, var(--behind), var(--high) 55%);
 }
 
 .mosaic:not([data-layout='wide']) {
@@ -2405,12 +2402,9 @@ nav[data-name='Navigation'] {
   stroke-width: 3;
 }
 
-.mosaic text.mosaic-on {
+.mosaic text.mosaic-on,
+.mosaic-on text {
   fill: var(--on-main);
-}
-
-.mosaic-opposite {
-  fill: var(--behind);
 }
 
 .mosaic [data-color='signal'] {
@@ -2735,7 +2729,7 @@ nav[data-name='Navigation'] {
 }
 
 .smart-card-rows > p:nth-child(odd) {
-  background: color-mix(in srgb, var(--surface), #ffffff 5%);
+  background: var(--smartspanner-secondary);
 }
 
 .smart-card-rows i {
@@ -3061,7 +3055,7 @@ nav[data-name='Navigation'] {
 }
 
 .kit-switch[data-on] {
-  background: color-mix(in srgb, var(--main) 32%, #fff);
+  background: color-mix(in srgb, var(--main) 40%, transparent);
 }
 
 .kit-switch[data-on] i {
