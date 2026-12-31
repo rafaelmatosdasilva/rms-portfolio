@@ -116,7 +116,7 @@ export const ecoGuide: Guide = {
   others: ['#00d815', gain, '#012702', '#2a0701', red, '#2f65d1', '#3588f5', '#1ab9fe'],
   type: {
     background: raised,
-    title: { name: 'Fira Sans', family: font, credit: 'Erik Spiekermann, Ralph du Carrois, bBox Type' },
+    title: { name: 'Fira Sans', family: font, credit: 'Erik Spiekermann, Ralph du Carrois' },
     mosaic,
     sizes: { xxl: 72, xl: 56, l: 34, m: 26, s: 18, xs: 13 },
     weights: { regular: 400, medium: 500 },

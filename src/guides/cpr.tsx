@@ -97,7 +97,7 @@ export const cprGuide: Guide = {
   others: [blue, '#0285ec', '#0170d2', '#632773', '#7b0229', '#171921', '#e5e5e7', light],
   type: {
     background: raised,
-    title: { name: 'Chevin', family: font, credit: 'Nick Cooke, G-Type' },
+    title: { name: 'Chevin', family: font, credit: 'Nick Cooke' },
     mosaic,
     sizes: { xxl: 96, xl: 64, l: 42, m: 28, s: 17, xs: 13 },
     weights: { thin: 100, light: 300 },

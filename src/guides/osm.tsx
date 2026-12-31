@@ -103,7 +103,7 @@ export const osmGuide: Guide = {
   others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {
     background: raised,
-    title: { name: 'Chevin', family: title, credit: 'Nick Cooke, G-Type' },
+    title: { name: 'Chevin', family: title, credit: 'Nick Cooke' },
     text: { name: 'Roboto', family: text },
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 32, s: 18, xs: 14 },
