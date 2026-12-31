@@ -67,8 +67,6 @@ export type Guide = {
   matrix: MatrixWords
   /** The components, on one background. */
   components: {
-    /** The most telling one, with three or four <Token> labels in it. */
-    feature: ReactNode
     /** The corners and the shadows of the brand, by the names of their tokens. A corner with a path has the shape of that path, on 96 by 64. */
     corners: { name: string; radius?: string; path?: string }[]
     shadows: { name: string; shadow: string }[]
@@ -80,9 +78,6 @@ export type Guide = {
 }
 
 /** The choices behind a set of icons, each drawn on 48 by 32. */
-/** Names the token a part of the feature is made of, at the end of a line that starts at that part. The two dashes stay with the word after them. */
-export const Token = ({ children }: { children: string }) => <span className="guide-token">{children.replace(/^--/, '-\u2060-\u2060')}</span>
-
 const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
 const dark = '#000000'
@@ -183,7 +178,7 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, matrix, components: { feature, corners, shadows, kit }, layouts } = guide
+  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, matrix, components: { corners, shadows, kit }, layouts } = guide
   const { title, text } = type
   const { traits, callouts } = guide
   const details = ([['ends', callouts.ends], ['corners', callouts.corners]] as const).flatMap(([name, detail]) => detail ? [{ ...detail, label: `${traits[name]} ${name}` }] : [])
@@ -304,7 +299,6 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
-        <div className="guide-feature">{feature}</div>
         <ComponentKit kit={kit} label={`Components in the style of ${project}, such as a menu, a reading and a list`} icon={name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return ring + path + accent }} />
         <ul className="guide-looks">
           {corners.map(({ name, radius, path }) => (

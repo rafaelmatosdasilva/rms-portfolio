@@ -1,8 +1,7 @@
-import type { CSSProperties } from 'react'
 import { Fabrics } from '../BusinessKit'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
-import { Token, type Guide } from '../StyleGuide'
+import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const blue = '#5295ff'
@@ -78,16 +77,6 @@ const kit: Kit = {
   ]} />,
 }
 
-/** How the shop lets people make their own shirt. */
-const feature = (
-  <div className="guide-card slagen-card" style={{ fontFamily: font, '--slagen-line': `${light}4d`, '--slagen-green': green } as CSSProperties}>
-    <div className="slagen-card-tabs"><span data-on>FABRIC</span><span>COLLAR</span><span>POCKET</span><span>CUFF</span><Token>border-tab</Token></div>
-    <div className="slagen-card-fabric"><i /><Token>corner-none</Token></div>
-    <div className="slagen-card-text"><p><b>CLASSIC BLUE RAMSES</b><br />Ideally balanced for comfort and durability, this fabric is a long staple, 100% Egyptian cotton.</p><Token>type-light</Token></div>
-    <div className="slagen-card-price">€110<span>ADD TO CART</span><Token>corner-arrow</Token></div>
-  </div>
-)
-
 export const slagenGuide: Guide = {
   project: 'Slägen & Zonen',
   look: { radius: 0 },
@@ -122,7 +111,6 @@ export const slagenGuide: Guide = {
   icons,
   matrix: { action: 'Fabric', other: 'Collar', label: 'Pocket', option: 'Customize', item: 'Frogmish', value: '90', detail: '€90', icons: ['shirt', 'collar', 'cuff'] },
   components: {
-    feature,
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-arrow', path: 'M20 0H96V64H20L0 32Z' }, { name: 'corner-diagonal', path: 'M0 0H96L56 64H0Z' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-paper', shadow: '0 14px 28px #000000b3' }],
     kit,

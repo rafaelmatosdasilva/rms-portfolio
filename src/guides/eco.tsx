@@ -2,7 +2,7 @@ import { BarChart } from '../BusinessKit'
 import ModularLayouts from '../ModularLayouts'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
-import { Token, type Guide } from '../StyleGuide'
+import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const green = '#18d818'
@@ -70,40 +70,6 @@ const kit: Kit = {
   business: <BarChart name="Vinho do Porto, importação em 2016" unit="k€" bars={imports} steps={[20, 40, 60, 80]} picked={8} tip={{ title: '5.739€', note: 'Espanha' }} />,
 }
 
-const price = 'M44 166L74 157L89 142L103 135L125 139L133 148L159 68L171 70L181 61L202 62L225 97L245 107L272 101L290 138L307 146L315 136L346 49L385 43L395 24'
-
-/** How the product follows a company on the stock market. */
-const feature = (
-  <div className="guide-card eco-card" style={{ fontFamily: font }}>
-    <div className="eco-card-top">
-      <p><b>EDP</b> EDP-Energias de Portugal</p>
-      <p>3,42€<span className="eco-card-value">↑ 0,31%</span></p>
-      <Token>corner-small</Token>
-    </div>
-    <div className="eco-card-periods">{['1D', '1M', '3M', '6M', '1A', '5A'].map(period => <span key={period} data-on={period === '1A' || undefined}>{period}</span>)}<Token>border-control</Token></div>
-    <div className="eco-card-chart">
-      <svg viewBox="0 0 400 256" role="img" aria-label="Price of EDP from July to January, 2,554€ on 15 November 2016">
-        <path d="M44 24H395M44 144H395M44 223H395" stroke={light} strokeOpacity=".18" />
-        <path d={`${price}V223H44Z`} fill={green} fillOpacity=".14" />
-        <path d={price} fill="none" stroke={green} strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M315 5V223" stroke={light} strokeWidth="2" />
-        <circle cx="315" cy="136" r="14" fill={green} fillOpacity=".24" />
-        <circle cx="315" cy="136" r="6" fill={black} stroke={green} strokeWidth="2.5" />
-        <rect x="163" y="150" width="134" height="54" rx="6" fill={light} />
-        <g fontFamily={font} fill={black}><text x="175" y="172" fontSize="15">Ter, 15 Nov 2016</text><text x="175" y="193" fontSize="17" fontWeight="500">2,554€</text></g>
-        <g fontFamily={font} fontSize="16" fill={light} fillOpacity=".72"><text x="0" y="29">2,9</text><text x="0" y="149">2,6</text>
-          <g textAnchor="middle">{['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez', 'Jan'].map((month, index) => <text key={month} x={56 + index * 53.5} y="250">{month}</text>)}</g>
-        </g>
-      </svg>
-      <Token>--eco-primary</Token>
-    </div>
-    <div className="eco-card-bottom">
-      <span><svg viewBox="0 0 48 48" aria-hidden><path d={icons.find(({ name }) => name === 'open')!.path} /></svg>Ver Perfil</span>
-      <Token>icon-open</Token>
-    </div>
-  </div>
-)
-
 export const ecoGuide: Guide = {
   project: 'ECO',
   look: { radius: 8 },
@@ -138,7 +104,6 @@ export const ecoGuide: Guide = {
   icons,
   matrix: { action: 'Explorar', other: 'Perfil', label: 'Mercados', option: 'Destaques', item: 'EDP', value: '15', detail: '2,554€', icons: ['comment', 'markets', 'favourites'] },
   components: {
-    feature,
     corners: [{ name: 'corner-small', radius: '6px' }, { name: 'corner-card', radius: '8px' }, { name: 'corner-pill', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-tip', shadow: '0 14px 28px #000000b3' }],
     kit,

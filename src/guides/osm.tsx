@@ -1,7 +1,7 @@
 import { Temperature } from '../BusinessKit'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
-import { Token, type Guide } from '../StyleGuide'
+import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const red = '#ff4747'
@@ -49,8 +49,6 @@ const icons = [
   { name: 'filter', path: 'M22 17H33L26 25V32L22 30V25L15 17H18', signal: true },
 ]
 
-const iconPath = (name: string) => icons.find(icon => icon.name === name)!.path
-
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
 const kit: Kit = {
   style: {
@@ -71,25 +69,6 @@ const kit: Kit = {
   },
   business: <Temperature name="Electric board temperature" scale={heat} now={{ value: '12ºC', note: 'Now', at: 1 }} limit={{ value: '130ºC', note: 'High temperature', at: 4 }} />,
 }
-
-/** How the site presents a family of products. */
-const feature = (
-  <div className="guide-card osm-card" style={{ fontFamily: text }}>
-    <div className="osm-card-image"><img src="/assets/optimized/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.webp" alt="Two OSM hammers on red" loading="lazy" decoding="async" /><Token>--osm-vital-red</Token></div>
-    <p className="osm-card-title" style={{ fontFamily: title }}>Hammers<Token>type-display</Token></p>
-    <p>High quality and performance.</p>
-    <div className="osm-card-icons">
-      {['quality', 'treatment', 'quiet'].map(name => <svg key={name} viewBox="0 0 48 48" aria-hidden><path d={ring + iconPath(name)} /></svg>)}
-      <Token>icon-thin</Token>
-    </div>
-    <div className="osm-card-actions">
-      <span>Know more</span>
-      <svg viewBox="0 0 48 48" aria-hidden><circle cx="24" cy="24" r="22" /><path d="M27 16L19 24L27 32" /></svg>
-      <svg viewBox="0 0 48 48" aria-hidden><circle cx="24" cy="24" r="22" /><path d="M21 16L29 24L21 32" /></svg>
-      <Token>corner-round</Token>
-    </div>
-  </div>
-)
 
 export const osmGuide: Guide = {
   project: 'OSM',
@@ -126,7 +105,6 @@ export const osmGuide: Guide = {
   icons,
   matrix: { action: 'Automatic', other: 'Manual', label: 'Speed', option: 'Power', item: 'Session', value: '43', detail: '17:43', icons: ['manual', 'play', 'statistics'] },
   components: {
-    feature,
     corners: [{ name: 'corner-card', radius: '3px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-alert', shadow: '0 14px 28px #000000b3' }],
     kit,

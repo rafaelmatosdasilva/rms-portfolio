@@ -1,7 +1,7 @@
 import { Pattern } from '../BusinessKit'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
-import { Token, type Guide } from '../StyleGuide'
+import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const magenta = '#f02da1'
@@ -77,28 +77,6 @@ const kit: Kit = {
   business: <Pattern height={300}><rect width="960" height="300" fill={night} stroke="none" /><Contours x={290} y={150} sizes={[50, 85, 125, 170, 220, 275, 335]} color={magenta} /><Contours x={760} y={170} sizes={[30, 55, 85, 120, 160]} color="#b10071" /><Symbol at="translate(230 90) scale(2.5)" color={magenta} /></Pattern>,
 }
 
-/** The two sides of the business card. */
-const feature = (
-  <div className="guide-card nebulae-cards" style={{ fontFamily: font }}>
-    <div>
-      <svg viewBox="0 0 360 200" role="img" aria-label="Front of the business card, with the symbol inside its contour lines">
-        <rect width="360" height="200" fill={night} />
-        <Contours x={180} y={100} sizes={[52, 70, 90, 112, 136, 162]} color={magenta} />
-        <Symbol at="translate(132 52) scale(2)" color={magenta} />
-      </svg>
-      <Token>--nebulae-primary</Token>
-    </div>
-    <div>
-      <svg viewBox="0 0 360 200" role="img" aria-label="Back of the business card, with the name and the website">
-        <rect width="360" height="200" fill="#b10071" />
-        <Contours x={250} y={100} sizes={[60, 82, 106, 132, 160, 190]} color="#f68ecc" />
-        <g fill={light}><text x="32" y="56" fontSize="13">software</text><text x="32" y="112" fontSize="34" fontWeight="700">nebulae</text><text x="32" y="164" fontSize="14">www.nebulae.software</text></g>
-      </svg>
-      <Token>type-mono</Token>
-    </div>
-  </div>
-)
-
 export const nebulaeGuide: Guide = {
   project: 'Nebulae',
   look: { radius: 0 },
@@ -134,7 +112,6 @@ export const nebulaeGuide: Guide = {
   icons,
   matrix: { action: 'cloud', other: 'code', label: 'network', option: 'security', item: 'branch', value: '100', detail: '100%', icons: ['terminal', 'cloud', 'network'] },
   components: {
-    feature,
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-mark', radius: '30%' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-card', shadow: '0 14px 28px #000000b3' }],
     kit,

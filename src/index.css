@@ -2850,8 +2850,7 @@ nav[data-name='Navigation'] {
 .guide-components {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 64px 40px;
+  gap: 64px;
   padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
 }
 
@@ -2860,21 +2859,13 @@ nav[data-name='Navigation'] {
   padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
 }
 
-.guide-feature,
 .guide-components > .kit {
   container-type: inline-size;
-}
-
-/* The large component ends where the grid next to it does. */
-.guide-feature > .guide-card {
-  align-content: space-between;
-  height: 100%;
 }
 
 /* The corners and the shadows, on one line below everything. */
 .guide-looks {
   display: grid;
-  grid-column: 1 / -1;
   grid-template-columns: repeat(6, 1fr);
   gap: 32px 24px;
 }
@@ -2908,473 +2899,6 @@ nav[data-name='Navigation'] {
 .guide-looks [data-shadow] > i {
   border-color: transparent;
   background: color-mix(in srgb, currentColor 14%, var(--surface));
-}
-
-.guide-token {
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  z-index: 1;
-  display: flex !important;
-  align-items: center;
-  gap: 8px;
-  color: var(--note);
-  white-space: nowrap;
-  transform: translateY(-50%);
-}
-
-.guide-token::before {
-  content: '';
-  width: var(--reach, 40px);
-  border-top: var(--line) solid currentColor;
-}
-
-.guide-card {
-  display: grid;
-  width: calc(100% - 150px);
-  background: var(--surface);
-  box-shadow: 0 2px 8px #0000004d;
-}
-
-.guide-card > * {
-  position: relative;
-}
-
-.osm-card {
-  gap: 18px;
-  padding-bottom: 32px;
-  border-radius: 3px;
-  font-size: 17px;
-  line-height: 24px;
-}
-
-.osm-card > * {
-  margin-inline: 28px;
-}
-
-/* A company on the stock market, as ECO follows it. */
-.eco-card {
-  --eco-ink: #f5f5f5;
-
-  border-radius: 8px;
-}
-
-.eco-card > div {
-  margin-inline: 28px;
-}
-
-.eco-card-top {
-  display: grid;
-  gap: 14px;
-  padding-block: 28px 20px;
-  font-size: clamp(14px, 4cqw, 20px);
-  line-height: 24px;
-}
-
-.eco-card-top p {
-  color: var(--note);
-  white-space: nowrap;
-}
-
-.eco-card-top b,
-.eco-card-top p:nth-child(2) {
-  color: var(--eco-ink);
-  font-weight: 500;
-}
-
-.eco-card-top p:nth-child(2) {
-  display: flex;
-  align-items: center;
-  font-size: clamp(26px, 8cqw, 40px);
-  line-height: 40px;
-}
-
-.eco-card .eco-card-value {
-  margin-left: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--eco-primary);
-  color: var(--eco-tertiary);
-  font: 500 clamp(14px, 4cqw, 20px)/24px 'Fira Sans', sans-serif;
-  letter-spacing: 0;
-}
-
-.eco-card-periods {
-  display: flex;
-  justify-content: space-between;
-  padding-block: 4px 20px;
-}
-
-.eco-card-periods > span:not(.guide-token) {
-  padding: 4px 12px;
-  border: var(--line) solid transparent;
-  border-radius: 6px;
-  color: var(--note);
-  font: 400 15px/20px 'Fira Sans', sans-serif;
-  letter-spacing: 0;
-}
-
-.eco-card-periods > [data-on] {
-  border-color: currentColor !important;
-  color: var(--eco-ink) !important;
-}
-
-.eco-card-chart svg {
-  display: block;
-  width: 100%;
-}
-
-.eco-card-bottom {
-  padding-block: 16px 24px;
-}
-
-.eco-card-bottom > span:not(.guide-token) {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--eco-primary);
-  font: 500 17px/24px 'Fira Sans', sans-serif;
-  letter-spacing: 0;
-}
-
-.eco-card-bottom svg {
-  width: 32px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* A course of CPR, with its name on the two joined labels. */
-.cpr-card {
-  justify-items: start;
-  padding: 32px 28px;
-  border-radius: 8px;
-}
-
-.cpr-card > * {
-  width: 100%;
-}
-
-.cpr-card span:not(.guide-token) {
-  letter-spacing: 0;
-}
-
-.cpr-card-title {
-  display: grid;
-  justify-items: start;
-}
-
-.cpr-card-title > b {
-  padding: 8px 18px;
-  border-radius: 8px 8px 8px 0;
-  background: var(--cpr-circulation-red);
-  color: var(--cpr-black);
-  font-weight: 100;
-  font-size: clamp(34px, 11cqw, 60px);
-  line-height: 1.2;
-}
-
-.cpr-card-title > span:not(.guide-token) {
-  padding: 8px 18px;
-  border-radius: 0 0 8px 8px;
-  background: var(--cpr-blue);
-  color: #f7f7f7;
-  font: 300 clamp(12px, 3.2cqw, 16px)/20px 'M PLUS Rounded 1c', sans-serif;
-}
-
-.cpr-card-fact {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-top: 26px;
-  color: var(--note);
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.cpr-card-fact b {
-  color: var(--cpr-circulation-red);
-  font-weight: 300;
-  font-size: 24px;
-  line-height: 28px;
-}
-
-.cpr-card-fact svg {
-  flex-shrink: 0;
-  width: 44px;
-  fill: none;
-  stroke: #f7f7f7;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cpr-card-action {
-  margin-top: 30px;
-}
-
-.cpr-card-action > span:not(.guide-token) {
-  display: inline-block;
-  padding: 12px 36px;
-  border-radius: 8px;
-  background: var(--cpr-circulation-red);
-  color: var(--cpr-black);
-  font: 300 16px/24px 'M PLUS Rounded 1c', sans-serif;
-}
-
-/* The shirt customizer of Slägen & Zonen. */
-.slagen-card {
-  grid-template-rows: auto auto 1fr auto;
-  background: none;
-  box-shadow: none;
-}
-
-.slagen-card > div {
-  padding-inline: 24px;
-  border-inline: var(--line) solid var(--slagen-line);
-}
-
-.slagen-card span:not(.guide-token) {
-  letter-spacing: 0;
-}
-
-.slagen-card > .slagen-card-tabs {
-  display: flex;
-  padding: 0;
-  border: 0;
-}
-
-.slagen-card-tabs > span:not(.guide-token) {
-  flex: 1;
-  padding: 12px 4px;
-  border: var(--line) solid transparent;
-  border-bottom-color: var(--slagen-line);
-  color: var(--note);
-  font: 500 clamp(12px, 3.2cqw, 15px)/20px 'Zilla Slab', serif;
-  text-align: center;
-}
-
-.slagen-card-tabs > [data-on] {
-  border-color: var(--slagen-line) var(--slagen-line) transparent !important;
-  color: var(--slagen-green) !important;
-}
-
-.slagen-card-fabric {
-  padding-block: 24px 16px;
-}
-
-.slagen-card-fabric > i {
-  display: block;
-  aspect-ratio: 2 / 1;
-  background: repeating-linear-gradient(125deg, #cccfd1 0 9%, #193f97 0 14%);
-}
-
-.slagen-card-text b {
-  font-weight: 500;
-}
-
-.slagen-card-text {
-  color: var(--note);
-  font-size: 16px;
-  line-height: 24px;
-}
-
-.slagen-card-text b {
-  color: #cccfd1;
-}
-
-.slagen-card > .slagen-card-price {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  padding-block: 24px;
-  border-bottom: var(--line) solid var(--slagen-line);
-  font-size: clamp(34px, 10cqw, 54px);
-  line-height: 1;
-}
-
-.slagen-card-price > span:not(.guide-token) {
-  padding: 10px 16px 10px 26px;
-  background: var(--slagen-green);
-  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
-  color: #000e19;
-  font: 500 14px/20px 'Zilla Slab', serif;
-  white-space: nowrap;
-}
-
-/* The two sides of the business card of Nebulae. */
-.nebulae-cards {
-  gap: 20px;
-  background: none;
-  box-shadow: none;
-}
-
-.nebulae-cards > div > svg {
-  display: block;
-  width: 100%;
-  box-shadow: 0 14px 28px #000000b3;
-}
-
-/* The work report of Smartspanner, on straight corners. */
-.smart-card {
-  --reach: 32px;
-
-  grid-template-rows: auto auto 1fr auto;
-}
-
-.smart-card > div {
-  padding: 24px 28px;
-}
-
-.smart-card > :first-child,
-.smart-card > :nth-child(2),
-.smart-card > :nth-child(3) {
-  background: var(--smartspanner-primary);
-  color: var(--smartspanner-tertiary);
-}
-
-.smart-card span:not(.guide-token) {
-  font: inherit;
-  letter-spacing: 0;
-}
-
-.smart-card-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.smart-card-top > span:not(.guide-token) {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 10px 14px;
-  border: var(--line) solid currentColor;
-  font: 500 clamp(12px, 3.1cqw, 17px)/24px Montserrat, sans-serif;
-  white-space: nowrap;
-}
-
-.smart-card-top svg {
-  width: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.smart-card > .smart-card-figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  padding-block: 0;
-}
-
-.smart-card-figures b {
-  font-size: clamp(30px, 9cqw, 52px);
-  line-height: 1;
-}
-
-.smart-card-figures p {
-  font: 700 12px/18px Montserrat, sans-serif;
-  text-transform: uppercase;
-}
-
-.smart-card > .smart-card-chart {
-  display: grid;
-  align-content: end;
-  padding: 20px 28px 24px;
-}
-
-.smart-card-chart svg {
-  display: block;
-  width: 100%;
-}
-
-.smart-card > .smart-card-rows {
-  padding: 0;
-  font: 500 15px/22px Montserrat, sans-serif;
-}
-
-.smart-card-rows > p {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  padding: 16px 28px;
-}
-
-.smart-card-rows > p:nth-child(odd) {
-  background: var(--smartspanner-secondary);
-}
-
-.smart-card-rows i {
-  color: var(--status);
-  font-style: normal;
-  font-weight: 700;
-}
-
-.osm-card .osm-card-image {
-  margin: 0 0 10px;
-}
-
-.osm-card-image img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 3px 3px 0 0;
-}
-
-.osm-card-title {
-  color: var(--osm-vital-red);
-  font-weight: 300;
-  font-size: clamp(40px, 11cqw, 68px);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.osm-card .guide-token {
-  text-transform: none;
-}
-
-.osm-card svg {
-  width: 48px;
-  fill: none;
-  stroke: var(--osm-vital-red);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.osm-card-icons,
-.osm-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.osm-card-actions {
-  margin-top: 14px;
-}
-
-.osm-card-actions > span:first-child {
-  margin-right: auto;
-  padding: 12px 24px;
-  border-radius: 99px;
-  background: var(--osm-vital-red);
-  color: var(--osm-tertiary);
-  font: 500 15px/24px Roboto, sans-serif;
-  letter-spacing: 0;
-}
-
-/* Every token line starts at the content and ends outside the card. */
-.osm-card > :not(.osm-card-image) {
-  --reach: 60px;
-}
-
-.osm-card-image {
-  --reach: 32px;
 }
 
 /* The basic components, plain and the same on every project. */
@@ -3744,8 +3268,7 @@ nav[data-name='Navigation'] {
 
 /* A brand pattern across the whole row. */
 .kit .kit-pattern {
-  overflow: hidden;
-  height: auto;
+  height: 300px;
   min-height: 0;
   padding: 0;
 }
@@ -3753,7 +3276,7 @@ nav[data-name='Navigation'] {
 .kit .kit-pattern svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .kit-bars {
@@ -3929,27 +3452,8 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 1139px) {
-
-  .guide-token {
-    max-width: 128px;
-    white-space: normal;
-  }
-
-  .guide-token::before {
-    flex-shrink: 0;
-  }
-
   .guide-components {
-    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
-  }
-
-}
-
-@media (min-width: 1140px) and (max-width: 1439px) {
-  .guide-components {
-    grid-template-columns: 5fr 8fr;
-    gap: 40px;
   }
 }
 
@@ -3965,6 +3469,10 @@ nav[data-name='Navigation'] {
 
   .kit .kit-fabrics > span {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  .kit .kit-pattern {
+    height: auto;
   }
 
   .modules {
@@ -4011,88 +3519,3 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Where the large component is narrow, as on phones and laptops. */
-@container (max-width: 440px) {
-  .guide-token {
-    max-width: 118px;
-    white-space: normal;
-  }
-
-  .guide-token::before {
-    flex-shrink: 0;
-  }
-
-  .guide-card {
-    width: calc(100% - 118px);
-  }
-
-  .cpr-card {
-    padding: 24px 16px;
-  }
-
-  .slagen-card > div:not(.slagen-card-tabs) {
-    padding-inline: 14px;
-  }
-
-  .slagen-card-tabs > span:nth-of-type(4) {
-    display: none;
-  }
-
-  .eco-card > div {
-    margin-inline: 16px;
-  }
-
-  .eco-card-periods > span:not(.guide-token) {
-    padding-inline: 6px;
-  }
-
-  .smart-card {
-    --reach: 8px;
-  }
-
-  .smart-card > div {
-    padding-inline: 14px !important;
-  }
-
-  .smart-card > .smart-card-rows {
-    padding: 0 !important;
-    font-size: 12px;
-  }
-
-  .smart-card-rows > p {
-    gap: 6px;
-    padding: 12px 14px;
-  }
-
-  .smart-card-top > span:nth-of-type(2) {
-    display: none;
-  }
-
-  .osm-card > :not(.osm-card-image) {
-    --reach: 26px;
-
-    margin-inline: 18px;
-  }
-
-  .osm-card-image {
-    --reach: 8px;
-  }
-
-  .osm-card svg {
-    width: 36px;
-  }
-
-  .osm-card-title {
-    font-size: 32px;
-  }
-
-  .osm-card-actions > span:first-child {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-
-  .osm-card-icons,
-  .osm-card-actions {
-    gap: 6px;
-  }
-}

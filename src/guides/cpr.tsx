@@ -1,8 +1,7 @@
-import type { CSSProperties } from 'react'
 import { Schedule } from '../BusinessKit'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
-import { Token, type Guide } from '../StyleGuide'
+import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const red = '#ff4747'
@@ -74,17 +73,6 @@ const kit: Kit = {
   ]} />,
 }
 
-/** The page of a course, under its title on two joined labels. */
-const feature = (
-  <div className="guide-card cpr-card" style={{ fontFamily: font, '--cpr-blue': '#0170d2' } as CSSProperties}>
-    <div className="cpr-card-title"><b>CURSOS</b><span>TODA A FORMAÇÃO DISPONÍVEL</span><Token>--cpr-circulation-red</Token></div>
-    {[['price', '500€', 'INVESTIMENTO', 'icon-regular'], ['duration', '8H + 8H = 16H', 'DURAÇÃO', 'type-light']].map(([icon, value, label, token]) => (
-      <div key={icon} className="cpr-card-fact"><svg viewBox="0 0 48 48" aria-hidden><path d={icons.find(({ name }) => name === icon)!.path} /></svg><p><b>{value}</b><br />{label}</p><Token>{token}</Token></div>
-    ))}
-    <div className="cpr-card-action"><span>INSCRIÇÃO</span><Token>corner-medium</Token></div>
-  </div>
-)
-
 export const cprGuide: Guide = {
   project: 'CPR',
   look: { radius: 8 },
@@ -121,7 +109,6 @@ export const cprGuide: Guide = {
   icons,
   matrix: { action: 'Comprar', other: 'Loja', label: 'Cursos', option: 'Formação', item: 'Manual', value: '16', detail: '€10', icons: ['member', 'course', 'cart'] },
   components: {
-    feature,
     corners: [{ name: 'corner-medium', radius: '8px' }, { name: 'corner-label', radius: '8px 8px 8px 0' }, { name: 'corner-pill', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-poster', shadow: '0 14px 28px #000000b3' }],
     kit,

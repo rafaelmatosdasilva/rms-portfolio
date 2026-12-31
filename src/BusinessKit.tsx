@@ -55,4 +55,4 @@ export function Fabrics({ name, fabrics, picked }: { name: string; fabrics: stri
 }
 
 /** A brand pattern, drawn as an image 960 wide. */
-export const Pattern = ({ height, children }: { height: number; children: ReactNode }) => <span className="kit-card kit-pattern"><svg viewBox={`0 0 960 ${height}`} aria-hidden>{children}</svg></span>
+export const Pattern = ({ height, children }: { height: number; children: ReactNode }) => <span className="kit-card kit-pattern"><svg viewBox={`0 0 960 ${height}`} preserveAspectRatio="xMidYMid slice" aria-hidden>{children}</svg></span>

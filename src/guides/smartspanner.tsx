@@ -1,7 +1,7 @@
 import { BarChart } from '../BusinessKit'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
-import { Token, type Guide } from '../StyleGuide'
+import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const yellow = '#ffb92e'
@@ -34,10 +34,6 @@ const icons = [
   { name: 'weight', path: 'M13.6 14H34.4L38.7 39.3H9.3ZM20 12.8A3.7 4.1 0 0 1 28 13.5M19 21.1V32.2M23.7 21.1V32.2M26.8 25a3.1 3.1 0 1 0 0 6.1a3.1 3.1 0 1 0 0 -6.1' },
   { name: 'readings', path: 'M12 9.2H17.9V19.3H12ZM15 19.6V40M23.9 8V23.9M21 25.1H26.9V35.1H21ZM23.9 36.2V40M32.9 8V11.8M30 12.9H35.9V22.9H30ZM32.9 24.1V40' },
 ]
-
-const days = [58, 130, 202, 274, 346, 418, 490]
-const line = (values: number[]) => values.map((y, index) => `${index ? 'L' : 'M'}${days[index]} ${y}`).join('')
-const [completed, created] = [[150, 114, 54, 64, 94, 114, 73], [158, 132, 140, 132, 154, 146, 106]]
 
 /** Hours stopped in a year, as in the statistics of the product. */
 const downtime = [11, 8.7, 18, 11, 9, 7.8, 6.2, 6.2, 5, 3.4, 8.3, 9].map((value, index) => ({ label: ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'][index], value }))
@@ -75,37 +71,6 @@ const kit: Kit = {
   business: <BarChart name="Downtime" unit="h" bars={downtime} steps={[5, 10, 15, 20]} picked={11} tip={{ title: 'Hours: 9', note: 'November 2017' }} />,
 }
 
-/** How the product reports the work of a team. */
-const feature = (
-  <div className="guide-card smart-card" style={{ fontFamily: font }}>
-    <div className="smart-card-top">
-      <span>USER ACTIVITY<svg viewBox="0 0 14 10" aria-hidden><path d="M2 2L7 7L12 2" /></svg></span>
-      <span>Tasks<svg viewBox="0 0 14 10" aria-hidden><path d="M2 2L7 7L12 2" /></svg></span>
-      <Token>corner-none</Token>
-    </div>
-    <div className="smart-card-figures"><p><b>1690</b><br />Tasks completed</p><p><b>563</b><br />Tasks created</p><Token>type-value</Token></div>
-    <div className="smart-card-chart">
-      <svg viewBox="30 24 486 190" role="img" aria-label="Tasks completed and created on seven days in a row">
-        <path d="M30 40H516M30 82H516M30 124H516M30 166H516" stroke="#fff" strokeOpacity=".5" strokeWidth="1.5" />
-        <path d={`${line(completed)}V166H58Z`} fill={bright} fillOpacity=".4" />
-        <path d={`${line(created)}V166H58Z`} fill={grey} fillOpacity=".34" />
-        {[{ values: completed, color: bright }, { values: created, color: grey }].map(({ values, color }) => (
-          <g key={color} stroke={color} strokeWidth="3.5" fill={color}>
-            <path d={line(values)} fill="none" />
-            {values.map((y, index) => <circle key={index} cx={days[index]} cy={y} r="5" stroke="#fff" />)}
-          </g>
-        ))}
-        <g fontFamily={font} fontWeight="500" fontSize="13" fill={black} textAnchor="middle">{['27/05', '28/05', '29/05', '30/05', '31/05', '01/06', '02/06'].map((day, index) => <text key={day} x={days[index]} y="200">{day}</text>)}</g>
-      </svg>
-      <Token>--smartspanner-primary</Token>
-    </div>
-    <div className="smart-card-rows">
-      {[['Fix Gearbox', 'Normal', '#31c22f', '↓'], ['Repair Drive Belt', 'Urgent', '#fa0201', '↑'], ['Oil Change', 'Normal', '#31c22f', '↓']].map(([task, priority, color, arrow]) => <p key={task}>{task}<span><i style={{ color }}>{arrow}</i> {priority}</span></p>)}
-      <Token>surface-raised</Token>
-    </div>
-  </div>
-)
-
 export const smartspannerGuide: Guide = {
   project: 'Smartspanner',
   look: { radius: 0 },
@@ -140,7 +105,6 @@ export const smartspannerGuide: Guide = {
   icons,
   matrix: { action: 'Filter', other: 'Tasks', label: 'Reporting', option: 'Billing', item: 'Support', value: '563', detail: '46', icons: ['reporting', 'billing', 'support'] },
   components: {
-    feature,
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-cut', path: 'M0 12L24 0H72L96 12V52L72 64H24L0 52Z' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-action', shadow: '0 14px 28px #000000b3' }],
     kit,
