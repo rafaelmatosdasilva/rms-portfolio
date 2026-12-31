@@ -1801,6 +1801,13 @@ nav[data-name='Navigation'] {
   bottom: var(--ruler-space);
 }
 
+/* On phones the logos are small, so they are drawn with finer lines than the rest of the page. */
+@media (max-width: 719px) {
+  .compare-layers {
+    --line: 1px;
+  }
+}
+
 .compare-layers > div > div {
   --shown: var(--zoom, 1);
 
