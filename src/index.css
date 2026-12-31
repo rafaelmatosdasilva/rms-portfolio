@@ -1652,21 +1652,13 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* PartnerCredits.tsx: the name and role of each company, above a line that leaves the device below. */
-/* The line goes over the section of the device. */
-[data-name='Section Header']:has(.credits) {
-  z-index: 1;
-
-  > div {
-    overflow: visible;
-  }
-}
-
+/* PartnerCredits.tsx: the name and role of each company, at the end of a line that leaves the device above. */
 .credits {
   display: flex;
   justify-content: center;
   gap: 24px;
   width: 100%;
+  padding: 30px var(--page-margin) 48px;
 
   > * {
     position: relative;
@@ -1700,7 +1692,6 @@ nav[data-name='Navigation'] {
     stroke: #ffffff66;
     stroke-width: var(--line);
     pointer-events: none;
-    transition: stroke 200ms ease-out;
   }
 
   path[pathLength] {
@@ -1710,7 +1701,7 @@ nav[data-name='Navigation'] {
 
   &[data-drawn] path[pathLength] {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 600ms cubic-bezier(.5, 0, .1, 1) 900ms;
+    transition: stroke-dashoffset 600ms cubic-bezier(.5, 0, .1, 1);
   }
 
   a:is(:hover, :focus-visible) {
@@ -1718,19 +1709,22 @@ nav[data-name='Navigation'] {
       color: #fff;
     }
 
-    svg:not([data-name]) {
-      stroke: #ffffffe0;
+    [data-name='Icon'] {
+      translate: 3px -3px;
     }
   }
 
-  /* The device comes closer than the text above, so the line stays short. */
+  [data-name='Icon'] {
+    transition: translate 250ms cubic-bezier(.22, 1, .36, 1);
+  }
+
   @media (min-width: 720px) {
-    margin-bottom: -24px;
+    padding-block: 8px 64px;
   }
 
   @media (min-width: 1140px) {
     gap: 40px;
-    margin-bottom: -48px;
+    padding-block: 0 88px;
 
     strong {
       font-size: 18px;
@@ -1741,6 +1735,11 @@ nav[data-name='Navigation'] {
   @media (prefers-reduced-motion: reduce) {
     path[pathLength] {
       stroke-dashoffset: 0;
+      transition: none;
+    }
+
+    [data-name='Icon'] {
+      translate: none !important;
     }
   }
 }

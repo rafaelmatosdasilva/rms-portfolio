@@ -352,7 +352,6 @@ function InterfacesMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94862;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -364,6 +363,7 @@ function InterfacesMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:94863">
         <img alt="Two web pages with articles on the Web Summit in Portugal, covering robotics and event details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1048,7 +1048,6 @@ function InterfacesTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94836;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -1059,6 +1058,7 @@ function InterfacesTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:94837">
         <img alt="Two web pages with articles on the Web Summit in Portugal, covering robotics and event details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1761,7 +1761,6 @@ function InterfacesLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94810;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -1773,6 +1772,7 @@ function InterfacesLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:94811">
         <img alt="Two web pages with articles on the Web Summit in Portugal, covering robotics and event details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2465,7 +2465,6 @@ function InterfacesDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94784;172:65781">
               The web and mobile platform translates this system into a fast, mobile-first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -2477,6 +2476,7 @@ function InterfacesDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:94785">
         <img alt="Two web pages with articles on the Web Summit in Portugal, covering robotics and event details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>

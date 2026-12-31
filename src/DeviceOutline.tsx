@@ -14,6 +14,12 @@ const isSmall = (device: Device, w: number) => w < 200 || (device !== 'phone' &&
 /** The space between a screen and its device. */
 export const outlineGap = (device: Device, w: number) => isSmall(device, w) ? 12 : device === 'tablet' ? 24 : 18
 
+/** How far the base of a laptop goes below its outline. */
+const base = 14
+
+/** The distance from the bottom of a screen to the bottom of its device. */
+export const deviceFoot = (device: Device, w: number) => outlineGap(device, w) + (device === 'laptop' ? base : 0)
+
 /** Every line of a device around a screen of the given size. The corners follow those of the screen. */
 function linesOf(device: Device, w: number, h: number, radius: number) {
   const gap = outlineGap(device, w)
@@ -22,11 +28,11 @@ function linesOf(device: Device, w: number, h: number, radius: number) {
   const camera = `M${middle - 1.5} ${top / 2}a1.5 1.5 0 0 1 3 0a1.5 1.5 0 0 1 -3 0`
 
   if (device === 'laptop') {
-    const base = w * .055
+    const overhang = w * .055
     const lip = Math.min(48, w * .08)
     return [
       `M${left} ${bottom}V${top + r}a${r} ${r} 0 0 1 ${r} ${-r}H${right - r}a${r} ${r} 0 0 1 ${r} ${r}V${bottom}`,
-      `M${left - base} ${bottom}H${right + base}v4a10 10 0 0 1 -10 10H${left - base + 10}a10 10 0 0 1 -10 -10Z`,
+      `M${left - overhang} ${bottom}H${right + overhang}v${base - 10}a10 10 0 0 1 -10 10H${left - overhang + 10}a10 10 0 0 1 -10 -10Z`,
       `M${middle - lip} ${bottom}a6 6 0 0 0 6 6H${middle + lip - 6}a6 6 0 0 0 6 -6`,
       camera,
     ]
@@ -47,7 +53,7 @@ export default function DeviceOutline({ device, width, height, radius, style }: 
       if (!entry.isIntersecting) return
       element.dataset.drawn = ''
       observer.disconnect()
-    }, { threshold: .35 })
+    }, { threshold: .15 })
     observer.observe(element)
     return () => observer.disconnect()
   }, [])

@@ -321,7 +321,6 @@ function ContainerMobile2() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770299;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -332,6 +331,7 @@ function ContainerMobile2() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770301">
         <img alt="Web page promoting life-saving initiatives with a call for donations and training event updates." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -959,7 +959,6 @@ function ContainerTablet2() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770268;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -970,6 +969,7 @@ function ContainerTablet2() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770270">
         <img alt="Web page promoting life-saving initiatives with a call for donations and training event updates." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -1577,7 +1577,6 @@ function MainContainerLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770237;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -1588,6 +1587,7 @@ function MainContainerLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770239">
         <img alt="Web page promoting life-saving initiatives with a call for donations and training event updates." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -2199,7 +2199,6 @@ function ContainerDesktop2() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770206;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -2210,6 +2209,7 @@ function ContainerDesktop2() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770208">
         <img alt="Web page promoting life-saving initiatives with a call for donations and training event updates." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>

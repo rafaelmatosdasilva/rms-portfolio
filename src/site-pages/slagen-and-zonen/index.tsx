@@ -345,7 +345,6 @@ function WebsiteMobile() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I160:3645;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -356,6 +355,7 @@ function WebsiteMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3358">
         <img alt="Two mobile screens showing a fashion app with custom shirts and home tailoring measurements." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -934,7 +934,6 @@ function WebsiteTablet() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3640;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -945,6 +944,7 @@ function WebsiteTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3337">
         <img alt="Two mobile screens showing a fashion app with custom shirts and home tailoring measurements." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -1542,7 +1542,6 @@ function WebsiteLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3635;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -1553,6 +1552,7 @@ function WebsiteLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3316">
         <img alt="Two mobile screens showing a fashion app with custom shirts and home tailoring measurements." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -2138,7 +2138,6 @@ function WebsiteDesktop() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3630;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -2149,6 +2148,7 @@ function WebsiteDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="139:3295">
         <img alt="Two mobile screens showing a fashion app with custom shirts and home tailoring measurements." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>

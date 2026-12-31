@@ -444,7 +444,6 @@ function WebsiteMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589434;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -455,6 +454,7 @@ function WebsiteMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589426">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -538,7 +538,6 @@ function ProductDesignMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I60:709952;172:65781">
               The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksMobile1 />
           </div>
         </div>
       </div>
@@ -549,6 +548,7 @@ function ProductDesignMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709963">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -1295,7 +1295,6 @@ function WebsiteTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589411;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -1306,6 +1305,7 @@ function WebsiteTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589403">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -1369,7 +1369,6 @@ function ProductDesignTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709937;172:65781">
               The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksTablet1 />
           </div>
         </div>
       </div>
@@ -1380,6 +1379,7 @@ function ProductDesignTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709948">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -2122,7 +2122,6 @@ function WebsiteLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589388;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -2133,6 +2132,7 @@ function WebsiteLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589380">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -2215,7 +2215,6 @@ function ProductDesignLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709922;172:65781">
               The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksLaptop1 />
           </div>
         </div>
       </div>
@@ -2226,6 +2225,7 @@ function ProductDesignLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709933">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -2961,7 +2961,6 @@ function WebsiteDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589365;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -2972,6 +2971,7 @@ function WebsiteDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589357">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -3054,7 +3054,6 @@ function ProductDesignDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709967;172:65781">
               The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksDesktop1 />
           </div>
         </div>
       </div>
@@ -3065,6 +3064,7 @@ function ProductDesignDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709978">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>

@@ -409,7 +409,6 @@ function WebsiteMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215638;172:65781">
               The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -420,6 +419,7 @@ function WebsiteMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46747">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -461,7 +461,6 @@ function MobileAppMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215656;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksMobile1 />
           </div>
         </div>
       </div>
@@ -472,6 +471,7 @@ function MobileAppMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile1 />
       <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218886">
         <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
       </div>
@@ -1202,7 +1202,6 @@ function WebsiteTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215637;172:65781">
               The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -1213,6 +1212,7 @@ function WebsiteTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46748">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -1254,7 +1254,6 @@ function MobileAppTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215655;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksTablet1 />
           </div>
         </div>
       </div>
@@ -1265,6 +1264,7 @@ function MobileAppTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet1 />
       <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218885">
         <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
       </div>
@@ -2014,7 +2014,6 @@ function WebsiteLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215636;172:65781">
               The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -2025,6 +2024,7 @@ function WebsiteLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46749">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -2066,7 +2066,6 @@ function MobileAppLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215654;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksLaptop1 />
           </div>
         </div>
       </div>
@@ -2077,6 +2076,7 @@ function MobileAppLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop1 />
       <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218884">
         <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
       </div>
@@ -2815,7 +2815,6 @@ function WebsiteDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215635;172:65781">
               The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -2826,6 +2825,7 @@ function WebsiteDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46714">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -2867,7 +2867,6 @@ function MobileAppDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215653;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksDesktop1 />
           </div>
         </div>
       </div>
@@ -2878,6 +2877,7 @@ function MobileAppDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop1 />
       <div className="aspect-[1680/1680] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218883">
         <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
       </div>

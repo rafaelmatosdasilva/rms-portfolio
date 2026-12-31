@@ -415,7 +415,6 @@ function WeatherMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163252;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -426,6 +425,7 @@ function WeatherMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10976">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -494,7 +494,6 @@ function MonitoringMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163260;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksMobile1 />
           </div>
         </div>
       </div>
@@ -506,6 +505,7 @@ function MonitoringMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6102">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -569,7 +569,6 @@ function NutritionalMobile() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I396:15235;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksMobile2 />
           </div>
         </div>
       </div>
@@ -581,6 +580,7 @@ function NutritionalMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15237">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -1242,7 +1242,6 @@ function WeatherTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163227;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -1253,6 +1252,7 @@ function WeatherTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10975">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -1302,7 +1302,6 @@ function MonitoringTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163235;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksTablet1 />
           </div>
         </div>
       </div>
@@ -1313,6 +1312,7 @@ function MonitoringTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6101">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -1357,7 +1357,6 @@ function NutritionalTablet() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15227;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksTablet2 />
           </div>
         </div>
       </div>
@@ -1368,6 +1367,7 @@ function NutritionalTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15229">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -2029,7 +2029,6 @@ function WeatherLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163202;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -2040,6 +2039,7 @@ function WeatherLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10974">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -2107,7 +2107,6 @@ function MonitoringLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163210;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksLaptop1 />
           </div>
         </div>
       </div>
@@ -2119,6 +2118,7 @@ function MonitoringLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6100">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -2181,7 +2181,6 @@ function NutritionalLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15219;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksLaptop2 />
           </div>
         </div>
       </div>
@@ -2193,6 +2192,7 @@ function NutritionalLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15221">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -2854,7 +2854,6 @@ function WeatherDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163177;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -2865,6 +2864,7 @@ function WeatherDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10973">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -2932,7 +2932,6 @@ function MonitoringDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163185;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksDesktop1 />
           </div>
         </div>
       </div>
@@ -2944,6 +2943,7 @@ function MonitoringDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6098">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -3006,7 +3006,6 @@ function NutritionalDesktop() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15211;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksDesktop2 />
           </div>
         </div>
       </div>
@@ -3018,6 +3017,7 @@ function NutritionalDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15213">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>

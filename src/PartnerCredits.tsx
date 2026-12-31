@@ -1,19 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import ButtonArrow from './ButtonArrow'
-import { deviceOf, outlineGap } from './DeviceOutline'
+import { deviceFoot, deviceOf } from './DeviceOutline'
 
 type Partner = { name: string; role: string; href?: string }
 
-/** A line from the device up to the label. When the two are not aligned, it turns halfway. */
+/** A line from the device down to the label. When the two are not aligned, it turns halfway. */
 function lineTo(from: { x: number; y: number }, to: { x: number; y: number }) {
   const turn = to.x - from.x
   if (Math.abs(turn) < 10) return `M${from.x} ${from.y}V${to.y}`
   const side = Math.sign(turn) * 4
   const middle = Math.round((from.y + to.y) / 2)
-  return `M${from.x} ${from.y}V${middle + 4}q0 -4 ${side} -4H${to.x - side}q${side} 0 ${side} -4V${to.y}`
+  return `M${from.x} ${from.y}V${middle - 4}q0 4 ${side} 4H${to.x - side}q${side} 0 ${side} 4V${to.y}`
 }
 
-/** The companies that built a product, each at the end of a line that leaves the device below (see DeviceOutline.tsx). */
+/** The companies that built a product, each at the end of a line that leaves the device above (see DeviceOutline.tsx). */
 export default function PartnerCredits({ partners }: { partners: Partner[] }) {
   const root = useRef<HTMLDivElement>(null)
   const [lines, setLines] = useState<string[]>([])
@@ -21,33 +21,30 @@ export default function PartnerCredits({ partners }: { partners: Partner[] }) {
 
   useEffect(() => {
     const element = root.current!
-    const video = Array.from(document.querySelectorAll<HTMLVideoElement>('#main-content video')).find(video => element.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING)
+    const video = element.previousElementSibling?.querySelector('video')
     const frame = video?.parentElement
     if (!video || !frame) return
 
     const measure = () => {
       const box = frame.getBoundingClientRect()
-      // A device further away has something else before it, so nothing points at it.
-      if (box.top - element.getBoundingClientRect().bottom > 220) return setLines([])
       const device = deviceOf(video, box.width, box.height)
       const labels = Array.from(element.children)
       setLines(labels.map((label, index) => {
-        const { left, width, bottom, top } = label.getBoundingClientRect()
+        const { left, width, top } = label.getBoundingClientRect()
         const from = box.left + box.width * (index + 1.5) / (labels.length + 2)
-        return lineTo({ x: Math.round(from - left), y: Math.round(box.top - outlineGap(device, box.width) - top) }, { x: Math.round(width / 2), y: Math.round(bottom - top) + 10 })
+        return lineTo({ x: Math.round(from - left), y: Math.round(box.bottom + deviceFoot(device, box.width) - top) }, { x: Math.round(width / 2), y: -10 })
       }))
     }
     const resize = new ResizeObserver(measure)
     resize.observe(element)
     resize.observe(frame)
 
-    // The line starts once the device is drawn, which happens at the same point of the scroll.
     const view = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       setDrawn(true)
       view.disconnect()
-    }, { threshold: .35 })
-    view.observe(frame)
+    })
+    view.observe(element)
     return () => {
       resize.disconnect()
       view.disconnect()

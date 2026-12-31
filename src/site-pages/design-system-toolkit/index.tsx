@@ -330,7 +330,6 @@ function TypeScalingLabMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6501;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksMobile1 />
           </div>
         </div>
       </div>
@@ -342,6 +341,7 @@ function TypeScalingLabMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile1 />
     </div>
   );
 }
@@ -390,7 +390,6 @@ function NutritionalMobile() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I488:6509;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksMobile2 />
           </div>
         </div>
       </div>
@@ -402,6 +401,7 @@ function NutritionalMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6511">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -978,7 +978,6 @@ function TypeScalingLabTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I488:6472;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksTablet1 />
           </div>
         </div>
       </div>
@@ -989,6 +988,7 @@ function TypeScalingLabTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet1 />
     </div>
   );
 }
@@ -1018,7 +1018,6 @@ function NutritionalTablet() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I488:6480;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksTablet2 />
           </div>
         </div>
       </div>
@@ -1029,6 +1028,7 @@ function NutritionalTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6482">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -1623,7 +1623,6 @@ function TypeScalingLabLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I488:6443;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksLaptop1 />
           </div>
         </div>
       </div>
@@ -1635,6 +1634,7 @@ function TypeScalingLabLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop1 />
     </div>
   );
 }
@@ -1682,7 +1682,6 @@ function NutritionalLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I488:6451;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksLaptop2 />
           </div>
         </div>
       </div>
@@ -1694,6 +1693,7 @@ function NutritionalLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6453">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -2288,7 +2288,6 @@ function TypeScalingLabDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I488:6414;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksDesktop1 />
           </div>
         </div>
       </div>
@@ -2300,6 +2299,7 @@ function TypeScalingLabDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop1 />
     </div>
   );
 }
@@ -2347,7 +2347,6 @@ function NutritionalDesktop() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I488:6422;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksDesktop2 />
           </div>
         </div>
       </div>
@@ -2359,6 +2358,7 @@ function NutritionalDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="488:6424">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
