@@ -117,7 +117,7 @@ export default function HomeHeader() {
           {tones.map((opacity, index) => <i key={index} style={{ opacity }} />)}
         </span>
         <svg aria-hidden className="portrait-lines" viewBox="0 0 294 294">
-          <path d="M45 147a102 102 0 0 1 204 0a102 102 0 0 1-204 0M70.5 147a76.5 76.5 0 0 1 153 0a76.5 76.5 0 0 1-153 0M18 147H276M75 75L147 147M219 75L147 147" strokeDasharray="5 5" />
+          <path d="M45 147a102 102 0 0 1 204 0a102 102 0 0 1-204 0M70.5 147a76.5 76.5 0 0 1 153 0a76.5 76.5 0 0 1-153 0M18 147H276M75 75L147 147M219 75L147 147" />
         </svg>
         {/* The notes come before the photo, so their lines run behind the head. */}
         {notes.map(({ name, value, short, x, angle, left }) => (
@@ -129,6 +129,10 @@ export default function HomeHeader() {
             data-side={left ? 'left' : 'right'}
             style={{ left: `${x}%`, '--from': `${left ? 100 - x : x}%`, '--angle': `${angle}deg` } as CSSProperties}
           >
+            <span className="portrait-note-line">
+              <svg viewBox="-400 0 400 26"><path d="M0 1H-9a4 4 0 0 0-4 4V13a4 4 0 0 1-4 4H-400" /></svg>
+              <svg viewBox="-400 0 400 26"><path d="M0 1H-17a4 4 0 0 0-4 4V21a4 4 0 0 1-4 4H-400" /></svg>
+            </span>
             <span>
               <strong>{name}</strong>
               {short ? <><span className="portrait-note-long">{value}</span><span className="portrait-note-short">{short}</span></> : value}

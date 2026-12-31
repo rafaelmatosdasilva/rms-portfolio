@@ -1238,7 +1238,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   background: var(--brand-500);
 }
 
-/* The construction lines fade out from the first bar to the fourth. All of them are dashed, so only the lines of the labels are solid. */
+/* The construction lines fade out from the first bar to the fourth. All of them are solid, so only the lines of the labels are dashed. */
 .portrait-lines {
   position: absolute;
   bottom: calc(var(--circle) * -.22);
@@ -1284,33 +1284,30 @@ a:is(:hover, :focus-visible) .system-type svg {
   color: var(--text-muted);
 }
 
-.portrait-note::before,
-.portrait-note::after {
+/* The dashed line of a label. It starts at the text, turns twice and is cut where it reaches the photo. */
+.portrait-note-line {
   position: absolute;
-  box-sizing: border-box;
-  border: 0 solid #ffffff80;
-  content: '';
+  inset: calc(var(--rise) * -1) 0 calc(var(--line) * -1);
+  overflow: hidden;
 }
 
-.portrait-note::before {
-  right: var(--turn);
-  bottom: calc(-1 * var(--line));
-  left: 0;
-  height: calc(var(--rise) / 2 + var(--line));
-  border-width: 0 var(--line) var(--line) 0;
-  border-bottom-right-radius: var(--radius-sm);
-}
-
-.portrait-note::after {
-  top: calc(var(--rise) * -1);
+.portrait-note-line svg {
+  position: absolute;
+  top: 0;
   right: 0;
-  width: calc(var(--turn) + var(--line));
-  height: calc(var(--rise) / 2);
-  border-width: var(--line) 0 0 var(--line);
-  border-top-left-radius: var(--radius-sm);
+  width: 400px;
+  height: 26px;
+  fill: none;
+  stroke: #ffffff8c;
+  stroke-width: var(--line);
+  stroke-dasharray: 5 4;
 }
 
-.portrait-note > span {
+.portrait-note-line svg:last-child {
+  display: none;
+}
+
+.portrait-note > span:last-child {
   position: absolute;
   top: calc(-7px - var(--rise));
   left: calc(100% + 6px);
@@ -1334,7 +1331,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   scale: -1 1;
 }
 
-.portrait-note[data-side='left'] > span {
+.portrait-note[data-side='left'] > span:last-child {
   text-align: right;
   scale: -1 1;
 }
@@ -1383,7 +1380,15 @@ a:is(:hover, :focus-visible) .system-type svg {
     line-height: 16px;
   }
 
-  .portrait-note > span {
+  .portrait-note-line svg {
+    display: none;
+  }
+
+  .portrait-note-line svg:last-child {
+    display: block;
+  }
+
+  .portrait-note > span:last-child {
     top: calc(-8px - var(--rise));
   }
 
