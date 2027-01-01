@@ -8,14 +8,14 @@ import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import BookingCalendar from "../../BookingCalendar";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/optimized/e215b61a372084c6395856c9181ee716e039be6e.webp";
-const imgAuthorPicture = "/assets/optimized/9e741856e1179bb26398c1dc14c4ffeac619dc47.webp";
-const imgAuthorPicture1 = "/assets/optimized/6f440c7b61f7b4b671b93d9f906a6ad69b26d246.webp";
-const imgAuthorPicture2 = "/assets/optimized/fe132065372054506787a64834911c379a8e82e3.webp";
-const imgAuthorPicture3 = "/assets/optimized/fc06e921aa96a548671552ef8a30e9998265e10b.webp";
-const imgAuthorPicture4 = "/assets/optimized/4dffe5bf0f544f9a6c2b63319e3d0d4a1a98e652.webp";
-const imgAuthorPicture5 = "/assets/optimized/8744808ac9e21c4a8d62ebc7abd7129e4fbc10f1.webp";
-const imgAuthorPicture6 = "/assets/optimized/b651c932fb9cd455af1093d4cf1c2b98ab996db8.webp";
-const imgAuthorPicture7 = "/assets/optimized/c2f8a8a0926369d025a67a1c5efb6d55e84c09ac.webp";
+const imgAuthorPicture = "/assets/optimized/eca53c021181a931b56ca04348aa88804a878556.webp";
+const imgAuthorPicture1 = "/assets/optimized/c612f005bacdd00fc7c638b7df2a800b30eb29c3.webp";
+const imgAuthorPicture2 = "/assets/optimized/ab61c6ac8c5cd531012731038f40c48c50484055.webp";
+const imgAuthorPicture3 = "/assets/optimized/69fbdfee532dcedc5787ac4b1d038726adf18366.webp";
+const imgAuthorPicture4 = "/assets/optimized/a52424317071092392db1cac7b3e53d47189abe7.webp";
+const imgAuthorPicture5 = "/assets/optimized/6af5c809d5c6a8c6691bda76a44f31f631d5acd9.webp";
+const imgAuthorPicture6 = "/assets/optimized/dac69012ebb0b406ef82e6dcb9136329dcc1fa3a.webp";
+const imgAuthorPicture7 = "/assets/optimized/e8268e3bcc338de33b711ec2404838cdb18e592f.webp";
 
 /** The picture is yellow by itself. In another colour it is made grey first, and then takes the colour on top. */
 function HeaderImage({ style }: { alt?: string; className?: string; style?: CSSProperties }) {
@@ -43,12 +43,12 @@ function IconHashtag({ className }: { className?: string }) {
 
 /** Clients and colleagues, in the words of their LinkedIn recommendations. */
 const clients = {
-  andre: { name: 'André Ferreira', role: 'CEO at OSM', photo: '/assets/optimized/83bd98d8dbaba4ae5c0b2034b19605f137a72d13.webp', quote: 'I’ve been working with Rafael more than 10 years now. He’s definitely a skilled designer with a great attention to detail.' },
-  pravin: { name: 'Pravin Paratey', role: 'Co-founder and CTO at Kaizan', photo: '/assets/optimized/6ab6face4400a17187d209aef98f3b2bfdc6f325.webp', quote: 'He built a solid design system that was easy for developers to use and expand on. He incorporates things like accessibility, different screen sizes, dark/light modes by default.' },
-  glen: { name: 'Glen Calvert', role: 'CEO at Kaizan', photo: '/assets/optimized/6b10a90038f99dd84c0a07f0e851fe97d232a14b.webp', quote: 'He helped Kaizan significantly in defining our visual identity, the UI, design system for our application, as well as providing good product insights along the way.' },
-  pedro: { name: 'Pedro Coutinho', role: 'Managing Partner at Transatlantic Highway Ventures', photo: '/assets/optimized/18089e209f80d11ae0e20ccf98493a544e54ea7f.webp', quote: 'I’ve had the pleasure of working with Rafael for over 10 years, and he remains my go-to Branding and UI Designer for any project I’m involved with.' },
-  nicolas: { name: 'Nicolas Blanchot', role: 'Director at Radiant Duck', photo: '/assets/optimized/136492dca66f851654b1e683d4fed445e351eb2b.webp', quote: 'His long experience as a designer allowed him to ask the right questions, challenge assumptions and better understand the real user needs leading to better feature design and user experience.' },
-  donovan: { name: 'Donovan Fowke', role: 'Fractional CMO', photo: '/assets/optimized/25467c82e3bd88380327e2ff6ad3bf515fd04ff2.webp', quote: 'He delivers precision, high quality design, and thoughtfulness to crafting the user experience. A true professional, we are so thankful to have Rafael as an integral part of our design team.' },
+  andre: { name: 'André Ferreira', role: 'CEO at OSM', photo: '/assets/optimized/676541f2f62e7aad91770ceaf8fe620898638bd2.webp', quote: 'I’ve been working with Rafael more than 10 years now. He’s definitely a skilled designer with a great attention to detail.' },
+  pravin: { name: 'Pravin Paratey', role: 'Co-founder and CTO at Kaizan', photo: '/assets/optimized/d4c0932820492a0d2d16afaac3ae0f6b21a86495.webp', quote: 'He built a solid design system that was easy for developers to use and expand on. He incorporates things like accessibility, different screen sizes, dark/light modes by default.' },
+  glen: { name: 'Glen Calvert', role: 'CEO at Kaizan', photo: '/assets/optimized/1623b821e6e5738eab2d4399937efbc69e67e462.webp', quote: 'He helped Kaizan significantly in defining our visual identity, the UI, design system for our application, as well as providing good product insights along the way.' },
+  pedro: { name: 'Pedro Coutinho', role: 'Managing Partner at Transatlantic Highway Ventures', photo: '/assets/optimized/09dcd165291b3acc287aa2cc8596ba9f6ed256c9.webp', quote: 'I’ve had the pleasure of working with Rafael for over 10 years, and he remains my go-to Branding and UI Designer for any project I’m involved with.' },
+  nicolas: { name: 'Nicolas Blanchot', role: 'Director at Radiant Duck', photo: '/assets/optimized/a852df64aa46a5beee6480219c2f4b3b3a15ebd9.webp', quote: 'His long experience as a designer allowed him to ask the right questions, challenge assumptions and better understand the real user needs leading to better feature design and user experience.' },
+  donovan: { name: 'Donovan Fowke', role: 'Fractional CMO', photo: '/assets/optimized/54fe8c76904edd620d5cb0d993e19c2c53ecb145.webp', quote: 'He delivers precision, high quality design, and thoughtfulness to crafting the user experience. A true professional, we are so thankful to have Rafael as an integral part of our design team.' },
 };
 
 const clientSizes = {
@@ -123,7 +123,7 @@ function TextMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[6px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I2024:16381;49:15034">
       <h2 className="block leading-[22px] relative shrink-0 text-[var(--session-color)] text-[16px] w-full" data-node-id="I2024:16381;24:82920">
-        Book a Call
+        Book a Meeting
       </h2>
       <h1 className="block leading-[33px] max-w-[600px] relative shrink-0 text-[#ffffffe0] text-[30px] w-full" data-node-id="I2024:16381;24:82919">
         Let’s talk about your project, product, or career
@@ -381,9 +381,7 @@ function MenteeMobile1() {
 function AuthorPictureMobile2() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:148971;2141:8378;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture2} />
     </div>
   );
 }
@@ -411,15 +409,9 @@ function MenteeMobile2() {
 function AuthorPictureMobile3() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:148971;2065:16993;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <ShashankPortrait />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture3} />
     </div>
   );
-}
-
-function ShashankPortrait() {
-  return <img alt="" className="absolute left-[-73.95%] top-[-26.63%] size-[256.78%] max-w-none" src={imgAuthorPicture3} />;
 }
 
 function MenteeDetailsMobile3() {
@@ -447,9 +439,7 @@ function MenteeMobile3() {
 function AuthorPictureMobile4() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2082:17079;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture4} />
     </div>
   );
 }
@@ -479,9 +469,7 @@ function MenteeMobile4() {
 function AuthorPictureMobile5() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2067:16809;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture5} />
     </div>
   );
 }
@@ -511,9 +499,7 @@ function MenteeMobile5() {
 function AuthorPictureMobile6() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2141:8333;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture6} />
     </div>
   );
 }
@@ -543,9 +529,7 @@ function MenteeMobile6() {
 function AuthorPictureMobile7() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[56px]" data-name="Author Picture" data-node-id="I2024:16388;87:149109;2141:8419;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture7} />
     </div>
   );
 }
@@ -737,7 +721,7 @@ function TextTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I2024:16370;49:15034">
       <h2 className="block leading-[28px] relative shrink-0 text-[var(--session-color)] text-[19px] w-full" data-node-id="I2024:16370;24:82920">
-        Book a Call
+        Book a Meeting
       </h2>
       <h1 className="block leading-[60px] max-w-[792px] relative shrink-0 text-[#ffffffe0] text-[57px] w-full" data-node-id="I2024:16370;24:82919">
         Let’s talk about your project, product, or career
@@ -995,9 +979,7 @@ function MenteeTablet1() {
 function AuthorPictureTablet2() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:148971;2141:8378;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture2} />
     </div>
   );
 }
@@ -1025,9 +1007,7 @@ function MenteeTablet2() {
 function AuthorPictureTablet3() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:148971;2065:16993;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <ShashankPortrait />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture3} />
     </div>
   );
 }
@@ -1057,9 +1037,7 @@ function MenteeTablet3() {
 function AuthorPictureTablet4() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2082:17079;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture4} />
     </div>
   );
 }
@@ -1089,9 +1067,7 @@ function MenteeTablet4() {
 function AuthorPictureTablet5() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2067:16809;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture5} />
     </div>
   );
 }
@@ -1121,9 +1097,7 @@ function MenteeTablet5() {
 function AuthorPictureTablet6() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2141:8333;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture6} />
     </div>
   );
 }
@@ -1153,9 +1127,7 @@ function MenteeTablet6() {
 function AuthorPictureTablet7() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[64px]" data-name="Author Picture" data-node-id="I2024:16377;87:149109;2141:8419;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture7} />
     </div>
   );
 }
@@ -1347,7 +1319,7 @@ function TextLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I2024:16359;49:15034">
       <h2 className="block leading-[31px] relative shrink-0 text-[var(--session-color)] text-[23px] w-full" data-node-id="I2024:16359;24:82920">
-        Book a Call
+        Book a Meeting
       </h2>
       <h1 className="block leading-[72px] max-w-[860px] relative shrink-0 text-[#ffffffe0] text-[68px] w-full" data-node-id="I2024:16359;24:82919">
         Let’s talk about your project, product, or career
@@ -1605,9 +1577,7 @@ function MenteeLaptop1() {
 function AuthorPictureLaptop2() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:148971;2141:8378;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture2} />
     </div>
   );
 }
@@ -1635,9 +1605,7 @@ function MenteeLaptop2() {
 function AuthorPictureLaptop3() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:148971;2065:16993;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <ShashankPortrait />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture3} />
     </div>
   );
 }
@@ -1667,9 +1635,7 @@ function MenteeLaptop3() {
 function AuthorPictureLaptop4() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2082:17079;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture4} />
     </div>
   );
 }
@@ -1699,9 +1665,7 @@ function MenteeLaptop4() {
 function AuthorPictureLaptop5() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2067:16809;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture5} />
     </div>
   );
 }
@@ -1731,9 +1695,7 @@ function MenteeLaptop5() {
 function AuthorPictureLaptop6() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2141:8333;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture6} />
     </div>
   );
 }
@@ -1763,9 +1725,7 @@ function MenteeLaptop6() {
 function AuthorPictureLaptop7() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[80px]" data-name="Author Picture" data-node-id="I2024:16366;87:149109;2141:8419;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture7} />
     </div>
   );
 }
@@ -1957,7 +1917,7 @@ function TextDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I2024:16348;49:15034">
       <h2 className="block leading-[34px] relative shrink-0 text-[var(--session-color)] text-[23px] w-full" data-node-id="I2024:16348;24:82920">
-        Book a Call
+        Book a Meeting
       </h2>
       <h1 className="block leading-[89px] max-w-[1080px] relative shrink-0 text-[#ffffffe0] text-[84px] w-full" data-node-id="I2024:16348;24:82919">
         Let’s talk about your project, product, or career
@@ -2215,9 +2175,7 @@ function MenteeDesktop1() {
 function AuthorPictureDesktop2() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:148971;2141:8378;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[161.51%] left-[-25.81%] max-w-none top-[-14.23%] w-[157.23%]" src={imgAuthorPicture2} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture2} />
     </div>
   );
 }
@@ -2245,9 +2203,7 @@ function MenteeDesktop2() {
 function AuthorPictureDesktop3() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:148971;2065:16993;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <ShashankPortrait />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture3} />
     </div>
   );
 }
@@ -2277,9 +2233,7 @@ function MenteeDesktop3() {
 function AuthorPictureDesktop4() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2082:17079;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-8.13%] max-w-none size-[117.32%] top-[-11.33%]" src={imgAuthorPicture4} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture4} />
     </div>
   );
 }
@@ -2309,9 +2263,7 @@ function MenteeDesktop4() {
 function AuthorPictureDesktop5() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2067:16809;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-47.74%] max-w-none size-[195.48%] top-[-42.38%]" src={imgAuthorPicture5} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture5} />
     </div>
   );
 }
@@ -2341,9 +2293,7 @@ function MenteeDesktop5() {
 function AuthorPictureDesktop6() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2141:8333;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute h-[109.89%] left-[-3.81%] max-w-none top-[-2.58%] w-[106.97%]" src={imgAuthorPicture6} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture6} />
     </div>
   );
 }
@@ -2373,9 +2323,7 @@ function MenteeDesktop6() {
 function AuthorPictureDesktop7() {
   return (
     <div className="bg-[var(--session-color)] overflow-clip relative rounded-full shrink-0 size-[72px]" data-name="Author Picture" data-node-id="I2024:16355;87:149109;2141:8419;2019:17496">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <img alt="" className="absolute left-[-52.8%] max-w-none size-[301.4%] top-[-6.46%]" src={imgAuthorPicture7} />
-      </div>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture7} />
     </div>
   );
 }

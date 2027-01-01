@@ -12,7 +12,7 @@ export const portfolioPages = {
   '/nebulae-software': [`Nebulae Software | ${name}`, 'A visual identity for a cloud consulting team, designed to work across proposals, pitch decks and marketing.', 'd99d25745b2ba0e7b004306131340603d9355426.jpg', 'Nebulae Software'],
   '/slagen-and-zonen': [`Slägen & Zonen | ${name}`, 'Explore the visual identity and brand design for Slägen & Zonen.', '800542e268348781988b02a9d635298beb12f2b0.jpg', 'Slägen & Zonen'],
   '/wisecrop': [`Wisecrop | ${name}`, 'A product design case study for Wisecrop, a digital platform for farm management.', defaultShareImage, 'Wisecrop'],
-  '/book-a-session': [`Book a call | ${name}`, 'Book a conversation with Rafael about your ideas, projects, goals or questions. Choose a time that works for you.', '9a45fa55079640b1c608b53bf27ef97868b1fe5c.jpg', 'Book a session with Rafael Matos da Silva'],
+  '/book-a-session': [`Book a meeting | ${name}`, 'Book a conversation with Rafael about your ideas, projects, goals or questions. Choose a time that works for you.', '9a45fa55079640b1c608b53bf27ef97868b1fe5c.jpg', 'Book a session with Rafael Matos da Silva'],
 } as const
 
 export function portfolioPageFor(path: string) {

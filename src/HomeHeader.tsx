@@ -107,7 +107,7 @@ export default function HomeHeader() {
         <div className="home-header-actions">
           <IconButton href="https://www.linkedin.com/in/rafaelmatosdasilva" label="LinkedIn" path={linkedInIcon} />
           <a className="bg-[var(--header-color)] flex gap-[8px] h-[48px] items-center justify-center px-[32px] rounded-button text-[#050505] min-[1140px]:gap-[12px]" href="/book-a-session" data-name="Button/Primary">
-            <ButtonLabel>Book a Call</ButtonLabel>
+            <ButtonLabel>Book a Meeting</ButtonLabel>
             <ButtonArrow />
           </a>
           <IconButton href="https://github.com/rafaelmatosdasilva" label="GitHub" path={gitHubIcon} />

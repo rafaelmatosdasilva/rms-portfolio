@@ -10,7 +10,7 @@ const links = [
   { label: 'Download CV', href: cv, download: true, icon: 'M8 2V10.5M4.5 7L8 10.5L11.5 7M2.5 14H13.5' },
 ].filter(({ href }) => href || drafts)
 
-/** Another way to get in touch, for who prefers not to book a call. */
+/** Another way to get in touch, for who prefers not to book a meeting. */
 export default function BookingContact() {
   if (!links.length) return null
   return (
