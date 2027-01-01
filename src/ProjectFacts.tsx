@@ -7,8 +7,8 @@ const projects = {
   osm: { colors: ['--osm-vital-red', '--osm-metal-black'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 30 },
   smartspanner: { colors: ['--smartspanner-primary', '--smartspanner-secondary'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 31 },
   nebulae: { colors: ['--nebulae-electric-pink', '--nebulae-deep-black'], role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
-  cpr: { colors: ['--cpr-circulation-red', '--cpr-oxygen-blue'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 9 },
-  slagen: { colors: ['--slagen-zonen-primary', '--slagen-zonen-secondary'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 6 },
+  cpr: { colors: ['--cpr-circulation-red', '--cpr-oxygen-blue'], role: 'Brand and UX Lead', scope: 'Branding and UX', months: 9 },
+  slagen: { colors: ['--slagen-zonen-primary', '--slagen-zonen-secondary'], role: 'Brand and UX Lead', scope: 'Branding and UX', months: 6 },
   wisecrop: { colors: ['--wisecrop-primary', '--wisecrop-secondary'], role: 'Design System and UX Lead', scope: 'Design System and UX', months: 8 },
 } satisfies Record<string, Facts>
 
