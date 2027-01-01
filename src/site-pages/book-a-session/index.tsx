@@ -3,6 +3,7 @@ import { sessionColors } from "../../session-color";
 import CountUp from "../../CountUp";
 import Highlight from "../../Highlight";
 import AnimatedGrid from "../../AnimatedGrid";
+import Flag from "../../Flag";
 import BookingContact from "../../BookingContact";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import BookingCalendar from "../../BookingCalendar";
@@ -332,7 +333,7 @@ function MenteeDetailsMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:148971;2065:16985;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;87:148971;2065:16985;2018:19384">
-        Sónia Gomes 🇵🇹
+        Sónia Gomes<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16985;2018:19400">{`UX & Product Design Leader`}</p>
     </div>
@@ -360,7 +361,7 @@ function MenteeDetailsMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:148971;2082:17038;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;87:148971;2082:17038;2018:19384">
-        Owais Iqbal 🇵🇰
+        Owais Iqbal<Flag code="pk" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2082:17038;2018:19400">
         Senior UX/UI Designer
@@ -389,7 +390,7 @@ function AuthorPictureMobile2() {
 function MenteeDetailsMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:148971;2141:8378;2018:19432">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full whitespace-pre-wrap" data-node-id="I2024:16388;87:148971;2141:8378;2018:19384">{`Marta Fonseca  🇵🇹`}</p>
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full whitespace-pre-wrap" data-node-id="I2024:16388;87:148971;2141:8378;2018:19384">Marta Fonseca<Flag code="pt" /></p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2141:8378;2018:19400">
         Digital Product Designer
       </p>
@@ -418,7 +419,7 @@ function MenteeDetailsMobile3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:148971;2065:16993;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;87:148971;2065:16993;2018:19384">
-        Shashank Sharma 🇩🇪
+        Shashank Sharma<Flag code="de" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16993;2018:19400">
         UX Student
@@ -448,7 +449,7 @@ function MenteeDetailsMobile4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:149109;2082:17079;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;87:149109;2082:17079;2018:19384">
-        João Fonseca 🇵🇹
+        João Fonseca<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2082:17079;2018:19400">
         Fine Arts Student
@@ -478,7 +479,7 @@ function MenteeDetailsMobile5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:149109;2067:16809;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;87:149109;2067:16809;2018:19384">
-        Devagya Sharma 🇮🇳
+        Devagya Sharma<Flag code="in" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2067:16809;2018:19400">
         Senior Product Designer
@@ -508,7 +509,7 @@ function MenteeDetailsMobile6() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:149109;2141:8333;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;87:149109;2141:8333;2018:19384">
-        Ester Rafael 🇪🇸
+        Ester Rafael<Flag code="es" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8333;2018:19400">
         Product Designer
@@ -538,7 +539,7 @@ function MenteeDetailsMobile7() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16388;87:149109;2141:8419;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;87:149109;2141:8419;2018:19384">
-        Igor Brito Lima 🇧🇷
+        Igor Brito Lima<Flag code="br" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8419;2018:19400">
         UX Designer
@@ -561,7 +562,7 @@ function MarqueeMobile() {
     <ProjectMarquee className="content-stretch flex flex-col gap-[16px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16388;87:149163">
       <MarqueeRow direction="left" itemClassName="!items-stretch gap-[16px] pl-[16px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16388;87:148971">
         <Client who="andre" size="mobile" />
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16388;87:148971;2065:16985">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Sónia Gomes" data-node-id="I2024:16388;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16985;2018:19238">
@@ -570,7 +571,7 @@ function MarqueeMobile() {
           </div>
         </div>
         <Client who="pravin" size="mobile" />
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16388;87:148971;2082:17038">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Owais Iqbal" data-node-id="I2024:16388;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2082:17038;2018:19238">
@@ -578,7 +579,7 @@ function MarqueeMobile() {
             </p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:148971;2141:8378">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma" data-node-id="I2024:16388;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2141:8378;2018:19238">
@@ -587,7 +588,7 @@ function MarqueeMobile() {
           </div>
         </div>
         <Client who="glen" size="mobile" />
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:148971;2065:16993">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma" data-node-id="I2024:16388;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16993;2018:19238">
@@ -598,7 +599,7 @@ function MarqueeMobile() {
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="!items-stretch gap-[16px] pl-[16px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16388;87:149109">
         <Client who="pedro" size="mobile" />
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16388;87:149109;2082:17079">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="João Fonseca" data-node-id="I2024:16388;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile4 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2082:17079;2018:19238">
@@ -607,13 +608,13 @@ function MarqueeMobile() {
           </div>
         </div>
         <Client who="nicolas" size="mobile" />
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16388;87:149109;2067:16809">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Devagya Sharma" data-node-id="I2024:16388;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile5 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy.`}</p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:149109;2141:8333">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma" data-node-id="I2024:16388;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile6 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8333;2018:19238">
@@ -622,7 +623,7 @@ function MarqueeMobile() {
           </div>
         </div>
         <Client who="donovan" size="mobile" />
-        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16388;87:149109;2141:8419">
+        <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Igor Brito Lima" data-node-id="I2024:16388;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile7 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8419;2018:19238">
@@ -930,7 +931,7 @@ function MenteeDetailsTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:148971;2065:16985;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;87:148971;2065:16985;2018:19384">
-        Sónia Gomes 🇵🇹
+        Sónia Gomes<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16985;2018:19400">{`UX & Product Design Leader`}</p>
     </div>
@@ -958,7 +959,7 @@ function MenteeDetailsTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:148971;2082:17038;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;87:148971;2082:17038;2018:19384">
-        Owais Iqbal 🇵🇰
+        Owais Iqbal<Flag code="pk" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2082:17038;2018:19400">
         Senior UX/UI Designer
@@ -987,7 +988,7 @@ function AuthorPictureTablet2() {
 function MenteeDetailsTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:148971;2141:8378;2018:19432">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full whitespace-pre-wrap" data-node-id="I2024:16377;87:148971;2141:8378;2018:19384">{`Marta Fonseca  🇵🇹`}</p>
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full whitespace-pre-wrap" data-node-id="I2024:16377;87:148971;2141:8378;2018:19384">Marta Fonseca<Flag code="pt" /></p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2141:8378;2018:19400">
         Digital Product Designer
       </p>
@@ -1016,7 +1017,7 @@ function MenteeDetailsTablet3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:148971;2065:16993;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;87:148971;2065:16993;2018:19384">
-        Shashank Sharma 🇩🇪
+        Shashank Sharma<Flag code="de" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16993;2018:19400">
         UX Student
@@ -1046,7 +1047,7 @@ function MenteeDetailsTablet4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:149109;2082:17079;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;87:149109;2082:17079;2018:19384">
-        João Fonseca 🇵🇹
+        João Fonseca<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2082:17079;2018:19400">
         Fine Arts Student
@@ -1076,7 +1077,7 @@ function MenteeDetailsTablet5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:149109;2067:16809;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;87:149109;2067:16809;2018:19384">
-        Devagya Sharma 🇮🇳
+        Devagya Sharma<Flag code="in" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2067:16809;2018:19400">
         Senior Product Designer
@@ -1106,7 +1107,7 @@ function MenteeDetailsTablet6() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:149109;2141:8333;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;87:149109;2141:8333;2018:19384">
-        Ester Rafael 🇪🇸
+        Ester Rafael<Flag code="es" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8333;2018:19400">
         Product Designer
@@ -1136,7 +1137,7 @@ function MenteeDetailsTablet7() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16377;87:149109;2141:8419;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;87:149109;2141:8419;2018:19384">
-        Igor Brito Lima 🇧🇷
+        Igor Brito Lima<Flag code="br" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8419;2018:19400">
         UX Designer
@@ -1159,7 +1160,7 @@ function MarqueeTablet() {
     <ProjectMarquee className="content-stretch flex flex-col gap-[24px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16377;87:149163">
       <MarqueeRow direction="left" itemClassName="!items-stretch gap-[24px] pl-[24px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16377;87:148971">
         <Client who="andre" size="tablet" />
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16377;87:148971;2065:16985">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Sónia Gomes" data-node-id="I2024:16377;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16985;2018:19238">
@@ -1168,7 +1169,7 @@ function MarqueeTablet() {
           </div>
         </div>
         <Client who="pravin" size="tablet" />
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16377;87:148971;2082:17038">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Owais Iqbal" data-node-id="I2024:16377;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2082:17038;2018:19238">
@@ -1176,7 +1177,7 @@ function MarqueeTablet() {
             </p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:148971;2141:8378">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma" data-node-id="I2024:16377;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2141:8378;2018:19238">
@@ -1185,7 +1186,7 @@ function MarqueeTablet() {
           </div>
         </div>
         <Client who="glen" size="tablet" />
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:148971;2065:16993">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma" data-node-id="I2024:16377;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16993;2018:19238">
@@ -1196,7 +1197,7 @@ function MarqueeTablet() {
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="!items-stretch gap-[24px] pl-[24px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16377;87:149109">
         <Client who="pedro" size="tablet" />
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16377;87:149109;2082:17079">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="João Fonseca" data-node-id="I2024:16377;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet4 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2082:17079;2018:19238">
@@ -1205,13 +1206,13 @@ function MarqueeTablet() {
           </div>
         </div>
         <Client who="nicolas" size="tablet" />
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16377;87:149109;2067:16809">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Devagya Sharma" data-node-id="I2024:16377;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet5 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy.`}</p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:149109;2141:8333">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma" data-node-id="I2024:16377;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet6 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8333;2018:19238">
@@ -1220,7 +1221,7 @@ function MarqueeTablet() {
           </div>
         </div>
         <Client who="donovan" size="tablet" />
-        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16377;87:149109;2141:8419">
+        <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Igor Brito Lima" data-node-id="I2024:16377;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet7 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8419;2018:19238">
@@ -1528,7 +1529,7 @@ function MenteeDetailsLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:148971;2065:16985;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;87:148971;2065:16985;2018:19384">
-        Sónia Gomes 🇵🇹
+        Sónia Gomes<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16985;2018:19400">{`UX & Product Design Leader`}</p>
     </div>
@@ -1556,7 +1557,7 @@ function MenteeDetailsLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:148971;2082:17038;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;87:148971;2082:17038;2018:19384">
-        Owais Iqbal 🇵🇰
+        Owais Iqbal<Flag code="pk" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2082:17038;2018:19400">
         Senior UX/UI Designer
@@ -1585,7 +1586,7 @@ function AuthorPictureLaptop2() {
 function MenteeDetailsLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:148971;2141:8378;2018:19432">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16366;87:148971;2141:8378;2018:19384">{`Marta Fonseca  🇵🇹`}</p>
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16366;87:148971;2141:8378;2018:19384">Marta Fonseca<Flag code="pt" /></p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2141:8378;2018:19400">
         Digital Product Designer
       </p>
@@ -1614,7 +1615,7 @@ function MenteeDetailsLaptop3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:148971;2065:16993;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;87:148971;2065:16993;2018:19384">
-        Shashank Sharma 🇩🇪
+        Shashank Sharma<Flag code="de" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16993;2018:19400">
         UX Student
@@ -1644,7 +1645,7 @@ function MenteeDetailsLaptop4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:149109;2082:17079;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;87:149109;2082:17079;2018:19384">
-        João Fonseca 🇵🇹
+        João Fonseca<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2082:17079;2018:19400">
         Fine Arts Student
@@ -1674,7 +1675,7 @@ function MenteeDetailsLaptop5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:149109;2067:16809;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;87:149109;2067:16809;2018:19384">
-        Devagya Sharma 🇮🇳
+        Devagya Sharma<Flag code="in" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2067:16809;2018:19400">
         Senior Product Designer
@@ -1704,7 +1705,7 @@ function MenteeDetailsLaptop6() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:149109;2141:8333;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;87:149109;2141:8333;2018:19384">
-        Ester Rafael 🇪🇸
+        Ester Rafael<Flag code="es" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8333;2018:19400">
         Product Designer
@@ -1734,7 +1735,7 @@ function MenteeDetailsLaptop7() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16366;87:149109;2141:8419;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;87:149109;2141:8419;2018:19384">
-        Igor Brito Lima 🇧🇷
+        Igor Brito Lima<Flag code="br" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8419;2018:19400">
         UX Designer
@@ -1757,7 +1758,7 @@ function MarqueeLaptop() {
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16366;87:149163">
       <MarqueeRow direction="left" itemClassName="!items-stretch gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16366;87:148971">
         <Client who="andre" size="laptop" />
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16366;87:148971;2065:16985">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Sónia Gomes" data-node-id="I2024:16366;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16985;2018:19238">
@@ -1766,7 +1767,7 @@ function MarqueeLaptop() {
           </div>
         </div>
         <Client who="pravin" size="laptop" />
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16366;87:148971;2082:17038">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Owais Iqbal" data-node-id="I2024:16366;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2082:17038;2018:19238">
@@ -1774,7 +1775,7 @@ function MarqueeLaptop() {
             </p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:148971;2141:8378">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma" data-node-id="I2024:16366;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2141:8378;2018:19238">
@@ -1783,7 +1784,7 @@ function MarqueeLaptop() {
           </div>
         </div>
         <Client who="glen" size="laptop" />
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:148971;2065:16993">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma" data-node-id="I2024:16366;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16993;2018:19238">
@@ -1794,7 +1795,7 @@ function MarqueeLaptop() {
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="!items-stretch gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16366;87:149109">
         <Client who="pedro" size="laptop" />
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16366;87:149109;2082:17079">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="João Fonseca" data-node-id="I2024:16366;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop4 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2082:17079;2018:19238">
@@ -1803,13 +1804,13 @@ function MarqueeLaptop() {
           </div>
         </div>
         <Client who="nicolas" size="laptop" />
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16366;87:149109;2067:16809">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Devagya Sharma" data-node-id="I2024:16366;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop5 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy.`}</p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:149109;2141:8333">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma" data-node-id="I2024:16366;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop6 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8333;2018:19238">
@@ -1818,7 +1819,7 @@ function MarqueeLaptop() {
           </div>
         </div>
         <Client who="donovan" size="laptop" />
-        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16366;87:149109;2141:8419">
+        <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Igor Brito Lima" data-node-id="I2024:16366;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop7 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8419;2018:19238">
@@ -2126,7 +2127,7 @@ function MenteeDetailsDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:148971;2065:16985;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;87:148971;2065:16985;2018:19384">
-        Sónia Gomes 🇵🇹
+        Sónia Gomes<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16985;2018:19400">{`UX & Product Design Leader`}</p>
     </div>
@@ -2154,7 +2155,7 @@ function MenteeDetailsDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:148971;2082:17038;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;87:148971;2082:17038;2018:19384">
-        Owais Iqbal 🇵🇰
+        Owais Iqbal<Flag code="pk" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2082:17038;2018:19400">
         Senior UX/UI Designer
@@ -2183,7 +2184,7 @@ function AuthorPictureDesktop2() {
 function MenteeDetailsDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:148971;2141:8378;2018:19432">
-      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16355;87:148971;2141:8378;2018:19384">{`Marta Fonseca  🇵🇹`}</p>
+      <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16355;87:148971;2141:8378;2018:19384">Marta Fonseca<Flag code="pt" /></p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2141:8378;2018:19400">
         Digital Product Designer
       </p>
@@ -2212,7 +2213,7 @@ function MenteeDetailsDesktop3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:148971;2065:16993;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;87:148971;2065:16993;2018:19384">
-        Shashank Sharma 🇩🇪
+        Shashank Sharma<Flag code="de" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16993;2018:19400">
         UX Student
@@ -2242,7 +2243,7 @@ function MenteeDetailsDesktop4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:149109;2082:17079;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;87:149109;2082:17079;2018:19384">
-        João Fonseca 🇵🇹
+        João Fonseca<Flag code="pt" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2082:17079;2018:19400">
         Fine Arts Student
@@ -2272,7 +2273,7 @@ function MenteeDetailsDesktop5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:149109;2067:16809;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;87:149109;2067:16809;2018:19384">
-        Devagya Sharma 🇮🇳
+        Devagya Sharma<Flag code="in" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2067:16809;2018:19400">
         Senior Product Designer
@@ -2302,7 +2303,7 @@ function MenteeDetailsDesktop6() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:149109;2141:8333;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;87:149109;2141:8333;2018:19384">
-        Ester Rafael 🇪🇸
+        Ester Rafael<Flag code="es" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8333;2018:19400">
         Product Designer
@@ -2332,7 +2333,7 @@ function MenteeDetailsDesktop7() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Mentee Details" data-node-id="I2024:16355;87:149109;2141:8419;2018:19432">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;87:149109;2141:8419;2018:19384">
-        Igor Brito Lima 🇧🇷
+        Igor Brito Lima<Flag code="br" />
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-64 relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8419;2018:19400">
         UX Designer
@@ -2355,7 +2356,7 @@ function MarqueeDesktop() {
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16355;87:149163">
       <MarqueeRow direction="left" itemClassName="!items-stretch gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16355;87:148971">
         <Client who="andre" size="desktop" />
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16355;87:148971;2065:16985">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Sónia Gomes" data-node-id="I2024:16355;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16985;2018:19238">
@@ -2364,7 +2365,7 @@ function MarqueeDesktop() {
           </div>
         </div>
         <Client who="pravin" size="desktop" />
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16355;87:148971;2082:17038">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Owais Iqbal" data-node-id="I2024:16355;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2082:17038;2018:19238">
@@ -2372,7 +2373,7 @@ function MarqueeDesktop() {
             </p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:148971;2141:8378">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma" data-node-id="I2024:16355;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2141:8378;2018:19238">
@@ -2381,7 +2382,7 @@ function MarqueeDesktop() {
           </div>
         </div>
         <Client who="glen" size="desktop" />
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:148971;2065:16993">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma" data-node-id="I2024:16355;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16993;2018:19238">
@@ -2392,7 +2393,7 @@ function MarqueeDesktop() {
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="!items-stretch gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16355;87:149109">
         <Client who="pedro" size="desktop" />
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16355;87:149109;2082:17079">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="João Fonseca" data-node-id="I2024:16355;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop4 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2082:17079;2018:19238">
@@ -2401,13 +2402,13 @@ function MarqueeDesktop() {
           </div>
         </div>
         <Client who="nicolas" size="desktop" />
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16355;87:149109;2067:16809">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Devagya Sharma" data-node-id="I2024:16355;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop5 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy.`}</p>
           </div>
         </div>
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:149109;2141:8333">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma" data-node-id="I2024:16355;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop6 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8333;2018:19238">
@@ -2416,7 +2417,7 @@ function MarqueeDesktop() {
           </div>
         </div>
         <Client who="donovan" size="desktop" />
-        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16355;87:149109;2141:8419">
+        <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Igor Brito Lima" data-node-id="I2024:16355;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop7 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8419;2018:19238">

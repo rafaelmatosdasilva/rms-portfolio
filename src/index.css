@@ -1368,14 +1368,11 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* A quote only has its mark and the photo in colour. */
 [data-name='Citation'] [data-name='Profile'] p { color: #ffffffe0; }
 
-/* The one highlight for words in a title: a box as in an inspector, with its size in grey below the right corner. */
+/* The one highlight for words in a title: a fine box, as in an inspector. */
 .highlight {
-  --size: clamp(9px, .17em, 11px);
-
-  position: relative;
   display: inline-block;
-  /* Clear of the tails of the line above, with room for the size below. */
-  margin: .12em -.03em calc(var(--size) * 1.3);
+  /* Clear of the lines above and below. */
+  margin: .12em -.03em;
   padding: 0 .08em .21em;
   font-style: normal;
   /* As close to the letters above as below. */
@@ -1387,16 +1384,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   outline-offset: -1px;
   /* From the small corner of the site on phones to the medium one on large titles. */
   border-radius: clamp(var(--radius-sm), .12em, var(--radius-md));
-
-  small {
-    position: absolute;
-    right: 0;
-    top: calc(100% + var(--size) * .4);
-    font: 500 var(--size) / 1 'Martian Mono', monospace;
-    letter-spacing: -.03em;
-    color: #ffffff99;
-    user-select: none;
-  }
 }
 
 /* Project pages: lines where each section starts. */
