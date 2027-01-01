@@ -8,7 +8,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-button: 12px;
+  --radius-button: 24px;
   --radius-xl: 36px;
 }
 
@@ -1639,7 +1639,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   #main-content a[data-name='Case Study Card'] {
     /* The button keeps this distance to the edges. */
     --button-space: 24px;
-    --card-corner: var(--radius-md);
+    --card-corner: var(--radius-lg);
 
     border-radius: var(--card-corner);
 
@@ -1678,7 +1678,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
     [data-name='Image Container'] {
       margin-bottom: 20px; /* Room for the row with the number and the colours. */
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       overflow: hidden;
     }
 
