@@ -33,9 +33,9 @@ const noise = (index: number, seed: number) => {
 
 const pool = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabdefghkrwy0123456789ÁÃÇÉÑØÆŒÜßæçêõ&@§%±½¼€£?!#¶©{}«»']
 const columns = 4
-const cells = 12 * columns
+const cells = 13 * columns
 /** Smaller screens show only this many rows, so no large character goes over the end of them. */
-const shorter = [5, 7, 10]
+const shorter = [5, 7, 11]
 
 /** Whether the cells are all taken, without holes, when the large characters are at these places in the order. */
 const fills = (large: number[]) => {
@@ -54,9 +54,10 @@ const fills = (large: number[]) => {
 /** Which characters are large, two or three of them, away from each other. */
 const pickLarge = (seed: number) => {
   const count = 2 + seed % 2
-  for (let attempt = 0; attempt < 500; attempt++) {
+  for (let attempt = 0; attempt < 3000; attempt++) {
     const large = Array.from({ length: count }, (_, index) => Math.floor(noise(attempt * 3 + index, seed) * (cells - 3 * count))).sort((a, b) => a - b)
-    if (large.every((place, index) => !index || place - large[index - 1] > 5) && fills(large)) return large
+    // One of them is near the top, so phones show one too.
+    if (large[0] < 12 && large.every((place, index) => !index || place - large[index - 1] > 5) && fills(large)) return large
   }
   return []
 }

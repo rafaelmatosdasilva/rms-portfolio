@@ -656,40 +656,44 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 /* ModularLayouts.tsx: the page layouts of ECO, large and small next to each other. Numbers and letters have one size in all of them. */
 .modules {
-  --space: clamp(14px, 1.7vw, 32px);
-  --gap: clamp(3px, .36vw, 7px);
-
-  display: grid;
-  grid-template-areas:
-    'front front front front front article article article phone phone pair pair'
-    'front front front front front article article article phone phone pair pair'
-    'front front front front front best best best phone phone chart chart'
-    'front front front front front best best best phone phone chart chart'
-    'tall tall tall topics topics topics live live live live live live'
-    'tall tall tall topics topics topics live live live live live live'
-    'tall tall tall strip strip strip live live live live live live'
-    'tall tall tall strip strip strip live live live live live live';
-  grid-template-rows: repeat(8, minmax(0, 1fr));
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space);
-  aspect-ratio: 2;
+  container-type: inline-size;
   font: 600 clamp(10px, 1vw, 18px) / 1 'Manrope:Bold', sans-serif;
   color: #0f150fd9;
 }
 
-.module {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  contain: strict;
-  border-radius: var(--gap);
+/* Four parts of 12 by 8 cells. */
+.module-sheet {
+  --space: clamp(14px, 1.7vw, 32px);
+  --gap: clamp(3px, .36vw, 7px);
+  --part: calc((100cqw - var(--space)) / 2);
+  --tall: calc(.49 * var(--part));
+  --cell-w: calc((var(--part) + 2 * var(--gap) - var(--space)) / 12);
+  --cell-h: calc((var(--tall) + var(--gap)) / 8);
+
+  display: grid;
+  grid-template-columns: repeat(2, var(--part));
+  grid-auto-rows: var(--tall);
+  gap: var(--space);
 }
 
-/* Half a gap around every block, so a block that closes takes its gap with it. */
-.module > div {
-  position: absolute;
-  inset: calc(var(--gap) / -2);
+/* Every cell has half a gap around it. */
+.module-part > * {
+  margin: calc(var(--gap) / -2);
+}
+
+.module-halves {
+  --cell-h: calc((var(--tall) + 2 * var(--gap) - var(--space)) / 8);
+
+  display: grid;
+  gap: calc(var(--space) - var(--gap));
+}
+
+.module-row {
   display: flex;
+}
+
+.module + .module {
+  margin-left: calc(var(--space) - var(--gap));
 }
 
 .module b {
@@ -698,43 +702,67 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .module-cell {
   position: relative;
-  display: flex;
-  flex: var(--a) 1 0;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  animation: module-morph 12s cubic-bezier(.65, 0, .2, 1) calc(var(--turn) + var(--depth, 0s)) infinite paused;
+  flex: none;
+  width: calc(var(--w) * var(--cell-w));
+  height: calc(var(--h) * var(--cell-h));
 }
 
-.module:nth-child(even) .module-cell {
+/* What is inside keeps its size while its cell opens or closes. */
+.module-column > div {
+  width: calc(var(--w) * var(--cell-w));
+}
+
+.module-column.module-x {
+  clip-path: inset(0 calc(var(--gap) / 2));
+}
+
+.module-column.module-y {
+  clip-path: inset(calc(var(--gap) / 2) 0);
+}
+
+.module-window {
+  clip-path: inset(calc(var(--gap) / 2) round var(--gap));
+}
+
+.module-x,
+.module-y {
+  animation: module-x 12s cubic-bezier(.65, 0, .2, 1) var(--turn) infinite paused;
+}
+
+.module-y {
+  animation-name: module-y;
+}
+
+[data-back] :is(.module-x, .module-y) {
   animation-direction: reverse;
 }
 
-/* First the large columns or rows, and then what is inside them. */
-.module-cell .module-cell { --depth: 140ms; }
-.module-cell .module-cell .module-cell { --depth: 280ms; }
-.module-cell .module-cell .module-cell .module-cell { --depth: 420ms; }
-
-.module-column {
-  flex-direction: column;
-}
-
-.modules[data-moving] .module-cell {
+.modules[data-moving] :is(.module-x, .module-y) {
   animation-play-state: running;
 }
 
-@keyframes module-morph {
-  0%, 20% { flex-grow: var(--a); }
-  33%, 53% { flex-grow: var(--b); }
-  66%, 86% { flex-grow: var(--c); }
-  100% { flex-grow: var(--a); }
+@keyframes module-x {
+  0%, 21% { width: calc(var(--a) * var(--w) * var(--cell-w)); }
+  33%, 54% { width: calc(var(--b) * var(--w) * var(--cell-w)); }
+  66%, 87% { width: calc(var(--c) * var(--w) * var(--cell-w)); }
+  100% { width: calc(var(--a) * var(--w) * var(--cell-w)); }
+}
+
+@keyframes module-y {
+  0%, 21% { height: calc(var(--a) * var(--h) * var(--cell-h)); }
+  33%, 54% { height: calc(var(--b) * var(--h) * var(--cell-h)); }
+  66%, 87% { height: calc(var(--c) * var(--h) * var(--cell-h)); }
+  100% { height: calc(var(--a) * var(--h) * var(--cell-h)); }
 }
 
 .module-block {
   position: absolute;
-  inset: calc(var(--gap) / 2);
+  top: calc(var(--gap) / 2);
+  left: calc(var(--gap) / 2);
   display: grid;
   place-items: center;
+  width: calc(var(--w) * var(--cell-w) - var(--gap));
+  height: calc(var(--h) * var(--cell-h) - var(--gap));
   overflow: hidden;
   border-radius: var(--gap);
 }
@@ -815,28 +843,14 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .module-line {
   position: absolute;
-  top: calc(50% - 12em);
-  right: 0;
-  width: 30em;
-  height: 60em;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   fill: none;
   stroke: currentColor;
   stroke-width: var(--line);
 
   path { vector-effect: non-scaling-stroke; }
-
-  path:first-child { stroke-opacity: .16; }
-
-  path:nth-child(2) {
-    stroke: none;
-    fill: currentColor;
-    opacity: .2;
-  }
-
-  circle {
-    stroke: none;
-    fill: currentColor;
-  }
 }
 
 .module-item {
@@ -878,17 +892,17 @@ a:is(:hover, :focus-visible) .system-type svg {
   background: #ff4747;
 }
 
-/* Topics on an image, which stays while their number changes. */
-.module-cards::before {
-  content: '';
-  position: absolute;
-  inset: calc(var(--gap) / 2);
-  border-radius: var(--gap);
+/* Topics on an image, which is as wide as they need. */
+.module-cards {
+  position: relative;
+  clip-path: inset(calc(var(--gap) / 2) round var(--gap));
   background: radial-gradient(circle at 0 20%, #0000 9em, #525252 0 16em, #0000 0) #3d3d3d;
 }
 
 .module-card {
-  inset-block: 22%;
+  inset: 22% 12%;
+  width: auto;
+  height: auto;
   background: #2b2b2b;
 }
 
@@ -902,7 +916,8 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .module-cell { animation: none; }
+  .module-x { animation: none; width: calc(var(--a) * var(--w) * var(--cell-w)); }
+  .module-y { animation: none; height: calc(var(--a) * var(--h) * var(--cell-h)); }
 }
 
 /* The loading animation of the ECO logo. */
@@ -2472,8 +2487,7 @@ nav[data-name='Navigation'] {
 
   grid-column: 1 / -1;
   display: grid;
-  /* 18 cells on large tablets, so all of it is as tall as one of the images that follow. */
-  grid-template: 'main pairs' calc(8 * var(--cell)) 'letter others' var(--cell) 'letter scale' calc(9 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
+  grid-template: 'main pairs' calc(8 * var(--cell)) 'letter others' var(--cell) 'letter scale' calc(10 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
   padding: 0;
 
   &[data-arrangement='right'] { grid-template-areas: 'pairs main' 'others letter' 'scale letter'; }
@@ -2573,9 +2587,9 @@ nav[data-name='Navigation'] {
 .mosaic-characters {
   display: grid;
   /* Smaller screens show fewer of the rows. */
-  grid-template: repeat(12, var(--cell)) / repeat(4, minmax(0, 1fr));
+  grid-template: repeat(13, var(--cell)) / repeat(4, minmax(0, 1fr));
   grid-auto-flow: dense;
-  height: calc(var(--rows, 10) * var(--cell));
+  height: calc(var(--rows, 11) * var(--cell));
   overflow: clip;
   flex: none;
   width: calc(4 * var(--cell));
@@ -2667,14 +2681,14 @@ nav[data-name='Navigation'] {
 /* Laptops and up have room for larger boxes. */
 @media (min-width: 1140px) {
   .guide-identity {
-    grid-template-rows: calc(7 * var(--cell) + 64px) var(--cell) calc(11 * var(--cell));
+    grid-template-rows: calc(7 * var(--cell) + 64px) var(--cell) calc(12 * var(--cell));
   }
 
   .guide-pairs > div {
     grid-template-rows: calc(4 * var(--cell) + 32px) calc(3 * var(--cell) + 32px);
   }
 
-  .mosaic-characters { --rows: 12; }
+  .mosaic-characters { --rows: 13; }
   .guide-scale { --largest: .2; }
 }
 
@@ -2691,7 +2705,7 @@ nav[data-name='Navigation'] {
   .guide-identity {
     --cell: calc(100vw / 16);
 
-    grid-template-rows: max(5 * var(--cell), 240px) calc(var(--cell) / 2) calc(7 * var(--cell)) calc(6.5 * var(--cell));
+    grid-template-rows: max(5 * var(--cell), 240px) calc(var(--cell) / 2) calc(7 * var(--cell)) calc(7.5 * var(--cell));
     grid-template-areas: 'main pairs' 'main others' 'letter letter' 'scale scale';
   }
 
@@ -2811,8 +2825,8 @@ nav[data-name='Navigation'] {
     --largest: .17;
     --side: var(--site-margin);
 
-    gap: 24px;
-    padding-block: 32px;
+    gap: 36px;
+    padding-block: 44px;
   }
 
   /* The word above has the part of the name that they share. */
@@ -3963,27 +3977,12 @@ nav[data-name='Navigation'] {
     height: auto;
   }
 
-  .modules {
-    grid-template-areas:
-      'front front front front front front'
-      'front front front front front front'
-      'front front front front front front'
-      'front front front front front front'
-      'phone phone article article article article'
-      'phone phone article article article article'
-      'phone phone best best best best'
-      'phone phone best best best best'
-      'pair pair chart chart tall tall'
-      'pair pair chart chart tall tall'
-      'topics topics topics topics tall tall'
-      'topics topics topics topics tall tall';
-    grid-template-rows: repeat(12, minmax(0, 1fr));
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    aspect-ratio: 6 / 10;
-  }
+  .module-sheet {
+    --part: 100cqw;
+    --tall: 40cqw;
 
-  /* There is room for eight. */
-  .module:is([style*='strip'], [style*='live']) { display: none; }
+    grid-template-columns: var(--part);
+  }
 
   .kit {
     grid-template-columns: repeat(2, minmax(0, 1fr));
