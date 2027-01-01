@@ -52,11 +52,8 @@ const icons = [
 ]
 
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
-/** The scales of the app, by mode. The red on them is the one of the brand. */
-const scaleOf = (colors: string[]) => ({ light: colors.map(color => color === red ? '#f50000' : color), dark: colors })
-const warmth = scaleOf(heat)
-const wear = scaleOf([red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'])
-const board = { label: ['Electric board', 'temperature'], unit: 'ºC', scale: warmth, action: 'Stop', icon: 'heat', title: 'High Temperature', message: ['Please let your machine cool down', 'to 50ºC before restart.'] } satisfies Partial<State>
+const wear = [red, '#fa6c00', '#ffd700', '#80cb00', '#00be00']
+const board = { label: ['Electric board', 'temperature'], unit: 'ºC', scale: heat, action: 'Stop', icon: 'heat', title: 'High Temperature', message: ['Please let your machine cool down', 'to 50ºC before restart.'] } satisfies Partial<State>
 const filter = { label: ['Filter', 'condition'], unit: '%', scale: wear, action: 'Test filter', icon: 'filter', title: 'Low Filter Condition', message: ['Please replace your filter', 'before restart.'] } satisfies Partial<State>
 /** The card of the remote control app that reads a machine, as it is in the pictures of the project. */
 const states: State[] = [
@@ -109,7 +106,7 @@ export const osmGuide: Guide = {
       { size: 'xl', weight: 'light' },
       { size: 'l', weight: 'thin' },
       { size: 'm', weight: 'light' },
-      { size: 's', weight: 'regular', font: 'text' },
+      { size: 's', weight: 'regular' },
     ],
   },
   icon: 'safety',

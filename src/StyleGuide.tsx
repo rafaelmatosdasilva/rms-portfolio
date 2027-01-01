@@ -228,7 +228,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const frame = useId()
   const scale = useFit()
   const large = icons.find(({ name }) => name === icon)!
-  const [main, , third] = colors
+  const [main, second, third] = colors
   const { neutral = third.light } = guide
   const square = strokeWidth[traits.stroke] * drawn / iconLines.squares
   /** A stroke of one square has its middle in the middle of a square, and one of two squares has it on a line. */
@@ -246,7 +246,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const [largest, ...steps] = type.styles
   /** The name of a size token, with its values. The part that all of them share is on its own line where there is little room. */
   const step = ({ size, weight }: typeof largest) => <p className="guide-step"><span>{prefix}-</span><b>font-size-{size}</b><span>{type.sizes[size]}px / {type.weights[weight]}</span></p>
-  const spec = ({ size, weight }: typeof largest, font: { name: string }) => ({ token: `${prefix}-font-size-${size}`, value: `${font.name} ${type.sizes[size]}px / ${type.weights[weight]}` })
+  const spec = ({ size, weight }: typeof largest) => ({ token: `${prefix}-font-size-${size}`, value: `${title.name} ${type.sizes[size]}px / ${type.weights[weight]}`, size: type.sizes[size], weight: type.weights[weight] })
   const sample = ({ size, weight, font }: typeof largest) => ({ '--part': type.sizes[size] / type.sizes[largest.size], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] }) as CSSProperties
   /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, with Mode Dark right below. */
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
@@ -335,13 +335,17 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
 
       {specimen ? <StateCard
         {...specimen}
-        label={`A component of ${project} in its states, in light and dark mode`}
+        label={`A component of ${project} in its states`}
         icons={Object.fromEntries(icons.map(({ name, path, accent = '' }) => [name, ring + path + accent]))}
         main={main}
+        surface={second}
         ground={third}
-        display={spec(type.styles[1], text ?? title)}
-        body={spec(type.styles[4], text ?? title)}
-        corner={{ token: corners[0].name, value: corners[0].radius ?? '' }}
+        ink={neutral}
+        display={spec(type.styles[1])}
+        heading={spec(type.styles[3])}
+        body={spec(type.styles[4])}
+        font={title.family}
+        corner={corners[1].radius ?? '0px'}
       /> : <>
       {reels && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
 
