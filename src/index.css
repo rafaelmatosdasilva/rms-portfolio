@@ -1990,8 +1990,6 @@ nav[data-name='Navigation'] {
   --ruler-rest: #ffffff80;
   --ruler-name: #fff;
 
-  max-height: 90svh;
-
   .compare-layers::after {
     content: '';
     position: absolute;
@@ -2001,28 +1999,23 @@ nav[data-name='Navigation'] {
     pointer-events: none;
   }
 
-  /* The ruler is as wide as the pictures, so its handle is always on the line that cuts them. Each name is in the corner of its picture. */
+  /* The line goes from margin to margin. Its ends are in the middle of the first and the last name, so it is twice as wide. */
   .compare-slider {
-    width: 200%;
+    width: calc(200% - 4 * var(--site-margin));
 
     &:focus-visible { outline: none; }
     &:focus-visible .ruler > i { outline: 2px solid #fff; outline-offset: 3px; }
   }
 
   .ruler > span:first-of-type {
-    padding-left: calc(50% + var(--site-margin));
+    padding-left: 50%;
     text-align: left;
   }
 
   .ruler > span:last-of-type {
-    padding-right: calc(50% + var(--site-margin));
+    padding-right: 50%;
     text-align: right;
   }
-}
-
-/* Two pictures are cut at the line, with the second one on the left, as the line brings it in from there. */
-.compare-pictures .compare-after {
-  clip-path: inset(0 calc(100% - var(--at, 50) * 1%) 0 0);
 }
 
 /* The grey is on the grid as a whole, or the lines would get lighter where they cross. */
@@ -2035,15 +2028,6 @@ nav[data-name='Navigation'] {
   stroke: #fff;
   stroke-width: calc(var(--line) / var(--shown, 1));
   vector-effect: non-scaling-stroke;
-}
-
-/* The line that cuts two pictures. */
-.compare-line {
-  position: absolute;
-  inset: 0 auto var(--ruler-space) calc(var(--at, 50) * 1% - var(--line) / 2);
-  width: var(--line);
-  background: var(--text-title);
-  cursor: ew-resize;
 }
 
 .compare-slider {

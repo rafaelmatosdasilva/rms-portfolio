@@ -15,13 +15,13 @@ const raised = '#1d1616'
 const black = '#120d0d'
 const light = '#fafafa'
 
-/** Chevin is a paid font. Until its web files are here, the closest free one stands in for it. */
+/** Chevin is a paid font, so its files are not in this public repository. Without them the closest free one stands in for it. */
 const [title, text] = ["Chevin, 'M PLUS Rounded 1c'", 'Roboto']
 
 /** The scale of the machine app, from cold to hot. */
 const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
 
-/** Only thin and light. The outline is of M PLUS Rounded, until the files of Chevin arrive. */
+/** Only thin and light. */
 const mosaic: Mosaic = {
   arrangement: 'left',
   letter: osmLetter,
@@ -100,14 +100,14 @@ export const osmGuide: Guide = {
     text: { name: 'Roboto', family: text },
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 28, s: 18, xs: 14 },
-    weights: { thin: 100, light: 300, regular: 400, medium: 500 },
+    weights: { thin: 100, light: 300, medium: 500 },
     word: { text: 'HAMMER', width: 3.93 },
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'light' },
       { size: 'l', weight: 'light' },
-      { size: 'm', weight: 'regular' },
-      { size: 's', weight: 'regular' },
+      { size: 'm', weight: 'medium' },
+      { size: 's', weight: 'light' },
       { size: 'xs', weight: 'medium' },
     ],
   },

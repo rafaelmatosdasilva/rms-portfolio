@@ -23,7 +23,7 @@ export type Mosaic = {
   seed: number
 }
 
-const counts: Record<string, number> = { M: 1, L: 1, Q: 2, Z: 0 }
+const counts: Record<string, number> = { M: 1, L: 1, Q: 2, C: 3, Z: 0 }
 
 const pathOf = (commands: string, numbers: number[]) => {
   let at = 0

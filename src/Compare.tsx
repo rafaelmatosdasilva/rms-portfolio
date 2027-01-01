@@ -98,8 +98,8 @@ function plotter(grid: Element, outline: Element) {
   }
 }
 
-/** The same thing from its construction to its finished form, with a ruler below it. Two pictures are cut at an upright line, which can be
-    dragged too. Everything moves with the scroll until someone takes it. */
+/** The same thing from its construction to its finished form, with a ruler below it, or on it for two pictures. The finished one always comes
+    in strip by strip. Everything moves with the scroll until someone takes it. */
 export default function Compare({ before, after, steps, action, label, zoom, className = '' }: CompareProps) {
   const frame = useRef<HTMLDivElement>(null)
   const drawing = !steps
@@ -126,7 +126,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
     let strips = 1
 
     const colour = () => {
-      const part = value / 100 * 3
+      const part = drawing ? value / 100 * 3 : 2 + value / 100
       plot?.(clamp(part), clamp(part - 1))
       // The grid comes in from the left, with a soft edge.
       const reached = part / sweep * 112 - 12
@@ -146,6 +146,8 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       hidden = `rgb(0 0 0/${clamp(1 - filled * 3).toFixed(3)}) 0 ${left}%${hidden},rgb(0 0 0/${clamp((1 - filled) * 3).toFixed(3)}) 0`
       maskFinished(`${shown},#0000 0`)
       finished.style.visibility = filled ? '' : 'hidden'
+      // Two pictures of the same thing lie on each other, so the first one can stay as it is.
+      if (!drawing) return
       maskGrid(reached < 100 ? `#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%` : hidden)
       maskOutline(hidden)
     }
@@ -153,21 +155,21 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
     const draw = (next: number) => {
       value = clamp(next, 100)
       const read = Math.round(value)
-      // Two pictures are cut at the line, so there the frame has to know. With a logo only the ruler does.
-      if (!drawing) element.style.setProperty('--at', String(value))
       const place = value / 100 * (list.length - 1)
       slider.style.setProperty('--place', String(place))
       slider.setAttribute('aria-valuenow', String(read))
-      // Between two pictures it is never on just one of them.
-      if (drawing) labels.forEach((name, index) => name.toggleAttribute('data-current', index === Math.round(place)))
+      labels.forEach((name, index) => name.toggleAttribute('data-current', index === Math.round(place)))
       slider.setAttribute('aria-valuetext', drawing ? `${list[Math.round(place)]}, ${read}` : `${100 - read}% ${list[0]}, ${read}% ${list[1]}`)
-      if (drawing) colour()
+      colour()
     }
 
     const measure = () => {
-      if (!drawing) return
       const box = layers.getBoundingClientRect()
       if (!box.width) return
+      if (!drawing) {
+        strips = Math.round(1 / Math.max(stripWidth.part, stripWidth.least / box.width))
+        return
+      }
       layers.style.setProperty('--unit', String(Math.min(layers.clientWidth / 1920, layers.clientHeight / 1080) * Number(getComputedStyle(finished.firstElementChild!).scale)))
       const shapes = [...finished.querySelectorAll(':is(path, circle, ellipse, line):not(clipPath *, mask *)')].map(shape => {
         const { left, right } = shape.getBoundingClientRect()
@@ -187,7 +189,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
 
     // Until someone takes the handle, it moves with the scroll. The grid starts as soon as the frame comes in, so it is never empty.
     // The outline starts at the top of the logo, once that is on the screen, and the colour ends with the frame in the middle of the screen.
-    // The line between two pictures comes in from the left and stops in the middle.
+    // The second picture has come in once the frame is in the middle of the screen.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroll = () => {
       if (taken || !layers.clientHeight) return
@@ -197,7 +199,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       const seen = innerHeight * .9 - layers.clientHeight * .35
       const traced = seen + (end - seen) * .55
       const passed = (from: number, to: number) => clamp((from - box.top) / (from - to))
-      const next = !drawing ? 10 + 40 * (still ? 1 : passed(innerHeight * .75, (innerHeight - box.height) / 2)) : still ? 100 : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
+      const next = still ? 100 : !drawing ? 100 * passed(innerHeight * .6, (innerHeight - box.height) / 2) : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
       if (next !== value) draw(next)
     }
 
@@ -220,12 +222,9 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       cancelAnimationFrame(frameId)
       frameId = 0
     }
-    let onRuler = true
     const follow = (event: PointerEvent) => {
-      const { left, width } = element.getBoundingClientRect()
-      const x = event.clientX + offset
       taken = true
-      target = onRuler ? stepAt(ruler, x, list.length) / (list.length - 1) * 100 : clamp((x - left) / width * 100, 100)
+      target = stepAt(ruler, event.clientX + offset, list.length) / (list.length - 1) * 100
       if (held || still) return draw(target)
       if (frameId) return
       last = performance.now()
@@ -238,8 +237,6 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       if (event.button) return
       stop()
       start = event.clientX
-      // On a picture the line goes to the pointer, and anywhere else the point of the ruler does.
-      onRuler = drawing || slider.contains(event.target as Node)
       held = handle.contains(event.target as Node)
       const box = handle.getBoundingClientRect()
       offset = held ? box.left + box.width / 2 - event.clientX : 0
@@ -300,9 +297,8 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
         {drawing && <div className="compare-outline"><div style={enlarged}>{before}</div></div>}
         <div className="compare-after"><div style={enlarged}>{after}</div></div>
       </div>
-      {!drawing && <i className="compare-line" />}
-      <div className="compare-slider" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={drawing ? 100 : 50} style={{ '--place': drawing ? list.length - 1 : .5 } as CSSProperties}>
-        <Ruler count={list.length}>{(drawing ? list : [...list].reverse()).map(name => <span key={name}>{name}</span>)}</Ruler>
+      <div className="compare-slider" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100} style={{ '--place': list.length - 1 } as CSSProperties}>
+        <Ruler count={list.length}>{list.map(name => <span key={name}>{name}</span>)}</Ruler>
       </div>
     </div>
   )

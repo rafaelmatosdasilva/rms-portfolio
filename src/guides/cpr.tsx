@@ -14,14 +14,14 @@ const black = '#120d0d'
 const light = '#f7f7f7'
 const blue = '#00a0ff'
 
-/** The screens use the typeface of OSM. Until the web files of Chevin are here, the closest free one stands in for it. */
+/** The screens use the typeface of OSM. Its files are not in this public repository. Without them the closest free one stands in for it. */
 const font = "Chevin, 'M PLUS Rounded 1c'"
 
 /** Only thin and light, as on the titles of the website. */
 const mosaic: Mosaic = {
   arrangement: 'right',
   letter: cprLetter,
-  weights: [300, 400],
+  weights: [300, 500],
   brand: 'CPR',
   seed: 11,
 }
