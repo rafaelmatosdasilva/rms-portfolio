@@ -82,11 +82,11 @@ export const cprGuide: Guide = {
   // Names and values from the brand manual.
   colors: [
     { token: '--cpr-circulation-red', light: '#e60014', dark: red, pantone: '485', cmyk: '0 100 100 0' },
-    { token: '--cpr-oxygen-blue', light: blue, dark: blue, pantone: 'Process Cyan', cmyk: '100 0 0 0' },
+    { token: '--cpr-oxygen-blue', light: '#0285ec', dark: blue, pantone: 'Process Cyan', cmyk: '100 0 0 0' },
     { token: '--cpr-black', light: '#0a0000', dark: black, pantone: 'Black', cmyk: '60 30 30 100' },
   ],
   neutral: light,
-  others: ['#0285ec', '#0170d2', '#632773', '#7b0229', raised, '#171921', '#e5e5e7', light],
+  others: ['#66c6ff', '#0170d2', '#632773', '#7b0229', raised, '#171921', '#e5e5e7', light],
   type: {
     background: raised,
     title: { name: 'Chevin', family: font, credit: 'Nick Cooke' },

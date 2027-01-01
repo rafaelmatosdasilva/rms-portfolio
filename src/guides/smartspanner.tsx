@@ -78,7 +78,7 @@ export const smartspannerGuide: Guide = {
   look: { radius: 0 },
   // CMYK is worked out from the screen colour. There is no Pantone yet.
   colors: [
-    { token: '--smartspanner-primary', light: '#f5af00', dark: yellow, cmyk: '0 29 100 4' },
+    { token: '--smartspanner-primary', light: '#f5af00', dark: yellow, pantone: '130 C', cmyk: '0 29 100 4' },
     { token: '--smartspanner-secondary', light: '#16140d', dark: raised, cmyk: '0 9 41 91' },
     { token: '--smartspanner-tertiary', light, dark: black },
   ],
