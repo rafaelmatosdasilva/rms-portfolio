@@ -1171,9 +1171,17 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* A quote only has its mark and the photo in colour. */
 [data-name='Citation'] [data-name='Profile'] p { color: #ffffffe0; }
 
-/* The one highlight for words in a title: the colour of the project. */
+/* The one highlight for words in a title: the typeface of the technical notes, in the colour of the project.
+   Its small letters are taller than those of the title, so it is set smaller to look the same size. */
 .highlight {
+  font-family: 'Martian Mono', monospace;
   font-style: normal;
+  font-weight: 600;
+  font-size: .86em;
+  letter-spacing: -.07em;
+  word-spacing: -.22em;
+  /* It never makes a line of the title taller. */
+  line-height: 0;
   white-space: nowrap;
   color: var(--highlight);
 }
@@ -1770,6 +1778,14 @@ nav[data-name='Navigation'] {
   }
 }
 
+/* The main colour of each project, for the links to who built it. */
+[data-project-page='/osm-the-art-of-engineering'] { --project-main: var(--osm-vital-red); }
+[data-project-page='/smartspanner'] { --project-main: var(--smartspanner-primary); }
+[data-project-page='/eco-economia-online'] { --project-main: var(--eco-primary); }
+[data-project-page='/cpr-portuguese-resuscitation-council'] { --project-main: var(--cpr-circulation-red); }
+[data-project-page='/slagen-and-zonen'] { --project-main: var(--slagen-zonen-primary); }
+[data-project-page='/nebulae-software'] { --project-main: var(--nebulae-electric-pink); }
+
 /* PartnerCredits.tsx: the name and role of each company, at the end of a line that leaves the device above. */
 .credits {
   --reach: 36px;
@@ -1824,6 +1840,8 @@ nav[data-name='Navigation'] {
     transition: stroke-dashoffset 250ms 400ms cubic-bezier(.3, 0, .2, 1);
   }
 
+  a strong { color: var(--project-main, #ffffffe0); }
+
   a:is(:hover, :focus-visible) {
     strong {
       color: #fff;
@@ -1849,8 +1867,8 @@ nav[data-name='Navigation'] {
     padding-block: 0 88px;
 
     strong {
-      font-size: 18px;
-      line-height: 26px;
+      font-size: 20px;
+      line-height: 28px;
     }
   }
 

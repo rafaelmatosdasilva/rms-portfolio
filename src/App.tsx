@@ -42,7 +42,7 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
       <div
         id="site-content"
         data-homepage={path === '/' || undefined}
-        data-project-page={isProject || undefined}
+        data-project-page={isProject ? path : undefined}
         tabIndex={-1}
         onLoadCapture={({ target }) => {
           if (target instanceof HTMLImageElement) {
