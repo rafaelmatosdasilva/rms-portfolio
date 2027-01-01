@@ -211,7 +211,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770285;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770285;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770285;51:86342">
             Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
           </p>
           <ListMobile />
@@ -254,7 +254,7 @@ function ContainerMobile1() {
         <img alt="Business card with 'CPR - Conselho Português de Ressuscitação,' contact details, and heart logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770295">
-        <img alt="Three CPR posters: blue, grey with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
+        <img alt="Three CPR posters: blue, gray with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="62:775771">
         <img alt="Colorful t-shirts in red, black, blue, and white with heart and snowflake logo designs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
@@ -270,7 +270,7 @@ function IdentityMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770287;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770287;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
@@ -321,7 +321,7 @@ function ContainerMobile2() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770299;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770299;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
@@ -425,7 +425,7 @@ function ImageCaptionMobile() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I67:1267747;130:10390">
             From learning to lifesaving
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267747;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267747;130:11688">
             Across classrooms and communities, the identity transformed learning into participation.
           </p>
         </div>
@@ -528,7 +528,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I67:1267747;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I67:1267747;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I67:1267747;70:83132">
             Beyond design, this work supports people who step forward when clarity and action are needed most. By strengthening how knowledge is shared and applied, it enables communities to respond together with confidence, care, and purpose.
           </p>
           <FinalMarkerMobile />
@@ -547,7 +547,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I67:1267747;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I67:1267747;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
               </div>
             </div>
           </div>
@@ -851,7 +851,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770254;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770254;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770254;51:86342">
             Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
           </p>
           <ListTablet />
@@ -894,7 +894,7 @@ function ContainerTablet1() {
         <img alt="Business card with 'CPR - Conselho Português de Ressuscitação,' contact details, and heart logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770264">
-        <img alt="Three CPR posters: blue, grey with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
+        <img alt="Three CPR posters: blue, gray with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="62:775772">
         <img alt="Colorful t-shirts in red, black, blue, and white with heart and snowflake logo designs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
@@ -910,7 +910,7 @@ function IdentityTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770256;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770256;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
@@ -961,7 +961,7 @@ function ContainerTablet2() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770268;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770268;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
@@ -1045,7 +1045,7 @@ function ImageCaptionTablet() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I67:1267746;130:10390">
             From learning to lifesaving
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267746;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267746;130:11688">
             Across classrooms and communities, the identity transformed learning into participation.
           </p>
         </div>
@@ -1148,7 +1148,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I67:1267746;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267746;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267746;70:83132">
             Beyond design, this work supports people who step forward when clarity and action are needed most. By strengthening how knowledge is shared and applied, it enables communities to respond together with confidence, care, and purpose.
           </p>
           <FinalMarkerTablet />
@@ -1167,7 +1167,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267746;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267746;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
               </div>
             </div>
           </div>
@@ -1471,7 +1471,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770223;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770223;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770223;51:86342">
             Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
           </p>
           <ListLaptop />
@@ -1514,7 +1514,7 @@ function ContainerLaptop1() {
         <img alt="Business card with 'CPR - Conselho Português de Ressuscitação,' contact details, and heart logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770233">
-        <img alt="Three CPR posters: blue, grey with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
+        <img alt="Three CPR posters: blue, gray with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="62:775773">
         <img alt="Colorful t-shirts in red, black, blue, and white with heart and snowflake logo designs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
@@ -1530,7 +1530,7 @@ function IdentityLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770225;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770225;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
@@ -1581,7 +1581,7 @@ function MainContainerLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770237;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770237;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
@@ -1684,7 +1684,7 @@ function ImageCaptionLaptop() {
           <p className="max-w-[720px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I67:1267745;130:10390">
             From learning to lifesaving
           </p>
-          <p className="max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267745;130:11688">
+          <p className="font-[550] max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267745;130:11688">
             Across classrooms and communities, the identity transformed learning into participation.
           </p>
         </div>
@@ -1787,7 +1787,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I67:1267745;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267745;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267745;70:83132">
             Beyond design, this work supports people who step forward when clarity and action are needed most. By strengthening how knowledge is shared and applied, it enables communities to respond together with confidence, care, and purpose.
           </p>
           <FinalMarkerLaptop />
@@ -1806,7 +1806,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267745;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267745;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
               </div>
             </div>
           </div>
@@ -2097,7 +2097,7 @@ function ListDesktop() {
 function ContainerDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative shrink-0 w-[1568px] z-[1]" data-name="Container" data-node-id="I61:770192;68:6790">
-      <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770192;51:86342">
+      <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770192;51:86342">
         Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
       </p>
       <ListDesktop />
@@ -2138,7 +2138,7 @@ function ContainerDesktop1() {
         <img alt="Business card with 'CPR - Conselho Português de Ressuscitação,' contact details, and heart logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="61:770202">
-        <img alt="Three CPR posters: blue, grey with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
+        <img alt="Three CPR posters: blue, gray with hands performing CPR, and red with logo." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="62:775770">
         <img alt="Colorful t-shirts in red, black, blue, and white with heart and snowflake logo designs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
@@ -2154,7 +2154,7 @@ function IdentityDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770194;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770194;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
@@ -2205,7 +2205,7 @@ function ContainerDesktop2() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770206;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770206;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
@@ -2308,7 +2308,7 @@ function ImageCaptionDesktop() {
           <p className="max-w-[764px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I67:1267744;130:10390">
             From learning to lifesaving
           </p>
-          <p className="max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267744;130:11688">
+          <p className="font-[550] max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I67:1267744;130:11688">
             Across classrooms and communities, the identity transformed learning into participation.
           </p>
         </div>
@@ -2411,7 +2411,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I67:1267744;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267744;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267744;70:83132">
             Beyond design, this work supports people who step forward when clarity and action are needed most. By strengthening how knowledge is shared and applied, it enables communities to respond together with confidence, care, and purpose.
           </p>
           <FinalMarkerDesktop />
@@ -2430,7 +2430,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267744;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267744;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
               </div>
             </div>
           </div>

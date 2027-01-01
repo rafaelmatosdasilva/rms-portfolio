@@ -86,7 +86,7 @@ export const smartspannerGuide: Guide = {
   icons,
   specimen,
   textures: {
-    label: 'Wide diagonals in the colours of the brand, next to a hand with a ratchet and a gauge in yellow',
+    label: 'Wide diagonals in the colors of the brand, next to a hand with a ratchet and a gauge in yellow',
     textures: [
       { fill: raised, ink: grey, pattern: diagonals(4, raised, '#80808029', grey, '#80808029') },
       '/assets/textures/smartspanner-ratchet.webp',

@@ -14,7 +14,6 @@ const pages = {
   '/nebulae-software': () => import('./site-pages/nebulae-software'),
   '/slagen-and-zonen': () => import('./site-pages/slagen-and-zonen'),
   '/wisecrop': () => import('./site-pages/wisecrop'),
-  '/design-system-toolkit': () => import('./site-pages/design-system-toolkit'),
   '/book-a-session': () => import('./site-pages/book-a-session'),
 } satisfies Record<keyof typeof portfolioPages, () => Promise<{ default: React.ComponentType }>>;
 

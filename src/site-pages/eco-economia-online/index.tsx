@@ -203,7 +203,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I51:94860;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94860;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94860;51:86342">
             Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
           </p>
           <ListMobile />
@@ -246,7 +246,7 @@ function ArquitectureMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I335:58465;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I335:58465;172:65781">
               Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
@@ -324,7 +324,7 @@ function InterfacesMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94862;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94862;172:65781">
               The web and mobile platform translates this system into a fast, mobile‑first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
           </div>
@@ -472,7 +472,7 @@ function ImageCaptionMobile() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I88:28172;130:10390">
             Journalism in public view
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28172;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28172;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
         </div>
       </div>
     </div>
@@ -573,7 +573,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I88:28172;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I88:28172;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I88:28172;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
           <FinalMarkerMobile />
         </div>
       </div>
@@ -590,7 +590,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I88:28172;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I88:28172;67:1270184;172:65781">
                   ECO reshaped how readers access financial news through a platform built for daily publishing and accessible design. The modular system enabled journalists to maintain voice and speed while making complex financial topics understandable, building reader trust across the nation.
                 </p>
               </div>
@@ -894,7 +894,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I51:94834;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94834;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94834;51:86342">
             Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
           </p>
           <ListTablet />
@@ -937,7 +937,7 @@ function ArquitectureTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:59091;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:59091;172:65781">
               Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
@@ -996,7 +996,7 @@ function InterfacesTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94836;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94836;172:65781">
               The web and mobile platform translates this system into a fast, mobile‑first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
           </div>
@@ -1143,7 +1143,7 @@ function ImageCaptionTablet() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I88:28171;130:10390">
             Journalism in public view
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28171;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28171;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
         </div>
       </div>
     </div>
@@ -1244,7 +1244,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I88:28171;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28171;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28171;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
           <FinalMarkerTablet />
         </div>
       </div>
@@ -1261,7 +1261,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28171;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28171;67:1270184;172:65781">
                   ECO reshaped how readers access financial news through a platform built for daily publishing and accessible design. The modular system enabled journalists to maintain voice and speed while making complex financial topics understandable, building reader trust across the nation.
                 </p>
               </div>
@@ -1565,7 +1565,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I51:94808;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94808;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94808;51:86342">
             Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
           </p>
           <ListLaptop />
@@ -1608,7 +1608,7 @@ function ArquitectureLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58342;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58342;172:65781">
               Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
@@ -1685,7 +1685,7 @@ function InterfacesLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94810;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94810;172:65781">
               The web and mobile platform translates this system into a fast, mobile‑first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
           </div>
@@ -1833,7 +1833,7 @@ function ImageCaptionLaptop() {
           <p className="max-w-[720px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I88:28170;130:10390">
             Journalism in public view
           </p>
-          <p className="max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28170;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
+          <p className="font-[550] max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28170;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
         </div>
       </div>
     </div>
@@ -1934,7 +1934,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I88:28170;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28170;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28170;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
           <FinalMarkerLaptop />
         </div>
       </div>
@@ -1951,7 +1951,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28170;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28170;67:1270184;172:65781">
                   ECO reshaped how readers access financial news through a platform built for daily publishing and accessible design. The modular system enabled journalists to maintain voice and speed while making complex financial topics understandable, building reader trust across the nation.
                 </p>
               </div>
@@ -2245,7 +2245,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I51:94782;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94782;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94782;51:86342">
             Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
           </p>
           <ListDesktop />
@@ -2288,7 +2288,7 @@ function ArquitectureDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58588;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58588;172:65781">
               Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
@@ -2365,7 +2365,7 @@ function InterfacesDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94784;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94784;172:65781">
               The web and mobile platform translates this system into a fast, mobile‑first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
             </p>
           </div>
@@ -2513,7 +2513,7 @@ function ImageCaptionDesktop() {
           <p className="max-w-[764px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I88:28169;130:10390">
             Journalism in public view
           </p>
-          <p className="max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28169;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
+          <p className="font-[550] max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I88:28169;130:11688">{`Across debates, interviews, and industry forums, ECO's platform positioned independent economic reporting at the center of national discussion.`}</p>
         </div>
       </div>
     </div>
@@ -2614,7 +2614,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I88:28169;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28169;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28169;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
           <FinalMarkerDesktop />
         </div>
       </div>
@@ -2631,7 +2631,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28169;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28169;67:1270184;172:65781">
                   ECO reshaped how readers access financial news through a platform built for daily publishing and accessible design. The modular system enabled journalists to maintain voice and speed while making complex financial topics understandable, building reader trust across the nation.
                 </p>
               </div>

@@ -12,7 +12,7 @@
   --radius-xl: 36px;
 }
 
-/* The thickness of every line on the site: guides, borders, crop marks, highlights, arrows, focus rings, the ruler,
+/* The thickness of every line on the site: guides, borders, crop marks, arrows, focus rings, the ruler,
    and the grids and outlines of the logos. Change it here and it changes everywhere. */
 :root {
   --line: 2px;
@@ -1071,7 +1071,6 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .home-header h1 {
-  --highlight-cell: .3em;
 
   width: calc(100% + 24px);
   max-width: 11.8em;
@@ -1163,98 +1162,14 @@ a:is(:hover, :focus-visible) .system-type svg {
   margin-top: max(40px, var(--section-space) / 2);
 }
 
-/* Behind a quote. A line above and below its text, across the page. */
-.system-quote {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-}
+/* A quote only has its mark and the photo in colour. */
+[data-name='Citation'] [data-name='Profile'] p { color: #ffffffe0; }
 
-.system-quote > div,
-.system-quote i {
-  position: absolute;
-}
-
-.system-quote > div:first-child i {
-  left: 50%;
-  width: 100vw;
-  translate: -50% 0;
-  border-top: var(--line) solid #ffffff2e;
-}
-
-.system-quote > div:first-child i:nth-child(1) { top: 0; }
-.system-quote > div:first-child i:nth-child(2) { bottom: 0; }
-
-/* Three evenly spaced circles around the photo, fainter the further out they are. */
-.system-arcs i {
-  inset: calc(var(--size) * var(--grow) * -1);
-  border: var(--line) solid var(--ring);
-  border-radius: 50%;
-  /* They dissolve before they reach the name below. */
-  mask: linear-gradient(#000 60%, transparent 88%);
-}
-
-.system-arcs i:nth-child(1) { --grow: .2; --ring: #ffffff4d; }
-.system-arcs i:nth-child(2) { --grow: .4; --ring: #ffffff29; }
-.system-arcs i:nth-child(3) { --grow: .6; --ring: #ffffff12; }
-
-.system-arcs i:nth-child(4) {
-  inset: 50% auto auto 50%;
-  width: 100vw;
-  height: 0;
-  translate: -50% 0;
-  border: 0;
-  border-top: var(--line) solid #ffffff1f;
-  border-radius: 0;
-}
-
-/* The one highlight for words in a title: an open construction grid behind them, in colour.
-   It is drawn once from left to right (see Highlight.tsx). */
+/* The one highlight for words in a title: the colour of the project. */
 .highlight {
-  position: relative;
-  isolation: isolate;
-  display: inline-block;
   font-style: normal;
   white-space: nowrap;
-}
-
-.highlight::before {
-  --cell: var(--highlight-cell, calc(1em / 3));
-  --grid: color-mix(in oklab, var(--highlight) 46%, transparent);
-
-  position: absolute;
-  z-index: -1;
-  /* Three rows, centred on the letters of the word, and as many whole columns as it needs. All four sides stay open. */
-  top: calc(50% + var(--middle));
-  left: 50%;
-  width: round(100% + .15em, var(--cell));
-  height: calc(3 * var(--cell) + var(--line));
-  translate: -50% -50%;
-  background: var(--grid);
-  /* One shape. Drawn as separate lines, they would get lighter where they cross. */
-  mask:
-    linear-gradient(#000 0 0) 0 var(--cell) / 100% var(--line) no-repeat,
-    linear-gradient(#000 0 0) 0 calc(2 * var(--cell)) / 100% var(--line) no-repeat,
-    linear-gradient(90deg, #000 0 var(--line), #0000 0) calc((var(--cell) - var(--line)) / 2) 0 / var(--cell) var(--cell);
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
-  content: '';
-}
-
-.highlight[data-selected]::before {
-  clip-path: inset(0);
-}
-
-/* With two highlights in a title, the second is drawn after the first. */
-.highlight ~ .highlight::before {
-  transition-delay: 500ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .highlight::before {
-    transition: none;
-  }
+  color: var(--highlight);
 }
 
 /* Project pages: lines where each section starts. */
@@ -1647,9 +1562,8 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 /* Vertical notes in the page margins, clear of the content: breakpoint and screen size top right, page name bottom left. */
 .system-edge {
+  /* The same grey over every colour. */
   color: #a3a3a3;
-  /* Turns dark over light images, so it can always be read. */
-  mix-blend-mode: difference;
   position: fixed;
   z-index: 5;
   writing-mode: vertical-rl;
@@ -1781,13 +1695,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
   }
 
-  .system-edge-left {
-    left: 0;
-  }
-
-  .system-edge-right {
-    right: 0;
-  }
+  .system-edge { display: none; }
 }
 
 /* Scrolling down leaves only the icon of the Home button. The label comes back on hover. */
@@ -2041,10 +1949,41 @@ nav[data-name='Navigation'] {
   }
 }
 
+/* The ruler of two pictures is on them, over a shade that keeps it readable. */
 .compare-pictures {
-  max-height: calc(90svh - var(--ruler-space) / 2);
-  box-sizing: content-box;
-  padding-bottom: var(--ruler-space);
+  --ruler-space: 0px;
+  --ruler-end: clamp(16px, 3vw, 48px);
+  --ruler-rest: #ffffff80;
+  --ruler-name: #fff;
+
+  max-height: 90svh;
+
+  .compare-layers::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: max(140px, 30%);
+    background: linear-gradient(#0000, #000000b3);
+    pointer-events: none;
+  }
+
+  /* The ruler is as wide as the pictures, so its handle is always on the line that cuts them. Each name is in the corner of its picture. */
+  .compare-slider {
+    width: 200%;
+
+    &:focus-visible { outline: none; }
+    &:focus-visible .ruler > i { outline: 2px solid #fff; outline-offset: 3px; }
+  }
+
+  .ruler > span:first-of-type {
+    padding-left: calc(50% + var(--site-margin));
+    text-align: left;
+  }
+
+  .ruler > span:last-of-type {
+    padding-right: calc(50% + var(--site-margin));
+    text-align: right;
+  }
 }
 
 /* Two pictures are cut at the line, with the second one on the left, as the line brings it in from there. */
@@ -3006,6 +2945,8 @@ nav[data-name='Navigation'] {
 
 .guide-icons svg {
   width: var(--size);
+  /* Finer than the large one next to them, unless the icons of the brand are that fine already. */
+  stroke-width: calc(var(--weight) * var(--fine));
   margin-inline: auto;
 }
 
@@ -3404,10 +3345,38 @@ nav[data-name='Navigation'] {
   }
 
   @media (max-width: 719px) {
-    --columns: 2;
+    /* Four rows of three that move sideways, so the words are large enough to read. */
+    --columns: 3;
 
-    > div:nth-of-type(odd)::before { display: block; }
-    > div:nth-child(odd) { box-shadow: none; }
+    grid-template-columns: repeat(var(--columns), 78vw);
+    grid-auto-rows: 120px;
+    /* As wide as the screen, with a part of the next column in sight. */
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--line-color);
+
+    &::-webkit-scrollbar { display: none; }
+
+    &::after,
+    > div:nth-of-type(n)::before { display: none; }
+
+    > div:nth-child(n) {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-top: 1px solid var(--line-color);
+      box-shadow: none;
+      scroll-snap-align: center;
+    }
+
+    > div:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line-color); }
+
+    > div > svg { transform: none; }
   }
 }
 

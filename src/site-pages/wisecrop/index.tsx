@@ -365,7 +365,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163250;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163250;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163250;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListMobile />
@@ -412,7 +412,7 @@ function WeatherMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163252;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163252;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
           </div>
@@ -491,7 +491,7 @@ function MonitoringMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163260;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163260;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
           </div>
@@ -568,7 +568,7 @@ function NutritionalMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I396:15235;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I396:15235;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -713,7 +713,7 @@ function ImageCaptionMobile() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163270;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163270;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163270;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -816,7 +816,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163270;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerMobile />
         </div>
       </div>
@@ -833,7 +833,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>
@@ -1192,7 +1192,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163225;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163225;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163225;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListTablet />
@@ -1239,7 +1239,7 @@ function WeatherTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163227;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163227;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
           </div>
@@ -1299,7 +1299,7 @@ function MonitoringTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163235;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163235;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
           </div>
@@ -1356,7 +1356,7 @@ function NutritionalTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15227;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15227;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -1500,7 +1500,7 @@ function ImageCaptionTablet() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163245;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163245;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163245;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -1603,7 +1603,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163245;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerTablet />
         </div>
       </div>
@@ -1620,7 +1620,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>
@@ -1979,7 +1979,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163200;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163200;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163200;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListLaptop />
@@ -2026,7 +2026,7 @@ function WeatherLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163202;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163202;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
           </div>
@@ -2104,7 +2104,7 @@ function MonitoringLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163210;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163210;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
           </div>
@@ -2180,7 +2180,7 @@ function NutritionalLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15219;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15219;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -2325,7 +2325,7 @@ function ImageCaptionLaptop() {
           <p className="max-w-[720px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163220;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163220;130:11688">
+          <p className="font-[550] max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163220;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -2428,7 +2428,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163220;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerLaptop />
         </div>
       </div>
@@ -2445,7 +2445,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>
@@ -2804,7 +2804,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163175;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163175;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163175;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListDesktop />
@@ -2851,7 +2851,7 @@ function WeatherDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163177;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163177;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
           </div>
@@ -2929,7 +2929,7 @@ function MonitoringDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163185;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163185;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
           </div>
@@ -3005,7 +3005,7 @@ function NutritionalDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15211;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15211;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -3150,7 +3150,7 @@ function ImageCaptionDesktop() {
           <p className="max-w-[764px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163195;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163195;130:11688">
+          <p className="font-[550] max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163195;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -3253,7 +3253,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163195;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerDesktop />
         </div>
       </div>
@@ -3270,7 +3270,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>

@@ -206,7 +206,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I139:3346;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3346;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3346;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
           <ListMobile />
         </div>
       </div>
@@ -263,7 +263,7 @@ function IdentityMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3348;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3348;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
             </p>
           </div>
@@ -335,7 +335,7 @@ function ContainerMobile4() {
       </div>
       <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8793">
-        <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
+        <img alt="A well-dressed tailor in a gray suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
     </div>
   );
@@ -348,7 +348,7 @@ function WebsiteMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I160:3645;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I160:3645;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -401,7 +401,7 @@ function ImageCaptionMobile() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I139:3362;130:10390">
             Brand reach in the public eye
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3362;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3362;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
         </div>
       </div>
     </div>
@@ -500,7 +500,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I139:3362;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3362;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3362;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
           <FinalMarkerMobile />
         </div>
       </div>
@@ -517,7 +517,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3362;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3362;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
               </div>
             </div>
           </div>
@@ -817,7 +817,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I139:3325;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3325;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3325;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
           <ListTablet />
         </div>
       </div>
@@ -874,7 +874,7 @@ function IdentityTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3327;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3327;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
             </p>
           </div>
@@ -926,7 +926,7 @@ function ContainerTablet4() {
       </div>
       <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8792">
-        <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
+        <img alt="A well-dressed tailor in a gray suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
     </div>
   );
@@ -939,7 +939,7 @@ function WebsiteTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3640;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3640;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -992,7 +992,7 @@ function ImageCaptionTablet() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I139:3341;130:10390">
             Brand reach in the public eye
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3341;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3341;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
         </div>
       </div>
     </div>
@@ -1091,7 +1091,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I139:3341;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3341;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3341;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
           <FinalMarkerTablet />
         </div>
       </div>
@@ -1108,7 +1108,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3341;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3341;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
               </div>
             </div>
           </div>
@@ -1408,7 +1408,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I139:3304;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3304;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3304;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
           <ListLaptop />
         </div>
       </div>
@@ -1465,7 +1465,7 @@ function IdentityLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3306;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3306;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
             </p>
           </div>
@@ -1536,7 +1536,7 @@ function ContainerLaptop4() {
       </div>
       <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8791">
-        <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
+        <img alt="A well-dressed tailor in a gray suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
     </div>
   );
@@ -1549,7 +1549,7 @@ function WebsiteLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3635;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3635;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -1602,7 +1602,7 @@ function ImageCaptionLaptop() {
           <p className="max-w-[720px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I139:3320;130:10390">
             Brand reach in the public eye
           </p>
-          <p className="max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3320;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
+          <p className="font-[550] max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3320;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
         </div>
       </div>
     </div>
@@ -1701,7 +1701,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I139:3320;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3320;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3320;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
           <FinalMarkerLaptop />
         </div>
       </div>
@@ -1718,7 +1718,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3320;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3320;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
               </div>
             </div>
           </div>
@@ -2006,7 +2006,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I139:3283;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3283;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3283;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
           <ListDesktop />
         </div>
       </div>
@@ -2063,7 +2063,7 @@ function IdentityDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3285;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3285;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
             </p>
           </div>
@@ -2134,7 +2134,7 @@ function ContainerDesktop4() {
       </div>
       <PartnerCredits partners={[{ name: 'Widgilabs', role: 'Mobile Web Engineering', href: 'https://www.widgilabs.com/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="160:8790">
-        <img alt="A well-dressed tailor in a grey suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
+        <img alt="A well-dressed tailor in a gray suit showcases tailored shirts on a sleek website design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
     </div>
   );
@@ -2147,7 +2147,7 @@ function WebsiteDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3630;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3630;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -2200,7 +2200,7 @@ function ImageCaptionDesktop() {
           <p className="max-w-[764px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I139:3299;130:10390">
             Brand reach in the public eye
           </p>
-          <p className="max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3299;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
+          <p className="font-[550] max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I139:3299;130:11688">{`Across Portugal's leading channels including SIC and Económico, the brand moved beyond product into cultural visibility among executives and business audiences.`}</p>
         </div>
       </div>
     </div>
@@ -2299,7 +2299,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I139:3299;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3299;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3299;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
           <FinalMarkerDesktop />
         </div>
       </div>
@@ -2316,7 +2316,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop2 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3299;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3299;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
               </div>
             </div>
           </div>

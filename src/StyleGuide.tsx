@@ -181,7 +181,9 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const drawing = (large.bare ? '' : ring) + large.path
   const [main, second, third] = colors
   const { neutral = third.light } = guide
-  const square = strokeWidth[traits.stroke] * drawn / iconLines.squares
+  const line = guide.iconWeight?.line ?? strokeWidth[traits.stroke]
+  /** The grid is made of the line of the icon itself, so every line of it fills the squares. */
+  const square = line * drawn / iconLines.squares
   /** A stroke of one square has its middle in the middle of a square, and one of two squares has it on a line. */
   const odd = iconLines.squares % 2
   const squares = 2 * Math.round((48 / square - odd) / 2) + odd
@@ -257,7 +259,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       <Textures {...textures} />
 
       <div className="guide-tile guide-iconography" data-joined="" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': guide.iconWeight?.line ?? strokeWidth[traits.stroke], '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">

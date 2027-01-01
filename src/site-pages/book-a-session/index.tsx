@@ -17,11 +17,12 @@ const imgAuthorPicture6 = "/assets/optimized/b651c932fb9cd455af1093d4cf1c2b98ab9
 const imgAuthorPicture7 = "/assets/optimized/c2f8a8a0926369d025a67a1c5efb6d55e84c09ac.webp";
 
 /** The picture is yellow by itself. In another colour it is made grey first, and then takes the colour on top. */
-function HeaderImage() {
+function HeaderImage({ style }: { alt?: string; className?: string; style?: CSSProperties }) {
   const [{ own, main }] = useState(sessionColors);
+  // The grid cuts every tile out of the whole picture, so it decides the size and the place.
   return (
     <>
-      <img alt="Session header multiple design screens" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" style={{ filter: own ? undefined : "grayscale(1)" }} src={imgHeroImage} />
+      <img alt="" className="absolute max-w-none pointer-events-none" style={{ ...style, filter: own ? undefined : "grayscale(1)" }} src={imgHeroImage} />
       {!own && <i aria-hidden className="absolute inset-0 mix-blend-multiply pointer-events-none" style={{ background: main }} />}
     </>
   );
@@ -73,7 +74,7 @@ function BackgroundImageMobile() {
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16381;429:19880">
       <div className="bg-[var(--session-page)] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16381;59:592321">
         <AnimatedGrid grid="session">
-          <HeaderImage />
+          <HeaderImage alt="Session header multiple design screens" />
         </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[var(--session-page)] to-[90%]" data-name="gradient" data-node-id="I2024:16381;59:592321;2054:18686" />
       </div>
@@ -531,7 +532,7 @@ function MarqueeMobile() {
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16388;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16985;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16985;2018:19238">
               Rafael asked the right questions to help me understand myself better and what I enjoy doing, then gave me insights I could genuinely build on.
             </p>
           </div>
@@ -539,7 +540,7 @@ function MarqueeMobile() {
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16388;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2082:17038;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2082:17038;2018:19238">
               The session with Rafael was really insightful. He was calm, approachable, and genuinely invested in helping. His feedback was clear, practical, and tailored.
             </p>
           </div>
@@ -547,7 +548,7 @@ function MarqueeMobile() {
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2141:8378;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2141:8378;2018:19238">
               Rafa was exactly as advertised, a really friendly person and very invested in the world of product and design systems.
             </p>
           </div>
@@ -555,7 +556,7 @@ function MarqueeMobile() {
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16993;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:148971;2065:16993;2018:19238">
               Rafael reviewed my resume and portfolio ahead of time, then discussed my strengths and shortcomings with actionable feedback.
             </p>
           </div>
@@ -565,7 +566,7 @@ function MarqueeMobile() {
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16388;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile4 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2082:17079;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2082:17079;2018:19238">
               He was sharp, direct, and asked the right questions, the kind that make you think differently about problems you thought you already understood.
             </p>
           </div>
@@ -573,13 +574,13 @@ function MarqueeMobile() {
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16388;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile5 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile6 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8333;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8333;2018:19238">
               Rafael was very helpful and friendly. Having the perspective of an experienced freelance product designer was really valuable.
             </p>
           </div>
@@ -587,7 +588,7 @@ function MarqueeMobile() {
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16388;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile7 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[0] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8419;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2141:8419;2018:19238">
               <span className="leading-[20px]">{`Outstanding session! Provided amazing insights into kickstarting a career in product design. `}</span>
               <span className="font-['Manrope:Bold',sans-serif] leading-[20px]">{`I left feeling highly motivated and energized. `}</span>
             </p>
@@ -607,7 +608,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile />
-                <div className="font-['Manrope:Regular',sans-serif] font-[650] leading-[0] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full whitespace-pre-wrap" data-node-id="I2024:16388;67:1270184;172:65781">
+                <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full whitespace-pre-wrap" data-node-id="I2024:16388;67:1270184;172:65781">
                   <p className="leading-[27px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
                   <p className="leading-[27px] mb-0">​</p>
                   <p className="leading-[27px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
@@ -670,7 +671,7 @@ function BackgroundImageTablet() {
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16370;429:19880">
       <div className="bg-[var(--session-page)] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16370;59:592321">
         <AnimatedGrid grid="session">
-          <HeaderImage />
+          <HeaderImage alt="Session header multiple design screens" />
         </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[var(--session-page)] to-[90%]" data-name="gradient" data-node-id="I2024:16370;59:592321;2054:18686" />
       </div>
@@ -1124,7 +1125,7 @@ function MarqueeTablet() {
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16377;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16985;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16985;2018:19238">
               Rafael asked the right questions to help me understand myself better and what I enjoy doing, then gave me insights I could genuinely build on.
             </p>
           </div>
@@ -1132,7 +1133,7 @@ function MarqueeTablet() {
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16377;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2082:17038;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2082:17038;2018:19238">
               The session with Rafael was really insightful. He was calm, approachable, and genuinely invested in helping. His feedback was clear, practical, and tailored.
             </p>
           </div>
@@ -1140,7 +1141,7 @@ function MarqueeTablet() {
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2141:8378;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2141:8378;2018:19238">
               Rafa was exactly as advertised, a really friendly person and very invested in the world of product and design systems.
             </p>
           </div>
@@ -1148,7 +1149,7 @@ function MarqueeTablet() {
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16993;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:148971;2065:16993;2018:19238">
               Rafael reviewed my resume and portfolio ahead of time, then discussed my strengths and shortcomings with actionable feedback.
             </p>
           </div>
@@ -1158,7 +1159,7 @@ function MarqueeTablet() {
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16377;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet4 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2082:17079;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2082:17079;2018:19238">
               He was sharp, direct, and asked the right questions, the kind that make you think differently about problems you thought you already understood.
             </p>
           </div>
@@ -1166,13 +1167,13 @@ function MarqueeTablet() {
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16377;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet5 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet6 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8333;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8333;2018:19238">
               Rafael was very helpful and friendly. Having the perspective of an experienced freelance product designer was really valuable.
             </p>
           </div>
@@ -1180,7 +1181,7 @@ function MarqueeTablet() {
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16377;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet7 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[0] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8419;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2141:8419;2018:19238">
               <span className="leading-[21px]">{`Outstanding session! Provided amazing insights into kickstarting a career in product design. `}</span>
               <span className="font-['Manrope:Bold',sans-serif] leading-[21px]">{`I left feeling highly motivated and energized. `}</span>
             </p>
@@ -1200,7 +1201,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet />
-                <div className="font-['Manrope:Regular',sans-serif] font-[650] leading-[0] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16377;67:1270184;172:65781">
+                <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16377;67:1270184;172:65781">
                   <p className="leading-[32px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
                   <p className="leading-[32px] mb-0">​</p>
                   <p className="leading-[32px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
@@ -1263,7 +1264,7 @@ function BackgroundImageLaptop() {
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16359;429:19880">
       <div className="bg-[var(--session-page)] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16359;59:592321">
         <AnimatedGrid grid="session">
-          <HeaderImage />
+          <HeaderImage alt="Session header multiple design screens" />
         </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[var(--session-page)] to-[90%]" data-name="gradient" data-node-id="I2024:16359;59:592321;2054:18686" />
       </div>
@@ -1717,7 +1718,7 @@ function MarqueeLaptop() {
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16366;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16985;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16985;2018:19238">
               Rafael asked the right questions to help me understand myself better and what I enjoy doing, then gave me insights I could genuinely build on.
             </p>
           </div>
@@ -1725,7 +1726,7 @@ function MarqueeLaptop() {
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16366;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2082:17038;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2082:17038;2018:19238">
               The session with Rafael was really insightful. He was calm, approachable, and genuinely invested in helping. His feedback was clear, practical, and tailored.
             </p>
           </div>
@@ -1733,7 +1734,7 @@ function MarqueeLaptop() {
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2141:8378;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2141:8378;2018:19238">
               Rafa was exactly as advertised, a really friendly person and very invested in the world of product and design systems.
             </p>
           </div>
@@ -1741,7 +1742,7 @@ function MarqueeLaptop() {
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16993;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:148971;2065:16993;2018:19238">
               Rafael reviewed my resume and portfolio ahead of time, then discussed my strengths and shortcomings with actionable feedback.
             </p>
           </div>
@@ -1751,7 +1752,7 @@ function MarqueeLaptop() {
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16366;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop4 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2082:17079;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2082:17079;2018:19238">
               He was sharp, direct, and asked the right questions, the kind that make you think differently about problems you thought you already understood.
             </p>
           </div>
@@ -1759,13 +1760,13 @@ function MarqueeLaptop() {
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16366;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop5 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop6 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8333;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8333;2018:19238">
               Rafael was very helpful and friendly. Having the perspective of an experienced freelance product designer was really valuable.
             </p>
           </div>
@@ -1773,7 +1774,7 @@ function MarqueeLaptop() {
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16366;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop7 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[0] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8419;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2141:8419;2018:19238">
               <span className="leading-[24px]">{`Outstanding session! Provided amazing insights into kickstarting a career in product design. `}</span>
               <span className="font-['Manrope:Bold',sans-serif] leading-[24px]">{`I left feeling highly motivated and energized. `}</span>
             </p>
@@ -1793,7 +1794,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop />
-                <div className="font-['Manrope:Regular',sans-serif] font-[650] leading-[0] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16366;67:1270184;172:65781">
+                <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16366;67:1270184;172:65781">
                   <p className="leading-[33px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
                   <p className="leading-[33px] mb-0">​</p>
                   <p className="leading-[33px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
@@ -1856,7 +1857,7 @@ function BackgroundImageDesktop() {
     <div className="absolute content-stretch flex flex-col inset-0 items-center" data-name="Background Image" data-node-id="I2024:16348;429:19880">
       <div className="bg-[var(--session-page)] h-[389px] opacity-28 overflow-clip relative shrink-0 w-full" data-name="Hero Image" data-node-id="I2024:16348;59:592321">
         <AnimatedGrid grid="session">
-          <HeaderImage />
+          <HeaderImage alt="Session header multiple design screens" />
         </AnimatedGrid>
         <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[var(--session-page)] to-[90%]" data-name="gradient" data-node-id="I2024:16348;59:592321;2054:18686" />
       </div>
@@ -2310,7 +2311,7 @@ function MarqueeDesktop() {
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16355;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16985;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16985;2018:19238">
               Rafael asked the right questions to help me understand myself better and what I enjoy doing, then gave me insights I could genuinely build on.
             </p>
           </div>
@@ -2318,7 +2319,7 @@ function MarqueeDesktop() {
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16355;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2082:17038;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2082:17038;2018:19238">
               The session with Rafael was really insightful. He was calm, approachable, and genuinely invested in helping. His feedback was clear, practical, and tailored.
             </p>
           </div>
@@ -2326,7 +2327,7 @@ function MarqueeDesktop() {
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2141:8378;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2141:8378;2018:19238">
               Rafa was exactly as advertised, a really friendly person and very invested in the world of product and design systems.
             </p>
           </div>
@@ -2334,7 +2335,7 @@ function MarqueeDesktop() {
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16993;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:148971;2065:16993;2018:19238">
               Rafael reviewed my resume and portfolio ahead of time, then discussed my strengths and shortcomings with actionable feedback.
             </p>
           </div>
@@ -2344,7 +2345,7 @@ function MarqueeDesktop() {
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16355;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop4 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2082:17079;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2082:17079;2018:19238">
               He was sharp, direct, and asked the right questions, the kind that make you think differently about problems you thought you already understood.
             </p>
           </div>
@@ -2352,13 +2353,13 @@ function MarqueeDesktop() {
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16355;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop5 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop6 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8333;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8333;2018:19238">
               Rafael was very helpful and friendly. Having the perspective of an experienced freelance product designer was really valuable.
             </p>
           </div>
@@ -2366,7 +2367,7 @@ function MarqueeDesktop() {
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16355;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop7 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[0] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8419;2018:19238">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[0] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2141:8419;2018:19238">
               <span className="leading-[24px]">{`Outstanding session! Provided amazing insights into kickstarting a career in product design. `}</span>
               <span className="font-['Manrope:Bold',sans-serif] leading-[24px]">{`I left feeling highly motivated and energized. `}</span>
             </p>
@@ -2386,7 +2387,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop />
-                <div className="font-['Manrope:Regular',sans-serif] font-[650] leading-[0] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16355;67:1270184;172:65781">
+                <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16355;67:1270184;172:65781">
                   <p className="leading-[35px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
                   <p className="leading-[35px] mb-0">​</p>
                   <p className="leading-[35px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>

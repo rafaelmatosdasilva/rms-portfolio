@@ -103,7 +103,7 @@ function plotter(grid: Element, outline: Element) {
 export default function Compare({ before, after, steps, action, label, zoom, className = '' }: CompareProps) {
   const frame = useRef<HTMLDivElement>(null)
   const drawing = !steps
-  const list = steps ?? ['Start', 'Grid', 'Outline', 'Colour']
+  const list = steps ?? ['Start', 'Grid', 'Outline', 'Color']
   const names = list.join()
 
   useEffect(() => {
@@ -302,7 +302,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       </div>
       {!drawing && <i className="compare-line" />}
       <div className="compare-slider" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={drawing ? 100 : 50} style={{ '--place': drawing ? list.length - 1 : .5 } as CSSProperties}>
-        <Ruler count={list.length}>{list.map(name => <span key={name}>{name}</span>)}</Ruler>
+        <Ruler count={list.length}>{(drawing ? list : [...list].reverse()).map(name => <span key={name}>{name}</span>)}</Ruler>
       </div>
     </div>
   )

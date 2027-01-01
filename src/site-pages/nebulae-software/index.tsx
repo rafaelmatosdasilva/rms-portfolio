@@ -194,7 +194,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316215;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316215;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316215;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListMobile />
@@ -384,7 +384,7 @@ function IdentityMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316217;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316217;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -494,7 +494,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316246;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerMobile />
@@ -513,7 +513,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>
@@ -813,7 +813,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316179;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316179;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316179;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListTablet />
@@ -999,7 +999,7 @@ function IdentityTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316181;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316181;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -1109,7 +1109,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316210;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerTablet />
@@ -1128,7 +1128,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>
@@ -1428,7 +1428,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316143;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316143;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316143;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListLaptop />
@@ -1614,7 +1614,7 @@ function IdentityLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316145;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316145;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -1724,7 +1724,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316174;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerLaptop />
@@ -1743,7 +1743,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>
@@ -2032,7 +2032,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316107;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316107;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316107;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListDesktop />
@@ -2218,7 +2218,7 @@ function IdentityDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316109;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316109;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -2328,7 +2328,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316138;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerDesktop />
@@ -2347,7 +2347,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>

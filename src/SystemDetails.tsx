@@ -22,7 +22,6 @@ const pageNames: Record<string, string> = {
   '/cpr-portuguese-resuscitation-council': 'Portuguese Resuscitation Council',
   '/slagen-and-zonen': 'Slägen & Zonen',
   '/wisecrop': 'Wisecrop',
-  '/design-system-toolkit': 'Design System Toolkit',
 }
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -183,7 +182,7 @@ function CardDetails({ card }: { card: Card }) {
   )
 }
 
-type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box; radius: number; device: Device }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
+type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box; radius: number; device: Device }[] }
 
 /** The parts of a project page that carry details. Only videos with their own rounded frame show a device. */
 function measurePage(): Page {
@@ -199,34 +198,19 @@ function measurePage(): Page {
   }))
   const header = all('[data-name="Detail Header"]')[0]
   const column = header?.querySelector('[data-name="List"]')?.getBoundingClientRect().width ?? 640
-  const quotes = all('[data-name="Citation"]').flatMap(host => {
-    const photo = host.querySelector('[data-name="Author Picture"]')
-    return photo ? [{ host, text: mainText(host, host), photo: boxOf(photo, host) }] : []
-  })
   // On phones the text fills the page, so the loose lines stay next to the title.
   const lines = innerWidth < 720 ? header?.querySelector<HTMLElement>('[data-name="Top"]') ?? undefined : header
-  return { header: lines, column, sections, frames, quotes }
-}
-
-/** Construction lines behind a quote: above and below its text, and circles around the photo. */
-function QuoteDetails({ text, photo }: { text: Box; photo: Box }) {
-  return (
-    <div aria-hidden className="system-quote">
-      <div style={place(text)}><i /><i /></div>
-      <div className="system-arcs" style={{ ...place(photo), '--size': `${photo.w}px` } as CSSProperties}><i /><i /><i /><i /></div>
-    </div>
-  )
+  return { header: lines, column, sections, frames }
 }
 
 function PageDetails({ page, path }: { page: Page; path: string }) {
-  const { header, column, sections, frames, quotes } = page
+  const { header, column, sections, frames } = page
   const width = { '--column-width': `${column}px` } as CSSProperties
   return (
     <>
       {header && createPortal(<><i aria-hidden className="home-header-line" /><i aria-hidden className="home-header-line" /></>, header)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
       {frames.map(({ host, box, radius, device }, index) => createPortal(<div aria-hidden className="system-small"><DeviceOutline device={device} width={box.w} height={box.h} radius={radius} style={place(box)} /></div>, host, String(index)))}
-      {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}
     </>
   )
 }

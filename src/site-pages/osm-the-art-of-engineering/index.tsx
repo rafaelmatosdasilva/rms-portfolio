@@ -27,7 +27,6 @@ const imgImg11 = "/assets/cd971fdadfcdd806bb0ca7faebedc51e503d822a.png";
 const imgImg12 = "/assets/b989cd0405aefee15b149bc2bcf194776e13de41.png";
 const imgImg13 = "/assets/d9fb043a38cec8e47076bee8badad10136b471ed.png";
 const imgImg14 = "/assets/64ff354e7a5d035cdbcc878aedf3f3e2327987aa.png";
-const imgImg15 = "/assets/f611b52b64f35fc43a9cb739b8c78b6e14d4e192.png";
 const imgImg16 = "/assets/d9a003ce3f27f0f5a711355720a3af48ce232e7c.png";
 const imgImg17 = "/assets/6ddcf7b5c9b1c25d5db91371877395d06b1af12e.png";
 const imgImg18 = "/assets/2611e9beef345bdcdd5fb11e50f7618410c277eb.png";
@@ -215,7 +214,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162436;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I27:162436;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I27:162436;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListMobile />
@@ -277,7 +276,7 @@ function BrandMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I50:48296;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I50:48296;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
@@ -320,7 +319,7 @@ function RenderingsMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215602;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215602;172:65781">
               3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
@@ -329,7 +328,7 @@ function RenderingsMobile() {
       <Compare
         steps={['Model', 'Render']}
         action="Go from the 3D model to the finished render"
-        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}
         after={<img alt="" src={imgRenderFinal} />}
@@ -410,8 +409,8 @@ function WebsiteMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215638;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215638;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
           </div>
         </div>
@@ -462,7 +461,7 @@ function MobileAppMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215656;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215656;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
@@ -476,9 +475,6 @@ function MobileAppMobile() {
         </div>
       </div>
       <LinksMobile1 />
-      <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218886">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218899">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
@@ -519,7 +515,7 @@ function TextContainerMobile1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294180;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -599,7 +595,7 @@ function ImageCaptionMobile() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294180;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294180;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294180;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -702,7 +698,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294180;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerMobile />
@@ -721,7 +717,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
@@ -1030,7 +1026,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162375;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162375;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162375;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListTablet />
@@ -1092,7 +1088,7 @@ function BrandTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48295;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48295;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
@@ -1135,7 +1131,7 @@ function RenderingsTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215601;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215601;172:65781">
               3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
@@ -1144,7 +1140,7 @@ function RenderingsTablet() {
       <Compare
         steps={['Model', 'Render']}
         action="Go from the 3D model to the finished render"
-        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}
         after={<img alt="" src={imgRenderFinal} />}
@@ -1205,8 +1201,8 @@ function WebsiteTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215637;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215637;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
           </div>
         </div>
@@ -1257,7 +1253,7 @@ function MobileAppTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215655;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215655;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
@@ -1271,9 +1267,6 @@ function MobileAppTablet() {
         </div>
       </div>
       <LinksTablet1 />
-      <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218885">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218898">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
@@ -1314,7 +1307,7 @@ function TextContainerTablet1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294179;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -1394,7 +1387,7 @@ function ImageCaptionTablet() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294179;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294179;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294179;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -1497,7 +1490,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294179;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerTablet />
@@ -1516,7 +1509,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
@@ -1825,7 +1818,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162314;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162314;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162314;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListLaptop />
@@ -1887,7 +1880,7 @@ function BrandLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48294;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48294;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
@@ -1930,7 +1923,7 @@ function RenderingsLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215600;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215600;172:65781">
               3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
@@ -1939,7 +1932,7 @@ function RenderingsLaptop() {
       <Compare
         steps={['Model', 'Render']}
         action="Go from the 3D model to the finished render"
-        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}
         after={<img alt="" src={imgRenderFinal} />}
@@ -2019,8 +2012,8 @@ function WebsiteLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215636;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215636;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
           </div>
         </div>
@@ -2071,7 +2064,7 @@ function MobileAppLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215654;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215654;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
@@ -2085,9 +2078,6 @@ function MobileAppLaptop() {
         </div>
       </div>
       <LinksLaptop1 />
-      <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218884">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218897">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
@@ -2128,7 +2118,7 @@ function TextContainerLaptop1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294178;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -2208,7 +2198,7 @@ function ImageCaptionLaptop() {
           <p className="max-w-[720px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294178;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294178;130:11688">
+          <p className="font-[550] max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294178;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -2311,7 +2301,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294178;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerLaptop />
@@ -2330,7 +2320,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
@@ -2628,7 +2618,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162253;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162253;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162253;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListDesktop />
@@ -2690,7 +2680,7 @@ function BrandDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48293;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48293;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
@@ -2733,7 +2723,7 @@ function RenderingsDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215599;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215599;172:65781">
               3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
@@ -2742,7 +2732,7 @@ function RenderingsDesktop() {
       <Compare
         steps={['Model', 'Render']}
         action="Go from the 3D model to the finished render"
-        label="Three OSM hammers, as a plain grey 3D model on one side and as the finished metal render on a red background on the other."
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<img alt="" src={imgRenderModel} />}
         after={<img alt="" src={imgRenderFinal} />}
@@ -2822,8 +2812,8 @@ function WebsiteDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215635;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215635;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
           </div>
         </div>
@@ -2874,7 +2864,7 @@ function MobileAppDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215653;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215653;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
@@ -2888,9 +2878,6 @@ function MobileAppDesktop() {
         </div>
       </div>
       <LinksDesktop1 />
-      <div className="aspect-[1680/1680] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218883">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218893">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
@@ -2931,7 +2918,7 @@ function TextContainerDesktop1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294177;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -3011,7 +2998,7 @@ function ImageCaptionDesktop() {
           <p className="max-w-[764px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294177;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294177;130:11688">
+          <p className="font-[550] max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294177;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -3114,7 +3101,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294177;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerDesktop />
@@ -3133,7 +3120,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
