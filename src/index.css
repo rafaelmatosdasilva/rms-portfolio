@@ -3089,7 +3089,8 @@ nav[data-name='Navigation'] {
     height: auto;
   }
 
-  .reels-strip { height: 64vw; }
+  /* Three whole stops, as they are square and a quarter of the screen wide. */
+  .reels-strip { height: 75vw; }
   .reel b { font-size: 38px; }
 
   .reels-sheet {
