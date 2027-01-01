@@ -1,12 +1,12 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
 type CompareProps = {
-  /** The side it starts from, a picture or the drawing of a logo from LogoArtwork.tsx, with its grid and its outline. */
+  /** What it starts from. The drawing of a logo has two steps in it, first the grid and then the outline. */
   before: ReactNode
   /** What it ends as. */
   after: ReactNode
-  /** The names of two pictures, from left to right. Without them `before` is the construction of a logo, which draws itself first. */
-  steps?: [string, string]
+  /** The name of each step. With three, `before` is a drawing from LogoArtwork.tsx. With two, both sides can be anything that fills the frame. */
+  steps?: [string, string] | [string, string, string]
   /** What the handle does, read out by screen readers. */
   action: string
   /** One description for all steps together. Leave it out when the content has its own, such as an image with alt text. */
@@ -18,6 +18,10 @@ type CompareProps = {
 }
 
 const clamp = (value: number, max = 1) => Math.min(Math.max(value, 0), max)
+
+/** How many upright strips the finished version comes in with, from left to right, and how many of them are fading in at the same time. */
+const strips = 16
+const soft = 4
 
 /** Only calls `draw` when its value changes. A drag redraws many times a second, and most lines stay as they were. */
 function changing<Value>(draw: (value: Value) => void) {
@@ -90,12 +94,13 @@ function plotter(grid: Element, outline: Element) {
   }
 }
 
-/** The same thing in two forms, one on each side of an upright line to drag. Every comparison works the same way. The line comes in from
-    the left with the scroll and stops in the middle, until someone takes it. The construction of a logo is drawn before that. */
-export default function Compare({ before, after, steps, action, label, zoom, className = '' }: CompareProps) {
+/** The same thing from its construction to its finished form. Every comparison has the same handle, on an upright line. Between two
+    pictures it is the line that cuts them. Below a logo it is a short one that goes through the steps, from the left end of the logo to
+    the right one. Both move with the scroll until someone takes them. */
+export default function Compare({ before, after, steps = ['grid', 'outline', 'colour'], action, label, zoom, className = '' }: CompareProps) {
   const frame = useRef<HTMLDivElement>(null)
-  const drawing = !steps
-  const names = (steps ?? ['colour', 'construction']).join()
+  const drawing = steps.length === 3
+  const names = steps.join()
 
   useEffect(() => {
     const element = frame.current!
@@ -103,37 +108,76 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
     const [layers, grid, finished, slider, handle] = [find('layers'), find('before'), find('after'), find('slider'), find('handle')]
     const outline = drawing ? find('outline') : undefined
     const plot = outline && plotter(grid, outline)
-    const maskGrid = changing((mask: string) => { grid.style.mask = mask })
+    const maskOf = (layer?: HTMLElement) => changing((mask: string) => { if (layer) layer.style.mask = `linear-gradient(to right,${mask})` })
+    const [maskFinished, maskGrid, maskOutline] = [finished, grid, outline].map(maskOf)
     const list = names.split(',')
     const events = new AbortController()
     const { signal } = events
     let value = -1
     let taken = false
+    /** Where the finished version starts and ends in the frame, in %, so every bit of the way shows something. */
+    let [left, right] = [0, 100]
 
-    /** Draws the construction of a logo, first the grid and then the outline, both from 0 to 1. */
-    const construct = (drawn: number, traced: number) => {
-      plot?.(drawn, traced)
+    const colour = () => {
+      const part = value / 100 * 3
+      plot?.(clamp(part), clamp(part - 1))
       // The grid comes in from the left, with a soft edge.
-      const reached = drawn / sweep * 112 - 12
-      maskGrid(reached < 100 ? `linear-gradient(to right,#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%)` : '')
+      const reached = part / sweep * 112 - 12
+      const filled = clamp(part - 2)
+      let shown = `#0000 0 ${left}%`
+      let hidden = `#000 0 ${left}%`
+      let traced = hidden
+      for (let strip = 0; strip < strips; strip++) {
+        const strength = clamp((filled * (strips + soft - 1) - strip) / soft)
+        const place = `${left + (right - left) * strip / strips}% ${left + (right - left) * (strip + 1) / strips}%`
+        shown += `,rgb(0 0 0/${strength.toFixed(2)}) ${place}`
+        hidden += `,rgb(0 0 0/${(1 - strength).toFixed(2)}) ${place}`
+        // The outline goes once the colour covers it, or it would show as a light edge around it.
+        traced += `,${strength < 1 ? '#000' : '#0000'} ${place}`
+      }
+      // On both sides of the logo there is only the grid. On the left it goes with the first strip, and on the right with the last.
+      hidden = hidden.replace('#000', `rgb(0 0 0/${clamp(1 - filled * strips / 2).toFixed(2)})`) + `,rgb(0 0 0/${clamp((1 - filled) * strips / 2).toFixed(2)}) 0`
+      maskFinished(`${shown},#0000 0`)
+      finished.style.visibility = filled ? '' : 'hidden'
+      maskGrid(reached < 100 ? `#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%` : hidden)
+      maskOutline(`${traced},#000 0`)
     }
 
     const draw = (next: number) => {
       value = clamp(next, 100)
       const read = Math.round(value)
-      element.style.setProperty('--at', String(value))
+      // Two pictures are cut at the line, so there the frame has to know. With a logo only the handle does.
+      ;(drawing ? slider : element).style.setProperty('--at', String(value))
       slider.setAttribute('aria-valuenow', String(read))
-      slider.setAttribute('aria-valuetext', `${read}% ${list[0]}, ${100 - read}% ${list[1]}`)
+      if (!drawing) return slider.setAttribute('aria-valuetext', `${read}% ${list[0]}, ${100 - read}% ${list[1]}`)
+      colour()
+      const step = Math.min(Math.floor(value / 100 * list.length + .001), list.length - 1)
+      slider.setAttribute('aria-valuetext', `${list[step]}, ${read}`)
     }
 
     const measure = () => {
       if (!drawing) return
-      if (!layers.clientWidth) return
+      const box = layers.getBoundingClientRect()
+      if (!box.width) return
       layers.style.setProperty('--unit', String(Math.min(layers.clientWidth / 1920, layers.clientHeight / 1080) * Number(getComputedStyle(finished.firstElementChild!).scale)))
+      const shapes = [...finished.querySelectorAll(':is(path, circle, ellipse, line):not(clipPath *, mask *)')].map(shape => {
+        const { left, right } = shape.getBoundingClientRect()
+        // The box leaves out the thickness of the line.
+        const { stroke, strokeWidth } = getComputedStyle(shape)
+        const line = stroke === 'none' ? 0 : parseFloat(strokeWidth) / 2 * ((shape as SVGGraphicsElement).getScreenCTM()?.a ?? 1)
+        return { left: left - line, right: right + line }
+      })
+      left = clamp((Math.min(...shapes.map(shape => shape.left)) - box.left) / box.width * 100 - 1, 100)
+      right = clamp((Math.max(...shapes.map(shape => shape.right)) - box.left) / box.width * 100 + 1, 100)
+      // The handle goes from one end of the logo to the other, and stays whole on a narrow screen.
+      const edge = 36 / box.width * 100
+      slider.style.inset = `0 ${Math.max(100 - right, edge)}% 0 ${Math.max(left, edge)}%`
+      if (value >= 0) draw(value)
     }
 
-    // The grid starts as soon as the frame comes in, so it is never empty. The outline starts at the top of the logo, once that is on the
-    // screen, and then the line comes in. It is in the middle when the frame is in the middle of the screen.
+    // Until someone takes the handle, it moves with the scroll. The grid starts as soon as the frame comes in, so it is never empty.
+    // The outline starts at the top of the logo, once that is on the screen, and the colour ends with the frame in the middle of the screen.
+    // The line between two pictures comes in from the left and stops in the middle.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroll = () => {
       if (taken || !layers.clientHeight) return
@@ -143,21 +187,12 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       const seen = innerHeight * .9 - layers.clientHeight * .35
       const traced = seen + (end - seen) * .75
       const passed = (from: number, to: number) => clamp((from - box.top) / (from - to))
-      if (drawing) construct(still ? 1 : passed(enter, seen), still ? 1 : passed(seen, traced))
-      const next = still ? 50 : drawing ? 50 * passed(traced, end) : 10 + 40 * passed(innerHeight * .75, end)
-      // The line is not there yet while the logo is being drawn.
-      slider.toggleAttribute('data-waiting', !next)
+      const next = !drawing ? 10 + 40 * (still ? 1 : passed(innerHeight * .75, (innerHeight - box.height) / 2)) : still ? 100 : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
       if (next !== value) draw(next)
     }
 
     // The handle follows the hand while it is held. A press anywhere else, on the picture too, makes it
-    // glide to that point.
-    const take = () => {
-      // Someone may be faster than the drawing.
-      if (drawing && !taken) construct(1, 1)
-      taken = true
-      slider.removeAttribute('data-waiting')
-    }
+    // glide to that point, and the drawing with it.
     let target = 0
     let held = false
     let offset = 0
@@ -176,8 +211,8 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       frameId = 0
     }
     const follow = (event: PointerEvent) => {
-      const { left, width } = element.getBoundingClientRect()
-      take()
+      const { left, width } = (drawing ? slider : element).getBoundingClientRect()
+      taken = true
       target = clamp((event.clientX + offset - left) / width * 100, 100)
       if (held || still) return draw(target)
       if (frameId) return
@@ -223,7 +258,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       const change = { ArrowLeft: -2, ArrowDown: -2, ArrowRight: 2, ArrowUp: 2, PageDown: -10, PageUp: 10, Home: -100, End: 100 }[event.key]
       if (!change) return
       event.preventDefault()
-      take()
+      taken = true
       stop()
       draw(value + change)
     }, { signal })
@@ -251,7 +286,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
         {drawing && <div className="compare-outline"><div style={enlarged}>{before}</div></div>}
         <div className="compare-after"><div style={enlarged}>{after}</div></div>
       </div>
-      <div className="compare-slider" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}>
+      <div className="compare-slider" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={drawing ? 100 : 50}>
         <span className="compare-handle" data-name="Button/Secondary">
           <svg aria-hidden width="2" height="16" stroke="currentColor" style={{ strokeWidth: 'var(--line)' }}><path d="M1 0V16" /></svg>
         </span>

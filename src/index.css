@@ -1797,7 +1797,7 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Compare.tsx: the same thing in two forms, with an upright line between them to drag. */
+/* Compare.tsx: the same thing in two forms, with a handle on an upright line to drag from one to the other. */
 .compare {
   /* Below a logo there is room for the handle, and then up to what comes next on the page. */
   --handle-end: 64px;
@@ -1886,14 +1886,9 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The side on the right is cut at the line. With a logo that is its construction, and the colour is on the left. */
-.compare-pictures .compare-after,
-.compare-logo :is(.compare-before, .compare-outline) {
+/* Two pictures are cut at the line. */
+.compare-pictures .compare-after {
   clip-path: inset(0 0 0 calc(var(--at, 50) * 1%));
-}
-
-.compare-logo .compare-after {
-  clip-path: inset(0 calc(100% - var(--at, 50) * 1%) 0 0);
 }
 
 /* The grey is on the grid as a whole, or the lines would get lighter where they cross. */
@@ -1915,13 +1910,9 @@ nav[data-name='Navigation'] {
   position: absolute;
   inset: 0;
   cursor: ew-resize;
-  transition: opacity 300ms ease-out;
-
-  &[data-waiting] {
-    opacity: 0;
-  }
 
   .compare-logo & {
+    --at: 100;
     --handle-at: calc(var(--handle-end) + 40px);
   }
 
@@ -1933,8 +1924,11 @@ nav[data-name='Navigation'] {
     background: var(--text-title);
   }
 
+  /* Below a logo the line is only as high as the room there, so it never crosses the drawing. */
   .compare-logo &::before {
+    top: auto;
     bottom: var(--handle-at);
+    height: 64px;
   }
 
   /* The focus ring goes around the handle. */
@@ -1952,8 +1946,13 @@ nav[data-name='Navigation'] {
 .compare-handle {
   position: absolute;
   bottom: var(--handle-at);
-  /* It stays whole at both ends. */
+  /* Between two pictures it stays whole at both ends. */
   left: clamp(36px, var(--at, 50) * 1%, 100% - 36px);
+
+  .compare-logo & {
+    left: calc(var(--at) * 1%);
+  }
+
   display: grid;
   place-items: center;
   width: 40px;
