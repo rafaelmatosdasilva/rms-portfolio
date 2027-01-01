@@ -55,6 +55,6 @@ const rings = (x: number, y: number, ...all: [radius: number, width: number][]) 
 export const echoes = {
   four: rings(0, 480, [60, 44], [160, 50], [272, 58], [396, 66]),
   one: rings(480, 0, [300, 150]),
-  two: rings(480, 480, [150, 76], [338, 124]),
-  three: rings(480, 250, [84, 36], [190, 58], [326, 88]),
+  two: rings(480, 480, [140, 100], [340, 100]),
+  three: rings(480, 250, [90, 54], [198, 54], [306, 54]),
 }
