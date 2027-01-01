@@ -28,7 +28,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'a voucher', art: () => <>
     <rect width="272" height="64" fill={raised} />
     <path d="M64 0V64" stroke={red} strokeWidth="1.5" strokeDasharray="6 5" />
-    <Icon name="voucher" x={11} y={11} size={42} color={red} />
+    <Icon name="voucher" x={15} y={15} size={34} color={red} />
     <Words x={80} y={28}>VOUCHER</Words>
     <Words x={80} y={49} size="small" fill={grey}>FOR THIS CHRISTMAS</Words>
   </> },
@@ -40,9 +40,9 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'a card with a diagonal', art: () => <>
     <rect width="272" height="64" fill={raised} />
     <path d="M272 0H226L181 64H272Z" fill={green} />
-    <Icon name="fabric" x={228} y={15} size={34} color={black} />
-    <Words x={16} y={28}>CUSTOMIZE</Words>
-    <Words x={16} y={49}>A SHIRT</Words>
+    <Icon name="fabric" x={223} y={15} size={34} color={black} />
+    <Words x={20} y={28}>CUSTOMIZE</Words>
+    <Words x={20} y={49}>A SHIRT</Words>
   </> },
   { name: 'a price with its button', art: () => <>
     <Words x={0} y={46} size="large">€120</Words>
@@ -57,22 +57,22 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'a filter', art: () => <>
     <Frame />
-    <Words x={16} y={26} size="small" fill={grey}>STYLE</Words>
-    <Words x={16} y={48}>CLASSIC</Words>
-    <path d="M238 28L247 37L256 28" fill="none" stroke={red} strokeWidth="2.5" />
+    <Words x={20} y={26} size="small" fill={grey}>STYLE</Words>
+    <Words x={20} y={48}>CLASSIC</Words>
+    <path d="M231 28L240 37L249 28" fill="none" stroke={red} strokeWidth="2.5" />
   </> },
   { name: 'a monogram', art: () => <>
     <Frame />
-    <Words x={16} y={46} size="large" fill={green}>S&amp;Z</Words>
-    <path d="M94 15V49" stroke={green} strokeWidth="2" />
-    <Words x={256} y={37} size="small" fill={grey} anchor="end">MAX 8</Words>
+    <Words x={20} y={46} size="large" fill={green}>S&amp;Z</Words>
+    <path d="M98 15V49" stroke={green} strokeWidth="2" />
+    <Words x={252} y={37} size="small" fill={grey} anchor="end">MAX 8</Words>
   </> },
   { name: 'the steps of a shirt', art: () => <>
     <rect width="272" height="64" fill={raised} />
     <rect width="136" height="64" fill={blue} />
-    <Icon name="fabric" x={20} y={18} size={28} color={black} />
+    <Icon name="fabric" x={15} y={15} size={34} color={black} />
     <Words x={58} y={38} fill={black}>FABRIC</Words>
-    <Icon name="collar" x={154} y={18} size={28} color={grey} />
+    <Icon name="collar" x={151} y={15} size={34} color={grey} />
     <Words x={192} y={38} fill={grey}>COLLAR</Words>
   </> },
   { name: 'a chosen fabric', art: id => <>
@@ -80,7 +80,7 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Fabric id={`${id}chosen`} x={0} color={deep} line={8} />
     <Words x={80} y={28}>CLASSIC BLUE</Words>
     <Words x={80} y={49} size="small" fill={grey}>RAMSES</Words>
-    <path d="M240 30L248 39L260 23" fill="none" stroke={blue} strokeWidth="2.5" />
+    <path d="M230 31L238 40L250 24" fill="none" stroke={blue} strokeWidth="2.5" />
   </> },
   { name: 'the parts of a shirt', art: () => <>
     <rect width="272" height="64" fill={raised} />
@@ -89,7 +89,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the button of a fitting', art: () => <>
     <rect width="272" height="64" fill={yellow} />
-    <Icon name="mannequin" x={14} y={12} size={40} color={black} />
+    <Icon name="mannequin" x={15} y={15} size={34} color={black} />
     <Words x={162} y={38} fill={black} anchor="middle">SCHEDULE A FITTING</Words>
   </> },
   { name: 'the number of shirts', art: () => <>

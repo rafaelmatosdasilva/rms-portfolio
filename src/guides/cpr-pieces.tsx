@@ -59,7 +59,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the search', art: () => <>
     <Field />
-    <Icon name="search" x={14} y={12} size={40} />
+    <Icon name="search" x={12} y={12} size={40} />
     <Words x={66} y={38} fill={grey}>Procurar curso, região</Words>
   </> },
   { name: 'the chosen filters', art: () => [{ label: 'Porto', fill: red }, { label: 'Básico', fill: blue }].map(({ label, fill }, index) => <g key={label} transform={`translate(${index * 142} 0)`}>
@@ -80,8 +80,8 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Pill fill={raised} />
     <Icon name="cart" x={16} />
     <Words x={74} y={38}>Cesto</Words>
-    <circle cx="238" cy="32" r="18" fill={red} />
-    <Words x={238} y={38} fill={black} anchor="middle">3</Words>
+    <circle cx="240" cy="32" r="18" fill={red} />
+    <Words x={240} y={38} fill={black} anchor="middle">3</Words>
   </> },
   { name: 'the newsletter', art: () => <>
     <Field />

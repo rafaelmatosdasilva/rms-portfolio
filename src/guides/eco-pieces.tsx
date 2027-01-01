@@ -32,7 +32,7 @@ const sound = [6, 26, 22, 8, 14, 10, 17, 8, 28, 25, 10, 24, 14, 11, 7, 19, 19, 1
 const pieces: Omit<Piece, 'box'>[] = [
   { name: 'a link to copy', art: () => <>
     <Box line={grey} />
-    <Words x={18} y={38}>eco.pt/R9JR6</Words>
+    <Words x={20} y={38}>eco.pt/R9JR6</Words>
     <Box x={178} width={94} fill={green} />
     <Words x={225} y={38} fill={black} anchor="middle">Copiar</Words>
   </> },
@@ -45,8 +45,8 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'a link to read more', art: () => <>
     <Box line={green} />
-    <Words x={18} y={38} fill={green}>Ler mais</Words>
-    <path d="M234 32H254M246 24L254 32L246 40" fill="none" stroke={green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <Words x={20} y={38} fill={green}>Ler mais</Words>
+    <path d="M230 32H250M242 24L250 32L242 40" fill="none" stroke={green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </> },
   { name: 'the best and the worst of the day', art: () => <>
     <Box fill={deep} />

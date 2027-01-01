@@ -24,26 +24,25 @@ const types = [
 const pieces: Omit<Piece, 'box'>[] = [
   { name: 'a range of dates', art: () => [['From', '01/06/2018'], ['To', '30/06/2018']].map(([label, date], index) => <g key={label}>
     <Box x={index * 140} width={132} line={grey} />
-    <Words x={16 + index * 140} y={26} size="small" fill={grey}>{label}</Words>
-    <Words x={16 + index * 140} y={48}>{date}</Words>
+    <Words x={20 + index * 140} y={26} size="small" fill={grey}>{label}</Words>
+    <Words x={20 + index * 140} y={48}>{date}</Words>
   </g>) },
   { name: 'the button for a free trial', art: () => <>
     <Box fill={yellow} />
     <Words x={20} y={38} fill={black}>Start free trial</Words>
-    <Arrow x={250} />
+    <Arrow x={240} />
   </> },
   { name: 'a message to undo', art: () => <>
     <Box fill={raised} />
-    <Words x={18} y={38}>Task deleted</Words>
-    <Words x={254} y={38} fill={yellow} anchor="end">Undo</Words>
+    <Words x={20} y={38}>Task deleted</Words>
+    <Words x={252} y={38} fill={yellow} anchor="end">Undo</Words>
   </> },
   { name: 'the bar of the app', art: () => <>
     <Box fill={raised} />
-    <Line d="M20 24H42M20 32H42M20 40H42" color={yellow} />
-    <Words x={62} y={38}>Tasks</Words>
-    <Line d="M182 22H204L196 33V43L190 39V33Z" color={yellow} />
-    <circle cx="240" cy="30" r="8" fill="none" stroke={yellow} strokeWidth="2.5" />
-    <Line d="M246 36L254 44" color={yellow} />
+    <Line d="M21 24H43M21 32H43M21 40H43" color={yellow} />
+    <Line d="M177 22H199L191 33V43L185 39V33Z" color={yellow} />
+    <circle cx="238" cy="30" r="8" fill="none" stroke={yellow} strokeWidth="2.5" />
+    <Line d="M244 36L251 43" color={yellow} />
   </> },
   { name: 'the tabs of a task', art: () => <>
     <Box fill={raised} />
@@ -67,21 +66,20 @@ const pieces: Omit<Piece, 'box'>[] = [
       <Words x={272} y={15 + index * 23} fill={grey} anchor="end">{count}</Words>
     </g>)}
   </> },
-  { name: 'the days', art: () => ['M', 'T', 'W'].map((day, index) => <g key={day}>
+  { name: 'the days', art: () => ['Mon', 'Tue', 'Wed'].map((day, index) => <g key={day}>
     <Box x={index * 93} width={86} fill={index === 1 ? yellow : raised} />
     <Words x={43 + index * 93} y={24} size="small" fill={index === 1 ? black : grey} anchor="middle">{day}</Words>
     <Words x={43 + index * 93} y={48} fill={index === 1 ? black : grey} anchor="middle">{8 + index}</Words>
   </g>) },
   { name: 'the part of a chart to look at', art: () => <>
-    <Box fill={raised} />
-    {downtime.map((hours, index) => <rect key={index} x={10 + index * 14} y={54 - hours * 2.2} width="9" height={hours * 2.2} fill={yellow} opacity={index > 7 && index < 15 ? 1 : .35} />)}
-    <Box x={118} width={106} line={light} />
+    <Box fill={black} line={yellow} />
+    {downtime.map((hours, index) => <rect key={index} x={20 + index * 13.12} y={52 - hours * 2.2} width="9" height={hours * 2.2} fill={yellow} />)}
   </> },
   { name: 'the menu', art: () => <>
     <Box fill={raised} />
-    <path d={icons.find(({ name }) => name === 'tasks')?.path} transform={`translate(14 10) scale(${44 / 48})`} fill="none" stroke={yellow} strokeWidth="3" />
-    <Words x={74} y={38}>Tasks</Words>
-    <Arrow x={250} color={grey} />
+    <path d={icons.find(({ name }) => name === 'tasks')?.path} transform={`translate(12 12) scale(${40 / 48})`} fill="none" stroke={yellow} strokeWidth="3" />
+    <Words x={68} y={38}>Tasks</Words>
+    <Arrow x={240} color={grey} />
   </> },
   { name: 'a list or a calendar', art: () => <>
     <Box fill={raised} />
@@ -91,8 +89,8 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the way in', art: () => <>
     <Box line={grey} />
-    <Words x={18} y={38} fill={grey}>Username</Words>
-    <Line d="M118 21V43" color={yellow} width={2} />
+    <Words x={20} y={38} fill={grey}>Username</Words>
+    <Line d="M120 21V43" color={yellow} width={2} />
     <Box x={208} width={64} fill={yellow} />
     <Arrow x={240} />
   </> },
