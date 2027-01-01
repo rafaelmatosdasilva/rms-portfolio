@@ -3,7 +3,7 @@ const palettes = {
   osm: ['--osm-vital-red', '--osm-metal-black', '--osm-tertiary'],
   eco: ['--eco-primary', '--eco-secondary', '--eco-tertiary'],
   smartspanner: ['--smartspanner-primary', '--smartspanner-secondary', '--smartspanner-tertiary'],
-  nebulae: ['--nebulae-primary', '--nebulae-secondary', '--nebulae-tertiary'],
+  nebulae: ['--nebulae-electric-pink', '--nebulae-deep-black', '--nebulae-tertiary'],
   slagen: ['--slagen-zonen-primary', '--slagen-zonen-secondary', '--slagen-zonen-tertiary'],
 }
 export type Palette = keyof typeof palettes

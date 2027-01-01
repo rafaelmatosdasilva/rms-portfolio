@@ -6,7 +6,7 @@ const projects = {
   eco: { colors: ['--eco-primary', '--eco-secondary'], role: 'Design System and Product UX Lead', scope: 'Design System and Product UX', months: 12 },
   osm: { colors: ['--osm-vital-red', '--osm-metal-black'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 30 },
   smartspanner: { colors: ['--smartspanner-primary', '--smartspanner-secondary'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 31 },
-  nebulae: { colors: ['--nebulae-primary', '--nebulae-secondary'], role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
+  nebulae: { colors: ['--nebulae-electric-pink', '--nebulae-deep-black'], role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
   cpr: { colors: ['--cpr-circulation-red', '--cpr-oxygen-blue'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 9 },
   slagen: { colors: ['--slagen-zonen-primary', '--slagen-zonen-secondary'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 6 },
 } satisfies Record<string, Facts>

@@ -84,10 +84,10 @@ const kit: Kit = {
 export const nebulaeGuide: Guide = {
   project: 'Nebulae',
   look: { radius: 0 },
-  // The light colours are measured on the images, and CMYK is worked out from them.
+  // The light colours are measured on the images. The names and CMYK are those of the brand.
   colors: [
-    { token: '--nebulae-primary', light: '#ec008c', dark: magenta, cmyk: '0 100 41 7' },
-    { token: '--nebulae-secondary', light: night, dark: raised, cmyk: '100 100 0 86' },
+    { token: '--nebulae-electric-pink', light: '#ec008c', dark: magenta, cmyk: '0 100 0 0' },
+    { token: '--nebulae-deep-black', light: night, dark: raised, cmyk: '80 80 0 90' },
     { token: '--nebulae-tertiary', light, dark: black },
   ],
   // The contour lines, from the night blue to white.

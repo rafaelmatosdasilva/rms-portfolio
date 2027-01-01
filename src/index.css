@@ -443,8 +443,8 @@
   --smartspanner-primary: #ffb92e;
   --smartspanner-secondary: #171512;
   --smartspanner-tertiary: #0e0d0b;
-  --nebulae-primary: #f02da1;
-  --nebulae-secondary: #131320;
+  --nebulae-electric-pink: #f02da1;
+  --nebulae-deep-black: #131320;
   --nebulae-tertiary: #0a0b10;
   --cpr-circulation-red: var(--osm-vital-red);
   --cpr-oxygen-blue: #00a0ff;
@@ -468,8 +468,8 @@
   --slagen-zonen-primary: #084d9b;
   --slagen-zonen-secondary: #000e19;
   --slagen-zonen-tertiary: #cccfd1;
-  --nebulae-primary: #ec008c;
-  --nebulae-secondary: #000023;
+  --nebulae-electric-pink: #ec008c;
+  --nebulae-deep-black: #000023;
   --nebulae-tertiary: #ffffff;
   --eco-primary: #00ab00;
   --eco-secondary: #0d0d0d;
@@ -2778,8 +2778,8 @@ nav[data-name='Navigation'] {
 /* Laptops and up have room for larger boxes. */
 @media (min-width: 1140px) {
   .guide-identity {
-    /* The 13 rows of the typography are 144px higher together. */
-    --row: calc(var(--cell) + 144px / 13);
+    /* The 13 rows of the typography are 128px higher together. */
+    --row: calc(var(--cell) + 128px / 13);
 
     grid-template-rows: calc(7 * var(--cell) + 64px) var(--row) calc(12 * var(--row));
   }

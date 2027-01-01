@@ -188,7 +188,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const top = start - 3.4
   const place = (x: number, y: number) => ({ left: `${(x + 3) / .54}%`, top: `${(y + 7) / .58}%` })
   const edges = (place: number) => [place - half, place + half].map(edge => 24 + edge * square)
-  const prefix = main.token.replace(/-(primary|[a-z]+-red)$/, '')
+  const prefix = main.token.replace(/-(primary|[a-z]+-(red|pink))$/, '')
   const { arrangement } = type.mosaic
   const [largest, ...steps] = type.styles
   /** The name of a size token, with its values. The part that all of them share is on its own line where there is little room. */
