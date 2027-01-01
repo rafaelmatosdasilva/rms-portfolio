@@ -202,7 +202,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
     label: `A component of ${project} in its states`, icons: paths, main, surface: second, ground: third, ink: neutral, font: title.family, corner: corners[0].radius ?? '0px',
     display: spec(type.styles[1]), heading: spec(type.styles[3]), body: spec(type.styles[4]),
   }
-  /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, with Mode Dark right below. */
+  /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, over both modes. */
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
     {mode === 'light' && <b>{token}</b>}
     {mode === 'light'
@@ -219,8 +219,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': neutral, '--low': colors[2].dark } as CSSProperties}>
         <div className="guide-main">
           <div className="guide-box" {...box(main, 'light')}>{info(main, 'light')}</div>
-          {/* Phones have both modes side by side. On larger screens the box of the letter shows Mode Dark. */}
-          <div className="guide-box guide-main-dark" {...box(main, 'dark')}>{info(main, 'dark')}</div>
+          <div className="guide-box" {...box(main, 'dark')}>{info(main, 'dark')}</div>
         </div>
         <div className="guide-pairs">
           {colors.slice(1).map(color => (
@@ -233,10 +232,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-letter">
           <div className="guide-box" {...box(main, 'dark')}>
             <Outline outline={type.mosaic.outline} />
-            <div className="guide-foot">
-              <div>{info(main, 'dark')}</div>
-              <p className="guide-credit"><span>{title.name} font{title.credit && ' by'}</span>{title.credit && <span>{title.credit}</span>}</p>
-            </div>
+            <p className="guide-credit"><span>{title.name} font{title.credit && ' by'}</span>{title.credit && <span>{title.credit}</span>}</p>
           </div>
           <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
         </div>
