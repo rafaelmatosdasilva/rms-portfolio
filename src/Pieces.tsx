@@ -16,7 +16,11 @@ function fit([x, y, width, height]: Piece['box']) {
   return `translate(${180 - scale * (x + width / 2)} ${120 - scale * (y + height / 2)}) scale(${scale})`
 }
 
-/** Twelve components of a project, four by three. Phones have two columns. */
+/**
+ * Twelve components of a project, four by three. Phones have two columns. They all follow the same rules:
+ * a button is filled, or has an outline in a brand colour, a field has a grey outline, what is chosen is filled and the rest grey,
+ * and what only informs stands on a dark surface. Everything is 64 high and a label in it 40, with the corners of the project.
+ */
 export default function Pieces({ set: { font, ink, weights, pieces }, project }: { set: PieceSet; project: string }) {
   const id = `piece${useId().replace(/\W/g, '')}-`
   return (
