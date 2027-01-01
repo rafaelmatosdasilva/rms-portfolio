@@ -4160,8 +4160,9 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons {
-    /* Close together, as wide as the square around the construction. */
+    /* A little wider than the square around the construction. */
     justify-self: center;
+    width: calc((100vw - 2 * var(--site-margin)) * .82);
     gap: 0;
     margin-top: 0;
   }
