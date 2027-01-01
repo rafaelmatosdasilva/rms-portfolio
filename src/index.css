@@ -654,10 +654,10 @@ a:is(:hover, :focus-visible) .system-type svg {
   transition: clip-path 240ms cubic-bezier(.3, 0, .3, 1) calc(var(--line-index) * 240ms);
 }
 
-/* ModularLayouts.tsx: the page layouts of ECO. Everything is sized from the width of a layout, and only the share of each block changes. */
-/* Large and small next to each other, on a grid of squares. */
+/* ModularLayouts.tsx: the page layouts of ECO, large and small next to each other. Numbers and letters have one size in all of them. */
 .modules {
   --space: clamp(14px, 1.7vw, 32px);
+  --gap: clamp(3px, .36vw, 7px);
 
   display: grid;
   grid-template-areas:
@@ -673,50 +673,24 @@ a:is(:hover, :focus-visible) .system-type svg {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space);
   aspect-ratio: 12 / 8;
-}
-
-.module {
-  display: flex;
-  min-width: 0;
-  min-height: 0;
-  contain: strict;
-  container-type: size;
-}
-
-.module > * {
-  --unit: min(100cqw / 300, 100cqh / 200);
-  --gap: clamp(3px, .36vw, 7px);
-
-  font: 600 clamp(10px, 5cqmin, 22px) / 1 'Manrope:Bold', sans-serif;
+  font: 600 clamp(10px, 1vw, 18px) / 1 'Manrope:Bold', sans-serif;
   color: #0f150fd9;
 }
 
-.module-row {
-  display: flex;
-  gap: var(--gap);
-}
-
-.module-column {
-  flex-direction: column;
-}
-
-.module-row,
-.module-block {
-  flex: var(--a, 1) 1 0;
+.module {
+  position: relative;
   min-width: 0;
   min-height: 0;
-  animation: module-layouts 10s calc(var(--module) * 350ms) infinite paused;
 }
 
-.modules[data-moving] :is(.module-row, .module-block) {
-  animation-play-state: running;
-}
-
-@keyframes module-layouts {
-  0%, 18% { flex-grow: var(--a, 1); }
-  33%, 51% { flex-grow: var(--b, 1); }
-  66%, 84% { flex-grow: var(--c, 1); }
-  100% { flex-grow: var(--a, 1); }
+/* The compositions of a layout lie on top of each other, and take turns. */
+.module-state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--gap);
 }
 
 .module-block {
@@ -725,6 +699,16 @@ a:is(:hover, :focus-visible) .system-type svg {
   place-items: center;
   overflow: hidden;
   border-radius: var(--gap);
+  animation: module-turn 12s calc(var(--state) * 4s + var(--module) * 300ms + var(--block) * 60ms - 14.4s) infinite paused both;
+}
+
+.modules[data-moving] .module-block {
+  animation-play-state: running;
+}
+
+@keyframes module-turn {
+  0%, 32%, 100% { opacity: 0; }
+  2%, 30% { opacity: 1; }
 }
 
 .module-green { background: var(--eco-primary); }
@@ -733,74 +717,71 @@ a:is(:hover, :focus-visible) .system-type svg {
 .module-grey { background: #636363; }
 .module-white { background: #e8e8e8; }
 .module-red { background: #ff4747; }
-.module-dark { color: #ffffffe0; background: radial-gradient(circle at 0 0, #0000 24cqmin, #525252 0 42cqmin, #0000 0) #3d3d3d; }
-.module-card { background: #2b2b2b; }
+.module-dark { color: #ffffffe0; background: radial-gradient(circle at 0 0, #0000 5em, #525252 0 9em, #0000 0) #3d3d3d; }
 
 .module-grey b {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(25 * var(--unit));
-  height: calc(18 * var(--unit));
-  border-radius: calc(8 * var(--unit));
-  font-size: calc(10.5 * var(--unit));
+  width: 2.4em;
+  height: 1.7em;
+  border-radius: .7em;
   color: #fff;
   background: #2b2b2b;
 }
 
 .module-chart {
-  gap: calc(1.5 * var(--unit));
+  gap: .15em;
 }
 
 .module-chart i {
-  width: calc(2.5 * var(--unit));
-  height: calc(6 * var(--unit));
-  translate: 0 calc(2 * var(--unit));
+  width: .22em;
+  height: .5em;
+  translate: 0 .15em;
   background: currentColor;
 }
 
 .module-chart i:nth-child(2) {
-  height: calc(10 * var(--unit));
+  height: .8em;
   translate: none;
 }
 
-/* A headline on an image, with its label. */
+/* A headline on an image, before it is read, with its label. */
 .module-headline {
   position: absolute;
-  inset: auto calc(14 * var(--unit)) calc(14 * var(--unit));
+  inset: auto 1em 1em;
 
   i {
     display: block;
     width: 78%;
-    height: calc(12 * var(--unit));
-    margin-top: calc(3.5 * var(--unit));
-    border-radius: calc(2.5 * var(--unit));
+    height: .9em;
+    margin-top: .3em;
+    border-radius: .2em;
     background: var(--eco-primary);
   }
 
   i:first-child {
-    width: 24%;
-    height: calc(8 * var(--unit));
+    width: 2.4em;
+    height: .6em;
     background: #ff4747;
   }
 
-  i:nth-child(3) { width: 62%; }
-  i:nth-child(4) { width: 40%; }
+  i:nth-child(3) { width: 56%; }
 
-  i:nth-child(n + 5) {
-    width: 56%;
-    height: calc(5 * var(--unit));
+  i:nth-child(n + 4) {
+    width: 48%;
+    height: .4em;
     background: #e8e8e8;
   }
 
-  i:nth-child(6) { width: 48%; }
+  i:nth-child(5) { width: 40%; }
 }
 
 /* Out of the way of the headline. */
 .module-number {
   position: absolute;
-  top: calc(12 * var(--unit));
-  right: calc(14 * var(--unit));
+  top: 1em;
+  right: 1em;
 }
 
 .module-line {
@@ -821,71 +802,81 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 }
 
+.module-list {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gap);
+
+  div {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: var(--gap);
+  }
+
+  i { border-radius: var(--gap); }
+}
+
 /* The best and the worst of the day. */
-.module-panels {
-  gap: 0;
-  overflow: hidden;
-  border-radius: var(--gap);
-}
-
-.module-panels > .module-block {
-  display: block;
-  border-radius: 0;
-}
-
 .module-best { background: #1f3a00; }
 .module-worst { background: #520000; }
 
-.module-panels > .module-block > i {
+:is(.module-best, .module-worst) {
+  .module-list {
+    inset: auto 1em 1em;
+    grid-auto-rows: .6em;
+    gap: .35em;
+
+    div { gap: .2em; }
+    i { border-radius: .2em; }
+  }
+}
+
+.module-tag {
   position: absolute;
-  top: calc(10 * var(--unit));
-  left: calc(10 * var(--unit));
-  width: calc(41 * var(--unit));
-  height: calc(10 * var(--unit));
-  border-radius: calc(3 * var(--unit));
+  top: 1em;
+  left: 1em;
+  width: 2.4em;
+  height: .6em;
+  border-radius: .2em;
   background: var(--eco-primary);
 }
 
-.module-panels > .module-worst > i {
+.module-worst .module-tag {
   background: #ff4747;
 }
 
-.module-panels .module-column {
-  position: absolute;
-  inset: auto calc(10 * var(--unit)) calc(10 * var(--unit));
-  height: calc(62 * var(--unit));
-}
-
-.module-panels .module-column .module-row {
-  gap: calc(1.5 * var(--unit));
-}
-
-/* Four topics on an image. */
+/* Topics on an image. */
 .module-cards {
+  display: flex;
   align-items: center;
-  padding: 0 calc(16 * var(--unit));
+  justify-content: center;
   border-radius: var(--gap);
-  background: radial-gradient(circle at 0 calc(40 * var(--unit)), #0000 calc(112 * var(--unit)), #525252 0 calc(210 * var(--unit)), #0000 0) #3d3d3d;
+}
+
+.module-cards:first-child {
+  background: radial-gradient(circle at 0 20%, #0000 9em, #525252 0 16em, #0000 0) #3d3d3d;
 }
 
 .module-card {
-  height: calc(105 * var(--unit));
+  width: 20%;
+  height: 56%;
+  background: #2b2b2b;
 }
 
 .module-card b {
   display: grid;
   place-items: center;
-  width: calc(48 * var(--unit));
-  height: calc(48 * var(--unit));
+  width: 2.4em;
+  height: 2.4em;
   border-radius: 50%;
   background: var(--eco-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .module-row,
-  .module-block {
-    animation: none;
-  }
+  .module-block { animation: none; }
+  .module-state:not(:first-child) { display: none; }
 }
 
 /* The loading animation of the ECO logo. */
