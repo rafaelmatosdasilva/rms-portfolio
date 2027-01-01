@@ -37,7 +37,7 @@ export type Guide = {
     sizes: Record<string, number>
     weights: Record<string, number>
     /** What the largest style says, a word of the project, and how long it is at a font size of 1. Measure it again when it changes. */
-    word: { text: string; width: number }
+    word: { text: string; width: number; /** In the main colour on every screen, and not only on phones. */ main?: boolean }
     /** The five text styles, from the largest. The others are the same two letters on one line below the word, in proportion to it. */
     styles: { size: string; weight: string; font?: 'text' }[]
   }
@@ -288,7 +288,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         </div>
         <div className="guide-scale" ref={scale} style={{ '--length': type.word.width } as CSSProperties}>
           {step(largest)}
-          <p className="guide-word" style={sample(largest)}>{type.word.text}</p>
+          <p className="guide-word" data-main={type.word.main} style={sample(largest)}>{type.word.text}</p>
           <div className="guide-steps">
             {steps.map(style => (
               <div key={style.size}>
@@ -345,7 +345,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         heading={spec(type.styles[3])}
         body={spec(type.styles[4])}
         font={title.family}
-        corner={corners[1].radius ?? '0px'}
+        corner={corners[0].radius ?? '0px'}
       /> : <>
       {reels && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
 

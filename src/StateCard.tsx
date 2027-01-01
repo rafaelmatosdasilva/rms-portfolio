@@ -167,7 +167,7 @@ export default function StateCard({ states, label, icons, main, surface, ground,
             <div className="state-scale"><p>{state.scale.map(value => <i key={value} style={{ background: value }} />)}</p><svg viewBox="0 0 26 13" aria-hidden><path d="M13 0L26 13H0z" /></svg></div>
             <p className="state-action"><b>{state.action}</b></p>
             <p className="state-message"><span>{head.message[0]}<br />{head.message[1]}</span><i /></p>
-            <p className="state-done">Done</p>
+            <p className="state-done"><b>Done</b></p>
           </div>
           <div aria-hidden>
             <p className="state-note" data-side="left" data-for="main">{color(main)}</p>

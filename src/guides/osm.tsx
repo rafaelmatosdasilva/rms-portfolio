@@ -100,7 +100,7 @@ export const osmGuide: Guide = {
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 30, s: 18 },
     weights: { thin: 100, light: 300, regular: 400 },
-    word: { text: 'HAMMER', width: 3.92 },
+    word: { text: 'HAMMER', width: 3.92, main: true },
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'light' },
@@ -121,7 +121,7 @@ export const osmGuide: Guide = {
   specimen: { states },
   matrix: { action: 'Automatic', other: 'Manual', label: 'Speed', option: 'Power', item: 'Session', value: '43', detail: '17:43', icons: ['manual', 'play', 'statistics'] },
   components: {
-    corners: [{ name: 'corner-card', radius: '3px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
+    corners: [{ name: 'corner-card', radius: '20px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-alert', shadow: '0 14px 28px #000000b3' }],
     kit,
   },

@@ -2524,6 +2524,8 @@ nav[data-name='Navigation'] {
   line-height: 1.1;
   letter-spacing: -.02em;
   white-space: nowrap;
+
+  &[data-main] { color: var(--signal); }
 }
 
 .guide-steps {
@@ -4032,20 +4034,24 @@ nav[data-name='Navigation'] {
   .state-scale { translate: 0 calc(36 * var(--unit)); }
 }
 
+/* The buttons of the card, one filled and one with an outline. */
+:is(.state-action, .state-done) b {
+  display: inline-block;
+  border-radius: 99px;
+  font-size: calc(var(--body) * var(--pixel));
+  font-weight: var(--body-weight);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
 .state-action {
   top: calc(410 * var(--unit));
 
   b {
-    display: inline-block;
     padding: calc(17 * var(--unit)) calc(38 * var(--unit));
-    border-radius: var(--corner);
     background: var(--ground);
     box-shadow: 0 1px 4px #0000004d;
-    font-size: calc(var(--body) * var(--pixel));
-    font-weight: var(--body-weight);
-    line-height: 1.1;
-    text-transform: uppercase;
-    color: var(--ink);
   }
 }
 
@@ -4060,14 +4066,14 @@ nav[data-name='Navigation'] {
 }
 
 .state-done {
-  top: calc(492 * var(--unit));
-  padding-right: calc(48 * var(--unit));
-  font-size: calc(var(--body) * var(--pixel));
-  font-weight: var(--body-weight);
-  line-height: 1.2;
+  top: calc(482 * var(--unit));
+  padding-right: calc(28 * var(--unit));
   text-align: right;
-  text-transform: uppercase;
-  color: var(--ink);
+
+  b {
+    padding: calc(10 * var(--unit)) calc(26 * var(--unit));
+    border: var(--line) solid var(--lead);
+  }
 }
 
 :is(.state-name, .state-action, .state-message, .state-done, .state-note) {
