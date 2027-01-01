@@ -2,13 +2,14 @@
 
 /* The six corners of the site. Marks and dividers, crop marks and small videos, grid tiles, larger images and testimonials,
    buttons, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
-   space between them, unless there is enough space for both to stand alone. Every button has the same corner. */
+   space between them, unless there is enough space for both to stand alone. Every primary button has the same corner, and so has every secondary one. */
 @theme static {
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
   --radius-button: 12px;
+  --radius-button-secondary: 32px;
   --radius-xl: 36px;
 }
 
@@ -1805,13 +1806,6 @@ nav[data-name='Navigation'] {
 [data-name='Button/Secondary'] {
   transition: background-color 200ms ease-out, scale 300ms cubic-bezier(.215, .61, .355, 1);
 
-  /* It is 32px high and still takes a touch on 48px. */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
-
   @media (hover: hover) {
     &:hover {
       background-color: #3a3a3ae6;
@@ -2118,7 +2112,7 @@ nav[data-name='Navigation'] {
     width: 48px;
     height: 48px;
     translate: -50% -50%;
-    border-radius: var(--radius-button);
+    border-radius: var(--radius-button-secondary);
     background: #242424;
     cursor: ew-resize;
     transition: background-color 200ms ease-out;
