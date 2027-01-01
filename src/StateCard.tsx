@@ -50,7 +50,7 @@ const ease = (part: number) => part < .5 ? 4 * part ** 3 : 1 - (2 - 2 * part) **
 const duration = 700
 
 /** A real component of the project, large, with the tokens it is made of, in Mode Dark as the rest of the page. A ruler goes through its
-    states, and they go by on their own until someone takes it. */
+    states, and it moves with the scroll until someone takes it, as in Compare.tsx. */
 export default function StateCard({ states, label, icons, main, surface, ground, ink, display, heading, body, font, corner }: StateCardProps) {
   const root = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
@@ -68,7 +68,6 @@ export default function StateCard({ states, label, icons, main, surface, ground,
     const { signal } = events
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     let counting = 0
-    let timer: number | undefined
     let taken = false
 
     const go = (index: number) => {
@@ -92,7 +91,7 @@ export default function StateCard({ states, label, icons, main, surface, ground,
     const point = (place: number) => element.style.setProperty('--place', String(place))
     const stop = () => {
       taken = true
-      clearInterval(timer)
+      delete element.dataset.held
     }
     const pick = (index: number) => {
       stop()
@@ -112,8 +111,8 @@ export default function StateCard({ states, label, icons, main, surface, ground,
       if (!start.moved) {
         start.moved = true
         element.setPointerCapture(event.pointerId)
-        element.dataset.held = ''
         stop()
+        element.dataset.held = ''
       }
       point(place(event))
       go(Math.round(place(event)))
@@ -129,19 +128,24 @@ export default function StateCard({ states, label, icons, main, surface, ground,
     element.addEventListener('pointerup', release, { signal })
     element.addEventListener('pointercancel', release, { signal })
 
-    const observer = new IntersectionObserver(([{ isIntersecting }]) => {
-      clearInterval(timer)
-      if (isIntersecting && !taken && !still) timer = window.setInterval(() => {
-        const next = (now.current + 1) % states.length
-        go(next)
-        point(next)
-      }, 3000)
-    }, { threshold: .5 })
-    observer.observe(element.querySelector('.state-stage')!)
+    // From when the ruler comes in until the card starts to leave at the top. The handle slows down at each mark, so it seldom stops in between.
+    const scroll = () => {
+      if (taken || still || !element.offsetHeight) return
+      const { top, height } = element.getBoundingClientRect()
+      const from = innerHeight * 1.15 - height
+      const to = (innerHeight - height) / 2 - height * .16
+      const way = clamp((from - top) / (from - to), 1) * (states.length - 1)
+      const passed = Math.floor(way)
+      element.dataset.held = ''
+      point(passed + ease(way - passed))
+      go(Math.round(way))
+    }
+    addEventListener('scroll', scroll, { signal, passive: true })
+    const size = new ResizeObserver(scroll)
+    size.observe(element)
     return () => {
       events.abort()
-      observer.disconnect()
-      clearInterval(timer)
+      size.disconnect()
       cancelAnimationFrame(counting)
     }
   }, [states])
