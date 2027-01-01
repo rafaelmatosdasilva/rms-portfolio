@@ -44,13 +44,13 @@ function IconHashtag({ className }: { className?: string }) {
 
 /** Clients and colleagues, in the words of their LinkedIn recommendations. */
 const clients = {
-  andre: { name: 'André Ferreira', role: 'CEO at OSM', photo: '/assets/optimized/676541f2f62e7aad91770ceaf8fe620898638bd2.webp', quote: 'I’ve been working with Rafael more than 10 years now. He’s definitely a skilled designer with a great attention to detail.' },
-  pravin: { name: 'Pravin Paratey', role: 'Co-founder and CTO at Kaizan', photo: '/assets/optimized/d4c0932820492a0d2d16afaac3ae0f6b21a86495.webp', quote: 'His work is good and he is efficient at delivery. He built a solid design system that was easy for developers to use and expand on.' },
-  glen: { name: 'Glen Calvert', role: 'CEO at Kaizan', photo: '/assets/optimized/1623b821e6e5738eab2d4399937efbc69e67e462.webp', quote: 'He helped Kaizan significantly in defining our visual identity, the UI, design system for our application. Highly recommended.' },
-  pedro: { name: 'Pedro Coutinho', role: 'Managing Partner at Transatlantic Highway Ventures', photo: '/assets/optimized/09dcd165291b3acc287aa2cc8596ba9f6ed256c9.webp', quote: 'I’ve had the pleasure of working with Rafael for over 10 years, and he remains my go-to Branding and UI Designer for any project I’m involved with.' },
-  nicolas: { name: 'Nicolas Blanchot', role: 'Director at Radiant Duck', photo: '/assets/optimized/a852df64aa46a5beee6480219c2f4b3b3a15ebd9.webp', quote: 'His long experience as a designer allowed him to ask the right questions, challenge assumptions and better understand the real user needs.' },
-  donovan: { name: 'Donovan Fowke', role: 'Fractional CMO', photo: '/assets/optimized/54fe8c76904edd620d5cb0d993e19c2c53ecb145.webp', quote: 'Rafael is a talented UI/UX designer. He delivers precision, high quality design, and thoughtfulness to crafting the user experience.' },
-};
+  andre: { name: 'André Ferreira', flag: 'pt', role: 'CEO at OSM', photo: '/assets/optimized/676541f2f62e7aad91770ceaf8fe620898638bd2.webp', quote: 'I’ve been working with Rafael more than 10 years now. He’s definitely a skilled designer with a great attention to detail.' },
+  pravin: { name: 'Pravin Paratey', flag: 'gb', role: 'Co-founder and CTO at Kaizan', photo: '/assets/optimized/d4c0932820492a0d2d16afaac3ae0f6b21a86495.webp', quote: 'His work is good and he is efficient at delivery. He built a solid design system that was easy for developers to use and expand on.' },
+  glen: { name: 'Glen Calvert', flag: 'gb', role: 'CEO at Kaizan', photo: '/assets/optimized/1623b821e6e5738eab2d4399937efbc69e67e462.webp', quote: 'He helped Kaizan significantly in defining our visual identity, the UI, design system for our application. Highly recommended.' },
+  pedro: { name: 'Pedro Coutinho', flag: 'pt', role: 'Managing Partner at Transatlantic Highway Ventures', photo: '/assets/optimized/09dcd165291b3acc287aa2cc8596ba9f6ed256c9.webp', quote: 'I’ve had the pleasure of working with Rafael for over 10 years, and he remains my go-to Branding and UI Designer for any project I’m involved with.' },
+  nicolas: { name: 'Nicolas Blanchot', flag: 'fr', role: 'Director at Radiant Duck', photo: '/assets/optimized/a852df64aa46a5beee6480219c2f4b3b3a15ebd9.webp', quote: 'His long experience as a designer allowed him to ask the right questions, challenge assumptions and better understand the real user needs.' },
+  donovan: { name: 'Donovan Fowke', flag: 'ca', role: 'Fractional CMO', photo: '/assets/optimized/54fe8c76904edd620d5cb0d993e19c2c53ecb145.webp', quote: 'Rafael is a talented UI/UX designer. He delivers precision, high quality design, and thoughtfulness to crafting the user experience.' },
+} as const;
 
 const clientSizes = {
   mobile: { card: 'w-[296px] p-[24px]', row: 'gap-[8px]', photo: 'size-[56px]', name: 'text-[15px] leading-[22px]', text: 'text-[14px] leading-[20px]' },
@@ -60,7 +60,7 @@ const clientSizes = {
 };
 
 function Client({ who, size }: { who: keyof typeof clients; size: keyof typeof clientSizes }) {
-  const { name, role, photo, quote } = clients[who];
+  const { name, flag, role, photo, quote } = clients[who];
   const style = clientSizes[size];
   return (
     <div className={`flex shrink-0 flex-col gap-[16px] rounded-lg bg-[var(--session-card)] font-['Manrope:Regular',sans-serif] text-[#ffffffe0] ${style.card}`} data-name={name}>
@@ -69,7 +69,7 @@ function Client({ who, size }: { who: keyof typeof clients; size: keyof typeof c
           <img alt="" className="pointer-events-none size-full object-cover" src={photo} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className={`font-['Manrope:Bold',sans-serif] font-bold text-[var(--session-color)] ${style.name}`}>{name}</p>
+          <p className={`font-['Manrope:Bold',sans-serif] font-bold text-[var(--session-color)] ${style.name}`}>{name}<Flag code={flag} /></p>
           <p className={`font-[650] opacity-64 ${style.text}`}>{role}</p>
         </div>
       </div>
