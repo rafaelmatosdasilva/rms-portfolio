@@ -2640,6 +2640,8 @@ nav[data-name='Navigation'] {
   & > .guide-box { min-height: 0; }
   & > .guide-box:first-child { grid-area: 1 / 1 / -1 / -1; }
   & > .guide-box:last-child { grid-area: 2 / 2; }
+  /* Long values of Mode Light go on to a new line before they reach Mode Dark. */
+  & > .guide-box:first-child p { max-width: calc(50% - 10px); }
 }
 
 .guide-letter {
