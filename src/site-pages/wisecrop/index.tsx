@@ -245,7 +245,7 @@ function HeaderLanguageMobile() {
         Visual Language
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full">
-        Reading the farm through <Highlight color="var(--wisecrop-primary)">color</Highlight>
+        Making farm data easy to <Highlight color="var(--wisecrop-primary)">read</Highlight>
       </h3>
     </div>
   );
@@ -259,7 +259,7 @@ function LanguageMobile() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderLanguageMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full">
-              Farm data comes from many sources, and each one has its own color. Blue carries water, yellow the sun, and red what needs attention, while green belongs to the brand and its actions. One typeface and one family of icons connect weather, irrigation, and nutrition, helping farmers read the field at a glance.
+              The visual language connects nature with data, turning complex readings into something farmers recognize. Icons drawn from the field, simple typography, and modular components share the same voice across weather, irrigation, and nutrition. Color tells each source apart, helping farmers decide at a glance.
             </p>
           </div>
         </div>
@@ -273,10 +273,10 @@ function HeaderMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I172:163252;172:65869">
       <h2 className="block leading-[22px] relative shrink-0 text-[var(--wisecrop-primary)] text-[15px] w-full" data-node-id="I172:163252;50:48282">
-        Weather prediction
+        Product
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I172:163252;50:48283">
-        Knowing the field before conditions change
+        One system from forecast to <Highlight color="var(--wisecrop-primary)">harvest</Highlight>
       </h3>
     </div>
   );
@@ -294,7 +294,7 @@ function WeatherMobile() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163252;172:65781">
-              Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
+              The platform turns this visual language into one design system for weather, irrigation, and nutrition. AI forecasting combined with on-site sensors delivers predictions for each parcel. Shared icons, charts, and controls make every new area feel familiar from the start.
             </p>
           </div>
         </div>
@@ -331,7 +331,7 @@ function HeaderMobile1() {
         Monitoring and control
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I172:163260;50:48283">
-        Controlling the farm without leaving the phone
+        Controlling the farm without leaving the <Highlight color="var(--wisecrop-primary)">phone</Highlight>
       </h3>
     </div>
   );
@@ -403,7 +403,7 @@ function HeaderMobile2() {
         Nutritional analysis
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I396:15235;50:48283">
-        Turning soil data into crop decisions
+        Turning soil data into crop <Highlight color="var(--wisecrop-primary)">decisions</Highlight>
       </h3>
     </div>
   );
@@ -473,7 +473,7 @@ function HeaderMobile3() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I172:163270;67:1270184;50:48283">
-        One platform built for every farm application
+        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
       </h3>
     </div>
   );
@@ -1034,7 +1034,7 @@ function HeaderLanguageTablet() {
         Visual Language
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full">
-        Reading the farm through <Highlight color="var(--wisecrop-primary)">color</Highlight>
+        Making farm data easy to <Highlight color="var(--wisecrop-primary)">read</Highlight>
       </h3>
     </div>
   );
@@ -1048,7 +1048,7 @@ function LanguageTablet() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderLanguageTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full">
-              Farm data comes from many sources, and each one has its own color. Blue carries water, yellow the sun, and red what needs attention, while green belongs to the brand and its actions. One typeface and one family of icons connect weather, irrigation, and nutrition, helping farmers read the field at a glance.
+              The visual language connects nature with data, turning complex readings into something farmers recognize. Icons drawn from the field, simple typography, and modular components share the same voice across weather, irrigation, and nutrition. Color tells each source apart, helping farmers decide at a glance.
             </p>
           </div>
         </div>
@@ -1062,10 +1062,10 @@ function HeaderTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I172:163227;172:65869">
       <h2 className="block leading-[27px] relative shrink-0 text-[var(--wisecrop-primary)] text-[17px] w-full" data-node-id="I172:163227;50:48282">
-        Weather prediction
+        Product
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I172:163227;50:48283">
-        Knowing the field before conditions change
+        One system from forecast to <Highlight color="var(--wisecrop-primary)">harvest</Highlight>
       </h3>
     </div>
   );
@@ -1083,7 +1083,7 @@ function WeatherTablet() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163227;172:65781">
-              Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
+              The platform turns this visual language into one design system for weather, irrigation, and nutrition. AI forecasting combined with on-site sensors delivers predictions for each parcel. Shared icons, charts, and controls make every new area feel familiar from the start.
             </p>
           </div>
         </div>
@@ -1120,7 +1120,7 @@ function HeaderTablet1() {
         Monitoring and control
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I172:163235;50:48283">
-        Controlling the farm without leaving the phone
+        Controlling the farm without leaving the <Highlight color="var(--wisecrop-primary)">phone</Highlight>
       </h3>
     </div>
   );
@@ -1172,7 +1172,7 @@ function HeaderTablet2() {
         Nutritional analysis
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I396:15227;50:48283">
-        Turning soil data into crop decisions
+        Turning soil data into crop <Highlight color="var(--wisecrop-primary)">decisions</Highlight>
       </h3>
     </div>
   );
@@ -1222,7 +1222,7 @@ function HeaderTablet3() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I172:163245;67:1270184;50:48283">
-        One platform built for every farm application
+        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
       </h3>
     </div>
   );
@@ -1783,7 +1783,7 @@ function HeaderLanguageLaptop() {
         Visual Language
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full">
-        Reading the farm through <Highlight color="var(--wisecrop-primary)">color</Highlight>
+        Making farm data easy to <Highlight color="var(--wisecrop-primary)">read</Highlight>
       </h3>
     </div>
   );
@@ -1797,7 +1797,7 @@ function LanguageLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLanguageLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full">
-              Farm data comes from many sources, and each one has its own color. Blue carries water, yellow the sun, and red what needs attention, while green belongs to the brand and its actions. One typeface and one family of icons connect weather, irrigation, and nutrition, helping farmers read the field at a glance.
+              The visual language connects nature with data, turning complex readings into something farmers recognize. Icons drawn from the field, simple typography, and modular components share the same voice across weather, irrigation, and nutrition. Color tells each source apart, helping farmers decide at a glance.
             </p>
           </div>
         </div>
@@ -1811,10 +1811,10 @@ function HeaderLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I172:163202;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[var(--wisecrop-primary)] text-[18px] w-full" data-node-id="I172:163202;50:48282">
-        Weather prediction
+        Product
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I172:163202;50:48283">
-        Knowing the field before conditions change
+        One system from forecast to <Highlight color="var(--wisecrop-primary)">harvest</Highlight>
       </h3>
     </div>
   );
@@ -1832,7 +1832,7 @@ function WeatherLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163202;172:65781">
-              Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
+              The platform turns this visual language into one design system for weather, irrigation, and nutrition. AI forecasting combined with on-site sensors delivers predictions for each parcel. Shared icons, charts, and controls make every new area feel familiar from the start.
             </p>
           </div>
         </div>
@@ -1869,7 +1869,7 @@ function HeaderLaptop1() {
         Monitoring and control
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I172:163210;50:48283">
-        Controlling the farm without leaving the phone
+        Controlling the farm without leaving the <Highlight color="var(--wisecrop-primary)">phone</Highlight>
       </h3>
     </div>
   );
@@ -1940,7 +1940,7 @@ function HeaderLaptop2() {
         Nutritional analysis
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I396:15219;50:48283">
-        Turning soil data into crop decisions
+        Turning soil data into crop <Highlight color="var(--wisecrop-primary)">decisions</Highlight>
       </h3>
     </div>
   );
@@ -2009,7 +2009,7 @@ function HeaderLaptop3() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I172:163220;67:1270184;50:48283">
-        One platform built for every farm application
+        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
       </h3>
     </div>
   );
@@ -2558,7 +2558,7 @@ function HeaderLanguageDesktop() {
         Visual Language
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full">
-        Reading the farm through <Highlight color="var(--wisecrop-primary)">color</Highlight>
+        Making farm data easy to <Highlight color="var(--wisecrop-primary)">read</Highlight>
       </h3>
     </div>
   );
@@ -2572,7 +2572,7 @@ function LanguageDesktop() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderLanguageDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full">
-              Farm data comes from many sources, and each one has its own color. Blue carries water, yellow the sun, and red what needs attention, while green belongs to the brand and its actions. One typeface and one family of icons connect weather, irrigation, and nutrition, helping farmers read the field at a glance.
+              The visual language connects nature with data, turning complex readings into something farmers recognize. Icons drawn from the field, simple typography, and modular components share the same voice across weather, irrigation, and nutrition. Color tells each source apart, helping farmers decide at a glance.
             </p>
           </div>
         </div>
@@ -2586,10 +2586,10 @@ function HeaderDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I172:163177;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[var(--wisecrop-primary)] text-[18px] w-full" data-node-id="I172:163177;50:48282">
-        Weather prediction
+        Product
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I172:163177;50:48283">
-        Knowing the field before conditions change
+        One system from forecast to <Highlight color="var(--wisecrop-primary)">harvest</Highlight>
       </h3>
     </div>
   );
@@ -2607,7 +2607,7 @@ function WeatherDesktop() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163177;172:65781">
-              Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
+              The platform turns this visual language into one design system for weather, irrigation, and nutrition. AI forecasting combined with on-site sensors delivers predictions for each parcel. Shared icons, charts, and controls make every new area feel familiar from the start.
             </p>
           </div>
         </div>
@@ -2644,7 +2644,7 @@ function HeaderDesktop1() {
         Monitoring and control
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I172:163185;50:48283">
-        Controlling the farm without leaving the phone
+        Controlling the farm without leaving the <Highlight color="var(--wisecrop-primary)">phone</Highlight>
       </h3>
     </div>
   );
@@ -2715,7 +2715,7 @@ function HeaderDesktop2() {
         Nutritional analysis
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I396:15211;50:48283">
-        Turning soil data into crop decisions
+        Turning soil data into crop <Highlight color="var(--wisecrop-primary)">decisions</Highlight>
       </h3>
     </div>
   );
@@ -2784,7 +2784,7 @@ function HeaderDesktop3() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I172:163195;67:1270184;50:48283">
-        One platform built for every farm application
+        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
       </h3>
     </div>
   );

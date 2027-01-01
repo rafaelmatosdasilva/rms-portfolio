@@ -61,6 +61,8 @@ export type Guide = {
   iconBackground: string
   /** The colour of the large icon, when it is not the main one. */
   iconColor?: string
+  /** What the large icon is filled with, when it is not only lines. */
+  iconFill?: string
   /** The second colour of icons with two. */
   iconAccent?: string
   /** What the icons are like. */
@@ -136,7 +138,7 @@ const Icons = ({ icons, large, ring }: { icons: Icon[]; large: string; ring: str
   <ul className="guide-icons">
     {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, shapes, solid, width, signal, accent }) => (
       <li key={name}>
-        <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}>{shapes ? <DrawnIcon shapes={shapes} /> : <path className={solid ? 'guide-solid' : undefined} style={width ? { strokeWidth: width } : undefined} d={solid || width ? path : ring + path} />}{accent && <path className="guide-accent" d={accent} />}</svg>
+        <svg viewBox={shapes ? '-3.6 -3.6 55.2 55.2' : '0 0 48 48'} aria-hidden data-signal={signal}>{shapes ? <DrawnIcon shapes={shapes} /> : <path className={solid ? 'guide-solid' : undefined} style={width ? { strokeWidth: width } : undefined} d={solid || width ? path : ring + path} />}{accent && <path className="guide-accent" d={accent} />}</svg>
         <span>{name}</span>
       </li>
     ))}
@@ -280,7 +282,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
               </g>
               <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
               <g transform={`translate(${shrink(0)} ${shrink(0)}) scale(${drawn})`}>
-                <path d={drawing} />
+                <path d={drawing} style={guide.iconFill ? { fill: guide.iconFill } : undefined} />
                 {large.accent && <path className="guide-accent" d={large.accent} />}
                 <path className="guide-center" d={drawing + (large.accent ?? '')} />
               </g>
