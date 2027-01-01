@@ -210,7 +210,7 @@ function TextContainerMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[2px] items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I2024:16388;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[22px] whitespace-nowrap" data-node-id="I2024:16388;67:1270103;17:9093">
-        <CountUp>4.438</CountUp>
+        <CountUp>4,438</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I2024:16388;67:1270103;17:9101">
         minutes together
@@ -807,7 +807,7 @@ function TextContainerTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I2024:16377;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] whitespace-nowrap" data-node-id="I2024:16377;67:1270103;17:9093">
-        <CountUp>4.438</CountUp>
+        <CountUp>4,438</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I2024:16377;67:1270103;17:9101">
         minutes together
@@ -1400,7 +1400,7 @@ function TextContainerLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I2024:16366;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] mb-[-6px] relative shrink-0 text-[#ffffffe0] text-[33px] whitespace-nowrap" data-node-id="I2024:16366;67:1270103;17:9093">
-        <CountUp>4.438</CountUp>
+        <CountUp>4,438</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I2024:16366;67:1270103;17:9101">
         minutes together
@@ -1993,7 +1993,7 @@ function TextContainerDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col items-center justify-center relative shrink-0 text-center w-full" data-name="Text Container" data-node-id="I2024:16355;67:1270103;17:9092">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] mb-[-3px] relative shrink-0 text-[#ffffffe0] text-[35px] whitespace-nowrap" data-node-id="I2024:16355;67:1270103;17:9093">
-        <CountUp>4.438</CountUp>
+        <CountUp>4,438</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I2024:16355;67:1270103;17:9101">
         minutes together

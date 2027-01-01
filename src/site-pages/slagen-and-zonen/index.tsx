@@ -348,7 +348,7 @@ function WebsiteMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I160:3645;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I160:3645;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -543,7 +543,7 @@ function TitleMobile() {
       <h3 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I486:6544;13:7656">
         ECO - Economia Online
       </h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I486:6544;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I486:6544;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
     </div>
   );
 }
@@ -939,7 +939,7 @@ function WebsiteTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3640;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3640;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -1134,7 +1134,7 @@ function TitleTablet() {
       <h3 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I486:6543;13:7656">
         ECO - Economia Online
       </h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I486:6543;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I486:6543;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
     </div>
   );
 }
@@ -1549,7 +1549,7 @@ function WebsiteLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3635;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3635;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -1756,7 +1756,7 @@ function TitleLaptop() {
       <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I486:6542;23:3011">
         ECO - Economia Online
       </h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I486:6542;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I486:6542;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
     </div>
   );
 }
@@ -2147,7 +2147,7 @@ function WebsiteDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3630;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in-person experience.`}</p>
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3630;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
         </div>
       </div>
@@ -2354,7 +2354,7 @@ function TitleDesktop() {
       <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I486:6541;23:3011">
         ECO - Economia Online
       </h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I486:6541;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I486:6541;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
     </div>
   );
 }

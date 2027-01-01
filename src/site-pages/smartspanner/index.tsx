@@ -536,7 +536,7 @@ function ProductDesignMobile() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I60:709952;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
           </div>
         </div>
@@ -746,7 +746,7 @@ function DetailOutcomesMobile() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile3 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I83:87136;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -774,7 +774,7 @@ function TitleMobile() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I195:315314;13:7657">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
     </div>
   );
@@ -1366,7 +1366,7 @@ function ProductDesignTablet() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709937;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
           </div>
         </div>
@@ -1576,7 +1576,7 @@ function DetailOutcomesTablet() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet3 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87135;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -1604,7 +1604,7 @@ function TitleTablet() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I195:315313;13:7657">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
     </div>
   );
@@ -2211,7 +2211,7 @@ function ProductDesignLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709922;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
           </div>
         </div>
@@ -2421,7 +2421,7 @@ function DetailOutcomesLaptop() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop3 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87134;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -2461,7 +2461,7 @@ function TitleLaptop() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I195:315312;1:61">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
     </div>
   );
@@ -3049,7 +3049,7 @@ function ProductDesignDesktop() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709967;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
           </div>
         </div>
@@ -3259,7 +3259,7 @@ function DetailOutcomesDesktop() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop3 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87133;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -3299,7 +3299,7 @@ function TitleDesktop() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I195:315311;1:61">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
     </div>
   );

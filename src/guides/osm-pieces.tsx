@@ -18,13 +18,15 @@ const Icon = ({ name, x, color = red }: { name: string; x: number; color?: strin
   const size = 42
   return <path d={icon?.path} transform={`translate(${x - size / 2} ${32 - size / 2}) scale(${size / 48})`} fill={line ? 'none' : color} stroke={line ? color : undefined} strokeWidth={line} strokeLinecap="round" strokeLinejoin="round" />
 }
+/** Outlines and arrows are as thick as the lines of the icons. */
+const thick = 1.5
 const Pill = ({ x = 0, width = 272, line, fill = 'none' }: { x?: number; width?: number; line?: string; fill?: string }) => {
-  const edge = line ? .75 : 0
-  return <rect x={x + edge} y={edge} width={width - edge * 2} height={64 - edge * 2} rx={32 - edge} fill={fill} stroke={line} strokeWidth="1.5" />
+  const edge = line ? thick / 2 : 0
+  return <rect x={x + edge} y={edge} width={width - edge * 2} height={64 - edge * 2} rx={32 - edge} fill={fill} stroke={line} strokeWidth={thick} />
 }
 /** The head of an arrow. It stands a little towards its point, where the eye puts the middle. */
 const Arrow = ({ x, back, color = light }: { x: number; back?: boolean; color?: string }) => (
-  <path d={back ? `M${x + 2.5} 25L${x - 5} 32L${x + 2.5} 39` : `M${x - 2.5} 25L${x + 5} 32L${x - 2.5} 39`} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  <path d={back ? `M${x + 2.5} 25L${x - 5} 32L${x + 2.5} 39` : `M${x - 2.5} 25L${x + 5} 32L${x - 2.5} 39`} fill="none" stroke={color} strokeWidth={thick} strokeLinecap="round" strokeLinejoin="round" />
 )
 
 
@@ -32,10 +34,10 @@ const Arrow = ({ x, back, color = light }: { x: number; back?: boolean; color?: 
 const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the speed', art: () => <>
     <Pill width={64} line={red} />
-    <path d="M22 32H42" stroke={red} strokeWidth="2" strokeLinecap="round" />
+    <path d="M22 32H42" stroke={red} strokeWidth={thick} strokeLinecap="round" />
     <Words x={136} y={46} size="large" anchor="middle">43</Words>
     <Pill x={208} width={64} line={red} />
-    <path d="M230 32H250M240 22V42" stroke={red} strokeWidth="2" strokeLinecap="round" />
+    <path d="M230 32H250M240 22V42" stroke={red} strokeWidth={thick} strokeLinecap="round" />
   </> },
   { name: 'the kinds of work', art: () => <>
     <Pill fill={raised} />

@@ -85,7 +85,7 @@ function TextMobile() {
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[33px] max-w-[600px] relative shrink-0 text-[#ffffffe0] text-[30px] w-full" data-node-id="I61:770285;24:82919">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h1>
     </div>
   );
@@ -212,7 +212,7 @@ function ContainerMobile() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770285;51:86342">
-            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life-saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
           </p>
           <ListMobile />
         </div>
@@ -304,7 +304,7 @@ function HeaderMobile1() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I61:770299;50:48283">
-        Clear access to <Highlight color="var(--cpr-circulation-red)">life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-circulation-red)">life‑saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -322,7 +322,7 @@ function ContainerMobile2() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770299;172:65781">
-              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
+              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
         </div>
@@ -479,7 +479,7 @@ function TextMobile1() {
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[33px] min-w-full relative shrink-0 text-[#ffffffe0] text-[28px] text-center w-[min-content]" data-node-id="I67:1267747;67:1270106;48:42585">
-        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real-world impact of our work.
+        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real‑world impact of our work.
       </p>
     </div>
   );
@@ -725,7 +725,7 @@ function TextTablet() {
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[60px] max-w-[792px] relative shrink-0 text-[#ffffffe0] text-[57px] w-full" data-node-id="I61:770254;24:82919">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h1>
     </div>
   );
@@ -852,7 +852,7 @@ function ContainerTablet() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[32px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770254;51:86342">
-            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life-saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
           </p>
           <ListTablet />
         </div>
@@ -944,7 +944,7 @@ function HeaderTablet1() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I61:770268;50:48283">
-        Clear access to <Highlight color="var(--cpr-circulation-red)">life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-circulation-red)">life‑saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -962,7 +962,7 @@ function ContainerTablet2() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770268;172:65781">
-              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
+              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
         </div>
@@ -1099,7 +1099,7 @@ function TextTablet1() {
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[52px] min-w-full relative shrink-0 text-[#ffffffe0] text-[48px] text-center w-[min-content]" data-node-id="I67:1267746;67:1270106;48:42585">
-        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real-world impact of our work.
+        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real‑world impact of our work.
       </p>
     </div>
   );
@@ -1345,7 +1345,7 @@ function TextLaptop() {
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[72px] max-w-[860px] relative shrink-0 text-[#ffffffe0] text-[68px] w-full" data-node-id="I61:770223;24:82919">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h1>
     </div>
   );
@@ -1472,7 +1472,7 @@ function ContainerLaptop() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770223;51:86342">
-            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life-saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
           </p>
           <ListLaptop />
         </div>
@@ -1564,7 +1564,7 @@ function HeaderLaptop1() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I61:770237;50:48283">
-        Clear access to <Highlight color="var(--cpr-circulation-red)">life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-circulation-red)">life‑saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -1582,7 +1582,7 @@ function MainContainerLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770237;172:65781">
-              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
+              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
         </div>
@@ -1738,7 +1738,7 @@ function TextLaptop1() {
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[64px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] text-center w-[min-content]" data-node-id="I67:1267745;67:1270106;48:42585">
-        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real-world impact of our work.
+        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real‑world impact of our work.
       </p>
     </div>
   );
@@ -1973,7 +1973,7 @@ function TextDesktop() {
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[89px] max-w-[1080px] relative shrink-0 text-[#ffffffe0] text-[84px] w-full" data-node-id="I61:770192;24:82919">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h1>
     </div>
   );
@@ -2098,7 +2098,7 @@ function ContainerDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative shrink-0 w-[1568px] z-[1]" data-name="Container" data-node-id="I61:770192;68:6790">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770192;51:86342">
-        Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life-saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+        Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
       </p>
       <ListDesktop />
     </div>
@@ -2188,7 +2188,7 @@ function HeaderDesktop1() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I61:770206;50:48283">
-        Clear access to <Highlight color="var(--cpr-circulation-red)">life-saving</Highlight> knowledge
+        Clear access to <Highlight color="var(--cpr-circulation-red)">life‑saving</Highlight> knowledge
       </h3>
     </div>
   );
@@ -2206,7 +2206,7 @@ function ContainerDesktop2() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770206;172:65781">
-              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E-commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
+              The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
             </p>
           </div>
         </div>
@@ -2362,7 +2362,7 @@ function TextDesktop1() {
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[70px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] text-center w-[min-content]" data-node-id="I67:1267744;67:1270106;48:42585">
-        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real-world impact of our work.
+        Through thoughtful synthesis, our brand now gives form to our mission, responsibility, and real‑world impact of our work.
       </p>
     </div>
   );

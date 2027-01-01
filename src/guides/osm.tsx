@@ -107,7 +107,7 @@ export const osmGuide: Guide = {
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'light' },
-      { size: 'l', weight: 'thin' },
+      { size: 'l', weight: 'light' },
       { size: 'm', weight: 'regular' },
       { size: 's', weight: 'regular' },
       { size: 'xs', weight: 'medium' },

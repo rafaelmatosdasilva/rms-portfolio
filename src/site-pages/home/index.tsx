@@ -671,7 +671,7 @@ function TitleMobile() {
       <h2 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I97:47407;13:7656">
         ECO - Economia Online
       </h2>
-      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47407;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47407;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -998,7 +998,7 @@ function TitleMobile4() {
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I61:771519;13:7657">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h3>
     </div>
   );
@@ -1860,7 +1860,7 @@ function TitleTablet() {
       <h2 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I97:47406;13:7656">
         ECO - Economia Online
       </h2>
-      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47406;13:7657">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47406;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -2187,7 +2187,7 @@ function TitleTablet4() {
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I61:771520;13:7657">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h3>
     </div>
   );
@@ -3061,7 +3061,7 @@ function TitleLaptop() {
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47405;23:3011">
         ECO - Economia Online
       </h2>
-      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47405;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47405;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -3336,7 +3336,7 @@ function TitleLaptop4() {
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I61:771521;1:61">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h3>
     </div>
   );
@@ -4178,7 +4178,7 @@ function TitleDesktop() {
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47404;23:3011">
         ECO - Economia Online
       </h2>
-      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47404;1:61">{`Portugal's first mobile-native platform reshaping financial news`}</h3>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47404;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
     </div>
   );
 }
@@ -4453,7 +4453,7 @@ function TitleDesktop4() {
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I61:771518;1:61">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h3>
     </div>
   );

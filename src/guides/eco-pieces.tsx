@@ -3,18 +3,20 @@ import { icons } from './eco-icons'
 
 const [green, rise, deep, black, light, red, grey] = ['#18d818', '#03a303', '#012702', '#090c09', '#f5f5f5', '#df0303', '#f5f5f599']
 
+/** Every line is as thick, of icons of any size and of outlines. */
+const thick = 2
 const Icon = ({ name, x, y = 13, size = 38, color = light }: { name: string; x: number; y?: number; size?: number; color?: string }) => (
-  <path d={icons.find(icon => icon.name === name)?.path} transform={`translate(${x} ${y}) scale(${size / 48})`} fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+  <path d={icons.find(icon => icon.name === name)?.path} transform={`translate(${x} ${y}) scale(${size / 48})`} fill="none" stroke={color} strokeWidth={thick * 48 / size} strokeLinejoin="round" strokeLinecap="round" />
 )
 const Box = ({ x = 0, width = 272, fill = 'none', line }: { x?: number; width?: number; fill?: string; line?: string }) => {
-  const edge = line ? .75 : 0
-  return <rect x={x + edge} y={edge} width={width - edge * 2} height={64 - edge * 2} rx="8" fill={fill} stroke={line} strokeWidth="1.5" />
+  const edge = line ? thick / 2 : 0
+  return <rect x={x + edge} y={edge} width={width - edge * 2} height={64 - edge * 2} rx={8 - edge} fill={fill} stroke={line} strokeWidth={thick} />
 }
 /** How much a share went up or down today. */
 const Change = ({ x, down, children }: { x: number; down?: boolean; children: string }) => (
   <g transform={`translate(${x})`}>
     <rect y="12" width="88" height="40" rx="8" fill={down ? red : rise} />
-    <path transform="translate(16 32)" d={down ? 'M0 -6V6M-5 1L0 6L5 1' : 'M0 6V-6M-5 -1L0 -6L5 -1'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path transform="translate(16 32)" d={down ? 'M0 -6V6M-5 1L0 6L5 1' : 'M0 6V-6M-5 -1L0 -6L5 -1'} fill="none" stroke="currentColor" strokeWidth={thick} strokeLinecap="round" strokeLinejoin="round" />
     <Words x={53} y={38} anchor="middle">{children}</Words>
   </g>
 )
@@ -46,7 +48,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'a link to read more', art: () => <>
     <Box line={green} />
     <Words x={20} y={38} fill={green}>Ler mais</Words>
-    <path d="M230 32H250M242 24L250 32L242 40" fill="none" stroke={green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M230 32H250M242 24L250 32L242 40" fill="none" stroke={green} strokeWidth={thick} strokeLinecap="round" strokeLinejoin="round" />
   </> },
   { name: 'the best and the worst of the day', art: () => <>
     <Box fill={deep} />
@@ -89,7 +91,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the line of the market', art: () => <>
     <Box fill={deep} />
     <path d="M114 52L134 44L150 48L168 30L184 36L204 18L224 26L254 14V64H114Z" fill={green} opacity=".18" />
-    <path d="M114 52L134 44L150 48L168 30L184 36L204 18L224 26L254 14" fill="none" stroke={green} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M114 52L134 44L150 48L168 30L184 36L204 18L224 26L254 14" fill="none" stroke={green} strokeWidth={thick} strokeLinecap="round" strokeLinejoin="round" />
     <circle cx="254" cy="14" r="5" fill={green} />
     <Change x={12}>1,17%</Change>
   </> },

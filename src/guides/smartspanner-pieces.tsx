@@ -3,11 +3,13 @@ import { icons } from './smartspanner-icons'
 
 const [yellow, bright, brown, raised, black, light, grey] = ['#ffb92e', '#ffd900', '#8c4600', '#28251e', '#0e0d0b', '#fef9eb', '#fef9eb99']
 
+/** Every line is as thick, of icons, arrows and outlines. */
+const thick = 2.2
 const Box = ({ x = 0, y = 0, width = 272, height = 64, fill = 'none', line }: { x?: number; y?: number; width?: number; height?: number; fill?: string; line?: string }) => {
-  const edge = line ? .75 : 0
-  return <rect x={x + edge} y={y + edge} width={width - edge * 2} height={height - edge * 2} fill={fill} stroke={line} strokeWidth="1.5" />
+  const edge = line ? thick / 2 : 0
+  return <rect x={x + edge} y={y + edge} width={width - edge * 2} height={height - edge * 2} fill={fill} stroke={line} strokeWidth={thick} />
 }
-const Line = ({ d, color = black, width = 2.5 }: { d: string; color?: string; width?: number }) => <path d={d} fill="none" stroke={color} strokeWidth={width} />
+const Line = ({ d, color = black, width = thick }: { d: string; color?: string; width?: number }) => <path d={d} fill="none" stroke={color} strokeWidth={width} />
 /** An arrow head that points right, or back. It stands a little towards its point, where the eye puts the middle. */
 const Arrow = ({ x, back, color = black }: { x: number; back?: boolean; color?: string }) => <Line d={back ? `M${x + 2.5} 25L${x - 5} 32L${x + 2.5} 39` : `M${x - 2.5} 25L${x + 5} 32L${x - 2.5} 39`} color={color} />
 
@@ -41,7 +43,7 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Box fill={raised} />
     <Line d="M21 24H43M21 32H43M21 40H43" color={yellow} />
     <Line d="M177 22H199L191 33V43L185 39V33Z" color={yellow} />
-    <circle cx="238" cy="30" r="8" fill="none" stroke={yellow} strokeWidth="2.5" />
+    <circle cx="238" cy="30" r="8" fill="none" stroke={yellow} strokeWidth={thick} />
     <Line d="M244 36L251 43" color={yellow} />
   </> },
   { name: 'the tabs of a task', art: () => <>
@@ -77,7 +79,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the menu', art: () => <>
     <Box fill={raised} />
-    <path d={icons.find(({ name }) => name === 'tasks')?.path} transform={`translate(12 12) scale(${40 / 48})`} fill="none" stroke={yellow} strokeWidth="3" />
+    <path d={icons.find(({ name }) => name === 'tasks')?.path} transform={`translate(12 12) scale(${40 / 48})`} fill="none" stroke={yellow} strokeWidth={thick * 48 / 40} />
     <Words x={68} y={38}>Tasks</Words>
     <Arrow x={240} color={grey} />
   </> },

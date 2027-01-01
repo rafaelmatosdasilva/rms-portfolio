@@ -321,7 +321,7 @@ function RenderingsMobile() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215602;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
@@ -463,7 +463,7 @@ function MobileAppMobile() {
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215656;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
         </div>
@@ -479,7 +479,7 @@ function MobileAppMobile() {
       <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218886">
         <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
       </div>
-      <div className="aspect-[1920/1080] opacity-90 relative shrink-0 w-full" data-name="Img" data-node-id="51:218899">
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218899">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
     </section>
@@ -1136,7 +1136,7 @@ function RenderingsTablet() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215601;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
@@ -1258,7 +1258,7 @@ function MobileAppTablet() {
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215655;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
         </div>
@@ -1274,7 +1274,7 @@ function MobileAppTablet() {
       <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218885">
         <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
       </div>
-      <div className="aspect-[1920/1080] opacity-90 relative shrink-0 w-full" data-name="Img" data-node-id="51:218898">
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218898">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
     </section>
@@ -1931,7 +1931,7 @@ function RenderingsLaptop() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215600;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
@@ -2072,7 +2072,7 @@ function MobileAppLaptop() {
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215654;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
         </div>
@@ -2088,7 +2088,7 @@ function MobileAppLaptop() {
       <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218884">
         <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
       </div>
-      <div className="aspect-[1920/1080] opacity-90 relative shrink-0 w-full" data-name="Img" data-node-id="51:218897">
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218897">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
     </section>
@@ -2734,7 +2734,7 @@ function RenderingsDesktop() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215599;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
@@ -2875,7 +2875,7 @@ function MobileAppDesktop() {
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215653;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
           </div>
         </div>

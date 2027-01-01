@@ -5,7 +5,7 @@ import { between, blend, pixel, presence } from '../drawing'
 const shares = [
   { name: 'EDP Renováveis SA', price: 6.31, digits: 2, change: '2,45%', up: true, line: [60, 52, 58, 66, 62, 74, 70, 92, 88, 104, 98, 116, 122, 118, 140] },
   { name: 'NOS SGPS SA', price: 5.433, digits: 3, change: '1,64%', up: true, line: [72, 80, 66, 60, 74, 82, 78, 70, 84, 96, 90, 102, 98, 112, 118] },
-  { name: 'GALP Energia SGPS SA', price: 13.62, digits: 2, change: '4,42%', up: false, line: [132, 126, 134, 120, 112, 118, 98, 102, 84, 90, 72, 76, 58, 62, 44] },
+  { name: 'Galp Energia SGPS SA', price: 13.62, digits: 2, change: '4,42%', up: false, line: [132, 126, 134, 120, 112, 118, 98, 102, 84, 90, 72, 76, 58, 62, 44] },
   { name: 'PHarol SGPS SA', price: .326, digits: 3, change: '6,86%', up: false, line: [146, 138, 142, 118, 124, 96, 104, 88, 70, 78, 54, 48, 52, 34, 26] },
 ]
 const periods = ['1D', '1M', '3M', '6M', '1A', '5A']
@@ -38,7 +38,7 @@ function Share({ at, main, ground, ink, display, heading, body }: { at: number }
 }
 
 export const specimen: Drawn = {
-  names: ['EDP Renováveis', 'NOS', 'GALP Energia', 'PHarol'],
+  names: ['EDP Renováveis', 'NOS', 'Galp Energia', 'PHarol'],
   Drawing: Share,
   callouts: [
     { token: 'display', side: 'left', y: 160, into: 34, narrow: 'top' },
