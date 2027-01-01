@@ -4476,18 +4476,41 @@ nav[data-name='Navigation'] {
     transition: opacity .7s;
   }
 
-  img + img {
+  /* Covers a card that the edge of the picture cuts. */
+  b {
+    position: absolute;
+    background: #0f1a14;
+    opacity: 0;
+    transition: opacity .5s;
+  }
+
+  .inspect-edges + & img {
     opacity: 0;
     transition-delay: .2s;
   }
 
-  img[data-on] {
-    opacity: 1;
+  :is(img, b)[data-on] {
+    opacity: 1 !important;
   }
 }
 
-[data-open] > .inspect-world img:first-child {
+[data-open] > .inspect-world:first-child img {
   opacity: .2;
+}
+
+/* The cards around the chosen one fade into the page. */
+.inspect-edges {
+  --from: #0f1a14, #0f1a1400 22%, #0f1a1400 78%, #0f1a14;
+
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--from)), linear-gradient(var(--from));
+  opacity: 0;
+  transition: opacity .6s;
+
+  [data-open] > & {
+    opacity: 1;
+  }
 }
 
 .inspect-box {

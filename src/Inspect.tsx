@@ -9,11 +9,20 @@ const screens = {
   nutrition: [[636, 17, 745, 1054, 'AnalysisCard'], [0, 16, 571, 308, 'HarvestCard'], [0, 839, 571, 1057, 'ScheduleCard'], [0, 392, 573, 380, 'IndexCard']],
 } satisfies Record<string, Part[]>
 
+/** The cards that the edges of the picture cut, as [x, y, width, height]. */
+const cut = {
+  weather: [[710, 44, 1210, 879], [0, 982, 295, 434], [0, 1476, 295, 406], [1744, 981, 176, 435], [1051, 1476, 869, 406]],
+  monitoring: [[0, 34, 26, 250], [1891, 34, 29, 250], [0, 333, 316, 1093], [1579, 333, 341, 713], [1580, 1105, 340, 322], [0, 1474, 54, 400], [1861, 1474, 59, 400]],
+  nutrition: [[1446, 16, 474, 1054], [636, 1137, 1284, 758]],
+} satisfies Record<keyof typeof screens, number[][]>
+
 const size = 1920
+const part100 = (value: number) => `${value / size * 100}%`
 
 /**
  * A screen that is inspected like in the developer tools. It starts as a whole, and then each of its
- * components comes to the center, large, in a box with its name and its size (see index.css).
+ * components comes to the center, large, in a box with its name and its size (see index.css). The other
+ * cards fade toward the edges, and a card that the picture cuts goes away when its cut side would show.
  */
 export default function Inspect({ screen, src, alt }: { screen: keyof typeof screens; src: string; alt: string }) {
   const parts: Part[] = screens[screen]
@@ -43,6 +52,7 @@ export default function Inspect({ screen, src, alt }: { screen: keyof typeof scr
   const part = parts[step]
   const world: CSSProperties = {}
   const box: CSSProperties = {}
+  let ends = [false, false]
   if (stage) {
     const { width, height } = stage
     const side = Math.max(width, height)
@@ -55,6 +65,7 @@ export default function Inspect({ screen, src, alt }: { screen: keyof typeof scr
       const left = (width - w * scale) / 2
       const top = (height - h * scale) / 2
       world.transform = `translate(${left - x * scale}px, ${top - y * scale}px) scale(${scale * size / side})`
+      ends = [left - x * scale > 0, left + (size - x) * scale < width]
       Object.assign(box, { left, top, width: w * scale, height: h * scale })
     }
   }
@@ -63,8 +74,14 @@ export default function Inspect({ screen, src, alt }: { screen: keyof typeof scr
     <div ref={frame} role="img" aria-label={alt} className="inspect" data-open={part ? '' : undefined}>
       <div className="inspect-world" style={world}>
         <img alt="" src={src} />
+        {cut[screen].map(([x, y, w, h]) => (
+          <b key={`${x}-${y}`} data-on={(x === 0 ? ends[0] : ends[1]) || undefined} style={{ left: part100(x - 4), top: part100(y - 4), width: part100(w + 8), height: part100(h + 8) }} />
+        ))}
+      </div>
+      <div className="inspect-edges" />
+      <div className="inspect-world" style={world}>
         {parts.map(([x, y, w, h], index) => (
-          <img key={index} alt="" src={src} data-on={index === step || undefined} style={{ clipPath: `inset(${[y, size - x - w, size - y - h, x].map(space => `${space / size * 100}%`).join(' ')})` }} />
+          <img key={index} alt="" src={src} data-on={index === step || undefined} style={{ clipPath: `inset(${[y, size - x - w, size - y - h, x].map(part100).join(' ')} round ${part100(14)})` }} />
         ))}
       </div>
       <div className="inspect-box" style={box}>
