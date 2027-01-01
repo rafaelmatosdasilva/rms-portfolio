@@ -19,9 +19,9 @@ type CompareProps = {
 
 const clamp = (value: number, max = 1) => Math.min(Math.max(value, 0), max)
 
-/** How many strips the finished version comes in with, and how many of them are fading in at the same time. */
-const strips = 10
-const soft = 3
+/** How many upright strips the finished version comes in with, from left to right, and how many of them are fading in at the same time. */
+const strips = 16
+const soft = 4
 
 /** Only calls `draw` when its value changes. A drag redraws many times a second, and most lines stay as they were. */
 function changing<Value>(draw: (value: Value) => void) {
@@ -94,7 +94,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     const [layers, grid, finished, slider, handle] = [find('layers'), find('before'), find('after'), find('slider'), find('handle')]
     const outline = drawing ? find('outline') : undefined
     const plot = outline && plotter(grid, outline)
-    const maskOf = (layer?: HTMLElement) => changing((mask: string) => { if (layer) layer.style.mask = `linear-gradient(${mask})` })
+    const maskOf = (layer?: HTMLElement) => changing((mask: string) => { if (layer) layer.style.mask = `linear-gradient(to right,${mask})` })
     const [maskFinished, maskGrid, maskOutline] = [finished, grid, outline].map(maskOf)
     const labels = [...element.querySelectorAll<HTMLElement>('.compare-steps span')]
     const list = names.split(',')
@@ -103,25 +103,25 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     let value = -1
     let taken = false
     /** Where the finished version starts and ends in the frame, in %, so every bit of the ruler shows something. */
-    let [top, bottom] = [0, 100]
+    let [left, right] = [0, 100]
 
     const colour = () => {
       const part = value / 100 * 3
       plot?.(clamp(part), clamp(part - 1))
       const filled = clamp(part - 2)
-      let shown = `#0000 0 ${top}%`
-      let hidden = `#000 0 ${top}%`
+      let shown = `#0000 0 ${left}%`
+      let hidden = `#000 0 ${left}%`
       let traced = hidden
       for (let strip = 0; strip < strips; strip++) {
-        const strength = clamp((filled * (strips + soft - 1) - (strips - 1 - strip)) / soft)
-        const place = `${top + (bottom - top) * strip / strips}% ${top + (bottom - top) * (strip + 1) / strips}%`
+        const strength = clamp((filled * (strips + soft - 1) - strip) / soft)
+        const place = `${left + (right - left) * strip / strips}% ${left + (right - left) * (strip + 1) / strips}%`
         shown += `,rgb(0 0 0/${strength.toFixed(2)}) ${place}`
         hidden += `,rgb(0 0 0/${(1 - strength).toFixed(2)}) ${place}`
         // The outline goes once the colour covers it, or it would show as a light edge around it.
         traced += `,${strength < 1 ? '#000' : '#0000'} ${place}`
       }
-      // Above and below the logo there is only the grid. Below, it goes with the first strip, and above with the last.
-      hidden = hidden.replace('#000', `rgb(0 0 0/${clamp((1 - filled) * strips / 2).toFixed(2)})`) + `,rgb(0 0 0/${clamp(1 - filled * strips / 2).toFixed(2)}) 0`
+      // On both sides of the logo there is only the grid. On the left it goes with the first strip, and on the right with the last.
+      hidden = hidden.replace('#000', `rgb(0 0 0/${clamp(1 - filled * strips / 2).toFixed(2)})`) + `,rgb(0 0 0/${clamp((1 - filled) * strips / 2).toFixed(2)}) 0`
       maskFinished(`${shown},#0000 0`)
       finished.style.visibility = filled ? '' : 'hidden'
       maskGrid(hidden)
@@ -144,17 +144,17 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     const measure = () => {
       if (!drawing) return
       const box = layers.getBoundingClientRect()
-      if (!box.height) return
+      if (!box.width) return
       layers.style.setProperty('--unit', String(Math.min(layers.clientWidth / 1920, layers.clientHeight / 1080) * Number(getComputedStyle(finished.firstElementChild!).scale)))
       const shapes = [...finished.querySelectorAll(':is(path, circle, ellipse, line):not(clipPath *, mask *)')].map(shape => {
-        const { top, bottom } = shape.getBoundingClientRect()
+        const { left, right } = shape.getBoundingClientRect()
         // The box leaves out the thickness of the line.
         const { stroke, strokeWidth } = getComputedStyle(shape)
-        const line = stroke === 'none' ? 0 : parseFloat(strokeWidth) / 2 * ((shape as SVGGraphicsElement).getScreenCTM()?.d ?? 1)
-        return { top: top - line, bottom: bottom + line }
+        const line = stroke === 'none' ? 0 : parseFloat(strokeWidth) / 2 * ((shape as SVGGraphicsElement).getScreenCTM()?.a ?? 1)
+        return { left: left - line, right: right + line }
       })
-      top = clamp((Math.min(...shapes.map(shape => shape.top)) - box.top) / box.height * 100 - 2, 100)
-      bottom = clamp((Math.max(...shapes.map(shape => shape.bottom)) - box.top) / box.height * 100 + 2, 100)
+      left = clamp((Math.min(...shapes.map(shape => shape.left)) - box.left) / box.width * 100 - 1, 100)
+      right = clamp((Math.max(...shapes.map(shape => shape.right)) - box.left) / box.width * 100 + 1, 100)
       if (value >= 0) draw(value)
     }
 

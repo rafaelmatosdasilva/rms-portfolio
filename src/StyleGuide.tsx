@@ -185,6 +185,32 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
   )
 }
 
+/** Keeps the text styles inside their box when the phone or the app makes all text larger: the letters shrink until the word fits, and
+    the steps go in two rows when their names do not fit in one. */
+function useFit() {
+  const scale = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const element = scale.current!
+    const word = element.querySelector<HTMLElement>('.guide-word')!
+    const steps = element.querySelector<HTMLElement>('.guide-steps')!
+    const fit = () => {
+      if (!element.offsetWidth) return
+      element.style.removeProperty('--fit')
+      delete steps.dataset.tight
+      if (word.scrollWidth > word.clientWidth) element.style.setProperty('--fit', String(word.clientWidth / word.scrollWidth * .99))
+      if (steps.scrollWidth > steps.clientWidth) steps.dataset.tight = ''
+    }
+    const observer = new ResizeObserver(fit)
+    observer.observe(element)
+    document.fonts.addEventListener('loadingdone', fit)
+    return () => {
+      observer.disconnect()
+      document.fonts.removeEventListener('loadingdone', fit)
+    }
+  }, [])
+  return scale
+}
+
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
   const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, matrix, components: { corners, shadows, kit }, layouts } = guide
@@ -197,6 +223,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const callouts = { stroke: { ...guide.callouts.stroke, at: guide.callouts.stroke.at.map(point) }, ends: detail(guide.callouts.ends), corners: guide.callouts.corners && detail(guide.callouts.corners) }
   const details = ([['ends', callouts.ends], ['corners', callouts.corners]] as const).flatMap(([name, detail]) => detail ? [{ ...detail, label: `${traits[name]} ${name}` }] : [])
   const frame = useId()
+  const scale = useFit()
   const large = icons.find(({ name }) => name === icon)!
   const [main, , third] = colors
   const { neutral = third.light } = guide
@@ -255,7 +282,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           </div>
           <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
         </div>
-        <div className="guide-scale" style={{ '--length': type.word.width } as CSSProperties}>
+        <div className="guide-scale" ref={scale} style={{ '--length': type.word.width } as CSSProperties}>
           {step(largest)}
           <p className="guide-word" style={sample(largest)}>{type.word.text}</p>
           <div className="guide-steps">

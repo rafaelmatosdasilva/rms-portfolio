@@ -1576,7 +1576,7 @@ a:is(:hover, :focus-visible) .system-type svg {
       order: 1;
       width: calc(100% + 32px);
       height: 266px;
-      margin: -8px -16px 0;
+      margin: -4px -16px 0;
       border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 
       &::after {
@@ -1931,11 +1931,11 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The ruler, with one section for each step. */
+/* The ruler, a line with a mark where each step starts. */
 .compare-ruler {
   bottom: var(--ruler-end);
   left: 50%;
-  /* 30 parts of 24px and the last line, so every line falls on a whole pixel. */
+  /* Three parts of 240px and the last mark, so every mark falls on a whole pixel. */
   width: min(722px, 100vw - 2 * var(--page-margin, 20px));
   height: 80px;
   translate: -50% 0;
@@ -1948,14 +1948,13 @@ nav[data-name='Navigation'] {
     content: '';
     position: absolute;
     inset: 23px 0 auto;
-    height: 14px;
+    height: 10px;
     /* Filled up to the handle, in the colour of the step that is on. */
     background: linear-gradient(90deg, var(--text-title) calc(var(--at, 100) * 1%), var(--line-mark) 0);
     /* One shape. Drawn as separate lines, they would get lighter where they cross. */
     mask:
       linear-gradient(#000 0 0) 0 0 / 100% var(--line) no-repeat,
-      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps))),
-      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / 30)) 0 0 / 100% 6px no-repeat;
+      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps)));
   }
 
   .compare-handle {
@@ -2488,7 +2487,7 @@ nav[data-name='Navigation'] {
 .guide-scale {
   --wide: 50vw;
   --side: var(--site-margin);
-  --word: min(calc((var(--wide) - 2 * var(--side)) / var(--length)), calc(var(--wide) * .2));
+  --word: calc(min(calc((var(--wide) - 2 * var(--side)) / var(--length)), calc(var(--wide) * .2)) * var(--fit, 1));
 
   display: flex;
   flex-direction: column;
@@ -2686,6 +2685,11 @@ nav[data-name='Navigation'] {
       grid-template-columns: repeat(2, 1fr);
       row-gap: 24px;
     }
+  }
+
+  .guide-steps[data-tight] {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 24px;
   }
 }
 
