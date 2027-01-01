@@ -944,8 +944,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   grid-template-columns: 3fr 1fr;
   gap: var(--gap);
   place-items: stretch;
-
-  i { border-radius: var(--gap); }
 }
 
 /* The best and the worst of the day. */
@@ -960,7 +958,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   gap: .35em;
 
   .module-item { gap: .2em; }
-  i { border-radius: .2em; }
 }
 
 .module-tag {
