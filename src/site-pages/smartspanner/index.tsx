@@ -1,3 +1,4 @@
+import QuoteEcho from "../../QuoteEcho";
 import ConceptIcon from "../../ConceptIcon";
 import StyleGuide from "../../StyleGuide";
 import { smartspannerGuide } from "../../guides/smartspanner";
@@ -669,7 +670,7 @@ function TextMobile1() {
 function AuthorPictureMobile() {
   return (
     <div className="bg-[#ffb92e] overflow-clip relative rounded-full shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I83:87136;67:1270106;48:43384">
-      <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="Patrick Chester profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -677,7 +678,7 @@ function AuthorPictureMobile() {
 function ProfileMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I83:87136;67:1270106;48:42587">
-      <AuthorPictureMobile />
+      <QuoteEcho><AuthorPictureMobile /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[25px] min-w-full relative shrink-0 text-[#ffb92e] text-[22px] text-center w-[min-content]" role="presentation" data-node-id="I83:87136;67:1270106;48:42589">
         Patrick Chester
       </p>
@@ -1481,7 +1482,7 @@ function TextTablet1() {
 function AuthorPictureTablet() {
   return (
     <div className="bg-[#ffb92e] overflow-clip relative rounded-full shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I83:87135;67:1270106;48:43384">
-      <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="Patrick Chester profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -1489,7 +1490,7 @@ function AuthorPictureTablet() {
 function ProfileTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I83:87135;67:1270106;48:42587">
-      <AuthorPictureTablet />
+      <QuoteEcho><AuthorPictureTablet /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[32px] min-w-full relative shrink-0 text-[#ffb92e] text-[25px] text-center w-[min-content]" role="presentation" data-node-id="I83:87135;67:1270106;48:42589">
         Patrick Chester
       </p>
@@ -2308,7 +2309,7 @@ function TextLaptop1() {
 function AuthorPictureLaptop() {
   return (
     <div className="bg-[#ffb92e] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I83:87134;67:1270106;48:43384">
-      <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="Patrick Chester profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -2316,7 +2317,7 @@ function AuthorPictureLaptop() {
 function ProfileLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center mb-[-3px] relative shrink-0 w-full" data-name="Profile" data-node-id="I83:87134;67:1270106;48:42587">
-      <AuthorPictureLaptop />
+      <QuoteEcho><AuthorPictureLaptop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[51px] min-w-full relative shrink-0 text-[#ffb92e] text-[33px] text-center w-[min-content]" role="presentation" data-node-id="I83:87134;67:1270106;48:42589">
         Patrick Chester
       </p>
@@ -3128,7 +3129,7 @@ function TextDesktop1() {
 function AuthorPictureDesktop() {
   return (
     <div className="bg-[#ffb92e] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I83:87133;67:1270106;48:43384">
-      <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="Patrick Chester profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -3136,7 +3137,7 @@ function AuthorPictureDesktop() {
 function ProfileDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I83:87133;67:1270106;48:42587">
-      <AuthorPictureDesktop />
+      <QuoteEcho><AuthorPictureDesktop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] min-w-full relative shrink-0 text-[#ffb92e] text-[35px] text-center w-[min-content]" role="presentation" data-node-id="I83:87133;67:1270106;48:42589">
         Patrick Chester
       </p>

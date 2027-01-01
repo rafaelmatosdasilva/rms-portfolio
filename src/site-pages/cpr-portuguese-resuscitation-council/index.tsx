@@ -1,3 +1,4 @@
+import QuoteEcho from "../../QuoteEcho";
 import StyleGuide from "../../StyleGuide";
 import { cprGuide } from "../../guides/cpr";
 import ButtonArrow from '../../ButtonArrow'
@@ -501,7 +502,7 @@ function AuthorPictureMobile() {
 function ProfileMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267747;67:1270106;48:42587">
-      <AuthorPictureMobile />
+      <QuoteEcho><AuthorPictureMobile /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[25px] min-w-full relative shrink-0 text-[#ff4747] text-[22px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267747;67:1270106;48:42589">
         Micaela Monteiro
       </p>
@@ -1122,7 +1123,7 @@ function AuthorPictureTablet() {
 function ProfileTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267746;67:1270106;48:42587">
-      <AuthorPictureTablet />
+      <QuoteEcho><AuthorPictureTablet /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[32px] min-w-full relative shrink-0 text-[#ff4747] text-[25px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267746;67:1270106;48:42589">
         Micaela Monteiro
       </p>
@@ -1762,7 +1763,7 @@ function AuthorPictureLaptop() {
 function ProfileLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center mb-[-3px] relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267745;67:1270106;48:42587">
-      <AuthorPictureLaptop />
+      <QuoteEcho><AuthorPictureLaptop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[51px] min-w-full relative shrink-0 text-[#ff4747] text-[33px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267745;67:1270106;48:42589">
         Micaela Monteiro
       </p>
@@ -2387,7 +2388,7 @@ function AuthorPictureDesktop() {
 function ProfileDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267744;67:1270106;48:42587">
-      <AuthorPictureDesktop />
+      <QuoteEcho><AuthorPictureDesktop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] min-w-full relative shrink-0 text-[#ff4747] text-[35px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267744;67:1270106;48:42589">
         Micaela Monteiro
       </p>

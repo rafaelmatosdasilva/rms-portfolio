@@ -6,7 +6,7 @@ const fades = [.24, .17, .1, .05, 0]
 const step = 74.8
 const rings = fades.slice(1).map((faded, index) => ({ from: 75 + step * index, to: 75 + step * (index + 1), shown: fades[index], faded }))
 
-/** Lets the photo of a quote send out the echo of the ECO logo while the page scrolls (see index.css). */
+/** Lets the photo of a quote send out rings in the colour of its project while the page scrolls (see index.css). */
 export default function QuoteEcho({ children }: { children: ReactNode }) {
   return (
     <div className="quote-echo">

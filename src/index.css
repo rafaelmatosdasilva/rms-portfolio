@@ -1128,7 +1128,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   stroke-width: 2.1;
 }
 
-/* The photo of the ECO quote is the centre of the symbol. Scrolling down sends its rings out, and scrolling up takes them back. */
+/* The photo of a quote sends out rings in the main colour of the project. Scrolling down sends them out, and scrolling up takes them back. */
 .quote-echo {
   position: relative;
   flex-shrink: 0;
@@ -1140,7 +1140,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     z-index: -1;
     overflow: visible;
     fill: none;
-    stroke: var(--eco-primary);
+    stroke: var(--project-main);
     stroke-width: 33px;
     pointer-events: none;
   }
@@ -1963,13 +1963,14 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The main colour of each project, for the links to who built it. */
+/* The main colour of each project, for the links to who built it and the rings behind the photo of its quote. */
 [data-project-page='/osm-the-art-of-engineering'] { --project-main: var(--osm-vital-red); }
 [data-project-page='/smartspanner'] { --project-main: var(--smartspanner-primary); }
 [data-project-page='/eco-economia-online'] { --project-main: var(--eco-primary); }
 [data-project-page='/cpr-portuguese-resuscitation-council'] { --project-main: var(--cpr-circulation-red); }
 [data-project-page='/slagen-and-zonen'] { --project-main: var(--slagen-zonen-primary); }
 [data-project-page='/nebulae-software'] { --project-main: var(--nebulae-electric-pink); }
+[data-project-page='/wisecrop'] { --project-main: #2db96c; }
 
 /* PartnerCredits.tsx: the name and role of each company, at the end of a line that leaves the device above. */
 .credits {

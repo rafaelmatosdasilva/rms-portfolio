@@ -1,3 +1,4 @@
+import QuoteEcho from "../../QuoteEcho";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import Concept from "../../Concept";
@@ -655,7 +656,7 @@ function TextMobile1() {
 function AuthorPictureMobile() {
   return (
     <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I111:294180;67:1270106;48:43384">
-      <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="André Ferreira profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -663,7 +664,7 @@ function AuthorPictureMobile() {
 function ProfileMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I111:294180;67:1270106;48:42587">
-      <AuthorPictureMobile />
+      <QuoteEcho><AuthorPictureMobile /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[25px] min-w-full relative shrink-0 text-[#ff4747] text-[22px] text-center w-[min-content]" role="presentation" data-node-id="I111:294180;67:1270106;48:42589">
         André Ferreira
       </p>
@@ -1442,7 +1443,7 @@ function TextTablet1() {
 function AuthorPictureTablet() {
   return (
     <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I111:294179;67:1270106;48:43384">
-      <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="André Ferreira profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -1450,7 +1451,7 @@ function AuthorPictureTablet() {
 function ProfileTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I111:294179;67:1270106;48:42587">
-      <AuthorPictureTablet />
+      <QuoteEcho><AuthorPictureTablet /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[32px] min-w-full relative shrink-0 text-[#ff4747] text-[25px] text-center w-[min-content]" role="presentation" data-node-id="I111:294179;67:1270106;48:42589">
         André Ferreira
       </p>
@@ -2248,7 +2249,7 @@ function TextLaptop1() {
 function AuthorPictureLaptop() {
   return (
     <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I111:294178;67:1270106;48:43384">
-      <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="André Ferreira profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -2256,7 +2257,7 @@ function AuthorPictureLaptop() {
 function ProfileLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center mb-[-3px] relative shrink-0 w-full" data-name="Profile" data-node-id="I111:294178;67:1270106;48:42587">
-      <AuthorPictureLaptop />
+      <QuoteEcho><AuthorPictureLaptop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[51px] min-w-full relative shrink-0 text-[#ff4747] text-[33px] text-center w-[min-content]" role="presentation" data-node-id="I111:294178;67:1270106;48:42589">
         André Ferreira
       </p>
@@ -3043,7 +3044,7 @@ function TextDesktop1() {
 function AuthorPictureDesktop() {
   return (
     <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I111:294177;67:1270106;48:43384">
-      <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
+      <img alt="André Ferreira profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
 }
@@ -3051,7 +3052,7 @@ function AuthorPictureDesktop() {
 function ProfileDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I111:294177;67:1270106;48:42587">
-      <AuthorPictureDesktop />
+      <QuoteEcho><AuthorPictureDesktop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] min-w-full relative shrink-0 text-[#ff4747] text-[35px] text-center w-[min-content]" role="presentation" data-node-id="I111:294177;67:1270106;48:42589">
         André Ferreira
       </p>
