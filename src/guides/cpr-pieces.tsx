@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './cpr-icons'
 
-const [red, blue, raised, black, light, grey] = ['#ff4747', '#00a0ff', '#1d1616', '#120d0d', '#f7f7f7', '#9a9292']
+const [red, dark, blue, raised, black, light, grey] = ['#ff4747', '#581919', '#00a0ff', '#1d1616', '#120d0d', '#f7f7f7', '#9a9292']
 
 /** The icons have a red and a blue part, or one colour on a button. */
 const Icon = ({ name, x, y = 10, size = 44, color }: { name: string; x: number; y?: number; size?: number; color?: string }) => {
@@ -56,17 +56,21 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Words x={82} y={35} size="large">8h + 8h</Words>
     <Words x={82} y={58} size="small" fill={grey}>Duração</Words>
   </> },
-  { name: 'a course on the calendar', art: () => <>
-    <Words x={0} y={46} size="large" fill={red}>21</Words>
-    <Words x={62} y={28}>CB SBV</Words>
-    <Words x={62} y={49} size="small" fill={grey}>Matosinhos</Words>
-    <Words x={272} y={38} fill={blue} anchor="end">€200</Words>
+  { name: 'a video', art: () => <>
+    <circle cx="32" cy="32" r="32" fill={red} />
+    <path d="M25 19L45 32L25 45Z" fill={black} stroke={black} strokeWidth="3" strokeLinejoin="round" />
+    <rect x="82" y="29" width="190" height="6" rx="3" fill={raised} />
+    <rect x="82" y="29" width="92" height="6" rx="3" fill={red} />
+    <circle cx="174" cy="32" r="9" fill={light} />
+    <Words x={82} y={60} size="small">1:20</Words>
+    <Words x={272} y={60} size="small" fill={grey} anchor="end">2:45</Words>
   </> },
-  { name: 'the title of a page', art: () => <>
-    <rect x="40" width="192" height="36" rx="18" fill={red} />
-    <Words x={136} y={24} fill={black} anchor="middle">Calendário</Words>
-    <rect x="40" y="38" width="192" height="26" rx="13" fill={blue} />
-    <Words x={136} y={56} size="small" fill={black} anchor="middle">Escolas e cursos</Words>
+  { name: 'slide to call for help', art: () => <>
+    <Pill fill={dark} />
+    <circle cx="32" cy="32" r="24" fill={red} />
+    <Icon name="helpline" x={15} y={15} size={34} color={black} />
+    <Words x={74} y={38}>Ligar 112</Words>
+    {[.35, .65, 1].map((opacity, index) => <path key={index} d={`M${206 + index * 16} 24L${214 + index * 16} 32L${206 + index * 16} 40`} fill="none" stroke={red} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity={opacity} />)}
   </> },
   { name: 'the search', art: () => <>
     <Pill fill={raised} />
