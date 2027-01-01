@@ -61,7 +61,7 @@ export default function SpecimenCard({ names, Drawing, callouts, bare, card, lab
   const colors = { main, surface, ground }
   const note = ({ token, name }: Callout) => {
     if (token === 'icon') return { token: name!, value: 'Icon' }
-    if (token === 'main' || token === 'surface' || token === 'ground') return { token: colors[token].token, value: `Mode Dark ${colors[token].dark}` }
+    if (token === 'main' || token === 'surface' || token === 'ground') return { token: colors[token].token, value: `Dark ${colors[token].dark}` }
     return dress[token]
   }
 

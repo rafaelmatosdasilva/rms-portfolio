@@ -2766,9 +2766,9 @@ nav[data-name='Navigation'] {
     --more: 64px;
   }
 
-  grid-template-columns: calc(var(--column) + var(--more)) minmax(0, 1fr);
-  align-content: center;
-  gap: var(--between);
+  grid-template-columns: calc(var(--column) + var(--more)) auto;
+  place-content: center;
+  gap: max(var(--between), 9vw);
   /* As tall as the images of the project. */
   aspect-ratio: 16 / 9;
   padding: 3vw var(--side);
@@ -2838,10 +2838,12 @@ nav[data-name='Navigation'] {
   /* As tall as the square around the construction was before it got wider, and centred on it. The icons have some room around them on their own grid. */
   --inset: calc(var(--size) * -.1);
 
-  grid-template-columns: repeat(4, 1fr);
-  align-content: space-between;
+  /* As wide as it is tall, so the icons stand on the corners of perfect squares. */
+  grid-template-columns: repeat(4, var(--size));
+  place-content: space-between;
   align-self: start;
-  height: calc(var(--frame) * var(--column) - 2 * var(--inset));
+  width: calc(var(--frame) * var(--column) - 2 * var(--inset));
+  aspect-ratio: 1;
   margin-top: calc(var(--frame-top) * (var(--column) + var(--more)) + var(--frame) * var(--more) / 2 + var(--inset));
   gap: 20px;
 }
@@ -3890,24 +3892,25 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons {
-    gap: 20px 12px;
-    height: auto;
+    /* As wide as the square around the construction. */
+    --inset: 0px;
+
+    justify-self: center;
     margin-top: 0;
   }
 
   .guide-iconography {
+    --size: 36px;
+    --column: calc((100vw - 2 * var(--site-margin)) * .7);
+
     grid-template-columns: 1fr;
     gap: 24px;
     aspect-ratio: auto;
     padding: 24px var(--site-margin) 24px;
   }
 
-  .guide-icons svg {
-    width: 36px;
-  }
-
   .guide-construction {
-    width: 70%;
+    width: var(--column);
     margin-inline: auto;
   }
 }

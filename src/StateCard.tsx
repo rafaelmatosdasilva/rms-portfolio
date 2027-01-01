@@ -77,7 +77,7 @@ export default function StateCard({ states, label, icons, main, surface, ground,
   const head = states[headed]
   const note = ({ token, value }: { token: string; value: string }) => <>{token}<small>{value}</small></>
 
-  const color = ({ token, dark }: Color) => note({ token, value: `Mode Dark ${dark}` })
+  const color = ({ token, dark }: Color) => note({ token, value: `Dark ${dark}` })
 
   return (
     <div ref={root} className="state" role="group" aria-label={label} style={{ '--main': `var(${main.token})`, '--ground': `var(${ground.token})`, '--card': `var(${surface.token})`, '--ink': ink, '--corner': corner, '--font': font,

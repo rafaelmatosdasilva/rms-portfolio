@@ -262,8 +262,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
     {mode === 'light' && <b>{token}</b>}
     {mode === 'light'
-      ? <p><span>Mode Light</span>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
-      : <p><span>Mode Dark</span><span>{dark}</span></p>}
+      ? <p><span>Light</span>{pantone && <span>Pantone {pantone}</span>}{cmyk && <span>CMYK {cmyk}</span>}<span>{light}</span></p>
+      : <p><span>Dark</span><span>{dark}</span></p>}
   </>
   const box = (color: Color, mode: 'light' | 'dark') => ({
     'data-mode': mode === 'light' ? 'light' : undefined,
