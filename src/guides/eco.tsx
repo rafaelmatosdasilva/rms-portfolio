@@ -1,5 +1,7 @@
+import { button, chart, headline, link, nav, player, ranges, reactions, row, search, share, topic } from '../matrix-parts'
 import { BarChart } from '../BusinessKit'
 import ModularLayouts from '../ModularLayouts'
+import { bars, pattern, specimen } from './eco-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -103,7 +105,17 @@ export const ecoGuide: Guide = {
   traits: { stroke: 'regular', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'closed', at: [[24, 6]] }, ends: { at: [24, 27.6], to: [38, 38] }, corners: { at: [24, 42], to: [30, 46] } },
   icons,
-  matrix: { action: 'Explorar', other: 'Perfil', label: 'Mercados', option: 'Destaques', item: 'EDP', value: '15', detail: '2,554€', icons: ['comment', 'markets', 'favourites'] },
+  specimen,
+  textures: { label: 'The rings of the symbol, and a title on bars of colour', pattern, textures: [{ fill: '#012702', ink: green }, { fill: green, ink: '#00ab00' }, { fill: raised, ink: green, pattern: bars }, { fill: black, ink: '#012702' }] },
+  matrix: {
+    icon: 'comment',
+    rows: [
+      { from: 'type', parts: [headline(['Harmonização fiscal', 'em oito pontos']), row('GALP Energia', '13,62€'), share('NOS', '5,433€', '1,64%')] },
+      { from: 'icon', parts: [reactions(['comment', '21'], ['share', '272']), nav('highlights', 'markets', 'favourites', 'explore', 'profile'), link('Ver Perfil')] },
+      { from: 'colour', parts: [button('Subscrever'), player(9), chart([14, 17, 15, 18, 14, 30, 34, 27, 25, 29, 20, 31, 44, 40, 50], 10, '2,554€')] },
+      { from: 'corner', parts: [topic('Tecnologia'), ranges(['1D', '1M', '3M', '6M', '1A', '5A'], 4), search('Pesquisar', 'search')] },
+    ],
+  },
   components: {
     corners: [{ name: 'corner-small', radius: '6px' }, { name: 'corner-card', radius: '8px' }, { name: 'corner-pill', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-tip', shadow: '0 14px 28px #000000b3' }],

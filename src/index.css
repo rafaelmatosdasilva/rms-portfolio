@@ -2536,8 +2536,7 @@ nav[data-name='Navigation'] {
   line-height: 1.1;
   letter-spacing: -.02em;
   white-space: nowrap;
-
-  &[data-main] { color: var(--signal); }
+  color: var(--signal);
 }
 
 .guide-steps {
@@ -2707,10 +2706,6 @@ nav[data-name='Navigation'] {
 
     gap: 40px;
     padding-block: 40px;
-  }
-
-  .guide-word {
-    color: var(--signal);
   }
 
   /* The word above has the part of the name that they share. */
@@ -4215,6 +4210,39 @@ nav[data-name='Navigation'] {
 
 .state-card[data-alert] .state-note[data-for='value'] { --y: 266; }
 
+/* SpecimenCard.tsx: the same, for a component that is drawn. */
+.state-box[data-bare] {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.state-box > svg {
+  height: 100%;
+  overflow: visible;
+  text-align: start;
+}
+
+.state-note[data-free] {
+  &[data-off] { opacity: 0; }
+  /* This one is for the background, so it does not go up to the card. */
+  &[data-short]::before { width: calc(var(--out) * .45); }
+
+  /* The part of the line over the card. */
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(9px - var(--line) / 2);
+    width: calc(var(--into) * var(--unit));
+    height: var(--line);
+    background: var(--lead);
+  }
+
+  &[data-over]::after { background: var(--ground); }
+  &[data-side='left']::after { left: calc(100% + 14px + var(--out)); }
+  &[data-side='right']::after { right: calc(100% + 14px + var(--out)); }
+}
+
 /* The states. */
 .state-row {
   max-width: 738px;
@@ -4286,6 +4314,20 @@ nav[data-name='Navigation'] {
     &[data-for='value']::before { left: var(--pad); }
   }
 
+  .state-note[data-free] {
+    display: none;
+
+    &[data-narrow] { display: block; }
+    &::after { content: none; }
+
+    &[data-narrow='top'] {
+      top: auto;
+      bottom: calc(100% + 30px);
+
+      &::before { top: calc(100% + 6px); }
+    }
+  }
+
   :is(.state-message, .state-action, .state-head strong) i { visibility: hidden; }
 
   .state-value i:first-child {
@@ -4299,5 +4341,24 @@ nav[data-name='Navigation'] {
       height: calc(400 * var(--unit));
       background: inherit;
     }
+  }
+}
+
+/* Textures.tsx: the patterns of the project, side by side on its colours. */
+.textures {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(360px, 32vw, 620px);
+  }
+
+  @media (max-width: 719px) {
+    grid-template-columns: 1fr 1fr;
+
+    svg { height: 62vw; }
   }
 }

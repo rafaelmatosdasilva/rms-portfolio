@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import Ruler, { stepAt } from './Ruler'
+import Ruler from './Ruler'
+import { clamp, ease, useStates } from './states'
 
 /** One state of the component: what it reads, and what it says when that is not good. */
 export type State = {
@@ -22,8 +23,8 @@ export type State = {
 export type Specimen = { states: State[] }
 
 /** A text style of the sheet: its token, what it stands for, and its values. */
-type TextStyle = { token: string; value: string; size: number; weight: number }
-type Color = { token: string; dark: string }
+export type TextStyle = { token: string; value: string; size: number; weight: number }
+export type Color = { token: string; dark: string }
 
 /** Everything but the states comes from the tokens that the sheet shows above it, so the two can never say something different. */
 type StateCardProps = Specimen & {
@@ -46,110 +47,31 @@ type StateCardProps = Specimen & {
   corner: string
 }
 
-const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max)
-const ease = (part: number) => part < .5 ? 4 * part ** 3 : 1 - (2 - 2 * part) ** 3 / 2
 const duration = 700
 
 /** A real component of the project, large, with the tokens it is made of, in Mode Dark as the rest of the page. A ruler goes through its
     states, and it moves with the scroll until someone takes it, as in Compare.tsx. */
 export default function StateCard({ states, label, icons, main, surface, ground, ink, display, heading, body, action, font, corner }: StateCardProps) {
-  const root = useRef<HTMLDivElement>(null)
-  const [current, setCurrent] = useState(0)
   /** What the card shows on the way from one state to the next. */
   const [reading, setReading] = useState({ value: states[0].value, at: states[0].at })
   /** The state that the head belongs to. It keeps its text while it goes away. */
   const [headed, setHeaded] = useState(0)
-  const now = useRef(0)
-  const own = useRef<{ pick: (index: number) => void }>(undefined)
-
-  useEffect(() => {
-    const element = root.current!
-    const ruler = element.querySelector('.ruler')!
-    const events = new AbortController()
-    const { signal } = events
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let counting = 0
-    let taken = false
-
-    const go = (index: number) => {
-      const from = states[now.current]
-      const to = states[index]
-      if (from === to) return
-      const same = from.scale === to.scale
-      now.current = index
-      setCurrent(index)
-      if (to.alert || same) setHeaded(index)
-      cancelAnimationFrame(counting)
-      const began = performance.now()
-      const count = (time: number) => {
-        const part = still || !same ? 1 : clamp((time - began) / duration, 1)
-        const done = ease(part)
-        setReading({ value: Math.round(from.value + (to.value - from.value) * done), at: Math.round(from.at + (to.at - from.at) * done) })
-        if (part < 1) counting = requestAnimationFrame(count)
-      }
-      count(began)
+  const counting = useRef(0)
+  useEffect(() => () => cancelAnimationFrame(counting.current), [])
+  const { root, current, pick } = useStates(states.length, (index, before) => {
+    const [from, to] = [states[before], states[index]]
+    const same = from.scale === to.scale
+    if (to.alert || same) setHeaded(index)
+    cancelAnimationFrame(counting.current)
+    const began = performance.now()
+    const count = (time: number) => {
+      const part = !same || matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : clamp((time - began) / duration, 1)
+      const done = ease(part)
+      setReading({ value: Math.round(from.value + (to.value - from.value) * done), at: Math.round(from.at + (to.at - from.at) * done) })
+      if (part < 1) counting.current = requestAnimationFrame(count)
     }
-    const point = (place: number) => element.style.setProperty('--place', String(place))
-    const stop = () => {
-      taken = true
-      delete element.dataset.held
-    }
-    const pick = (index: number) => {
-      stop()
-      go(index)
-      point(index)
-    }
-    own.current = { pick }
-
-    // A drag follows the hand at once, and a press makes the handle go there.
-    const place = (event: PointerEvent) => stepAt(ruler, event.clientX, states.length)
-    let start: { x: number; moved: boolean } | undefined
-    element.addEventListener('pointerdown', event => {
-      if (!event.button && (event.target as Element).closest('.state-row')) start = { x: event.clientX, moved: false }
-    }, { signal })
-    element.addEventListener('pointermove', event => {
-      if (!start || (!start.moved && Math.abs(event.clientX - start.x) < 5)) return
-      if (!start.moved) {
-        start.moved = true
-        element.setPointerCapture(event.pointerId)
-        stop()
-        element.dataset.held = ''
-      }
-      point(place(event))
-      go(Math.round(place(event)))
-    }, { signal })
-    const release = (event: PointerEvent) => {
-      if (!start) return
-      const { moved } = start
-      start = undefined
-      delete element.dataset.held
-      if (moved) point(now.current)
-      else if (event.type === 'pointerup') pick(Math.round(place(event)))
-    }
-    element.addEventListener('pointerup', release, { signal })
-    element.addEventListener('pointercancel', release, { signal })
-
-    // From when the ruler comes in until the card starts to leave at the top. The handle slows down at each mark, so it seldom stops in between.
-    const scroll = () => {
-      if (taken || still || !element.offsetHeight) return
-      const { top, height } = element.getBoundingClientRect()
-      const from = innerHeight * 1.25 - height
-      const to = (innerHeight - height) / 2 - height * .1
-      const way = clamp((from - top) / (from - to), 1) * (states.length - 1)
-      const passed = Math.floor(way)
-      element.dataset.held = ''
-      point(passed + ease(way - passed))
-      go(Math.round(way))
-    }
-    addEventListener('scroll', scroll, { signal, passive: true })
-    const size = new ResizeObserver(scroll)
-    size.observe(element)
-    return () => {
-      events.abort()
-      size.disconnect()
-      cancelAnimationFrame(counting)
-    }
-  }, [states])
+    count(began)
+  })
 
   const state = states[current]
   const head = states[headed]
@@ -189,7 +111,7 @@ export default function StateCard({ states, label, icons, main, surface, ground,
       </div>
       <div className="state-row">
         <Ruler count={states.length}>
-          {states.map(({ name }, index) => <button key={name} type="button" aria-pressed={index === current} data-current={index === current ? '' : undefined} onClick={() => own.current?.pick(index)}>{name}</button>)}
+          {states.map(({ name }, index) => <button key={name} type="button" aria-pressed={index === current} data-current={index === current ? '' : undefined} onClick={() => pick(index)}>{name}</button>)}
         </Ruler>
       </div>
     </div>

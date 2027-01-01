@@ -2,8 +2,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import AtomReels, { type ReelWords } from './AtomReels'
 import type { Brand } from './atoms'
 import ComponentKit, { type Kit } from './ComponentKit'
-import ComponentMatrix, { type MatrixWords } from './ComponentMatrix'
+import ComponentMatrix, { type Matrix } from './ComponentMatrix'
 import StateCard, { type Specimen } from './StateCard'
+import SpecimenCard, { type Drawn } from './SpecimenCard'
+import Textures, { type Texture } from './Textures'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
 type Detail = { at: [number, number]; to: [number, number] }
@@ -37,7 +39,7 @@ export type Guide = {
     sizes: Record<string, number>
     weights: Record<string, number>
     /** What the largest style says, a word of the project, and how long it is at a font size of 1. Measure it again when it changes. */
-    word: { text: string; width: number; /** In the main colour on every screen, and not only on phones. */ main?: boolean }
+    word: { text: string; width: number }
     /** The five or six text styles, from the largest. The others are the same two letters on one line below the word, in proportion to it. */
     styles: { size: string; weight: string; font?: 'text' }[]
   }
@@ -71,9 +73,11 @@ export type Guide = {
   /** The foundations on reels, next to the components they make. Left out until the project has them. */
   reels?: { brand: Brand; words: ReelWords }
   /** One real component with its states. It takes the place of the reels, the matrix and the components. */
-  specimen?: Specimen
-  /** What the components say that grow out of the foundations. */
-  matrix: MatrixWords
+  specimen: Specimen | Drawn
+  /** The patterns of the project, below that component. */
+  textures: { textures: Texture[]; pattern?: ReactNode; label: string }
+  /** The components that grow out of the foundations, with the ones that are only of this project. */
+  matrix: Matrix
   /** The components, on one background. */
   components: {
     /** The corners and the shadows of the brand, by the names of their tokens. A corner with a path has the shape of that path, on 96 by 64. */
@@ -216,7 +220,7 @@ function useFit() {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, specimen, matrix, components: { corners, shadows, kit }, layouts } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, specimen, textures, matrix, components: { corners, kit }, layouts } = guide
   const { title, text } = type
   const { traits } = guide
   const drawn = drawnSize / iconSize
@@ -246,8 +250,14 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const [largest, ...steps] = type.styles
   /** The name of a size token, with its values. The part that all of them share is on its own line where there is little room. */
   const step = ({ size, weight }: typeof largest) => <p className="guide-step"><span>{prefix}-</span><b>font-size-{size}</b><span>{type.sizes[size]}px / {type.weights[weight]}</span></p>
+  const paths = Object.fromEntries(icons.map(({ name, path, accent = '' }) => [name, ring + path + accent]))
   const spec = ({ size, weight }: typeof largest) => ({ token: `${prefix}-font-size-${size}`, value: `${title.name} ${type.sizes[size]}px / ${type.weights[weight]}`, size: type.sizes[size], weight: type.weights[weight] })
   const sample = ({ size, weight, font }: typeof largest) => ({ '--part': type.sizes[size] / type.sizes[largest.size], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] }) as CSSProperties
+  /** The component below is made of what is shown above it. */
+  const dress = {
+    label: `A component of ${project} in its states`, icons: paths, main, surface: second, ground: third, ink: neutral, font: title.family, corner: corners[0].radius ?? '0px',
+    display: spec(type.styles[1]), heading: spec(type.styles[3]), body: spec(type.styles[4]),
+  }
   /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, with Mode Dark right below. */
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
     {mode === 'light' && <b>{token}</b>}
@@ -288,7 +298,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         </div>
         <div className="guide-scale" ref={scale} style={{ '--length': type.word.width } as CSSProperties}>
           {step(largest)}
-          <p className="guide-word" data-main={type.word.main} style={sample(largest)}>{type.word.text}</p>
+          <p className="guide-word" style={sample(largest)}>{type.word.text}</p>
           <div className="guide-steps" style={{ '--columns': steps.length } as CSSProperties}>
             {steps.map(style => (
               <div key={style.size}>
@@ -301,7 +311,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
 
-      <div className="guide-tile guide-iconography" data-joined={specimen && ''} style={{
+      <div className="guide-tile guide-iconography" data-joined="" style={{
         '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
@@ -333,45 +343,23 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <Icons icons={icons} ring={ring} />
       </div>
 
-      {reels && !specimen && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
-
       {/* Next to a component of its own it is on the same colour as that one. */}
-      <div className="guide-tile guide-matrix" data-joined={specimen && ''} style={{ background: specimen ? third.dark : type.background, '--ink': neutral } as CSSProperties}>
+      <div className="guide-tile guide-matrix" data-joined="" style={{ background: third.dark, '--ink': neutral } as CSSProperties}>
         <ComponentMatrix
           label={`The colour, type, corner and icon of ${project} growing into its components, such as a button, a field, a menu and a chart`}
-          words={matrix}
-          paths={Object.fromEntries(matrix.icons.map(name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return [name, ring + path + accent] }))}
+          matrix={matrix}
+          paths={paths}
           look={{
-            main: main.dark, onMain: labelOn(main.dark), card: specimen ? second.dark : third.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${specimen ? third.dark : type.background})`,
+            main: main.dark, onMain: labelOn(main.dark), card: ('card' in specimen && specimen.card) || second.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${third.dark})`,
             font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
             stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
           }}
         />
       </div>
 
-      {specimen ? <StateCard
-        {...specimen}
-        label={`A component of ${project} in its states`}
-        icons={Object.fromEntries(icons.map(({ name, path, accent = '' }) => [name, ring + path + accent]))}
-        main={main}
-        surface={second}
-        ground={third}
-        ink={neutral}
-        display={spec(type.styles[1])}
-        heading={spec(type.styles[3])}
-        body={spec(type.styles[4])}
-        action={spec(type.styles[5] ?? type.styles[4])}
-        font={title.family}
-        corner={corners[0].radius ?? '0px'}
-      /> : <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
-        <ComponentKit kit={kit} label={`Components in the style of ${project}, such as a menu, a reading and a list`} icon={name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return ring + path + accent }} />
-        <ul className="guide-looks">
-          {corners.map(({ name, radius, path }) => (
-            <li key={name}>{path ? <svg viewBox="-1 -1 98 66" aria-hidden><path d={path} /></svg> : <i style={{ borderRadius: radius }} />}<span>{name}</span></li>
-          ))}
-          {shadows.map(({ name, shadow }) => <li key={name} data-shadow><i style={{ boxShadow: shadow }} /><span>{name}</span></li>)}
-        </ul>
-      </div>}
+      {'states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />}
+
+      <Textures {...textures} />
 
       {layouts && <div className="guide-tile guide-layouts" style={{ background: iconBackground }}>{layouts}</div>}
     </div>

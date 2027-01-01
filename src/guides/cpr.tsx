@@ -1,4 +1,6 @@
+import { button, buy, choices, day, entry, nav, search, stepper, swatches, tabs, title, waiting } from '../matrix-parts'
 import { Schedule } from '../BusinessKit'
+import { pattern, specimen } from './cpr-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -108,7 +110,17 @@ export const cprGuide: Guide = {
   traits: { stroke: 'regular', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'closed', at: [[24, 7.2]] }, ends: { at: [33.6, 33.2], to: [39.6, 37] }, corners: { at: [9.6, 40.8], to: [16, 46] } },
   icons,
-  matrix: { action: 'Comprar', other: 'Loja', label: 'Cursos', option: 'Formação', item: 'Manual', value: '16', detail: '€10', icons: ['member', 'course', 'cart'] },
+  specimen,
+  textures: { label: 'The heart and the lungs, over and over, as on the cards', pattern, textures: [{ fill: red, ink: '#7b022966' }, { fill: blue, ink: '#0170d2' }, { fill: light, ink: '#0a000024' }, { fill: black, ink: red }] },
+  matrix: {
+    icon: 'member',
+    rows: [
+      { from: 'type', parts: [title('NOTÍCIAS', 'MANTENHA-SE INFORMADO', blue, black), buy('€12', 'cart'), choices(['S', 'M', 'L', 'XL'], 1)] },
+      { from: 'colour', parts: [button('INSCRIÇÃO'), swatches([light, red, blue, '#0a0000'], 0), day('21', 'Suporte básico de vida', '€200')] },
+      { from: 'corner', parts: [search('Procurar', 'search'), stepper('1'), tabs('Loja', 'Cursos')] },
+      { from: 'icon', parts: [entry('member', 'Torne-se sócio', 'edit'), nav('member', 'course', 'duration', 'vote'), waiting(['profile', 'search', 'cart'], '3')] },
+    ],
+  },
   components: {
     corners: [{ name: 'corner-medium', radius: '8px' }, { name: 'corner-label', radius: '8px 8px 8px 0' }, { name: 'corner-pill', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-poster', shadow: '0 14px 28px #000000b3' }],

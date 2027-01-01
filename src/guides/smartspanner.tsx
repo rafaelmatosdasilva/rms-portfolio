@@ -1,4 +1,6 @@
+import { badge, button, chart, count, number, price, priority, search, secret, select, tabs, week } from '../matrix-parts'
 import { BarChart } from '../BusinessKit'
+import { hatch, pattern, plate, specimen } from './smartspanner-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -104,7 +106,17 @@ export const smartspannerGuide: Guide = {
   traits: { stroke: 'regular', ends: 'square', corners: 'square' },
   callouts: { stroke: { is: 'closed', at: [[16.5, 15.54]] }, ends: { at: [35.88, 14.52], to: [39.5, 11.5] } },
   icons,
-  matrix: { action: 'Filter', other: 'Tasks', label: 'Reporting', option: 'Billing', item: 'Support', value: '563', detail: '46', icons: ['reporting', 'billing', 'support'] },
+  specimen,
+  textures: { label: 'The symbol in every direction, a steel plate and the days out of range', pattern, textures: [{ fill: raised, ink: `${light}1a` }, { fill: yellow, ink: '#f4a500' }, { fill: black, ink: '#8080804d', pattern: plate }, { fill: black, ink: yellow, pattern: hatch }] },
+  matrix: {
+    icon: 'tasks',
+    rows: [
+      { from: 'icon', parts: [badge('tasks', 'TASKS'), count('tasks', '23', 'TASKS'), priority('Breakdown', 'Urgent', '#fa0201')] },
+      { from: 'colour', parts: [button('START TRIAL', true), week(['1', '2', '3', '4', '5', '6', '7'], 3), chart([8, 22, 48, 44, 32, 24, 38], 4, 'Tasks: 46', [5, 15, 11, 14, 7, 10, 25])] },
+      { from: 'type', parts: [number('1690'), price('£20', 'per month'), secret(8)] },
+      { from: 'corner', parts: [select('Task type'), search('20/12/2018', 'history'), tabs('Day', 'Month')] },
+    ],
+  },
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-cut', path: 'M0 12L24 0H72L96 12V52L72 64H24L0 52Z' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-action', shadow: '0 14px 28px #000000b3' }],

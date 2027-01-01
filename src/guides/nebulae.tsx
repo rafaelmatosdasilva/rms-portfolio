@@ -1,4 +1,6 @@
+import { address, badge, cards, command, envelope, nav, nodes, notebook, pencils, row, sheet, tones } from '../matrix-parts'
 import { Pattern } from '../BusinessKit'
+import { pattern, specimen } from './nebulae-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -12,16 +14,18 @@ const night = '#000023'
 
 const font = 'Space Mono'
 
-/** The first is the symbol of the brand. There is no digital product, so the others are proposals with its thick lines, cut ends and round bends. */
+const symbol = 'M37.7 35.1L34.9 35.1Q33.3 35.1 33.3 33.5L33.3 28.1Q33.3 25.1 29.9 24.0M37.7 12.9L34.9 12.9Q33.3 12.9 33.3 14.5L33.3 19.9Q33.3 22.9 29.9 24.0M7.5 30.3L9.0 27.9Q9.7 26.5 11.1 27.3L15.8 30.0Q18.4 31.5 21.1 29.1M26.8 41.4L28.2 39.0Q29.0 37.6 27.6 36.8L22.9 34.1Q20.3 32.6 21.1 29.1M26.8 6.6L28.2 9.0Q29.0 10.4 27.6 11.2L22.9 13.9Q20.3 15.4 21.1 18.9M7.5 17.7L9.0 20.1Q9.7 21.5 11.1 20.7L15.8 18.0Q18.4 16.5 21.1 18.9M24 19.6a4.4 4.4 0 1 0 0 8.8a4.4 4.4 0 1 0 0 -8.8'
+
+/** There is no digital product, so these are proposals with the thick lines, cut ends and round bends. */
 const icons = [
-  { name: 'symbol', path: 'M37.7 35.1L34.9 35.1Q33.3 35.1 33.3 33.5L33.3 28.1Q33.3 25.1 29.9 24.0M37.7 12.9L34.9 12.9Q33.3 12.9 33.3 14.5L33.3 19.9Q33.3 22.9 29.9 24.0M7.5 30.3L9.0 27.9Q9.7 26.5 11.1 27.3L15.8 30.0Q18.4 31.5 21.1 29.1M26.8 41.4L28.2 39.0Q29.0 37.6 27.6 36.8L22.9 34.1Q20.3 32.6 21.1 29.1M26.8 6.6L28.2 9.0Q29.0 10.4 27.6 11.2L22.9 13.9Q20.3 15.4 21.1 18.9M7.5 17.7L9.0 20.1Q9.7 21.5 11.1 20.7L15.8 18.0Q18.4 16.5 21.1 18.9M24 19.6a4.4 4.4 0 1 0 0 8.8a4.4 4.4 0 1 0 0 -8.8' },
+  { name: 'server', path: 'M11 8H37Q40 8 40 11V18Q40 21 37 21H11Q8 21 8 18V11Q8 8 11 8M11 27H37Q40 27 40 30V37Q40 40 37 40H11Q8 40 8 37V30Q8 27 11 27M14 14.5H18M14 33.5H18' },
   { name: 'terminal', path: 'M7 12L18 23Q19 24 18 25L7 36M23 37H41' },
   { name: 'code', path: 'M16 11L6 22.5Q5 24 6 25.5L16 37M32 11L42 22.5Q43 24 42 25.5L32 37' },
   { name: 'branch', path: 'M13 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M35 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 32a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 16V32M35 16V19Q35 24 30 24H18Q13 24 13 29' },
   { name: 'cloud', path: 'M14 38Q6 38 6 30.5Q6 24 13 23.5Q14 11 24.5 11Q33 11 35 20Q42 21 42 29Q42 38 34 38Z' },
   { name: 'data', path: 'M24 7C15 7 9 9.5 9 13C9 16.5 15 19 24 19C33 19 39 16.5 39 13C39 9.5 33 7 24 7M9 13V35C9 38.5 15 41 24 41C33 41 39 38.5 39 35V13M9 24C9 27.5 15 30 24 30C33 30 39 27.5 39 24' },
   { name: 'network', path: 'M24 19a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M24 19V12Q24 7 29 7H37M29 24H36Q41 24 41 29V37M24 29V36Q24 41 19 41H11M19 24H12Q7 24 7 19V11' },
-  { name: 'deploy', path: 'M24 33V9M13 19L22.5 9.5Q24 8 25.5 9.5L35 19M7 31V36Q7 41 12 41H36Q41 41 41 36V31' },
+  { name: 'deploy', path: 'M24 31.2V11M13.2 20.4L22.5 11.1Q24 9.6 25.5 11.1L34.8 20.4M9.6 29.4V34.8Q9.6 38.4 13.2 38.4H34.8Q38.4 38.4 38.4 34.8V29.4' },
   { name: 'layers', path: 'M24 7L42 17L24 27L6 17ZM6 25L22.5 34Q24 35 25.5 34L42 25M6 33L22.5 41.5Q24 42 25.5 41.5L42 33' },
   { name: 'security', path: 'M12 21H36Q39 21 39 24V38Q39 41 36 41H12Q9 41 9 38V24Q9 21 12 21M15 21V16Q15 7 24 7Q33 7 33 16V21M24 28V34' },
   { name: 'cycle', path: 'M40 21Q38 8 24 8Q14 8 9 17M8 27Q10 40 24 40Q34 40 39 31M9 7V18H20M39 41V30H28' },
@@ -43,7 +47,7 @@ function contour(x: number, y: number, size: number) {
   return `M${between(35)}${points.map(([px, py], index) => `Q${px.toFixed(1)} ${py.toFixed(1)} ${between(index)}`).join('')}Z`
 }
 const Contours = ({ x, y, sizes, color }: { x: number; y: number; sizes: number[]; color: string }) => <g fill="none" stroke={color} strokeWidth="1.5">{sizes.map((size, index) => <path key={size} d={contour(x, y, size)} opacity={(index + 1) / sizes.length} />)}</g>
-const Symbol = ({ at, color }: { at: string; color: string }) => <path d={icons[0].path} transform={at} fill="none" stroke={color} strokeWidth="3.6" strokeLinejoin="round" />
+const Symbol = ({ at, color }: { at: string; color: string }) => <path d={symbol} transform={at} fill="none" stroke={color} strokeWidth="3.6" strokeLinejoin="round" />
 
 const mosaic: Mosaic = {
   arrangement: 'right',
@@ -103,15 +107,25 @@ export const nebulaeGuide: Guide = {
       { size: 's', weight: 'bold' },
     ],
   },
-  icon: 'symbol',
-  iconSize: 38.4,
-  iconLines: { squares: 1, x: [], y: [], circles: [[0, 0, 1.22], [0, 0, 4.6]] },
+  icon: 'deploy',
+  iconSize: 32.4,
+  iconLines: { squares: 1, x: [-4, 0, 4], y: [4], circles: [] },
   iconBackground: black,
   iconColor: magenta,
   traits: { stroke: 'bold', ends: 'square', corners: 'round' },
-  callouts: { stroke: { is: 'open', at: [[28.2, 9]] }, ends: { at: [27.4, 40], to: [32.4, 45] }, corners: { at: [32.7, 13], to: [36.6, 9.5] } },
+  callouts: { stroke: { is: 'open', at: [[24, 10.2]] }, ends: { at: [9.6, 29.4], to: [4.4, 24] }, corners: { at: [37.4, 37.4], to: [43.6, 42.4] } },
   icons,
-  matrix: { action: 'cloud', other: 'code', label: 'network', option: 'security', item: 'branch', value: '100', detail: '100%', icons: ['terminal', 'cloud', 'network'] },
+  specimen,
+  textures: { label: 'The contour lines of the stationery', pattern, textures: [{ fill: night, ink: magenta }, { fill: magenta, ink: '#fde3f2' }, { fill: light, ink: magenta }, { fill: black, ink: '#b10071' }] },
+  matrix: {
+    icon: 'terminal',
+    rows: [
+      { from: 'corner', parts: [sheet(), envelope(), notebook()] },
+      { from: 'type', parts: [address('www.software'), command('deploy'), row('branch', '100%')] },
+      { from: 'icon', parts: [badge('terminal', 'terminal'), nodes('terminal', 'cloud', 'network'), nav('terminal', 'code', 'branch', 'data')] },
+      { from: 'colour', parts: [cards(night), tones(['#2f0038', '#520047', '#7e005b', '#b10071', '#f24eae', '#f68ecc', '#fabfe2', '#fde3f2']), pencils()] },
+    ],
+  },
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-mark', radius: '30%' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-card', shadow: '0 14px 28px #000000b3' }],

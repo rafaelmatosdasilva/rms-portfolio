@@ -1,5 +1,7 @@
+import { badge, button, connection, dial, field, moment, nav, number, row, scale, stepper, tabs } from '../matrix-parts'
 import { Dial } from '../AtomReels'
 import { Temperature } from '../BusinessKit'
+import { pattern } from './osm-textures'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { State } from '../StateCard'
@@ -100,7 +102,7 @@ export const osmGuide: Guide = {
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 28, s: 18, xs: 14 },
     weights: { thin: 100, light: 300, regular: 400, medium: 500 },
-    word: { text: 'HAMMER', width: 3.92, main: true },
+    word: { text: 'HAMMER', width: 3.92 },
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'light' },
@@ -120,7 +122,16 @@ export const osmGuide: Guide = {
   icons,
   reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
   specimen: { states },
-  matrix: { action: 'Automatic', other: 'Manual', label: 'Speed', option: 'Power', item: 'Session', value: '43', detail: '17:43', icons: ['manual', 'play', 'statistics'] },
+  textures: { label: 'The lines of the covers, half circles that go on into each other', pattern, textures: [{ fill: red, ink: black }, { fill: raised, ink: red }, { fill: light, ink: red }, { fill: black, ink: `${light}59` }] },
+  matrix: {
+    icon: 'manual',
+    rows: [
+      { from: 'corner', parts: [tabs('Manual', 'Automatic'), stepper('43'), moment('Spyder launch', ['2012', '2016'])] },
+      { from: 'icon', parts: [badge('manual', 'Manual control'), nav('manual', 'statistics', 'discovery', 'alarm'), connection('manual', 'Veloster A1', 'Connected', '#00be00')] },
+      { from: 'colour', parts: [button('TEST FILTER'), scale(heat, 4), dial('43', .68)] },
+      { from: 'type', parts: [number('130ºC'), row('Session', '17:43'), field('Catalog')] },
+    ],
+  },
   components: {
     corners: [{ name: 'corner-card', radius: '20px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-alert', shadow: '0 14px 28px #000000b3' }],

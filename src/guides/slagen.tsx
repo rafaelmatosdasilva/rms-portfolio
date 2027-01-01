@@ -1,4 +1,6 @@
+import { badge, banner, checks, choices, fabrics, field, nav, number, select, tabs, tag, tape } from '../matrix-parts'
 import { Fabrics } from '../BusinessKit'
+import { fabrics as cloths, specimen } from './slagen-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -110,7 +112,17 @@ export const slagenGuide: Guide = {
   traits: { stroke: 'regular', ends: 'square', corners: 'square' },
   callouts: { stroke: { is: 'closed', at: [[33.6, 7.2]] }, ends: { at: [14.4, 40.8], to: [20.4, 45.8] } },
   icons,
-  matrix: { action: 'Fabric', other: 'Collar', label: 'Pocket', option: 'Customize', item: 'Frogmish', value: '90', detail: '€90', icons: ['shirt', 'collar', 'cuff'] },
+  specimen,
+  textures: { label: 'Four fabrics of the shirts, with stripes, a check and a twill', textures: [{ fill: light, ink: blue, pattern: cloths.candy }, { fill: '#ffffff', ink: blue, pattern: cloths.summer }, { fill: light, ink: blue, pattern: cloths.check }, { fill: '#193f97', ink: light, pattern: cloths.twill }] },
+  matrix: {
+    icon: 'shirt',
+    rows: [
+      { from: 'colour', parts: [tag('ADD TO CART'), fabrics(['#193f97', green, orange, yellow], 0), banner('CUSTOMIZE')] },
+      { from: 'type', parts: [number('€120'), tape(101), field('Monogram')] },
+      { from: 'icon', parts: [badge('shirt', 'CATALOG'), nav('shirt', 'collar', 'cuff', 'pocket'), choices(['1', '2', '3'], 1)] },
+      { from: 'corner', parts: [checks('For myself', 'As a gift'), select('Classic'), tabs('Collar', 'Fabric')] },
+    ],
+  },
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-arrow', path: 'M20 0H96V64H20L0 32Z' }, { name: 'corner-diagonal', path: 'M0 0H96L56 64H0Z' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-paper', shadow: '0 14px 28px #000000b3' }],
