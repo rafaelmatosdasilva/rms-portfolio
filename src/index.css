@@ -3185,7 +3185,7 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 719px) {
-  .guide-matrix-view { height: 148.7vw; }
+  .guide-matrix-view { height: 126.4vw; }
 }
 
 /* With a component of its own, the icons, the matrix and that component share one background. Then the space between each of them is the
