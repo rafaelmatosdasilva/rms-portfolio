@@ -2,7 +2,7 @@ import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './slagen-icons'
 
 /** The colours of the areas of the shop, shared out over the components, with the two blues of the brand. */
-const [white, green, yellow, red, deep, blue] = ['#ffffff', '#04a653', '#f1b219', '#d33c21', '#193f97', '#5295ff']
+const [green, yellow, red, deep, blue] = ['#04a653', '#f1b219', '#d33c21', '#193f97', '#5295ff']
 const [grey, light, raised, black] = ['#969da3', '#cccfd1', '#131820', '#090c10']
 
 /** An icon of the brand, in the same lines as above. */
@@ -32,7 +32,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the number of shirts', art: () => <>
     <Frame width={64} />
-    <path d="M22 32H42" stroke={white} strokeWidth="2.5" />
+    <path d="M22 32H42" stroke={light} strokeWidth="2.5" />
     <Words x={136} y={46} size="large" anchor="middle">2</Words>
     <rect x="208" width="64" height="64" fill={blue} />
     <path d="M230 32H250M240 22V42" stroke={black} strokeWidth="2.5" />
@@ -103,4 +103,4 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
 ]
 
-export const slagenPieces: PieceSet = { font: 'Zilla Slab', weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const slagenPieces: PieceSet = { font: 'Zilla Slab', ink: light, weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }

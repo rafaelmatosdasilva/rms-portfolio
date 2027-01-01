@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './smartspanner-icons'
 
-const [yellow, bright, brown, raised, black, light, grey] = ['#ffb92e', '#ffd900', '#8c4600', '#28251e', '#0e0d0b', '#fef9eb', '#98938a']
+const [yellow, bright, brown, raised, black, light, grey] = ['#ffb92e', '#ffd900', '#8c4600', '#28251e', '#0e0d0b', '#fef9eb', '#fef9eb99']
 
 const Box = ({ x = 0, y = 0, width = 272, height = 64, fill = 'none', line }: { x?: number; y?: number; width?: number; height?: number; fill?: string; line?: string }) => {
   const edge = line ? .75 : 0
@@ -60,7 +60,7 @@ const pieces: Omit<Piece, 'box'>[] = [
     </g>)}
   </> },
   { name: 'the menu', art: () => <>
-    <Box fill="#000" />
+    <Box fill={raised} />
     <Box width={6} fill={yellow} />
     <path d={icons.find(({ name }) => name === 'tasks')?.path} transform={`translate(20 10) scale(${44 / 48})`} fill="none" stroke={yellow} strokeWidth="3" />
     <Words x={80} y={38}>Tasks</Words>
@@ -101,4 +101,4 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
 ]
 
-export const smartspannerPieces: PieceSet = { font: 'Montserrat', weights: [700, 700], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const smartspannerPieces: PieceSet = { font: 'Montserrat', ink: light, weights: [700, 700], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }

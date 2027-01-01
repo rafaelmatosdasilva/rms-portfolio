@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './cpr-icons'
 
-const [red, dark, blue, raised, black, light, grey] = ['#ff4747', '#581919', '#00a0ff', '#1d1616', '#120d0d', '#f7f7f7', '#9a9292']
+const [red, dark, blue, raised, black, light, grey] = ['#ff4747', '#581919', '#00a0ff', '#1d1616', '#120d0d', '#f7f7f7', '#f7f7f799']
 
 /** The icons have a red and a blue part, or one colour on a button. */
 const Icon = ({ name, x, y = 10, size = 44, color }: { name: string; x: number; y?: number; size?: number; color?: string }) => {
@@ -91,4 +91,4 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
 ]
 
-export const cprPieces: PieceSet = { font: "Chevin, 'M PLUS Rounded 1c'", weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const cprPieces: PieceSet = { font: "Chevin, 'M PLUS Rounded 1c'", ink: light, weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }

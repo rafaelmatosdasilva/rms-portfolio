@@ -1,11 +1,8 @@
-import type { ComponentProps } from 'react'
-import { Words as Text, type Piece, type PieceSet } from '../Pieces'
+import { Words, type Piece, type PieceSet } from '../Pieces'
 import { osmIcons } from './osm-icons'
 
-const [red, raised, black, light, grey, green] = ['#ff4747', '#1d1616', '#120d0d', '#fafafa', '#a39c9c', '#00be00']
+const [red, raised, black, light, grey, green] = ['#ff4747', '#1d1616', '#120d0d', '#fafafa', '#fafafa99', '#00be00']
 
-/** The app and the small text of the site use Roboto, the large numbers the font of the titles. */
-const Words = (props: ComponentProps<typeof Text>) => <g style={{ fontFamily: 'Roboto' }}><Text {...props} /></g>
 const Line = ({ d, x, y = 8, size = 48, color = red }: { d: string; x: number; y?: number; size?: number; color?: string }) => (
   <path d={d} transform={`translate(${x} ${y}) scale(${size / 48})`} fill="none" stroke={color} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
 )
@@ -85,7 +82,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the speed', art: () => <>
     <Pill width={64} line={grey} />
     <path d="M22 32H42" stroke={light} strokeWidth="2" strokeLinecap="round" />
-    <Text x={136} y={46} size="large" fill={light} anchor="middle">43</Text>
+    <Words x={136} y={46} size="large" fill={light} anchor="middle">43</Words>
     <Pill x={208} width={64} fill={red} />
     <path d="M230 32H250M240 22V42" stroke={black} strokeWidth="2" strokeLinecap="round" />
   </> },
@@ -109,4 +106,4 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
 ]
 
-export const osmPieces: PieceSet = { font: "Chevin, 'M PLUS Rounded 1c'", weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const osmPieces: PieceSet = { font: "Chevin, 'M PLUS Rounded 1c'", ink: light, weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }

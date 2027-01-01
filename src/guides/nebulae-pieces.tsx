@@ -1,16 +1,16 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './nebulae-icons'
 
-const [white, pink, raised, black, plum, grey, light] = ['#ffffff', '#f02da1', '#131320', '#0a0b10', '#520047', '#8f8f9a', '#c9c9d1']
+const [white, pink, raised, black, plum, grey] = ['#ffffff', '#f02da1', '#131320', '#0a0b10', '#520047', '#ffffff99']
 
-const Icon = ({ name, x, y, size, color = light }: { name: string; x: number; y: number; size: number; color?: string }) => (
+const Icon = ({ name, x, y, size, color = white }: { name: string; x: number; y: number; size: number; color?: string }) => (
   <path d={icons.find(icon => icon.name === name)?.path} transform={`translate(${x} ${y}) scale(${size / 48})`} fill="none" stroke={color} strokeWidth="3.6" strokeLinejoin="round" />
 )
 /** A square with an icon: done, next or still to come. */
 const Step = ({ name, x, state, size = 64 }: { name: string; x: number; state: 'on' | 'next' | 'off'; size?: number }) => (
   <>
     <rect x={x} width={size} height={size} fill={state === 'on' ? pink : black} stroke={state === 'on' ? 'none' : state === 'next' ? pink : grey} strokeWidth="1.5" />
-    <Icon name={name} x={x + size * .2} y={size * .2} size={size * .6} color={state === 'on' ? black : state === 'next' ? pink : light} />
+    <Icon name={name} x={x + size * .2} y={size * .2} size={size * .6} color={state === 'on' ? black : state === 'next' ? pink : white} />
   </>
 )
 
@@ -80,7 +80,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the tools', art: () => <>
     <rect width="272" height="64" fill={raised} />
     <rect width="54.4" height="64" fill={pink} />
-    {['terminal', 'branch', 'container', 'api', 'cloud'].map((tool, index) => <Icon key={tool} name={tool} x={10.2 + index * 54.4} y={15} size={34} color={index ? light : black} />)}
+    {['terminal', 'branch', 'container', 'api', 'cloud'].map((tool, index) => <Icon key={tool} name={tool} x={10.2 + index * 54.4} y={15} size={34} color={index ? white : black} />)}
   </> },
   { name: 'the progress', art: () => <>
     <Words x={0} y={13}>deploying</Words>
@@ -89,4 +89,4 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
 ]
 
-export const nebulaePieces: PieceSet = { font: 'Space Mono', weights: [700, 700], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const nebulaePieces: PieceSet = { font: 'Space Mono', ink: white, weights: [700, 700], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }

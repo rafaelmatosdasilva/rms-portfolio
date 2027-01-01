@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './eco-icons'
 
-const [green, rise, deep, black, light, red, wine, grey] = ['#18d818', '#03a303', '#012702', '#090c09', '#f5f5f5', '#df0303', '#2a0701', '#8c918c']
+const [green, rise, deep, black, light, red, wine, grey] = ['#18d818', '#03a303', '#012702', '#090c09', '#f5f5f5', '#df0303', '#2a0701', '#f5f5f599']
 
 const Icon = ({ name, x, y = 13, size = 38, color = light }: { name: string; x: number; y?: number; size?: number; color?: string }) => (
   <path d={icons.find(icon => icon.name === name)?.path} transform={`translate(${x} ${y}) scale(${size / 48})`} fill="none" stroke={color} strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
@@ -14,7 +14,7 @@ const Box = ({ x = 0, width = 272, fill = 'none', line }: { x?: number; width?: 
 const Change = ({ x, width, height = 40, down, children }: { x: number; width: number; height?: number; down?: boolean; children: string }) => (
   <g transform={`translate(${x})`}>
     <rect y={32 - height / 2} width={width} height={height} rx="8" fill={down ? red : rise} />
-    <path transform={`translate(${width / 2 - 28} 32)`} d={down ? 'M0 -6V6M-5 1L0 6L5 1' : 'M0 6V-6M-5 -1L0 -6L5 -1'} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path transform={`translate(${width / 2 - 28} 32)`} d={down ? 'M0 -6V6M-5 1L0 6L5 1' : 'M0 6V-6M-5 -1L0 -6L5 -1'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     <Words x={width / 2 + 9} y={38} anchor="middle">{children}</Words>
   </g>
 )
@@ -83,7 +83,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'a live story', art: () => <>
     <Box width={96} fill={red} />
-    <circle cx="20" cy="32" r="4" fill="#fff" />
+    <circle cx="20" cy="32" r="4" fill="currentColor" />
     <Words x={33} y={38}>Direto</Words>
     <Words x={114} y={38} fill={light}>Bolsa abre em alta</Words>
   </> },
@@ -93,4 +93,4 @@ const pieces: Omit<Piece, 'box'>[] = [
   </g>) },
 ]
 
-export const ecoPieces: PieceSet = { font: 'Fira Sans', weights: [500, 500], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const ecoPieces: PieceSet = { font: 'Fira Sans', ink: light, weights: [500, 500], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
