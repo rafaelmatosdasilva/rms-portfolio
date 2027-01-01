@@ -4174,7 +4174,7 @@ nav[data-name='Navigation'] {
     grid-template-columns: 1fr;
     gap: 24px;
     aspect-ratio: auto;
-    padding: 24px var(--site-margin) 24px;
+    padding: 56px var(--site-margin) 24px;
   }
 
   .guide-construction {
