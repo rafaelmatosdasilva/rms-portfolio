@@ -78,7 +78,7 @@ function TextMobile() {
         Smartspanner
       </h2>
       <h1 className="block leading-[33px] max-w-[600px] relative shrink-0 text-[#ffffffe0] text-[30px] w-full" data-node-id="I59:589416;24:82919">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h1>
     </div>
   );
@@ -910,7 +910,7 @@ function TextTablet() {
         Smartspanner
       </h2>
       <h1 className="block leading-[60px] max-w-[792px] relative shrink-0 text-[#ffffffe0] text-[57px] w-full" data-node-id="I59:589393;24:82919">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h1>
     </div>
   );
@@ -1722,7 +1722,7 @@ function TextLaptop() {
         Smartspanner
       </h2>
       <h1 className="block leading-[72px] max-w-[860px] relative shrink-0 text-[#ffffffe0] text-[68px] w-full" data-node-id="I59:589370;24:82919">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h1>
     </div>
   );
@@ -2538,7 +2538,7 @@ function TextDesktop() {
         Smartspanner
       </h2>
       <h1 className="block leading-[89px] max-w-[1080px] relative shrink-0 text-[#ffffffe0] text-[84px] w-full" data-node-id="I59:589347;24:82919">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h1>
     </div>
   );

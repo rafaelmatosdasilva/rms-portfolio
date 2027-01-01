@@ -835,7 +835,7 @@ function TitleMobile2() {
         Smartspanner
       </h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I59:583287;13:7657">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h3>
     </div>
   );
@@ -2109,7 +2109,7 @@ function TitleTablet2() {
         Smartspanner
       </h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I59:583286;13:7657">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h3>
     </div>
   );
@@ -3369,7 +3369,7 @@ function TitleLaptop2() {
         Smartspanner
       </h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I59:583285;1:61">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h3>
     </div>
   );
@@ -4559,7 +4559,7 @@ function TitleDesktop2() {
         Smartspanner
       </h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I59:583284;1:61">
-        Maintenance software shaped into a trusted industrial brand
+        Proactive maintenance tools designed for global operations
       </h3>
     </div>
   );
