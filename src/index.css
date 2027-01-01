@@ -4163,15 +4163,16 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons {
-    /* As wide as the square around the construction. */
+    /* From one margin of the page to the other. */
     --inset: 0px;
 
-    justify-self: center;
+    justify-self: stretch;
+    width: 100%;
     margin-top: 0;
   }
 
   .guide-iconography {
-    --size: 36px;
+    --size: clamp(40px, 12.8vw, 72px);
     --column: calc((100vw - 2 * var(--site-margin)) * .7);
 
     grid-template-columns: 1fr;
