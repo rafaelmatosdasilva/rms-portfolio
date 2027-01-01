@@ -206,7 +206,7 @@ function ContainerMobile() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:94860;51:86342">
-            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
+            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. I led the design system and UX that made editorial depth work at publication speed.
           </p>
           <ListMobile />
         </div>
@@ -900,7 +900,7 @@ function ContainerTablet() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94834;51:86342">
-            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
+            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. I led the design system and UX that made editorial depth work at publication speed.
           </p>
           <ListTablet />
         </div>
@@ -1574,7 +1574,7 @@ function ContainerLaptop() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94808;51:86342">
-            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
+            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. I led the design system and UX that made editorial depth work at publication speed.
           </p>
           <ListLaptop />
         </div>
@@ -2257,7 +2257,7 @@ function ContainerDesktop() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94782;51:86342">
-            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
+            Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. I led the design system and UX that made editorial depth work at publication speed.
           </p>
           <ListDesktop />
         </div>

@@ -216,7 +216,7 @@ function ContainerMobile() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163250;51:86342">
-            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
+            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. I led the design system and UX that got those tools to behave as one system.
           </p>
           <ListMobile />
         </div>
@@ -1005,7 +1005,7 @@ function ContainerTablet() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163225;51:86342">
-            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
+            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. I led the design system and UX that got those tools to behave as one system.
           </p>
           <ListTablet />
         </div>
@@ -1754,7 +1754,7 @@ function ContainerLaptop() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163200;51:86342">
-            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
+            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. I led the design system and UX that got those tools to behave as one system.
           </p>
           <ListLaptop />
         </div>
@@ -2529,7 +2529,7 @@ function ContainerDesktop() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163175;51:86342">
-            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
+            Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. I led the design system and UX that got those tools to behave as one system.
           </p>
           <ListDesktop />
         </div>

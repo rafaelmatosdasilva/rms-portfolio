@@ -204,7 +204,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589416;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589416;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589416;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. I led the brand and design system for that scale without losing usability.`}</p>
           <ListMobile />
         </div>
       </div>
@@ -1036,7 +1036,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589393;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--site-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589393;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589393;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. I led the brand and design system for that scale without losing usability.`}</p>
           <ListTablet />
         </div>
       </div>
@@ -1846,7 +1846,7 @@ function ListLaptop() {
 function ContainerLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589370;68:6790">
-      <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589370;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+      <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589370;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. I led the brand and design system for that scale without losing usability.`}</p>
       <ListLaptop />
     </div>
   );
@@ -2664,7 +2664,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589347;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589347;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589347;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. I led the brand and design system for that scale without losing usability.`}</p>
           <ListDesktop />
         </div>
       </div>
