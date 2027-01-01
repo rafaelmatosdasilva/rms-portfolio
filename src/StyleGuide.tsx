@@ -78,7 +78,7 @@ export type Guide = {
   specimen: Specimen | Drawn
   /** The patterns of the project, below that component. */
   textures: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
-  /** The components that grow out of the foundations, with the ones that are only of this project. */
+  /** Twelve components of the project, with the ones that only its business needs. */
   matrix: Matrix
   /** The components, on one background. */
   components: {

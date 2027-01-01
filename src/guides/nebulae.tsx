@@ -134,15 +134,12 @@ export const nebulaeGuide: Guide = {
       { fill: black, ink: '#b10071' },
     ],
   },
-  matrix: {
-    icon: 'terminal',
-    rows: [
-      { from: 'corner', parts: [sheet(), envelope(), notebook()] },
-      { from: 'type', parts: [address('www.software'), command('deploy'), row('branch', '100%')] },
-      { from: 'icon', parts: [badge('terminal', 'terminal'), nodes('terminal', 'cloud', 'compute'), nav('terminal', 'code', 'branch', 'data')] },
-      { from: 'colour', parts: [cards(night), tones(['#2f0038', '#520047', '#7e005b', '#b10071', '#f24eae', '#f68ecc', '#fabfe2', '#fde3f2']), pencils()] },
-    ],
-  },
+  matrix: [
+    sheet(), envelope(), notebook(),
+    address('www.software'), command('deploy'), row('branch', '100%'),
+    badge('terminal', 'terminal'), nodes('terminal', 'cloud', 'compute'), nav('terminal', 'code', 'branch', 'data'),
+    cards(night), tones(['#2f0038', '#520047', '#7e005b', '#b10071', '#f24eae', '#f68ecc', '#fabfe2', '#fde3f2']), pencils(),
+  ],
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-mark', radius: '30%' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-card', shadow: '0 14px 28px #000000b3' }],

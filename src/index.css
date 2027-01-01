@@ -3327,7 +3327,7 @@ nav[data-name='Navigation'] {
 }
 
 /* The components on one background. On the left the most telling one, the corners and the shadows, and next to them the small ones. */
-/* The foundations growing into components. It is never wider than its largest size, but its grid is. */
+/* Components made with the brand. It is never wider than its largest size, but its grid is. */
 .guide-matrix {
   grid-column: 1 / -1;
   padding: 0;
@@ -3342,15 +3342,12 @@ nav[data-name='Navigation'] {
 }
 
 .matrix-grid,
-.matrix-line,
-.matrix-corner {
+.matrix-line {
   fill: none;
   stroke: var(--ink);
 }
 
 .matrix-grid { stroke-opacity: .14; }
-
-.matrix-corner { stroke-width: 3px; }
 
 .matrix-line {
   stroke-width: 1.5px;

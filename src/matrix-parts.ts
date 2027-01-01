@@ -41,7 +41,7 @@ export type Mark = { x: number; y?: number; size: number; color: string } & (
 )
 export type Cell = { shapes: Shape[]; marks: Mark[] }
 
-/** Every component fills the same box, and the four foundations are as high as that. */
+/** Every component fills the same box. */
 export const [width, height, base] = [208, 52, 52]
 const [edge, half, inset] = [width / 2, height / 2, 22]
 const [start, end] = [-edge + inset, edge - inset]
@@ -323,22 +323,4 @@ export const waiting = (names: string[], amount: string): Part => ({ shape, icon
 export const nodes = (...names: string[]): Part => ({ shape, icon, sign, onMain, track }) => {
   const x = (index: number) => half - edge + index * (width - height) / (names.length - 1)
   return { shapes: names.map((_, index) => shape(index ? 'line' : 'main', x(index), height - 4, height - 4)), marks: [sign(names.slice(1).map((_, index) => `M${x(index) + 25} 0H${x(index + 1) - 25}`).join(''), 0, track, { flat: true, width: 3 }), ...names.map((name, index) => icon(name, x(index), index ? undefined : onMain))] }
-}
-
-/** The four foundations that the rows start from. */
-export type Foundation = 'colour' | 'type' | 'corner' | 'icon'
-export const foundations: Record<Foundation, (name: string) => Part> = {
-  colour: () => ({ shape }) => ({ shapes: [shape('main', 0, base, base)], marks: [] }),
-  type: () => ({ text, lettersSize, display }) => ({ shapes: [], marks: [text(0, 'Aa', undefined, { size: lettersSize, weight: display })] }),
-  corner: () => ({ shape }) => ({ shapes: [shape('line', 0, base, base)], marks: [] }),
-  icon: name => ({ icon, paths, stroke }) => {
-    const probe = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-    const drawing = probe.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'))
-    drawing.setAttribute('d', paths[name])
-    document.body.append(probe)
-    const bounds = drawing.getBBox()
-    probe.remove()
-    const heavy = Math.max(1.7, stroke * 1.4)
-    return { shapes: [], marks: [icon(name, 0, undefined, (base - heavy) / Math.max(bounds.width, bounds.height) * 48, heavy)] }
-  },
 }

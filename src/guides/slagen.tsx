@@ -94,7 +94,8 @@ export const slagenGuide: Guide = {
     { token: '--slagen-zonen-secondary', light: black, dark: raised, cmyk: '44 25 0 94' },
     { token: '--slagen-zonen-tertiary', light, dark: black },
   ],
-  others: [green, '#04601a', yellow, '#623c08', orange, '#620708', '#193f97', '#969da3'],
+  // The colours of the areas of the shop, the brown of the stationery and the grey of the product pages.
+  others: [green, yellow, orange, '#aa9271', '#969da3'],
   type: {
     background: raised,
     title: { name: 'Zilla Slab', family: font },
@@ -131,15 +132,12 @@ export const slagenGuide: Guide = {
       { fill: '#623c08', ink: yellow, pattern: posters.corner },
     ],
   },
-  matrix: {
-    icon: 'shirt',
-    rows: [
-      { from: 'colour', parts: [tag('ADD TO CART'), fabrics(['#193f97', green, orange, yellow], 0), banner('CUSTOMIZE')] },
-      { from: 'type', parts: [number('€120'), tape(101), field('Monogram')] },
-      { from: 'icon', parts: [badge('shirt', 'CATALOG'), nav('shirt', 'collar', 'cuff', 'pocket'), choices(['1', '2', '3'], 1)] },
-      { from: 'corner', parts: [checks('For myself', 'As a gift'), select('Classic'), tabs('Collar', 'Fabric')] },
-    ],
-  },
+  matrix: [
+    tag('ADD TO CART'), fabrics(['#193f97', green, orange, yellow], 0), banner('CUSTOMIZE'),
+    number('€120'), tape(101), field('Monogram'),
+    badge('shirt', 'CATALOG'), nav('shirt', 'collar', 'cuff', 'pocket'), choices(['1', '2', '3'], 1),
+    checks('For myself', 'As a gift'), select('Classic'), tabs('Collar', 'Fabric'),
+  ],
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-arrow', path: 'M20 0H96V64H20L0 32Z' }, { name: 'corner-diagonal', path: 'M0 0H96L56 64H0Z' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-paper', shadow: '0 14px 28px #000000b3' }],

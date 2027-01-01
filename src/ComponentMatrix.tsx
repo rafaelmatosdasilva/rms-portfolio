@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { foundations, tools, type Foundation, type MatrixStyle, type Part, type Shape } from './matrix-parts'
+import { tools, type MatrixStyle, type Part, type Shape } from './matrix-parts'
 
-/** The rows of a project, each with the foundation that it starts from and the three components that come out of it, and the icon of the foundation. */
-export type Matrix = { icon: string; rows: { from: Foundation; parts: [Part, Part, Part] }[] }
+/** The twelve components of a project, in rows of four. */
+export type Matrix = Part[]
 
 function outline({ x, y, w, h, r, tip = 0, slant = 0 }: Shape) {
   const corner = Math.min(r, w / 2, h / 2)
@@ -15,18 +15,18 @@ function outline({ x, y, w, h, r, tip = 0, slant = 0 }: Shape) {
 
 const svgElement = (name: string) => document.createElementNS('http://www.w3.org/2000/svg', name)
 
-/** The places of the columns and rows for the room there is. Phones have all the components in two columns, without the foundations. */
-function layout(room: number) {
-  if (room < 720) return { box: 580, x: [-122, 122], y: [-240, -144, -48, 48, 144, 240], vertical: [0], horizontal: [-192, -96, 0, 96, 192], edge: 288, phone: true }
-  const rest = { box: 600, y: [-180, -60, 60, 180], horizontal: [-120, 0, 120], edge: 240, phone: false }
-  return room < 1000 ? { ...rest, x: [-408, -208, 64, 336], vertical: [-344, -72, 200] } : { ...rest, x: [-468, -228, 84, 396], vertical: [-384, -72, 240] }
+/** The places of the columns and rows for the room there is. Phones have two columns. */
+function layout(room: number, width: number) {
+  if (room < 720) return { box: 580, x: [-122, 122], y: [-240, -144, -48, 48, 144, 240], vertical: [0], horizontal: [-192, -96, 0, 96, 192], edge: 288 }
+  const column = Math.min(width / 4, 340)
+  return { box: 600, x: [-1.5, -.5, .5, 1.5].map(at => at * column), y: [-160, 0, 160], vertical: [-column, 0, column], horizontal: [-80, 80], edge: 240 }
 }
 
-function draw(container: HTMLElement, { icon, rows }: Matrix, look: MatrixStyle, paths: Record<string, string>) {
+function draw(container: HTMLElement, parts: Matrix, look: MatrixStyle, paths: Record<string, string>) {
   const pens = tools(look, paths)
-  const { box, x, y, vertical, horizontal, edge, phone } = layout(container.clientWidth)
-  const scale = container.clientHeight / box
-  const [w, h] = [container.clientWidth / scale, box]
+  const ratio = container.clientWidth / container.clientHeight
+  const { box, x, y, vertical, horizontal, edge } = layout(container.clientWidth, 600 * ratio)
+  const [w, h] = [box * ratio, box]
   const svg = svgElement('svg')
   svg.setAttribute('viewBox', `${-w / 2} ${-h / 2} ${w} ${h}`)
   svg.setAttribute('aria-hidden', 'true')
@@ -34,8 +34,7 @@ function draw(container: HTMLElement, { icon, rows }: Matrix, look: MatrixStyle,
   grid.setAttribute('class', 'matrix-grid')
   grid.setAttribute('d', vertical.map(at => `M${at} ${-edge}V${edge}`).join('') + [-edge, ...horizontal, edge].map(at => `M${-w} ${at}H${w}`).join(''))
 
-  const cells = rows.flatMap(({ from, parts }) => [...phone ? [] : [{ part: foundations[from](icon), foundation: true }], ...parts.map(part => ({ part, foundation: false }))])
-  cells.forEach(({ part, foundation }, index) => {
+  parts.forEach((part, index) => {
     const { shapes, marks } = part(pens)
     const group = svg.appendChild(svgElement('g'))
     group.setAttribute('transform', `translate(${x[index % x.length]} ${y[Math.floor(index / x.length)]})`)
@@ -44,14 +43,6 @@ function draw(container: HTMLElement, { icon, rows }: Matrix, look: MatrixStyle,
       element.setAttribute('d', outline(shape))
       if (shape.layer === 'line') element.setAttribute('class', 'matrix-line')
       else element.style.fill = shape.fill ?? look[shape.layer]
-      // The foundation of the corner: one of them is drawn in full, and the rest of the shape is dotted.
-      if (shape.layer === 'line' && foundation) {
-        element.style.strokeDasharray = '2 4'
-        const corner = group.appendChild(svgElement('path'))
-        const [half, round] = [shape.w / 2, Math.min(shape.r, shape.w / 2)]
-        corner.setAttribute('d', `M0 ${-half}H${half - round}${round ? `a${round} ${round} 0 0 1 ${round} ${round}` : ''}V0`)
-        corner.setAttribute('class', 'matrix-corner')
-      }
     })
     marks.forEach(mark => {
       const element = svgElement(mark.kind)
@@ -74,7 +65,7 @@ function draw(container: HTMLElement, { icon, rows }: Matrix, look: MatrixStyle,
   container.replaceChildren(svg)
 }
 
-/** The foundations of a brand, each next to three components that are made with it. */
+/** Components made with the brand. */
 export default function ComponentMatrix({ matrix, look, paths, label }: { matrix: Matrix; look: MatrixStyle; paths: Record<string, string>; label: string }) {
   const container = useRef<HTMLDivElement>(null)
 

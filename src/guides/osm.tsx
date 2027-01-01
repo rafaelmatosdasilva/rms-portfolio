@@ -134,15 +134,12 @@ export const osmGuide: Guide = {
       '/assets/textures/osm-badge.webp',
     ],
   },
-  matrix: {
-    icon: 'manual',
-    rows: [
-      { from: 'corner', parts: [tabs('Manual', 'Automatic'), stepper('43'), moment('Spyder launch', ['2012', '2016'])] },
-      { from: 'icon', parts: [badge('manual', 'Manual control'), nav('manual', 'statistics', 'discovery', 'alarm'), connection('manual', 'Veloster A1', 'Connected', '#00be00')] },
-      { from: 'colour', parts: [button('TEST FILTER'), scale(heat, 4), dial('43', .68)] },
-      { from: 'type', parts: [number('130ºC'), row('Session', '17:43'), field('Catalog')] },
-    ],
-  },
+  matrix: [
+    tabs('Manual', 'Automatic'), stepper('43'), moment('Spyder launch', ['2012', '2016']),
+    badge('manual', 'Manual control'), nav('manual', 'statistics', 'discovery', 'alarm'), connection('manual', 'Veloster A1', 'Connected', '#00be00'),
+    button('TEST FILTER'), scale(heat, 4), dial('43', .68),
+    number('130ºC'), row('Session', '17:43'), field('Catalog'),
+  ],
   components: {
     corners: [{ name: 'corner-card', radius: '20px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-alert', shadow: '0 14px 28px #000000b3' }],
