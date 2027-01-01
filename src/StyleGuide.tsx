@@ -75,7 +75,7 @@ export type Guide = {
   }
   /** Icons on a 48px grid. */
   icons: Icon[]
-  /** The small icons, when they differ from the ones the components use. */
+  /** The small icons, when they differ from the ones the components use. Without any, the iconography is left out. */
   gridIcons?: Icon[]
   /** The foundations on reels, next to the components they make. Left out until the project has them. */
   reels?: { brand: Brand; words: ReelWords }
@@ -265,37 +265,39 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
 
       {drafts && textures && <Textures {...textures} />}
 
-      <div className="guide-tile guide-iconography" data-joined="" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
-        '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
-      } as CSSProperties}>
-        <div className="guide-construction">
-          <svg viewBox="-3 -7 54 58" role="img" aria-label={`The ${icon} icon over its construction, on a grid of ${squares} by ${squares} squares`}>
-            <clipPath id={frame}><rect x={start} y={start} width={end - start} height={end - start} rx={look.radius} /></clipPath>
-            <g clipPath={`url(#${frame})`}>
-              <path className="guide-fine" d={Array.from({ length: squares - 1 }, (_, index) => start + (index + 1) * square).map(line => `M${line} ${start}V${end}M${start} ${line}H${end}`).join('')} />
-              <path className="guide-keys" d={[...iconLines.x.flatMap(edges).map(x => `M${x} ${start}V${end}`), ...iconLines.y.flatMap(edges).map(y => `M${start} ${y}H${end}`)].join('')} />
-              {iconLines.circles.flatMap(([x, y, radius]) => [radius - half, radius + half].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
-            </g>
-            <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
-            <g transform={`translate(${shrink(0)} ${shrink(0)}) scale(${drawn})`}>
-              <path d={drawing} />
-              {large.accent && <path className="guide-accent" d={large.accent} />}
-              <path className="guide-center" d={drawing + (large.accent ?? '')} />
-            </g>
-            <g className="guide-callouts">
-              <path d={callouts.stroke.at.map(([x, y], index) => `M${x} ${y}V${top - .8}M${x} ${top}${index ? 'h1.6' : 'h-1.2'}`).join('')} />
-              {callouts.stroke.at.length < 2 && <circle cx={callouts.stroke.at[0][0]} cy={callouts.stroke.at[0][1]} r=".6" />}
-              {details.map(detail => <path key={detail.label} d={leader(detail)} />)}
-              {details.map(({ label, at: [x, y] }) => <circle key={label} cx={x} cy={y} r={reach} />)}
-            </g>
-          </svg>
-          {/* The details of the drawing, called out as on a technical one. */}
-          <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
-          {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
+      {gridIcons.length > 0 && (
+        <div className="guide-tile guide-iconography" data-joined="" style={{
+          '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
+          '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
+        } as CSSProperties}>
+          <div className="guide-construction">
+            <svg viewBox="-3 -7 54 58" role="img" aria-label={`The ${icon} icon over its construction, on a grid of ${squares} by ${squares} squares`}>
+              <clipPath id={frame}><rect x={start} y={start} width={end - start} height={end - start} rx={look.radius} /></clipPath>
+              <g clipPath={`url(#${frame})`}>
+                <path className="guide-fine" d={Array.from({ length: squares - 1 }, (_, index) => start + (index + 1) * square).map(line => `M${line} ${start}V${end}M${start} ${line}H${end}`).join('')} />
+                <path className="guide-keys" d={[...iconLines.x.flatMap(edges).map(x => `M${x} ${start}V${end}`), ...iconLines.y.flatMap(edges).map(y => `M${start} ${y}H${end}`)].join('')} />
+                {iconLines.circles.flatMap(([x, y, radius]) => [radius - half, radius + half].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
+              </g>
+              <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
+              <g transform={`translate(${shrink(0)} ${shrink(0)}) scale(${drawn})`}>
+                <path d={drawing} />
+                {large.accent && <path className="guide-accent" d={large.accent} />}
+                <path className="guide-center" d={drawing + (large.accent ?? '')} />
+              </g>
+              <g className="guide-callouts">
+                <path d={callouts.stroke.at.map(([x, y], index) => `M${x} ${y}V${top - .8}M${x} ${top}${index ? 'h1.6' : 'h-1.2'}`).join('')} />
+                {callouts.stroke.at.length < 2 && <circle cx={callouts.stroke.at[0][0]} cy={callouts.stroke.at[0][1]} r=".6" />}
+                {details.map(detail => <path key={detail.label} d={leader(detail)} />)}
+                {details.map(({ label, at: [x, y] }) => <circle key={label} cx={x} cy={y} r={reach} />)}
+              </g>
+            </svg>
+            {/* The details of the drawing, called out as on a technical one. */}
+            <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
+            {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
+          </div>
+          <Icons large={icon} icons={gridIcons} ring={ring} />
         </div>
-        {gridIcons.length > 0 && <Icons large={icon} icons={gridIcons} ring={ring} />}
-      </div>
+      )}
 
       {/* Next to a component of its own it is on the same colour as that one. */}
       {matrix && (

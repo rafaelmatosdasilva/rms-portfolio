@@ -4421,11 +4421,6 @@ nav[data-name='Navigation'] {
   width: 100%;
 }
 
-/* A construction on its own is in the middle. */
-.guide-iconography:not(:has(.guide-icons)) {
-  grid-template-columns: calc(var(--column) + var(--more));
-}
-
 
 /* Inspect.tsx: a screen whose components come to the center one by one, in the box of the developer tools. */
 .inspect-stage {
