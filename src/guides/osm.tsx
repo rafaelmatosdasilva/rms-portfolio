@@ -98,7 +98,7 @@ export const osmGuide: Guide = {
     title: { name: 'Chevin', family: title, credit: 'Nick Cooke' },
     text: { name: 'Roboto', family: text },
     mosaic,
-    sizes: { xxl: 120, xl: 80, l: 56, m: 32, s: 18 },
+    sizes: { xxl: 120, xl: 80, l: 56, m: 30, s: 18 },
     weights: { thin: 100, light: 300, regular: 400 },
     word: { text: 'HAMMER', width: 3.92 },
     styles: [
