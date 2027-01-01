@@ -1,14 +1,16 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
+import DeviceOutline, { deviceOf, type Device } from './DeviceOutline'
+import { useDeviceName } from './device-name'
 
-/** The colour tokens of each project in index.css, such as --osm-1 and --osm-2, and their values, in the order of the home page. */
-const projects: Record<string, { token: string; colors: string[] }> = {
-  '/eco-economia-online': { token: '--eco', colors: ['#18d818', '#0f150f'] },
-  '/osm-the-art-of-engineering': { token: '--osm', colors: ['#ff4747', '#1d1616'] },
-  '/smartspanner': { token: '--smartspanner', colors: ['#ffb92e', '#171512'] },
-  '/nebulae-software': { token: '--nebulae', colors: ['#f02da1', '#131320'] },
-  '/cpr-portuguese-resuscitation-council': { token: '--cpr', colors: ['#ff4747', '#1d1616'] },
-  '/slagen-and-zonen': { token: '--slagen-zonen', colors: ['#5295ff', '#131820'] },
+/** The two main colour tokens of each project in index.css, in the order of the home page. */
+const projects: Record<string, string[]> = {
+  '/eco-economia-online': ['--eco-primary', '--eco-secondary'],
+  '/osm-the-art-of-engineering': ['--osm-vital-red', '--osm-metal-black'],
+  '/smartspanner': ['--smartspanner-primary', '--smartspanner-secondary'],
+  '/nebulae-software': ['--nebulae-electric-pink', '--nebulae-deep-black'],
+  '/cpr-portuguese-resuscitation-council': ['--cpr-circulation-red', '--cpr-oxygen-blue'],
+  '/slagen-and-zonen': ['--slagen-zonen-primary', '--slagen-zonen-secondary'],
 }
 
 /** The full name shown in the corner of each project page. */
@@ -20,7 +22,6 @@ const pageNames: Record<string, string> = {
   '/cpr-portuguese-resuscitation-council': 'Portuguese Resuscitation Council',
   '/slagen-and-zonen': 'Slägen & Zonen',
   '/wisecrop': 'Wisecrop',
-  '/design-system-toolkit': 'Design System Toolkit',
 }
 
 type Box = { x: number; y: number; w: number; h: number }
@@ -46,12 +47,13 @@ function mainText(root: Element, card: HTMLElement): Text {
   const node = Array.from(text.childNodes).find(child => child.textContent!.trim())!
   const range = document.createRange()
   const rows: { words: string; x: number; y: number }[] = []
-  for (const { 0: word, index } of node.textContent!.matchAll(/\S+/g)) {
+  // Browsers may also break a line after a hyphen, so both sides of it count as words.
+  for (const { 0: word, index } of node.textContent!.matchAll(/[^\s-]+-*|-+/g)) {
     range.setStart(node, index)
     range.setEnd(node, index + word.length)
     const box = range.getBoundingClientRect()
     const row = rows.at(-1)
-    if (row && Math.abs(row.y - box.top) < box.height / 2) row.words += ` ${word}`
+    if (row && Math.abs(row.y - box.top) < box.height / 2) row.words += /\s/.test(node.textContent![index - 1]) ? ` ${word}` : word
     else rows.push({ words: word, x: box.left, y: box.top })
   }
   const style = getComputedStyle(text)
@@ -86,19 +88,14 @@ function measure(): Card[] {
 const place = ({ x, y, w, h }: Box): CSSProperties => ({ left: x, top: y, width: w, height: h })
 const px = (value: number) => Math.round(value)
 
-function CropMarks({ box, middle = false }: { box: Box; middle?: boolean }) {
-  return <div className="system-crop" style={place(box)}><i /><i /><i /><i />{middle && <><span /><span /><span /><span /></>}</div>
-}
-
-/** The project colours as small squares next to the image, each with its token name. */
+/** The project colours as small squares next to the image. On hover each one opens to show its token name. */
 function ColorSwatches({ href, style }: { href: string; style?: CSSProperties }) {
-  const { token, colors } = projects[href]
   return (
     <div className="system-swatches" style={style}>
-      {colors.map((color, i) => (
-        <span key={color}>
-          <i style={{ background: `var(${token}-${i + 1})` }} />
-          <span>{`${token}-${i + 1}`}<span className="system-value"> {color}</span></span>
+      {projects[href].map(token => (
+        <span key={token}>
+          <i style={{ background: `var(${token})` }} />
+          <span className="system-name"><span>{token}</span></span>
         </span>
       ))}
     </div>
@@ -111,13 +108,12 @@ const count = (href: string) => {
   return [paths.indexOf(href) + 1, paths.length].map(number => String(number).padStart(2, '0')).join('/')
 }
 
-/** Cards on phones and tablets: a row with the number and the colours below the image, and the same crop marks. */
+/** Cards on phones and tablets: a row with the number and the colours, below the image or at the top of the card on phones. */
 function SmallCardDetails({ card }: { card: Card }) {
   const { image } = card
   return (
     <div aria-hidden className="system-small">
-      <CropMarks box={image} />
-      <div className="system-row" style={{ left: image.x, width: image.w, top: image.y + image.h + 12 }}>
+      <div className="system-row" style={{ left: image.x, width: image.w, top: `var(--row-top, ${image.y + image.h + 12}px)` }}>
         <span>{count(card.href)}</span>
         <ColorSwatches href={card.href} />
       </div>
@@ -139,25 +135,22 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
     ...lines.slice(1).map((line, i) => Math.round((lines[i].baseline + line.baseline - size * 0.53) / 2)),
     Math.round(lines[lines.length - 1].bottom) + margin,
   ]
-  const bottom = edges[lines.length]
-  let outline = `M${left} ${bottom - 4}V${edges[0] + 4}q0-4 4-4H${rights[0] - 4}q4 0 4 4`
-  rights.slice(1).forEach((right, i) => {
-    if (right === rights[i]) return
-    const turn = right > rights[i] ? 4 : -4
-    outline += `V${edges[i + 1] - 4}q0 4 ${turn} 4H${right - turn}q${turn} 0 ${turn} 4`
-  })
-  outline += `V${bottom - 4}q0 4-4 4H${left + 4}q-4 0-4-4`
-  const shared = rights.slice(1).map((right, i) => `M${left} ${edges[i + 1]}H${Math.min(right, rights[i]) - (right === rights[i] ? 0 : 4)}`).join('')
-  const width = Math.max(...rights) - left
-  // Each line has its own slice of the drawing, from its top edge to just above the next one, so it can be drawn in turn.
-  const slices = [edges[0] - 1, ...edges.slice(1, -1).map(edge => edge - 5), bottom + 1]
   return (
-    <div aria-hidden className="system-type" style={{ '--project': `var(${token}-1)` } as CSSProperties}>
-      {lines.map((_, i) => {
-        const height = slices[i + 1] - slices[i]
+    <div aria-hidden className="system-type" style={{ '--project': `var(${token})` } as CSSProperties}>
+      {rights.map((right, i) => {
+        const [top, bottom] = [edges[i], edges[i + 1]]
+        const last = i === rights.length - 1
+        // The first box draws its own top. The others start from the bottom of the one above, and only add what sticks out of it.
+        const start = i === 0 ? `V${top + 4}q0-4 4-4H${right - 4}q4 0 4 4`
+          : right > rights[i - 1] ? `V${top}M${rights[i - 1]} ${top}H${right - 4}q4 0 4 4`
+          : `V${top}M${right} ${top}`
+        const end = last ? `V${bottom - 4}q0 4-4 4H${left + 4}q-4 0-4-4`
+          : rights[i + 1] < right ? `V${bottom - 4}q0 4-4 4H${left}`
+          : `V${bottom}H${left}`
+        const box = { left: left - 1, top: top - 1, width: right - left + 2, height: bottom - top + 2 }
         return (
-          <svg key={i} style={{ left: left - 1, top: slices[i], width: width + 2, height, '--line-index': i } as CSSProperties} viewBox={`${left - 1} ${slices[i]} ${width + 2} ${height}`}>
-            <path d={outline + shared} />
+          <svg key={i} style={{ ...box, '--line-index': i } as CSSProperties} viewBox={`${box.left} ${box.top} ${box.width} ${box.height}`}>
+            <path d={`M${left} ${last ? bottom - 4 : bottom}${start}${end}`} />
           </svg>
         )
       })}
@@ -166,8 +159,10 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
 }
 
 function CardDetails({ card }: { card: Card }) {
-  const { token } = projects[card.href]
+  const [token] = projects[card.href]
   const { image, title } = card
+  // The number sits on the outer side and the colours on the side of the title, so both alternate with the image.
+  const [number, colors] = image.x < title.x ? ['flex-start', 'flex-end'] : ['flex-end', 'flex-start']
   return (
     <>
       <div className="system-back">
@@ -176,59 +171,46 @@ function CardDetails({ card }: { card: Card }) {
         <i className="system-guide" style={{ left: title.x }} />
       </div>
       <div className="system-front">
-        <CropMarks box={image} />
-        <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34 }}>
+        <div className="system-crop system-card-crop" style={{ ...place(image), '--project': `var(${token})` } as CSSProperties}><i /><i /><i /><i /></div>
+        <div className="system-row" style={{ left: image.x, width: image.w, top: image.y - 34, justifyContent: number }}>
           <span>{count(card.href)}</span>
         </div>
-        <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18 }} />
+        <ColorSwatches href={card.href} style={{ left: image.x, width: image.w, top: image.y + image.h + 18, justifyContent: colors }} />
         {createPortal(<LineBoxes title={title} token={token} />, title.host)}
       </div>
     </>
   )
 }
 
-type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box }[]; quotes: { host: HTMLElement; text: Box; photo: Box }[] }
+type Page = { header?: HTMLElement; column: number; sections: HTMLElement[]; frames: { host: HTMLElement; box: Box; radius: number; device: Device }[] }
 
-/** The parts of a project page that carry details. Only media with its own rounded frame gets crop marks. */
+/** The parts of a project page that carry details. Only videos with their own rounded frame show a device. */
 function measurePage(): Page {
   const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(element => element.offsetParent !== null)
   const sections = all('#main-content > :not([data-name="Detail Header"], [data-name="Case Study Card"])').filter(section => getComputedStyle(section).position !== 'static')
-  const frames = sections.flatMap(host => Array.from(host.querySelectorAll<HTMLElement>('video')).flatMap(video => {
+  const frames = sections.flatMap(host => Array.from(host.querySelectorAll('video')).flatMap(video => {
     const frame = video.parentElement!
     const box = boxOf(frame, host)
-    const framed = parseFloat(getComputedStyle(frame).borderRadius) > 0 && box.w > 120 && box.x > 14 && box.x + box.w < host.clientWidth - 14
-    return framed && !frame.closest('[data-name="Marquee"]') ? [{ host, box }] : []
+    const radius = parseFloat(getComputedStyle(frame).borderRadius)
+    const device = deviceOf(box.w, box.h)
+    const framed = radius > 0 && box.w > 120 && box.x > 14 && box.x + box.w < host.clientWidth - 14
+    return framed && !frame.closest('[data-name="Marquee"]') ? [{ host, box, radius, device }] : []
   }))
   const header = all('[data-name="Detail Header"]')[0]
   const column = header?.querySelector('[data-name="List"]')?.getBoundingClientRect().width ?? 640
-  const quotes = all('[data-name="Citation"]').flatMap(host => {
-    const photo = host.querySelector('[data-name="Author Picture"]')
-    return photo ? [{ host, text: mainText(host, host), photo: boxOf(photo, host) }] : []
-  })
   // On phones the text fills the page, so the loose lines stay next to the title.
   const lines = innerWidth < 720 ? header?.querySelector<HTMLElement>('[data-name="Top"]') ?? undefined : header
-  return { header: lines, column, sections, frames, quotes }
-}
-
-/** Construction lines behind a quote: above and below its text, and circles around the photo. */
-function QuoteDetails({ text, photo }: { text: Box; photo: Box }) {
-  return (
-    <div aria-hidden className="system-quote">
-      <div style={place(text)}><i /><i /></div>
-      <div className="system-arcs" style={{ ...place(photo), '--size': `${photo.w}px` } as CSSProperties}><i /><i /><i /><i /></div>
-    </div>
-  )
+  return { header: lines, column, sections, frames }
 }
 
 function PageDetails({ page, path }: { page: Page; path: string }) {
-  const { header, column, sections, frames, quotes } = page
+  const { header, column, sections, frames } = page
   const width = { '--column-width': `${column}px` } as CSSProperties
   return (
     <>
       {header && createPortal(<><i aria-hidden className="home-header-line" /><i aria-hidden className="home-header-line" /></>, header)}
       {sections.map((section, index) => createPortal(<div aria-hidden className="system-section" style={width}><i>+</i><i>+</i></div>, section, String(index)))}
-      {frames.map(({ host, box }, index) => createPortal(<div aria-hidden className="system-small system-frame"><CropMarks box={box} middle /></div>, host, String(index)))}
-      {quotes.map(({ host, text, photo }, index) => createPortal(<QuoteDetails text={text} photo={photo} />, host, String(index)))}
+      {frames.map(({ host, box, radius, device }, index) => createPortal(<div aria-hidden className="system-small"><DeviceOutline device={device} width={box.w} height={box.h} radius={radius} style={place(box)} /></div>, host, String(index)))}
     </>
   )
 }
@@ -238,6 +220,7 @@ export default function SystemDetails({ path }: { path?: string }) {
   const [page, setPage] = useState<Page>()
   const [cards, setCards] = useState<Card[]>([])
   const [view, setView] = useState({ width: 0, height: 0 })
+  const device = useDeviceName()
 
   useEffect(() => {
     const update = () => {
@@ -248,11 +231,21 @@ export default function SystemDetails({ path }: { path?: string }) {
     update()
     void document.fonts.ready.then(update)
     addEventListener('resize', update)
-    return () => removeEventListener('resize', update)
+    // Sections can change height after loading, for example when a font or the partner labels settle.
+    let frame = 0
+    const sizes = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    })
+    document.querySelectorAll('#main-content > *').forEach(section => sizes.observe(section))
+    return () => {
+      removeEventListener('resize', update)
+      sizes.disconnect()
+      cancelAnimationFrame(frame)
+    }
   }, [path])
 
   const small = view.width < 1140
-  const breakpoint = view.width < 720 ? 'mobile' : small ? 'tablet' : view.width < 1680 ? 'laptop' : 'desktop'
   if (!view.width) return null
 
   return (
@@ -262,7 +255,7 @@ export default function SystemDetails({ path }: { path?: string }) {
           ? <SmallCardDetails card={card} />
           : <div aria-hidden className="system-layer"><CardDetails card={card} /></div>, card.host, card.href))}
       {page && path && <PageDetails page={page} path={path} />}
-      <div aria-hidden className="system-edge system-edge-right">{breakpoint} {view.width} × {view.height}</div>
+      <div aria-hidden className="system-edge system-edge-right">{device} {view.width} × {view.height}</div>
       <div aria-hidden className="system-edge system-edge-left">{path ? pageNames[path] : 'Homepage'}</div>
     </>
   )

@@ -1,16 +1,19 @@
+import StyleGuide from "../../StyleGuide";
+import { smartspannerGuide } from "../../guides/smartspanner";
+import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import { SmartspannerLogoConstruction, SmartspannerLogoFinished } from "../../logos/Smartspanner";
 import CountUp from "../../CountUp";
-import ProjectFacts from "../../ProjectFacts";
-import SelectedText from "../../SelectedText";
+import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
+import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
+import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 const imgImg = "/assets/5a2eb4d86072478f70e9c3ff5c39f427c23e005f.png";
 const imgImg1 = "/assets/34ca2c8a27238b84760fe2b7b6a1b8ec322622a5.png";
 const imgImg2 = "/assets/a1431d947d4e40d50d122806c50dca5369b4397d.png";
-const imgImg3 = "/assets/bd950857cb46970e871c36dc97e91f05dcec3a33.png";
 const imgImg4 = "/assets/154e6bf39f069f082129e423e0b9eb135d3400a9.png";
 const imgImg5 = "/assets/4869a2dbab56793007946b31bec103470badf532.png";
 const imgImg6 = "/assets/17aac9cd2885d65a4eb3eeae9ed1b979267b53a3.png";
@@ -24,24 +27,11 @@ const imgImg13 = "/assets/7b87a236055abedec3f509792dd12a6b82c9db39.png";
 const imgAuthorPicture = "/assets/068f9e22f190b4ca9857cfe2e601cdcb2816a9b4.png";
 const imgHeroImage1 = "/assets/dd86fd4a84476903cc2bbd746f5172637a001661.png";
 
-function IconHashtag({ className }: { className?: string }) {
-  return (
-    <div className={className || "relative size-[16px]"} data-name="Icon/Hashtag" data-node-id="2138:17024">
-      <div className="absolute inset-[2.57px_1.84px]" data-name="Union" data-node-id="2138:17025">
-        <svg className="absolute block inset-0 size-full" fill="none" height="10.8672" preserveAspectRatio="none" viewBox="0 0 12.3184 10.8672" width="12.3184">
-          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[7]" data-name="Navigation" data-node-id="454:48851">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48851;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48851;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:48851;51:175550;29:284185">
@@ -212,7 +202,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589416;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589416;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589416;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
           <ListMobile />
         </div>
       </div>
@@ -240,7 +230,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I59:589418;50:48283">
-        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
+        Driven by safety and <Highlight color="var(--smartspanner-primary)">urgency</Highlight> at work
       </h3>
     </div>
   );
@@ -364,7 +354,7 @@ function ContextMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20807">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[var(--page-margin)] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[24px] px-[var(--page-margin)] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63095">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[24px] relative size-full">
@@ -391,9 +381,6 @@ function ContainerMobile4() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589425">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86809">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
     </div>
   );
 }
@@ -405,7 +392,7 @@ function BrandMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589418;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589418;172:65781">
               Built around a screwdriver-shaped symbol inside a geometric light bulb, the identity communicates vision and vigilance. The yellow and black palette reinforces safety awareness and urgency, while sharp angles create a strong, masculine, and industrial look.
             </p>
           </div>
@@ -413,13 +400,14 @@ function BrandMobile() {
       </div>
       <ContextMobile />
       <Compare
-        zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.3}
+        action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[288px] min-w-[512px] relative shrink-0 w-full"
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589421">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -435,53 +423,14 @@ function HeaderMobile1() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I59:589434;50:48283">
-        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
+        A <Highlight color="var(--smartspanner-primary)">gateway</Highlight> to product understanding
       </h3>
     </div>
   );
 }
 
-function ContainerMobile6() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589434;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I59:589434;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I59:589434;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589434;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerMobile5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I59:589434;172:66103;65:972405">
-      <ContainerMobile6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I59:589434;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksMobile() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589434;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589434;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I59:589434;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerMobile5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteMobile() {
@@ -491,10 +440,9 @@ function WebsiteMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589434;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I59:589434;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -505,6 +453,7 @@ function WebsiteMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589426">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -525,53 +474,14 @@ function HeaderMobile2() {
         Product
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I60:709952;50:48283">
-        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
+        Turning operational data into <Highlight color="var(--smartspanner-primary)">action</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerMobile8() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709952;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I60:709952;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I60:709952;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709952;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerMobile7() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I60:709952;172:66103;65:972405">
-      <ContainerMobile8 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I60:709952;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709952;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709952;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I60:709952;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerMobile7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgMobile() {
@@ -604,6 +514,7 @@ function ContainerMobile9() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709958">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -624,10 +535,9 @@ function ProductDesignMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I60:709952;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I60:709952;172:65781">
+              The web and mobile application give teams one clear place to plan, prioritize, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksMobile1 />
           </div>
         </div>
       </div>
@@ -638,6 +548,7 @@ function ProductDesignMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709963">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -659,7 +570,7 @@ function HeaderMobile3() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I83:87136;67:1270184;50:48283">
-        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
+        Trusted by <Highlight color="var(--smartspanner-primary)">teams</Highlight> that keep operations running
       </h3>
     </div>
   );
@@ -815,7 +726,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I83:87136;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I83:87136;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I83:87136;70:83132">
             Smartspanner shows how thoughtful branding and digital design shape real outcomes. By reducing complexity and guiding critical workflows, it supports confident decisions, smoother operations, and long-term reliability where it matters most.
           </p>
           <FinalMarkerMobile />
@@ -834,8 +745,8 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I83:87136;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I83:87136;67:1270184;172:65781">
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralizing workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -863,35 +774,8 @@ function TitleMobile() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I195:315314;13:7657">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
-    </div>
-  );
-}
-
-function TagsMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[2px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I195:315314;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315314;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315314;187:99099;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315314;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315314;187:99100;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -902,7 +786,7 @@ function HeaderMobile4() {
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleMobile />
-          <TagsMobile1 />
+          <ProjectScope project="cpr" />
         </div>
       </div>
     </div>
@@ -912,19 +796,13 @@ function HeaderMobile4() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315314;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-xl shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315314;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315314;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I195:315314;13:7671;52:155568">
               See the impact
             </p>
-            <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I195:315314;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315314;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#120D0D" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#120D0D" />
           </div>
         </div>
       </div>
@@ -1003,8 +881,7 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[7]" data-name="Navigation" data-node-id="454:48850">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48850;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48850;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:48850;51:175550;29:284185">
@@ -1175,7 +1052,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589393;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589393;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589393;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
           <ListTablet />
         </div>
       </div>
@@ -1203,7 +1080,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I59:589395;50:48283">
-        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
+        Driven by safety and <Highlight color="var(--smartspanner-primary)">urgency</Highlight> at work
       </h3>
     </div>
   );
@@ -1327,7 +1204,7 @@ function ContextTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20805">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[28px] px-[32px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63094">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[36px] relative size-full">
@@ -1354,9 +1231,6 @@ function ContainerTablet4() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589402">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86808">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
     </div>
   );
 }
@@ -1368,7 +1242,7 @@ function BrandTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589395;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589395;172:65781">
               Built around a screwdriver-shaped symbol inside a geometric light bulb, the identity communicates vision and vigilance. The yellow and black palette reinforces safety awareness and urgency, while sharp angles create a strong, masculine, and industrial look.
             </p>
           </div>
@@ -1376,13 +1250,14 @@ function BrandTablet() {
       </div>
       <ContextTablet />
       <Compare
-        zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.3}
+        action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[456.75px] min-w-[812px] relative shrink-0 w-full"
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589398">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -1398,53 +1273,14 @@ function HeaderTablet1() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I59:589411;50:48283">
-        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
+        A <Highlight color="var(--smartspanner-primary)">gateway</Highlight> to product understanding
       </h3>
     </div>
   );
 }
 
-function ContainerTablet6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589411;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I59:589411;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I59:589411;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589411;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerTablet5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I59:589411;172:66103;65:972405">
-      <ContainerTablet6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I59:589411;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksTablet() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589411;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589411;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I59:589411;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerTablet5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteTablet() {
@@ -1454,10 +1290,9 @@ function WebsiteTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589411;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589411;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -1468,6 +1303,7 @@ function WebsiteTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589403">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -1488,53 +1324,14 @@ function HeaderTablet2() {
         Product
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I60:709937;50:48283">
-        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
+        Turning operational data into <Highlight color="var(--smartspanner-primary)">action</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerTablet8() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709937;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I60:709937;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I60:709937;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709937;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerTablet7() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I60:709937;172:66103;65:972405">
-      <ContainerTablet8 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I60:709937;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709937;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709937;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I60:709937;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerTablet7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ContainerTablet9() {
@@ -1543,10 +1340,11 @@ function ContainerTablet9() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709942">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I60:709942;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
+            <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I60:709942;52:165087"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709943">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -1567,10 +1365,9 @@ function ProductDesignTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709937;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709937;172:65781">
+              The web and mobile application give teams one clear place to plan, prioritize, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksTablet1 />
           </div>
         </div>
       </div>
@@ -1581,6 +1378,7 @@ function ProductDesignTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709948">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -1602,7 +1400,7 @@ function HeaderTablet3() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I83:87135;67:1270184;50:48283">
-        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
+        Trusted by <Highlight color="var(--smartspanner-primary)">teams</Highlight> that keep operations running
       </h3>
     </div>
   );
@@ -1758,7 +1556,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I83:87135;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87135;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87135;70:83132">
             Smartspanner shows how thoughtful branding and digital design shape real outcomes. By reducing complexity and guiding critical workflows, it supports confident decisions, smoother operations, and long-term reliability where it matters most.
           </p>
           <FinalMarkerTablet />
@@ -1777,8 +1575,8 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87135;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87135;67:1270184;172:65781">
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralizing workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -1806,45 +1604,8 @@ function TitleTablet() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I195:315313;13:7657">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
-    </div>
-  );
-}
-
-function TagsTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[4px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I195:315313;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315313;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315313;187:99099;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315313;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315313;187:99100;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315313;187:99101">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315313;187:99101;26:121536">
-              Healthcare
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -1855,7 +1616,7 @@ function HeaderTablet4() {
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleTablet />
-          <TagsTablet1 />
+          <ProjectScope project="cpr" />
         </div>
       </div>
     </div>
@@ -1865,19 +1626,13 @@ function HeaderTablet4() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315313;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-xl shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315313;13:7671">
+      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315313;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I195:315313;13:7671;52:155568">
               See the impact
             </p>
-            <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I195:315313;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315313;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#120D0D" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#120D0D" />
           </div>
         </div>
       </div>
@@ -1956,8 +1711,7 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[7]" data-name="Navigation" data-node-id="454:48849">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48849;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48849;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:48849;51:175550;29:284185">
@@ -2126,7 +1880,7 @@ function ListLaptop() {
 function ContainerLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589370;68:6790">
-      <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589370;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+      <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589370;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
       <ListLaptop />
     </div>
   );
@@ -2152,7 +1906,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I59:589372;50:48283">
-        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
+        Driven by safety and <Highlight color="var(--smartspanner-primary)">urgency</Highlight> at work
       </h3>
     </div>
   );
@@ -2276,7 +2030,7 @@ function ContextLaptop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20803">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[48px] px-[40px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[20px] px-[40px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63093">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[84px] relative size-full">
@@ -2303,9 +2057,6 @@ function ContainerLaptop4() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589379">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86807">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
     </div>
   );
 }
@@ -2317,7 +2068,7 @@ function BrandLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589372;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589372;172:65781">
               Built around a screwdriver-shaped symbol inside a geometric light bulb, the identity communicates vision and vigilance. The yellow and black palette reinforces safety awareness and urgency, while sharp angles create a strong, masculine, and industrial look.
             </p>
           </div>
@@ -2325,13 +2076,14 @@ function BrandLaptop() {
       </div>
       <ContextLaptop />
       <Compare
-        zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.3}
+        action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[715.5px] min-w-[1272px] relative shrink-0 w-full"
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589375">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -2347,53 +2099,14 @@ function HeaderLaptop1() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I59:589388;50:48283">
-        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
+        A <Highlight color="var(--smartspanner-primary)">gateway</Highlight> to product understanding
       </h3>
     </div>
   );
 }
 
-function ContainerLaptop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589388;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I59:589388;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I59:589388;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589388;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerLaptop5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I59:589388;172:66103;65:972405">
-      <ContainerLaptop6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I59:589388;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksLaptop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589388;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589388;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I59:589388;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerLaptop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteLaptop() {
@@ -2403,10 +2116,9 @@ function WebsiteLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589388;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589388;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -2417,6 +2129,7 @@ function WebsiteLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589380">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -2437,53 +2150,14 @@ function HeaderLaptop2() {
         Product
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I60:709922;50:48283">
-        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
+        Turning operational data into <Highlight color="var(--smartspanner-primary)">action</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerLaptop8() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709922;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I60:709922;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I60:709922;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709922;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerLaptop7() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I60:709922;172:66103;65:972405">
-      <ContainerLaptop8 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I60:709922;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksLaptop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709922;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709922;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I60:709922;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerLaptop7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgLaptop() {
@@ -2515,6 +2189,7 @@ function ContainerLaptop9() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709928">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -2535,10 +2210,9 @@ function ProductDesignLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709922;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709922;172:65781">
+              The web and mobile application give teams one clear place to plan, prioritize, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksLaptop1 />
           </div>
         </div>
       </div>
@@ -2549,6 +2223,7 @@ function ProductDesignLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709933">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -2570,7 +2245,7 @@ function HeaderLaptop3() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I83:87134;67:1270184;50:48283">
-        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
+        Trusted by <Highlight color="var(--smartspanner-primary)">teams</Highlight> that keep operations running
       </h3>
     </div>
   );
@@ -2726,7 +2401,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I83:87134;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87134;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87134;70:83132">
             Smartspanner shows how thoughtful branding and digital design shape real outcomes. By reducing complexity and guiding critical workflows, it supports confident decisions, smoother operations, and long-term reliability where it matters most.
           </p>
           <FinalMarkerLaptop />
@@ -2745,8 +2420,8 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87134;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87134;67:1270184;172:65781">
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralizing workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -2769,7 +2444,7 @@ function DetailOutcomesLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-lg" data-name="Image Container" data-node-id="I195:315312;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I195:315312;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315312;161:26522">
         <AnimatedGrid grid="cpr">
           <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -2786,45 +2461,8 @@ function TitleLaptop() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I195:315312;1:61">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
-    </div>
-  );
-}
-
-function TagsLaptop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I195:315312;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315312;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315312;187:87305;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315312;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315312;187:87350;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315312;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315312;187:87395;26:121536">
-              Healthcare
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -2833,28 +2471,22 @@ function HeaderLaptop4() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[820px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315312;4:215">
       <TitleLaptop />
-      <TagsLaptop1 />
+      <ProjectScope project="cpr" />
     </div>
   );
 }
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-xl shrink-0" data-name="ButtonMask" data-node-id="I195:315312;163:51263">
-      <div className="bg-[#ff4747] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315312;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I195:315312;163:51263">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315312;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-xl" data-name="Background" data-node-id="I195:315312;6:661;203:30074" />
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <div className="absolute bg-[#ff4747] inset-0 rounded-button" data-name="Background" data-node-id="I195:315312;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#1d1616] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315312;6:661;52:155568">
               See the impact
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315312;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315312;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#1D1616" />
           </div>
         </div>
       </div>
@@ -2913,8 +2545,7 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[7]" data-name="Navigation" data-node-id="454:48848">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48848;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48848;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:48848;51:175550;29:284185">
@@ -3085,7 +2716,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I59:589347;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589347;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589347;51:86342">{`Most industrial operations run on reactive maintenance, and Smartspanner is built to end that. This SaaS platform helps businesses stay ahead by bringing control and confidence to asset management across manufacturing, facilities, energy, and distribution. Designing for that scale without losing usability wasn't simple.`}</p>
           <ListDesktop />
         </div>
       </div>
@@ -3113,7 +2744,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I59:589349;50:48283">
-        Driven by safety and <SelectedText color="#ffb92e">urgency</SelectedText> at work
+        Driven by safety and <Highlight color="var(--smartspanner-primary)">urgency</Highlight> at work
       </h3>
     </div>
   );
@@ -3237,7 +2868,7 @@ function ContextDesktop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="79:20801">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[48px] px-[48px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[28px] px-[48px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="80:63092">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[84px] relative size-full">
@@ -3264,9 +2895,6 @@ function ContainerDesktop4() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589356">
         <img alt="Smartspanner logo in white and orange on black, with a wrench graphic and precision lines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="83:86806">
-        <img alt="Grid of icons representing tools, tasks, metrics, including gears and clocks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
     </div>
   );
 }
@@ -3278,7 +2906,7 @@ function BrandDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589349;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589349;172:65781">
               Built around a screwdriver-shaped symbol inside a geometric light bulb, the identity communicates vision and vigilance. The yellow and black palette reinforces safety awareness and urgency, while sharp angles create a strong, masculine, and industrial look.
             </p>
           </div>
@@ -3286,13 +2914,14 @@ function BrandDesktop() {
       </div>
       <ContextDesktop />
       <Compare
-        zoom={1.2}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.3}
+        action="Go from the construction of the logo to the finished logo"
         label="Smartspanner symbol against a backdrop of intersecting grid lines."
         className="aspect-[1680/945] bg-[#171512] min-h-[945px] min-w-[1680px] relative shrink-0 w-full"
         before={<SmartspannerLogoConstruction />}
         after={<SmartspannerLogoFinished />}
       />
+      <StyleGuide guide={smartspannerGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589352">
         <img alt="Business cards with yellow and black designs, featuring Patrick, Ed Chester, and Smart Spanner." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -3308,53 +2937,14 @@ function HeaderDesktop1() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I59:589365;50:48283">
-        A <SelectedText color="#ffb92e">gateway</SelectedText> to product understanding
+        A <Highlight color="var(--smartspanner-primary)">gateway</Highlight> to product understanding
       </h3>
     </div>
   );
 }
 
-function ContainerDesktop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I59:589365;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I59:589365;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I59:589365;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I59:589365;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerDesktop5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I59:589365;172:66103;65:972405">
-      <ContainerDesktop6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I59:589365;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksDesktop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I59:589365;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I59:589365;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I59:589365;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerDesktop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Website Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function WebsiteDesktop() {
@@ -3364,10 +2954,9 @@ function WebsiteDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589365;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I59:589365;172:65781">
               The website is the central hub of the brand’s digital presence. Users can explore pricing, understand key features, follow the product workflow, and subscribe to a trial, empowering informed and meaningful decisions.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -3378,6 +2967,7 @@ function WebsiteDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="59:589357">
         <img alt="Smartspanner website screenshot highlighting preventative maintenance control and free trial." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
@@ -3398,53 +2988,14 @@ function HeaderDesktop2() {
         Product
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I60:709967;50:48283">
-        Turning operational data into <SelectedText color="#ffb92e">action</SelectedText>
+        Turning operational data into <Highlight color="var(--smartspanner-primary)">action</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerDesktop8() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I60:709967;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I60:709967;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I60:709967;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I60:709967;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerDesktop7() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I60:709967;172:66103;65:972405">
-      <ContainerDesktop8 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I60:709967;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksDesktop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I60:709967;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I60:709967;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I60:709967;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerDesktop7 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Product Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function ImgDesktop() {
@@ -3476,6 +3027,7 @@ function ContainerDesktop9() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709973">
         <img alt="Screenshot of Smartspanner reporting interface showing user activity and task data." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -3496,10 +3048,9 @@ function ProductDesignDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709967;172:65781">
-              The web and mobile application give teams one clear place to plan, prioritise, and complete work. Manage spare parts, inventory, condition-based monitoring, and work orders with real-time updates, clear dashboards, and full control across field, floor, and desk.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I60:709967;172:65781">
+              The web and mobile application give teams one clear place to plan, prioritize, and complete work. Manage spare parts, inventory, condition‑based monitoring, and work orders with real‑time updates, clear dashboards, and full control across field, floor, and desk.
             </p>
-            <LinksDesktop1 />
           </div>
         </div>
       </div>
@@ -3510,6 +3061,7 @@ function ProductDesignDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="60:709978">
         <img alt="Task list with calendar view of daily tasks." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
       </div>
@@ -3531,7 +3083,7 @@ function HeaderDesktop3() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I83:87133;67:1270184;50:48283">
-        Trusted by <SelectedText color="#ffb92e">teams</SelectedText> that keep operations running
+        Trusted by <Highlight color="var(--smartspanner-primary)">teams</Highlight> that keep operations running
       </h3>
     </div>
   );
@@ -3687,7 +3239,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I83:87133;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87133;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87133;70:83132">
             Smartspanner shows how thoughtful branding and digital design shape real outcomes. By reducing complexity and guiding critical workflows, it supports confident decisions, smoother operations, and long-term reliability where it matters most.
           </p>
           <FinalMarkerDesktop />
@@ -3706,8 +3258,8 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87133;67:1270184;172:65781">
-                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralising workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day-to-day control.
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I83:87133;67:1270184;172:65781">
+                  Across industries, Smartspanner helps teams move from reactive maintenance to structured, reliable operations. By centralizing workflows and simplifying compliance, teams gain clearer oversight, faster coordination, and stronger day‑to‑day control.
                 </p>
               </div>
             </div>
@@ -3730,7 +3282,7 @@ function DetailOutcomesDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-lg" data-name="Image Container" data-node-id="I195:315311;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I195:315311;161:24720">
       <div className="absolute bg-[#120d0d] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315311;161:26522">
         <AnimatedGrid grid="cpr">
           <img alt="CPR branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -3747,45 +3299,8 @@ function TitleDesktop() {
         Portuguese Resuscitation Council
       </h3>
       <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I195:315311;1:61">
-        A life-saving mission evolved into trusted public identity
+        A life‑saving mission evolved into trusted public identity
       </h4>
-    </div>
-  );
-}
-
-function TagsDesktop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I195:315311;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315311;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315311;187:87305;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315311;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315311;187:87350;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315311;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315311;187:87395;26:121536">
-              Healthcare
-            </p>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -3794,28 +3309,22 @@ function HeaderDesktop4() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315311;4:215">
       <TitleDesktop />
-      <TagsDesktop1 />
+      <ProjectScope project="cpr" />
     </div>
   );
 }
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-xl shrink-0" data-name="ButtonMask" data-node-id="I195:315311;163:51263">
-      <div className="bg-[#ff4747] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315311;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I195:315311;163:51263">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315311;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ff4747] inset-0 rounded-xl" data-name="Background" data-node-id="I195:315311;6:661;203:30074" />
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <div className="absolute bg-[#ff4747] inset-0 rounded-button" data-name="Background" data-node-id="I195:315311;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#1d1616] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315311;6:661;52:155568">
               See the impact
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315311;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315311;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#1D1616" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#1D1616" />
           </div>
         </div>
       </div>

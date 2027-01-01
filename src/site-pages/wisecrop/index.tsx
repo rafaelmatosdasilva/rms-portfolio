@@ -1,5 +1,6 @@
 import CountUp from "../../CountUp";
 import MotionImage from "../../MotionImage";
+import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
@@ -55,8 +56,7 @@ function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54066">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54066;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54066;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:54066;51:175550;29:284185">
@@ -365,7 +365,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163250;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163250;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163250;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListMobile />
@@ -401,40 +401,8 @@ function HeaderMobile() {
   );
 }
 
-function ContainerMobile2() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163252;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I172:163252;172:66103;65:875331">
-        Wisecrop
-      </p>
-    </div>
-  );
-}
-
-function ContainerMobile1() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163252;172:66103;65:972405">
-      <ContainerMobile2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163252;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksMobile() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163252;172:66102">
-      <button className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" data-name="Button/Tertiary" data-node-id="I172:163252;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I172:163252;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerMobile1 />
-          </div>
-        </div>
-      </button>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Wisecrop', role: 'Product Engineering' }]} />;
 }
 
 function WeatherMobile() {
@@ -444,10 +412,9 @@ function WeatherMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163252;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163252;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
@@ -458,6 +425,7 @@ function WeatherMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10976">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -493,47 +461,8 @@ function HeaderMobile1() {
   );
 }
 
-function ContainerMobile4() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163260;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I172:163260;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I172:163260;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I172:163260;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerMobile3() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163260;172:66103;65:972405">
-      <ContainerMobile4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163260;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163260;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I172:163260;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I172:163260;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerMobile3 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function ImgMobile() {
@@ -562,10 +491,9 @@ function MonitoringMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163260;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163260;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksMobile1 />
           </div>
         </div>
       </div>
@@ -577,6 +505,7 @@ function MonitoringMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6102">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -609,47 +538,8 @@ function HeaderMobile2() {
   );
 }
 
-function ContainerMobile6() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I396:15235;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I396:15235;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I396:15235;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I396:15235;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerMobile5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I396:15235;172:66103;65:972405">
-      <ContainerMobile6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I396:15235;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksMobile2() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I396:15235;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I396:15235;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I396:15235;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerMobile5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function ImgMobile1() {
@@ -678,8 +568,7 @@ function NutritionalMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I396:15235;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksMobile2 />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I396:15235;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -691,6 +580,7 @@ function NutritionalMobile() {
           </div>
         </div>
       </div>
+      <LinksMobile2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15237">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -823,7 +713,7 @@ function ImageCaptionMobile() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163270;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163270;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163270;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -926,7 +816,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163270;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerMobile />
         </div>
       </div>
@@ -943,7 +833,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163270;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>
@@ -983,8 +873,7 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54065">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54065;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54065;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:54065;51:175550;29:284185">
@@ -1303,7 +1192,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163225;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163225;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163225;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListTablet />
@@ -1339,40 +1228,8 @@ function HeaderTablet() {
   );
 }
 
-function ContainerTablet2() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163227;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I172:163227;172:66103;65:875331">
-        Wisecrop
-      </p>
-    </div>
-  );
-}
-
-function ContainerTablet1() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163227;172:66103;65:972405">
-      <ContainerTablet2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163227;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksTablet() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163227;172:66102">
-      <button className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" data-name="Button/Tertiary" data-node-id="I172:163227;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I172:163227;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerTablet1 />
-          </div>
-        </div>
-      </button>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Wisecrop', role: 'Product Engineering' }]} />;
 }
 
 function WeatherTablet() {
@@ -1382,10 +1239,9 @@ function WeatherTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163227;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163227;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
@@ -1396,6 +1252,7 @@ function WeatherTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10975">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -1431,47 +1288,8 @@ function HeaderTablet1() {
   );
 }
 
-function ContainerTablet4() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163235;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I172:163235;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I172:163235;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I172:163235;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerTablet3() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163235;172:66103;65:972405">
-      <ContainerTablet4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163235;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163235;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I172:163235;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I172:163235;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerTablet3 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function MonitoringTablet() {
@@ -1481,10 +1299,9 @@ function MonitoringTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163235;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163235;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksTablet1 />
           </div>
         </div>
       </div>
@@ -1495,6 +1312,7 @@ function MonitoringTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6101">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -1527,47 +1345,8 @@ function HeaderTablet2() {
   );
 }
 
-function ContainerTablet6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I396:15227;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I396:15227;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I396:15227;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I396:15227;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerTablet5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I396:15227;172:66103;65:972405">
-      <ContainerTablet6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I396:15227;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksTablet2() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I396:15227;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I396:15227;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I396:15227;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerTablet5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function NutritionalTablet() {
@@ -1577,8 +1356,7 @@ function NutritionalTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15227;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksTablet2 />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15227;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -1589,6 +1367,7 @@ function NutritionalTablet() {
           </div>
         </div>
       </div>
+      <LinksTablet2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15229">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -1721,7 +1500,7 @@ function ImageCaptionTablet() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163245;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163245;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163245;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -1824,7 +1603,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163245;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerTablet />
         </div>
       </div>
@@ -1841,7 +1620,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163245;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>
@@ -1881,8 +1660,7 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54064">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54064;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54064;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54064;51:175550;29:284185">
@@ -2201,7 +1979,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163200;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163200;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163200;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListLaptop />
@@ -2237,40 +2015,8 @@ function HeaderLaptop() {
   );
 }
 
-function ContainerLaptop2() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163202;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I172:163202;172:66103;65:875331">
-        Wisecrop
-      </p>
-    </div>
-  );
-}
-
-function ContainerLaptop1() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163202;172:66103;65:972405">
-      <ContainerLaptop2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163202;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksLaptop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163202;172:66102">
-      <button className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" data-name="Button/Tertiary" data-node-id="I172:163202;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I172:163202;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerLaptop1 />
-          </div>
-        </div>
-      </button>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Wisecrop', role: 'Product Engineering' }]} />;
 }
 
 function WeatherLaptop() {
@@ -2280,10 +2026,9 @@ function WeatherLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163202;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163202;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
@@ -2294,6 +2039,7 @@ function WeatherLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10974">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -2329,47 +2075,8 @@ function HeaderLaptop1() {
   );
 }
 
-function ContainerLaptop4() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163210;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I172:163210;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I172:163210;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I172:163210;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerLaptop3() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163210;172:66103;65:972405">
-      <ContainerLaptop4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163210;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksLaptop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163210;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I172:163210;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I172:163210;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerLaptop3 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function ImgLaptop() {
@@ -2397,10 +2104,9 @@ function MonitoringLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163210;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163210;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksLaptop1 />
           </div>
         </div>
       </div>
@@ -2412,6 +2118,7 @@ function MonitoringLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6100">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -2444,47 +2151,8 @@ function HeaderLaptop2() {
   );
 }
 
-function ContainerLaptop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I396:15219;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I396:15219;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I396:15219;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I396:15219;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerLaptop5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I396:15219;172:66103;65:972405">
-      <ContainerLaptop6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I396:15219;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksLaptop2() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I396:15219;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I396:15219;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I396:15219;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerLaptop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function ImgLaptop1() {
@@ -2512,8 +2180,7 @@ function NutritionalLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15219;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksLaptop2 />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15219;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -2525,6 +2192,7 @@ function NutritionalLaptop() {
           </div>
         </div>
       </div>
+      <LinksLaptop2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15221">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -2657,7 +2325,7 @@ function ImageCaptionLaptop() {
           <p className="max-w-[720px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163220;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163220;130:11688">
+          <p className="font-[550] max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163220;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -2760,7 +2428,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163220;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerLaptop />
         </div>
       </div>
@@ -2777,7 +2445,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163220;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>
@@ -2817,8 +2485,7 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54063">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-xl shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54063;51:175550">
-          <div aria-hidden className="absolute border-(length:--line) border-[#242424cc] border-solid inset-0 pointer-events-none rounded-xl" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54063;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54063;51:175550;29:284185">
@@ -3137,7 +2804,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163175;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163175;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163175;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. Getting those tools to behave as one system demands consistency agriculture rarely achieves.
           </p>
           <ListDesktop />
@@ -3173,40 +2840,8 @@ function HeaderDesktop() {
   );
 }
 
-function ContainerDesktop2() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163177;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I172:163177;172:66103;65:875331">
-        Wisecrop
-      </p>
-    </div>
-  );
-}
-
-function ContainerDesktop1() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163177;172:66103;65:972405">
-      <ContainerDesktop2 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163177;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksDesktop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163177;172:66102">
-      <button className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" data-name="Button/Tertiary" data-node-id="I172:163177;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I172:163177;172:66103;65:875330">
-              Product Engineering
-            </p>
-            <ContainerDesktop1 />
-          </div>
-        </div>
-      </button>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Wisecrop', role: 'Product Engineering' }]} />;
 }
 
 function WeatherDesktop() {
@@ -3216,10 +2851,9 @@ function WeatherDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163177;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163177;172:65781">
               Weather patterns determine planting windows, spray schedules, and harvest timing, but regional forecasts miss field-level variations. AI forecasting combined with on-site sensors delivers parcel-specific predictions. Visualization components built here established reusable patterns across the platform.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
@@ -3230,6 +2864,7 @@ function WeatherDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10973">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
@@ -3265,47 +2900,8 @@ function HeaderDesktop1() {
   );
 }
 
-function ContainerDesktop4() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I172:163185;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I172:163185;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I172:163185;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I172:163185;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerDesktop3() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I172:163185;172:66103;65:972405">
-      <ContainerDesktop4 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I172:163185;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksDesktop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I172:163185;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I172:163185;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I172:163185;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerDesktop3 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function ImgDesktop() {
@@ -3333,10 +2929,9 @@ function MonitoringDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163185;172:65781">
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163185;172:65781">
               Manual irrigation requires field walks to adjust valves and check conditions. Sensors connect to mobile controls, letting farmers adjust irrigation, activate equipment, and automate lighting. Control components developed here became the shared interaction pattern across every hardware feature.
             </p>
-            <LinksDesktop1 />
           </div>
         </div>
       </div>
@@ -3348,6 +2943,7 @@ function MonitoringDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop1 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6098">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
@@ -3380,47 +2976,8 @@ function HeaderDesktop2() {
   );
 }
 
-function ContainerDesktop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I396:15211;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I396:15211;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I396:15211;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I396:15211;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerDesktop5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I396:15211;172:66103;65:972405">
-      <ContainerDesktop6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I396:15211;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksDesktop2() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I396:15211;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I396:15211;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I396:15211;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerDesktop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://www.waterdog.mobi' }]} />;
 }
 
 function ImgDesktop1() {
@@ -3448,8 +3005,7 @@ function NutritionalDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15211;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
-            <LinksDesktop2 />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I396:15211;172:65781">{`Soil testing reveals nutrient levels but doesn't tell farmers what to apply or when. The system translates lab results into parcel-specific plans by crop type and growth stage. Applying the same data components from weather and monitoring made agronomic data immediately familiar to platform users.`}</p>
           </div>
         </div>
       </div>
@@ -3461,6 +3017,7 @@ function NutritionalDesktop() {
           </div>
         </div>
       </div>
+      <LinksDesktop2 />
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15213">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
@@ -3593,7 +3150,7 @@ function ImageCaptionDesktop() {
           <p className="max-w-[764px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I172:163195;130:10390">
             Built close to the farmer
           </p>
-          <p className="max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163195;130:11688">
+          <p className="font-[550] max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I172:163195;130:11688">
             Field demonstrations and trade shows keep Wisecrop grounded in real operational problems, not assumed ones.
           </p>
         </div>
@@ -3696,7 +3253,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I172:163195;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;70:83132">{`Wisecrop proves that even the most ambitious farm operations don't need to choose between simplicity and precision. Built on a scalable component system, the Agricultural Operating System grows without rebuilding from scratch, in a sector where most platforms still can't keep up.`}</p>
           <FinalMarkerDesktop />
         </div>
       </div>
@@ -3713,7 +3270,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop3 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I172:163195;67:1270184;172:65781">{`The modular architecture unified individual applications into a single operating system, now running across thousands of companies and hundreds of crop types. Each new application builds on what came before, compounding the platform's reach without adding operational complexity.`}</p>
               </div>
             </div>
           </div>

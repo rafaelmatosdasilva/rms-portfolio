@@ -1,11 +1,12 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import { flushSync } from 'react-dom'
+import { headerPalette, type Palette } from './session-color'
 import { portfolioPageFor, type portfolioPages } from '../portfolio-seo'
 
 type Path = keyof typeof portfolioPages
 type View = { path: Path | null; Page: ComponentType | null }
 type Pages = Record<Path, () => Promise<{ default: ComponentType }>>
-type Entry = { page?: Path; from?: Path | null; scrollY?: number } | null
+type Entry = { page?: Path; from?: Path | null; scrollY?: number; /** The project in the header of the home page, for the booking page. */ palette?: Palette } | null
 
 const heroSelector = '[data-name="Hero Image"]'
 const gradientSelector = ':scope > [data-name="gradient"]'
@@ -102,6 +103,8 @@ function liftGrid(hero: HTMLElement) {
   layer.style.borderRadius = corners(start, start)
   tiles.forEach((tile, index) => { tile.style.transform = slide(index, start, start) })
   document.body.append(layer)
+  // Two half transparent grids on top of each other would look brighter.
+  hero.style.visibility = 'hidden'
 
   return {
     /** Keeps the copy in place on screen when the new page starts at another scroll position. */
@@ -112,10 +115,12 @@ function liftGrid(hero: HTMLElement) {
     },
     async land(target: HTMLElement | undefined) {
       if (!target) {
+        hero.style.visibility = ''
         await layer.animate({ opacity: 0 }, { duration: 200, fill: 'both' }).finished.catch(() => {})
         layer.remove()
         return
       }
+      target.dataset.landing = ''
       const end = measure(target)
       const base = end.grid.width > start.grid.width ? end : start
       const place = layOut(base)
@@ -161,6 +166,7 @@ function liftGrid(hero: HTMLElement) {
         await Promise.race([Promise.all(images), new Promise(resolve => setTimeout(resolve, 1000))])
       } finally {
         target.style.visibility = ''
+        delete target.dataset.landing
         layer.remove()
       }
     },
@@ -259,11 +265,12 @@ export function usePageTransitions(pages: Pages, initialView: () => View) {
       if (path === '/' && entry?.from === '/') return history.back()
 
       const source = link.querySelector<HTMLElement>(heroSelector) ?? undefined
+      const palette = path === '/book-a-session' ? headerPalette() : undefined
       void show(path, 0, source, () => {
         history.scrollRestoration = 'manual'
         history.replaceState({ ...entry, page: current, scrollY }, '')
         // Copies of the site at another address keep that address.
-        history.pushState({ page: path, from: current }, '', portfolioPageFor(location.pathname) ? path : undefined)
+        history.pushState({ page: path, from: current, palette }, '', portfolioPageFor(location.pathname) ? path : undefined)
       })
     }
 
