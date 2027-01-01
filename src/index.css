@@ -2,13 +2,13 @@
 
 /* The six corners of the site. Marks and dividers, crop marks and small videos, grid tiles, larger images and testimonials,
    buttons, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
-   space between them, so a card of 36px with 16px of space holds a button or an image of 20px. */
+   space between them, so a card of 36px with 24px of space holds a button of 12px. Every button has the same corner. */
 @theme static {
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-button: 20px;
+  --radius-button: 12px;
   --radius-xl: 36px;
 }
 
@@ -396,8 +396,6 @@
   --section-space: 48px;
   /* Space at both sides of the content on phones. */
   --page-margin: 10px;
-  /* Buttons are 48 high, and fully round on phones and tablets. */
-  --radius-button: 24px;
   /* The side margin of the project pages, where the button back to the home page starts. */
   --site-margin: var(--page-margin);
 
@@ -421,7 +419,6 @@
 
 @media (min-width: 1140px) {
   :root {
-    --radius-button: 20px;
     --site-margin: 40px;
     --section-space: 76px;
   }
@@ -1642,8 +1639,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   #main-content a[data-name='Case Study Card'] {
     /* The button keeps this distance to the edges, and the corners of the card run parallel to those of the button. */
     --button-space: 24px;
-    --button-corner: 12px;
-    --card-corner: calc(var(--button-corner) + var(--button-space));
+    --card-corner: calc(var(--radius-button) + var(--button-space));
 
     border-radius: var(--card-corner);
 
@@ -1662,10 +1658,6 @@ a:is(:hover, :focus-visible) .system-type svg {
     /* The card already has 16px of its own. */
     [data-name='ButtonMask'] {
       padding-inline: calc(var(--button-space) - 16px);
-    }
-
-    [data-name='Button/Primary'] {
-      border-radius: var(--button-corner);
     }
 
     .system-row {
