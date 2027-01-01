@@ -4629,18 +4629,14 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The new one comes in from the left, over the one before. */
-.texture-new {
-  animation: texture-in 900ms cubic-bezier(.65, 0, .2, 1) both;
-
-  & > * { animation: texture-follow 900ms cubic-bezier(.65, 0, .2, 1) both; }
-}
+/* The new one pushes the one before out, up or down. */
+.texture-new { animation: texture-in 900ms cubic-bezier(.65, 0, .2, 1) both; }
+.texture-old { animation: texture-out 900ms cubic-bezier(.65, 0, .2, 1) both; }
 
 @keyframes texture-in {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
+  from { transform: translateY(var(--from)); }
 }
 
-@keyframes texture-follow {
-  from { transform: translateX(-16%) scale(1.04); }
+@keyframes texture-out {
+  to { transform: translateY(calc(-1 * var(--from))); }
 }

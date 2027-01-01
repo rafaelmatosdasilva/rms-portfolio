@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 /** A pattern: its background, the colour of the lines, and another drawing than the one that all of them share. */
 export type Texture = { fill: string; ink: string; pattern?: ReactNode }
@@ -17,8 +17,8 @@ const turns = [0, 3, 2, 1]
     The list has a pattern, a photo, a pattern and a photo first, and then those that wait, a photo first. So every pattern makes way for a photo and the other way around. */
 export default function Textures({ textures, pattern, label }: { textures: (Texture | Photo)[]; /** Drawn on a strip as wide as all the parts, in `currentColor`. */ pattern?: ReactNode; label: string }) {
   const grid = useRef<HTMLDivElement>(null)
-  /** What every square shows, and what it showed before, which stays below while the new one comes in. */
-  const [shown, setShown] = useState<{ now: number; before?: number }[]>(() => Array.from({ length: squares }, (_, now) => ({ now })))
+  /** What every square shows, what it showed before, which the new one pushes out, and whether that goes up. */
+  const [shown, setShown] = useState<{ now: number; before?: number; up?: boolean }[]>(() => Array.from({ length: squares }, (_, now) => ({ now })))
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -40,13 +40,16 @@ export default function Textures({ textures, pattern, label }: { textures: (Text
       photo = load()
       timer = window.setInterval(() => {
         if (photo.src && !photo.complete) return
-        const square = turns[turn++ % squares]
+        const square = turns[turn % squares]
+        // Down and up in turn, and the other way around the next time in the same square.
+        const up = (turn + Math.floor(turn / squares)) % 2 === 1
+        turn++
         const [before, next] = [now[square], waiting.shift()!]
         now[square] = next
         waiting.push(before)
-        setShown((all) => all.map((one, index) => index === square ? { now: next, before } : one))
+        setShown((all) => all.map((one, index) => index === square ? { now: next, before, up } : one))
         photo = load()
-      }, 1800)
+      }, 800)
     })
     observer.observe(grid.current!)
     return () => {
@@ -64,9 +67,9 @@ export default function Textures({ textures, pattern, label }: { textures: (Text
 
   return (
     <div ref={grid} className="textures" role="img" aria-label={label}>
-      {shown.map(({ now, before }, square) => (
-        <div key={square}>
-          {before !== undefined && <div key={before}>{draw(before)}</div>}
+      {shown.map(({ now, before, up }, square) => (
+        <div key={square} style={{ '--from': up ? '100%' : '-100%' } as CSSProperties}>
+          {before !== undefined && <div key={before} className="texture-old">{draw(before)}</div>}
           <div key={now} className={before === undefined ? undefined : 'texture-new'}>{draw(now)}</div>
         </div>
       ))}
