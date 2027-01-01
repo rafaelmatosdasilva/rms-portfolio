@@ -1797,15 +1797,14 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Compare.tsx: the same thing from its construction to its finished form, with a ruler below it to drag through the steps.
-   Two pictures sit side by side instead, with the handle on the line between them. */
+/* Compare.tsx: the same thing in two forms, with an upright line between them to drag. */
 .compare {
-  /* The room below the ruler, up to what comes next on the page. */
-  --ruler-end: 64px;
-  --ruler-space: calc(88px + var(--ruler-end));
+  /* Below a logo there is room for the handle, and then up to what comes next on the page. */
+  --handle-end: 64px;
+  --handle-space: calc(88px + var(--handle-end));
 
   @media (min-width: 720px) {
-    --ruler-end: 112px;
+    --handle-end: 112px;
   }
 
   overflow: clip;
@@ -1825,7 +1824,7 @@ nav[data-name='Navigation'] {
 }
 
 .compare-layers {
-  bottom: var(--ruler-space);
+  bottom: var(--handle-space);
 }
 
 /* On phones the logos are small, so they are drawn with finer lines than the rest of the page. */
@@ -1868,14 +1867,14 @@ nav[data-name='Navigation'] {
   min-width: 0;
   min-height: 0;
   max-height: 90svh;
-  /* Half of the room below the ruler is added to that height, so it takes nothing from the logo. */
+  /* Half of the room below the handle is added to that height, so it takes nothing from the logo. */
   box-sizing: content-box;
-  padding-bottom: calc(var(--ruler-end) / 2);
+  padding-bottom: calc(var(--handle-end) / 2);
 
   @media (max-width: 719px) {
     padding-bottom: 0;
     aspect-ratio: auto;
-    height: calc(64vw + var(--ruler-space));
+    height: calc(64vw + var(--handle-space));
   }
 }
 
@@ -1885,10 +1884,16 @@ nav[data-name='Navigation'] {
   .compare-layers {
     bottom: 0;
   }
+}
 
-  .compare-after {
-    clip-path: inset(0 0 0 calc(var(--at, 50) * 1%));
-  }
+/* The side on the right is cut at the line. With a logo that is its construction, and the colour is on the left. */
+.compare-pictures .compare-after,
+.compare-logo :is(.compare-before, .compare-outline) {
+  clip-path: inset(0 0 0 calc(var(--at, 50) * 1%));
+}
+
+.compare-logo .compare-after {
+  clip-path: inset(0 calc(100% - var(--at, 50) * 1%) 0 0);
 }
 
 /* The grey is on the grid as a whole, or the lines would get lighter where they cross. */
@@ -1904,8 +1909,33 @@ nav[data-name='Navigation'] {
 }
 
 .compare-slider {
+  /* From the bottom of the frame to the middle of the handle. */
+  --handle-at: 56px;
+
   position: absolute;
+  inset: 0;
   cursor: ew-resize;
+  transition: opacity 300ms ease-out;
+
+  &[data-waiting] {
+    opacity: 0;
+  }
+
+  .compare-logo & {
+    --handle-at: calc(var(--handle-end) + 40px);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 calc(var(--at, 50) * 1% - var(--line) / 2);
+    width: var(--line);
+    background: var(--text-title);
+  }
+
+  .compare-logo &::before {
+    bottom: var(--handle-at);
+  }
 
   /* The focus ring goes around the handle. */
   &:focus-visible {
@@ -1921,12 +1951,14 @@ nav[data-name='Navigation'] {
 
 .compare-handle {
   position: absolute;
-  left: 50%;
+  bottom: var(--handle-at);
+  /* It stays whole at both ends. */
+  left: clamp(36px, var(--at, 50) * 1%, 100% - 36px);
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  translate: -50% 0;
+  translate: -50% 50%;
   border-radius: var(--radius-button);
   color: var(--text-title);
   background-color: #242424cc;
@@ -1936,70 +1968,6 @@ nav[data-name='Navigation'] {
     width: 48px;
     height: 48px;
   }
-}
-
-/* The line between two pictures. */
-.compare-divider {
-  inset: 0 auto 0 calc(var(--at, 50) * 1%);
-  width: 96px;
-  translate: -50% 0;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 calc(50% - var(--line) / 2);
-    width: var(--line);
-    background: var(--text-title);
-  }
-
-  .compare-handle {
-    top: 50%;
-    translate: -50% -50%;
-  }
-}
-
-/* The ruler, a line with a mark where each step starts. */
-.compare-ruler {
-  bottom: var(--ruler-end);
-  left: 50%;
-  /* Three parts of 240px and the last mark, so every mark falls on a whole pixel. */
-  width: min(722px, 100vw - 2 * var(--page-margin, 20px));
-  height: 80px;
-  translate: -50% 0;
-  font: var(--font-label);
-  color: var(--text-muted);
-
-  &::before {
-    --tick: #000 0 var(--line), #0000 0;
-
-    content: '';
-    position: absolute;
-    inset: 23px 0 auto;
-    height: 10px;
-    /* Filled up to the handle, in the colour of the step that is on. */
-    background: linear-gradient(90deg, var(--text-title) calc(var(--at, 100) * 1%), var(--line-mark) 0);
-    /* One shape. Drawn as separate lines, they would get lighter where they cross. */
-    mask:
-      linear-gradient(#000 0 0) 0 0 / 100% var(--line) no-repeat,
-      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / var(--steps)));
-  }
-
-  .compare-handle {
-    top: 24px;
-    left: calc(var(--at, 100) * 1%);
-    translate: -50% -50%;
-  }
-}
-
-.compare-steps {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  grid-template-columns: repeat(var(--steps), 1fr);
-}
-
-.compare-steps [data-current] {
-  color: var(--text-title);
 }
 
 /* The table under the title has its own guides, and on narrow screens these would run through it. */
