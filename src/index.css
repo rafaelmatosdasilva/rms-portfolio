@@ -4630,8 +4630,8 @@ nav[data-name='Navigation'] {
 }
 
 /* The new one pushes the one before out, up or down. */
-.texture-new { animation: texture-in 900ms cubic-bezier(.65, 0, .2, 1) both; }
-.texture-old { animation: texture-out 900ms cubic-bezier(.65, 0, .2, 1) both; }
+.texture-new { animation: texture-in 900ms cubic-bezier(.65, 0, .2, 1) var(--wait) both; }
+.texture-old { animation: texture-out 900ms cubic-bezier(.65, 0, .2, 1) var(--wait) both; }
 
 @keyframes texture-in {
   from { transform: translateY(var(--from)); }
