@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { sessionColors } from './session-color';
 
 const calendarOrigin = 'https://rafaelmatosdasilva.github.io';
 // fill=0 lets the calendar take the height of its content, which it reports back.
-const calendarUrl = `${calendarOrigin}/rms-scheduler/embed.html?accent=FFF876&bg=ffffff&opacity=0.07&fill=0`;
+const calendarUrl = () => `${calendarOrigin}/rms-scheduler/embed.html?accent=${sessionColors().main.slice(1).toUpperCase()}&bg=ffffff&opacity=0.07&fill=0`;
 
 const trackedSteps: Record<string, string> = {
   time_selected: 'Booking time selected',
@@ -19,6 +20,7 @@ declare global {
 export default function BookingCalendar({ initialHeight, ...props }: { initialHeight: number } & Record<`data-${string}`, string>) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(initialHeight);
+  const [url] = useState(calendarUrl);
 
   useEffect(() => {
     const onMessage = ({ origin, source, data }: MessageEvent) => {
@@ -39,7 +41,7 @@ export default function BookingCalendar({ initialHeight, ...props }: { initialHe
 
   return (
     <div {...props} data-booking-frame className="relative isolate w-full max-w-[1200px]" style={{ height }}>
-      <iframe ref={frame} src={calendarUrl} title="Booking Calendar" loading="lazy" className="block size-full scroll-mt-[104px] border-0" />
+      <iframe ref={frame} src={url} title="Booking Calendar" loading="lazy" className="block size-full scroll-mt-[104px] border-0" />
     </div>
   );
 }
