@@ -456,6 +456,33 @@
   --cpr-black: var(--osm-tertiary);
   --wisecrop-primary: #2db96c;
   --wisecrop-secondary: #0f1a14;
+  --wisecrop-tertiary: #09100c;
+  --wisecrop-sun: #ffbb00;
+  --wisecrop-orange: #ff8100;
+  --wisecrop-red: #ff5252;
+  --wisecrop-berry: #e62d96;
+  --wisecrop-soil: #c79a6b;
+  --wisecrop-olive: #beb203;
+  --wisecrop-mist: #a1d4ff;
+  --wisecrop-water: #63b1ff;
+  --wisecrop-rain: #0089f0;
+  --wisecrop-steel: #acacac;
+  --wisecrop-cloud: #dcdcdc;
+  --wisecrop-primary-fill: color-mix(in srgb, var(--wisecrop-primary) 16%, var(--wisecrop-secondary));
+  --wisecrop-sun-fill: color-mix(in srgb, var(--wisecrop-sun) 16%, var(--wisecrop-secondary));
+  --wisecrop-orange-fill: color-mix(in srgb, var(--wisecrop-orange) 16%, var(--wisecrop-secondary));
+  --wisecrop-red-fill: color-mix(in srgb, var(--wisecrop-red) 16%, var(--wisecrop-secondary));
+  --wisecrop-berry-fill: color-mix(in srgb, var(--wisecrop-berry) 16%, var(--wisecrop-secondary));
+  --wisecrop-soil-fill: color-mix(in srgb, var(--wisecrop-soil) 16%, var(--wisecrop-secondary));
+  --wisecrop-olive-fill: color-mix(in srgb, var(--wisecrop-olive) 16%, var(--wisecrop-secondary));
+  --wisecrop-mist-fill: color-mix(in srgb, var(--wisecrop-mist) 16%, var(--wisecrop-secondary));
+  --wisecrop-water-fill: color-mix(in srgb, var(--wisecrop-water) 16%, var(--wisecrop-secondary));
+  --wisecrop-rain-fill: color-mix(in srgb, var(--wisecrop-rain) 16%, var(--wisecrop-secondary));
+  --wisecrop-steel-fill: color-mix(in srgb, var(--wisecrop-steel) 16%, var(--wisecrop-secondary));
+  --wisecrop-cloud-fill: color-mix(in srgb, var(--wisecrop-cloud) 16%, var(--wisecrop-secondary));
+  --wisecrop-sun-shade: color-mix(in srgb, var(--wisecrop-sun) 28%, var(--wisecrop-secondary));
+  --wisecrop-soil-shade: color-mix(in srgb, var(--wisecrop-soil) 28%, var(--wisecrop-secondary));
+  --wisecrop-steel-shade: color-mix(in srgb, var(--wisecrop-steel) 28%, var(--wisecrop-secondary));
   --slagen-zonen-primary: #5295ff;
   --slagen-zonen-secondary: #131820;
   --slagen-zonen-tertiary: #090c10;
@@ -478,6 +505,9 @@
   --nebulae-electric-pink: #ec008c;
   --nebulae-deep-black: #0a0b10;
   --nebulae-tertiary: #ffffff;
+  --wisecrop-primary: #2f9155;
+  --wisecrop-secondary: #001100;
+  --wisecrop-tertiary: #f5f5f5;
   --eco-primary: #00ab00;
   --eco-secondary: #090c09;
   --eco-tertiary: #f5f5f5;
@@ -2596,6 +2626,13 @@ nav[data-name='Navigation'] {
 
 @font-face {
   font-family: 'Roboto';
+  src: url('/assets/fonts/Roboto-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
   src: url('/assets/fonts/Roboto-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
@@ -3051,7 +3088,8 @@ nav[data-name='Navigation'] {
 }
 
 /* Iconography, on one colour. */
-.guide-iconography {
+.guide-iconography,
+.icon-sheet {
   grid-column: 1 / -1;
   display: grid;
   --size: calc(5vw - 6px);
@@ -4342,7 +4380,8 @@ nav[data-name='Navigation'] {
     margin-top: 0;
   }
 
-  .guide-iconography {
+  .guide-iconography,
+  .icon-sheet {
     --size: clamp(40px, 12.8vw, 72px);
     --column: calc((100vw - 2 * var(--site-margin)) * .7);
 
@@ -4356,6 +4395,34 @@ nav[data-name='Navigation'] {
     width: var(--column);
     margin-inline: auto;
   }
+}
+
+
+/* IconSheet.tsx: the moving icons of Wisecrop next to still ones, on the grid of the icons above. */
+.icon-sheet {
+  --frame: .88;
+  --frame-top: 0;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: auto;
+  align-items: center;
+  padding-block: var(--ruler-end);
+}
+
+.icon-sheet .guide-icons {
+  align-self: center;
+  margin-top: 0;
+}
+
+.icon-sheet-moving {
+  position: relative;
+  aspect-ratio: 1401 / 456;
+  width: 100%;
+}
+
+.icon-sheet:not(:has(.guide-icons)) {
+  grid-template-columns: calc(var(--column) + var(--more));
 }
 
 

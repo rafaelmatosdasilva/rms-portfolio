@@ -24,7 +24,7 @@
     }
   </style>
   <defs><clipPath id="wisecrop-monitoring-above"><path d="M-200 -400H200V0H-200Z"/></clipPath><clipPath id="wisecrop-monitoring-below"><path d="M-200 0H200V400H-200Z"/></clipPath><clipPath id="wisecrop-monitoring-lens"><circle cx="739" cy="228" r="142"/></clipPath><clipPath id="wisecrop-monitoring-tank"><path d="M1025 240H1310V354A28 28 0 0 1 1282 382H1053A28 28 0 0 1 1025 354Z"/></clipPath></defs>
-  <g transform="translate(221 290)" stroke="#62b5f9" fill="#f5faff" stroke-width="7"><g class="wisecrop-monitoring-level">
+  <g transform="translate(221 290)" stroke="var(--wisecrop-water)" fill="var(--wisecrop-water-fill)" stroke-width="7"><g class="wisecrop-monitoring-level">
     <g clip-path="url(#wisecrop-monitoring-above)"><g class="wisecrop-monitoring-pass"><path class="wisecrop-monitoring-grow" d="M0 -218C22 -178 73 -128 73 -73A73 73 0 0 1 -73 -73C-73 -128 -22 -178 0 -218Z"/></g></g>
     <g clip-path="url(#wisecrop-monitoring-below)" stroke-width="19">
       <g transform="translate(-65) scale(.36)"><path class="wisecrop-monitoring-drip" opacity="0" d="M0 -218C22 -178 73 -128 73 -73A73 73 0 0 1 -73 -73C-73 -128 -22 -178 0 -218Z"/></g>
@@ -35,17 +35,17 @@
   </g></g>
   <g class="wisecrop-monitoring-lens">
     <g clip-path="url(#wisecrop-monitoring-lens)" stroke-width="6">
-      <path d="M590 80H890V380H590Z" fill="#f5f5f5"/>
+      <path d="M590 80H890V380H590Z" fill="var(--wisecrop-steel-fill)"/>
       <g class="wisecrop-monitoring-world">
-        <g class="wisecrop-monitoring-sun" transform="translate(764 138)" stroke="#ffce03" stroke-width="7"><circle r="46" fill="#fffced"/><g class="wisecrop-monitoring-turn"><path transform="rotate(0)" d="M0 -66V-88"/><path transform="rotate(45)" d="M0 -68V-74"/><path transform="rotate(90)" d="M0 -66V-88"/><path transform="rotate(135)" d="M0 -68V-74"/><path transform="rotate(180)" d="M0 -66V-88"/><path transform="rotate(225)" d="M0 -68V-74"/><path transform="rotate(270)" d="M0 -66V-88"/><path transform="rotate(315)" d="M0 -68V-74"/></g></g>
-        <path d="M400 228H1100V400H400Z" fill="#ecfbf1"/>
-        <path d="M400 228H1100M464 228L-12 384M498 228L90 384M532 228L192 384M566 228L294 384M600 228L396 384M634 228L498 384M668 228L600 384M702 228L702 384M736 228L804 384M770 228L906 384M804 228L1008 384M838 228L1110 384M872 228L1212 384M906 228L1314 384M940 228L1416 384" stroke="#3dbd81"/>
+        <g class="wisecrop-monitoring-sun" transform="translate(764 138)" stroke="var(--wisecrop-sun)" stroke-width="7"><circle r="46" fill="var(--wisecrop-sun-fill)"/><g class="wisecrop-monitoring-turn"><path transform="rotate(0)" d="M0 -66V-88"/><path transform="rotate(45)" d="M0 -68V-74"/><path transform="rotate(90)" d="M0 -66V-88"/><path transform="rotate(135)" d="M0 -68V-74"/><path transform="rotate(180)" d="M0 -66V-88"/><path transform="rotate(225)" d="M0 -68V-74"/><path transform="rotate(270)" d="M0 -66V-88"/><path transform="rotate(315)" d="M0 -68V-74"/></g></g>
+        <path d="M400 228H1100V400H400Z" fill="var(--wisecrop-primary-fill)"/>
+        <path d="M400 228H1100M464 228L-12 384M498 228L90 384M532 228L192 384M566 228L294 384M600 228L396 384M634 228L498 384M668 228L600 384M702 228L702 384M736 228L804 384M770 228L906 384M804 228L1008 384M838 228L1110 384M872 228L1212 384M906 228L1314 384M940 228L1416 384" stroke="var(--wisecrop-primary)"/>
       </g>
     </g>
-    <circle cx="739" cy="228" r="142" stroke="#adadad"/>
+    <circle cx="739" cy="228" r="142" stroke="var(--wisecrop-steel)"/>
   </g>
-  <g transform="translate(1167 205)" stroke="#b1b1b1" fill="#faf9f9"><g class="wisecrop-monitoring-back"><path transform="rotate(10)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/><path transform="rotate(100)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/><path transform="rotate(190)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/><path transform="rotate(280)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/></g><circle r="22"/></g>
-  <g clip-path="url(#wisecrop-monitoring-tank)" stroke="#62b5f9">
-    <g class="wisecrop-monitoring-flow"><path d="M953 277q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0V400H953Z" fill="#dcf3ee" fill-opacity=".78" stroke="none"/><path d="M953 277q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/><path d="M953 315q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/><path d="M953 353q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/></g>
+  <g transform="translate(1167 205)" stroke="var(--wisecrop-steel)" fill="var(--wisecrop-steel-fill)"><g class="wisecrop-monitoring-back"><path transform="rotate(10)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/><path transform="rotate(100)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/><path transform="rotate(190)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/><path transform="rotate(280)" d="M-9 -20L2 -96Q4 -111 -12 -110C-45 -106 -73 -80 -76 -54Q-77 -44 -67 -39L-20 -15Z"/></g><circle r="22"/></g>
+  <g clip-path="url(#wisecrop-monitoring-tank)" stroke="var(--wisecrop-water)">
+    <g class="wisecrop-monitoring-flow"><path d="M953 277q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0V400H953Z" fill="var(--wisecrop-water-fill)" fill-opacity=".78" stroke="none"/><path d="M953 277q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/><path d="M953 315q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/><path d="M953 353q18 -15 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/></g>
   </g>
 </svg>

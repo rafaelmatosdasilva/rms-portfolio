@@ -3,6 +3,7 @@ import AtomReels, { type ReelWords } from './AtomReels'
 import type { Brand } from './atoms'
 import ComponentKit, { type Kit } from './ComponentKit'
 import ComponentMatrix, { type Matrix } from './ComponentMatrix'
+import DrawnIcon from './DrawnIcon'
 import { DrawnFont, Lettering, type Drawings } from './Lettering'
 import Pieces, { type PieceSet } from './Pieces'
 import StateCard, { type Specimen } from './StateCard'
@@ -15,7 +16,7 @@ type Detail = { at: [number, number]; to: [number, number] }
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
-type Icon = { name: string; path: string; /** Filled, without a line. */ solid?: boolean; /** How thick its line is. */ width?: number; /** Stands without the ring. */ bare?: boolean; /** Asks for attention, so it takes the main colour. */ signal?: boolean; /** The part of the icon in the second colour. */ accent?: string }
+type Icon = { name: string; path: string; /** Shapes in several colours, in place of the path. */ shapes?: [token: string, path: string][]; /** Filled, without a line. */ solid?: boolean; /** How thick its line is. */ width?: number; /** Stands without the ring. */ bare?: boolean; /** Asks for attention, so it takes the main colour. */ signal?: boolean; /** The part of the icon in the second colour. */ accent?: string }
 
 /** Everything a project has to give to fill the sheet. The layout is the same on every project; only this changes. */
 export type Guide = {
@@ -58,6 +59,8 @@ export type Guide = {
   ring?: string
   /** The colour behind the icons. */
   iconBackground: string
+  /** The colour of the large icon, when it is not the main one. */
+  iconColor?: string
   /** The second colour of icons with two. */
   iconAccent?: string
   /** What the icons are like. */
@@ -77,9 +80,9 @@ export type Guide = {
   /** The foundations on reels, next to the components they make. Left out until the project has them. */
   reels?: { brand: Brand; words: ReelWords }
   /** One real component with its states. It takes the place of the reels, the matrix and the components. */
-  specimen: Specimen | Drawn
+  specimen?: Specimen | Drawn
   /** The patterns of the project, below that component. */
-  textures: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
+  textures?: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
   /** Twelve components of the project, with the ones that only its business needs. */
   matrix: Matrix | PieceSet
   /** The components, on one background. */
@@ -131,9 +134,9 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 /** The icons, four columns of four, without the one that is drawn large next to them. The components can use more of them than there are here. */
 const Icons = ({ icons, large, ring }: { icons: Icon[]; large: string; ring: string }) => (
   <ul className="guide-icons">
-    {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, solid, width, signal, accent }) => (
+    {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, shapes, solid, width, signal, accent }) => (
       <li key={name}>
-        <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path className={solid ? 'guide-solid' : undefined} style={width ? { strokeWidth: width } : undefined} d={solid || width ? path : ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
+        <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}>{shapes ? <DrawnIcon shapes={shapes} /> : <path className={solid ? 'guide-solid' : undefined} style={width ? { strokeWidth: width } : undefined} d={solid || width ? path : ring + path} />}{accent && <path className="guide-accent" d={accent} />}</svg>
         <span>{name}</span>
       </li>
     ))}
@@ -168,7 +171,7 @@ function useFit() {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconAccent, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit } } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconAccent, iconColor = colors[0].dark, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit } } = guide
   const { title, text } = type
   const { traits } = guide
   const drawn = drawnSize / iconSize
@@ -260,10 +263,10 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
 
-      {drafts && <Textures {...textures} />}
+      {drafts && textures && <Textures {...textures} />}
 
       <div className="guide-tile guide-iconography" data-joined="" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">
@@ -301,14 +304,14 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           matrix={matrix}
           paths={paths}
           look={{
-            main: main.dark, onMain: labelOn(main.dark), card: ('card' in specimen && specimen.card) || second.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${third.dark})`,
+            main: main.dark, onMain: labelOn(main.dark), card: (specimen && 'card' in specimen && specimen.card) || second.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${third.dark})`,
             font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
             stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
           }}
         />}
       </div>
 
-      {drafts && ('states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />)}
+      {drafts && specimen && ('states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />)}
     </div>
     </DrawnFont.Provider>
   )
