@@ -1,7 +1,6 @@
 import type { Guide } from '../StyleGuide'
 import type { Kit } from '../ComponentKit'
 import { wisecropLetter } from './letters'
-import { weatherIcons } from './wisecrop-icons'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const green = '#2db96c'
@@ -65,7 +64,8 @@ export const wisecropGuide: Guide = {
   traits: { stroke: 'thin', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'closed', at: [[28.4, 17.3]] }, ends: { at: [35.88, 35.88], to: [42.4, 42.4] } },
   icons: [{ name: 'sun', path: sun }],
-  gridIcons: weatherIcons.map(icon => ({ ...icon, path: '' })),
+  // Each family of icons is in its own section of the page.
+  gridIcons: [],
   components: {
     corners: [{ name: 'corner-small', radius: '4px' }, { name: 'corner-card', radius: '8px' }, { name: 'corner-pill', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }],

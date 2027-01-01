@@ -294,7 +294,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
           {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
         </div>
-        <Icons large={icon} icons={gridIcons} ring={ring} />
+        {gridIcons.length > 0 && <Icons large={icon} icons={gridIcons} ring={ring} />}
       </div>
 
       {/* Next to a component of its own it is on the same colour as that one. */}

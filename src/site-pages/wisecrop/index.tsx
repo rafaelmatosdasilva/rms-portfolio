@@ -6,7 +6,7 @@ import Highlight from "../../Highlight";
 import IconSheet from "../../IconSheet";
 import StyleGuide from "../../StyleGuide";
 import { wisecropGuide } from "../../guides/wisecrop";
-import { cropsIcons, monitoringIcons } from "../../guides/wisecrop-icons";
+import { cropsIcons, monitoringIcons, weatherIcons } from "../../guides/wisecrop-icons";
 import weather from "../../motion/wisecrop-weather.svg?raw";
 import monitoring from "../../motion/wisecrop-monitoring.svg?raw";
 import crops from "../../motion/wisecrop-crops.svg?raw";
@@ -310,7 +310,7 @@ function WeatherMobile() {
       <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10976">
         <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
+      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." icons={weatherIcons} />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7487">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -344,7 +344,7 @@ function LinksMobile1() {
 function ImgMobile() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I172:163266;52:173446">
-      <div className="blur-[1.25px] h-[231.5px] opacity-88 relative shrink-0 w-[411.56px]" data-name="Img" data-node-id="I172:163266;52:172372">
+      <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I172:163266;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
     </div>
@@ -355,7 +355,7 @@ function VideoMobile() {
   return (
     <div className="bg-[var(--wisecrop-secondary)] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I172:163266;57:536647">
       <div className="absolute bg-[var(--wisecrop-tertiary)] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I172:163266;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I172:163266;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
+      <div className="h-[397.89px] opacity-88 relative rounded-md shrink-0 w-[224px]" data-name="Video" data-node-id="I172:163266;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
     </div>
   );
 }
@@ -416,7 +416,7 @@ function LinksMobile2() {
 function ImgMobile1() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I396:15236;52:173446">
-      <div className="blur-[1.25px] h-[231.5px] opacity-88 relative shrink-0 w-[411.56px]" data-name="Img" data-node-id="I396:15236;52:172372">
+      <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I396:15236;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -427,7 +427,7 @@ function VideoMobile1() {
   return (
     <div className="bg-[var(--wisecrop-secondary)] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I396:15236;57:536647">
       <div className="absolute bg-[var(--wisecrop-tertiary)] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I396:15236;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I396:15236;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
+      <div className="h-[397.89px] opacity-88 relative rounded-md shrink-0 w-[224px]" data-name="Video" data-node-id="I396:15236;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
     </div>
   );
 }
@@ -1099,7 +1099,7 @@ function WeatherTablet() {
       <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10975">
         <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
+      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." icons={weatherIcons} />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7486">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -1848,7 +1848,7 @@ function WeatherLaptop() {
       <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10974">
         <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
+      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." icons={weatherIcons} />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7485">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -1882,7 +1882,7 @@ function LinksLaptop1() {
 function ImgLaptop() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.71px)]" data-name="Img" data-node-id="I172:163216;52:173446">
-      <div className="blur-[0px] h-[558.42px] opacity-92 relative shrink-0 w-[992.75px]" data-name="Img" data-node-id="I172:163216;52:172372">
+      <div className="blur-[0px] h-[707.26px] opacity-92 relative shrink-0 w-[1257.36px]" data-name="Img" data-node-id="I172:163216;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
     </div>
@@ -1892,7 +1892,7 @@ function ImgLaptop() {
 function VideoLaptop() {
   return (
     <div className="bg-[var(--wisecrop-secondary)] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I172:163216;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I172:163216;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
+      <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I172:163216;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
     </div>
   );
 }
@@ -1953,7 +1953,7 @@ function LinksLaptop2() {
 function ImgLaptop1() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.71px)]" data-name="Img" data-node-id="I396:15220;52:173446">
-      <div className="blur-[0px] h-[558.42px] opacity-92 relative shrink-0 w-[992.75px]" data-name="Img" data-node-id="I396:15220;52:172372">
+      <div className="blur-[0px] h-[707.26px] opacity-92 relative shrink-0 w-[1257.36px]" data-name="Img" data-node-id="I396:15220;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -1963,7 +1963,7 @@ function ImgLaptop1() {
 function VideoLaptop1() {
   return (
     <div className="bg-[var(--wisecrop-secondary)] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I396:15220;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I396:15220;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
+      <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I396:15220;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
     </div>
   );
 }
@@ -2623,7 +2623,7 @@ function WeatherDesktop() {
       <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10973">
         <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
+      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." icons={weatherIcons} />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7484">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -2657,7 +2657,7 @@ function LinksDesktop1() {
 function ImgDesktop() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.37px)]" data-name="Img" data-node-id="I172:163191;52:173446">
-      <div className="blur-[0px] h-[801.02px] opacity-92 relative shrink-0 w-[1424.04px]" data-name="Img" data-node-id="I172:163191;52:172372">
+      <div className="blur-[0px] h-[878.65px] opacity-92 relative shrink-0 w-[1562.05px]" data-name="Img" data-node-id="I172:163191;52:172372">
         <img alt="Mobile app interface with monitoring and programmable features." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
     </div>
@@ -2667,7 +2667,7 @@ function ImgDesktop() {
 function VideoDesktop() {
   return (
     <div className="bg-[var(--wisecrop-secondary)] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I172:163191;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-md shrink-0 w-[382.89px]" data-name="Video" data-node-id="I172:163191;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
+      <div className="h-[746.05px] opacity-88 relative rounded-md shrink-0 w-[420px]" data-name="Video" data-node-id="I172:163191;52:172352"><PortfolioVideo assetId="6d84bb5e76349628a9777c53ba4f0f1c15903b0b" /></div>
     </div>
   );
 }
@@ -2728,7 +2728,7 @@ function LinksDesktop2() {
 function ImgDesktop1() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.37px)]" data-name="Img" data-node-id="I396:15212;52:173446">
-      <div className="blur-[0px] h-[801.02px] opacity-92 relative shrink-0 w-[1424.04px]" data-name="Img" data-node-id="I396:15212;52:172372">
+      <div className="blur-[0px] h-[878.65px] opacity-92 relative shrink-0 w-[1562.05px]" data-name="Img" data-node-id="I396:15212;52:172372">
         <img alt="Mobile app interface with analytics screens, temperature and humidity." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -2738,7 +2738,7 @@ function ImgDesktop1() {
 function VideoDesktop1() {
   return (
     <div className="bg-[var(--wisecrop-secondary)] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I396:15212;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-md shrink-0 w-[382.89px]" data-name="Video" data-node-id="I396:15212;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
+      <div className="h-[746.05px] opacity-88 relative rounded-md shrink-0 w-[420px]" data-name="Video" data-node-id="I396:15212;52:172352"><PortfolioVideo assetId="704d13d12509701da54f057d3a229239c9c71294" /></div>
     </div>
   );
 }

@@ -4421,7 +4421,8 @@ nav[data-name='Navigation'] {
   width: 100%;
 }
 
-.icon-sheet:not(:has(.guide-icons)) {
+/* A construction on its own is in the middle. */
+.guide-iconography:not(:has(.guide-icons)) {
   grid-template-columns: calc(var(--column) + var(--more));
 }
 

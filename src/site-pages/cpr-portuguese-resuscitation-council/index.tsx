@@ -351,7 +351,7 @@ function ContainerMobile2() {
 function ImgMobile() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I61:770305;52:173446">
-      <div className="blur-[1.25px] h-[231.5px] opacity-88 relative shrink-0 w-[411.56px]" data-name="Img" data-node-id="I61:770305;52:172372">
+      <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I61:770305;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -362,7 +362,7 @@ function VideoMobile() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I61:770305;57:536647">
       <div className="absolute bg-[#120d0d] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I61:770305;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I61:770305;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+      <div className="h-[397.89px] opacity-88 relative rounded-md shrink-0 w-[224px]" data-name="Video" data-node-id="I61:770305;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
@@ -995,7 +995,7 @@ function Frame2Tablet() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770274">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
-            <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I61:770274;52:165087"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+            <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I61:770274;52:165087"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
           </div>
         </div>
       </div>
@@ -1613,7 +1613,7 @@ function MainContainerLaptop() {
 function ImgLaptop() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.71px)]" data-name="Img" data-node-id="I61:770243;52:173446">
-      <div className="blur-[0px] h-[558.42px] opacity-92 relative shrink-0 w-[992.75px]" data-name="Img" data-node-id="I61:770243;52:172372">
+      <div className="blur-[0px] h-[707.26px] opacity-92 relative shrink-0 w-[1257.36px]" data-name="Img" data-node-id="I61:770243;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -1623,7 +1623,7 @@ function ImgLaptop() {
 function VideoLaptop() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I61:770243;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I61:770243;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+      <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I61:770243;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
@@ -2238,7 +2238,7 @@ function ContainerDesktop2() {
 function ImgDesktop() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.37px)]" data-name="Img" data-node-id="I61:770212;52:173446">
-      <div className="blur-[0px] h-[801.02px] opacity-92 relative shrink-0 w-[1424.04px]" data-name="Img" data-node-id="I61:770212;52:172372">
+      <div className="blur-[0px] h-[878.65px] opacity-92 relative shrink-0 w-[1562.05px]" data-name="Img" data-node-id="I61:770212;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -2248,7 +2248,7 @@ function ImgDesktop() {
 function VideoDesktop() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I61:770212;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-md shrink-0 w-[382.89px]" data-name="Video" data-node-id="I61:770212;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+      <div className="h-[746.05px] opacity-88 relative rounded-md shrink-0 w-[420px]" data-name="Video" data-node-id="I61:770212;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }

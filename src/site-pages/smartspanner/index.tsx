@@ -471,7 +471,7 @@ function LinksMobile1() {
 function ImgMobile() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I60:709957;52:173446">
-      <div className="blur-[1.25px] h-[231.5px] opacity-88 relative shrink-0 w-[411.56px]" data-name="Img" data-node-id="I60:709957;52:172372">
+      <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I60:709957;52:172372">
         <img alt="Mobile screen with apps on Benfica news, stock updates, and WhatsApp tech tips." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -482,7 +482,7 @@ function VideoMobile() {
   return (
     <div className="bg-[#0e0d0b] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I60:709957;57:536647">
       <div className="absolute bg-[#0e0d0b] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I60:709957;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I60:709957;52:172352"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
+      <div className="h-[397.89px] opacity-88 relative rounded-md shrink-0 w-[224px]" data-name="Video" data-node-id="I60:709957;52:172352"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
     </div>
   );
 }
@@ -1306,7 +1306,7 @@ function ContainerTablet9() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709942">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
-            <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I60:709942;52:165087"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
+            <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I60:709942;52:165087"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
           </div>
         </div>
       </div>
@@ -2111,7 +2111,7 @@ function LinksLaptop1() {
 function ImgLaptop() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.71px)]" data-name="Img" data-node-id="I60:709927;52:173446">
-      <div className="blur-[0px] h-[558.42px] opacity-92 relative shrink-0 w-[992.75px]" data-name="Img" data-node-id="I60:709927;52:172372">
+      <div className="blur-[0px] h-[707.26px] opacity-92 relative shrink-0 w-[1257.36px]" data-name="Img" data-node-id="I60:709927;52:172372">
         <img alt="Mobile screen with apps on Benfica news, stock updates, and WhatsApp tech tips." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -2121,7 +2121,7 @@ function ImgLaptop() {
 function VideoLaptop() {
   return (
     <div className="bg-[#0e0d0b] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I60:709927;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I60:709927;52:172352"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
+      <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I60:709927;52:172352"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
     </div>
   );
 }
@@ -2931,7 +2931,7 @@ function LinksDesktop1() {
 function ImgDesktop() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.37px)]" data-name="Img" data-node-id="I60:709972;52:173446">
-      <div className="blur-[0px] h-[801.02px] opacity-92 relative shrink-0 w-[1424.04px]" data-name="Img" data-node-id="I60:709972;52:172372">
+      <div className="blur-[0px] h-[878.65px] opacity-92 relative shrink-0 w-[1562.05px]" data-name="Img" data-node-id="I60:709972;52:172372">
         <img alt="Screenshot of Smartspanner app showing oil change task, login screen, and profile details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -2941,7 +2941,7 @@ function ImgDesktop() {
 function VideoDesktop() {
   return (
     <div className="bg-[#0e0d0b] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I60:709972;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-md shadow-[0px_0px_0px_4px_#171512] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I60:709972;52:172352"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
+      <div className="h-[746.05px] opacity-88 relative rounded-md shadow-[0px_0px_0px_4px_#171512] shrink-0 w-[420px]" data-name="Video" data-node-id="I60:709972;52:172352"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
     </div>
   );
 }
