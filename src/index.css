@@ -3064,11 +3064,8 @@ nav[data-name='Navigation'] {
   gap: 20px;
 }
 
-/* Any icons that do not fit wait for their turn. */
 .guide-icons li {
   position: relative;
-
-  &[data-waiting] { display: none; }
 }
 
 .guide-icons svg {
