@@ -2203,17 +2203,26 @@ nav[data-name='Navigation'] {
   inset-inline: auto 0;
 }
 
-/* One small cross, where the lines meet at the bottom right. */
-.project-facts::before {
+/* Two small crosses, at the top left and the bottom right. */
+.project-facts::before,
+.project-facts::after {
   content: '';
   position: absolute;
   z-index: 1;
-  right: calc(var(--line) / 2 - 3px);
-  bottom: calc(var(--line) / 2 - 3px);
   width: 6px;
   height: 6px;
   background: var(--cross);
   background-repeat: no-repeat;
+}
+
+.project-facts::before {
+  top: calc(var(--line) / 2 - 3px);
+  left: calc(var(--line) / 2 - 3px);
+}
+
+.project-facts::after {
+  right: calc(var(--line) / 2 - 3px);
+  bottom: calc(var(--line) / 2 - 3px);
 }
 
 .project-ruler {
@@ -2302,6 +2311,7 @@ nav[data-name='Navigation'] {
   }
 
   &::before,
+  &::after,
   dl::before,
   dl::after,
   dl > div:last-child::before {
