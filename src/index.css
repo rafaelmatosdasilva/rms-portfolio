@@ -672,7 +672,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   grid-template-rows: repeat(8, minmax(0, 1fr));
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space);
-  aspect-ratio: 12 / 8;
+  aspect-ratio: 2;
   font: 600 clamp(10px, 1vw, 18px) / 1 'Manrope:Bold', sans-serif;
   color: #0f150fd9;
 }
@@ -703,8 +703,17 @@ a:is(:hover, :focus-visible) .system-type svg {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  animation: module-morph 12s cubic-bezier(.65, 0, .2, 1) calc(var(--module) * 300ms) infinite paused;
+  animation: module-morph 12s cubic-bezier(.65, 0, .2, 1) calc(var(--turn) + var(--depth, 0s)) infinite paused;
 }
+
+.module:nth-child(even) .module-cell {
+  animation-direction: reverse;
+}
+
+/* First the large columns or rows, and then what is inside them. */
+.module-cell .module-cell { --depth: 140ms; }
+.module-cell .module-cell .module-cell { --depth: 280ms; }
+.module-cell .module-cell .module-cell .module-cell { --depth: 420ms; }
 
 .module-column {
   flex-direction: column;
@@ -745,6 +754,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   width: 2.4em;
   height: 1.7em;
   border-radius: .7em;
+  font-size: .75em;
   color: #fff;
   background: #2b2b2b;
 }
@@ -805,19 +815,27 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .module-line {
   position: absolute;
-  inset: 20% 0 0;
-  width: 100%;
-  height: 80%;
+  top: calc(50% - 12em);
+  right: 0;
+  width: 30em;
+  height: 60em;
   fill: none;
   stroke: currentColor;
   stroke-width: var(--line);
 
   path { vector-effect: non-scaling-stroke; }
 
-  path:first-child {
+  path:first-child { stroke-opacity: .16; }
+
+  path:nth-child(2) {
     stroke: none;
     fill: currentColor;
-    opacity: .28;
+    opacity: .2;
+  }
+
+  circle {
+    stroke: none;
+    fill: currentColor;
   }
 }
 
@@ -3961,7 +3979,7 @@ nav[data-name='Navigation'] {
       'topics topics topics topics tall tall';
     grid-template-rows: repeat(12, minmax(0, 1fr));
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    aspect-ratio: 6 / 12;
+    aspect-ratio: 6 / 10;
   }
 
   /* There is room for eight. */
