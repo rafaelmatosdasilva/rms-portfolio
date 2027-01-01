@@ -36,10 +36,11 @@ type StateCardProps = Specimen & {
   ground: Color
   /** The colour of the texts. */
   ink: string
-  /** The styles of the value, the title and the rest. */
+  /** The styles of the value, the title, the rest and the buttons. */
   display: TextStyle
   heading: TextStyle
   body: TextStyle
+  action: TextStyle
   /** The CSS family of the texts. */
   font: string
   corner: string
@@ -51,7 +52,7 @@ const duration = 700
 
 /** A real component of the project, large, with the tokens it is made of, in Mode Dark as the rest of the page. A ruler goes through its
     states, and it moves with the scroll until someone takes it, as in Compare.tsx. */
-export default function StateCard({ states, label, icons, main, surface, ground, ink, display, heading, body, font, corner }: StateCardProps) {
+export default function StateCard({ states, label, icons, main, surface, ground, ink, display, heading, body, action, font, corner }: StateCardProps) {
   const root = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(0)
   /** What the card shows on the way from one state to the next. */
@@ -132,8 +133,8 @@ export default function StateCard({ states, label, icons, main, surface, ground,
     const scroll = () => {
       if (taken || still || !element.offsetHeight) return
       const { top, height } = element.getBoundingClientRect()
-      const from = innerHeight * 1.15 - height
-      const to = (innerHeight - height) / 2 - height * .16
+      const from = innerHeight * 1.25 - height
+      const to = (innerHeight - height) / 2 - height * .1
       const way = clamp((from - top) / (from - to), 1) * (states.length - 1)
       const passed = Math.floor(way)
       element.dataset.held = ''
@@ -158,7 +159,7 @@ export default function StateCard({ states, label, icons, main, surface, ground,
 
   return (
     <div ref={root} className="state" role="group" aria-label={label} style={{ '--main': `var(${main.token})`, '--ground': `var(${ground.token})`, '--card': `var(${surface.token})`, '--ink': ink, '--corner': corner, '--font': font,
-      '--display': display.size, '--display-weight': display.weight, '--heading': heading.size, '--heading-weight': heading.weight, '--body': body.size, '--body-weight': body.weight } as CSSProperties}>
+      '--display': display.size, '--display-weight': display.weight, '--heading': heading.size, '--heading-weight': heading.weight, '--body': body.size, '--body-weight': body.weight, '--action': action.size, '--action-weight': action.weight } as CSSProperties}>
       <div className="state-stage">
         <div className="state-card" data-alert={state.alert ? '' : undefined} style={{ '--mark': state.at } as CSSProperties}>
           <div className="state-box">
@@ -169,7 +170,7 @@ export default function StateCard({ states, label, icons, main, surface, ground,
             <p className="state-name">{state.label[0]}<br />{state.label[1]}</p>
             <p className="state-value" style={{ color: state.scale[reading.at] }}><i />{reading.value}{state.unit}</p>
             <div className="state-scale"><p>{state.scale.map(value => <i key={value} style={{ background: value }} />)}</p><svg viewBox="0 0 26 13" aria-hidden><path d="M13 0L26 13H0z" /></svg></div>
-            <p className="state-action"><b>{state.action}</b></p>
+            <p className="state-action"><b>{state.action}</b><i /></p>
             <p className="state-message"><span>{head.message[0]}<br />{head.message[1]}</span><i /></p>
             <p className="state-done"><b>Done</b></p>
           </div>
@@ -181,6 +182,7 @@ export default function StateCard({ states, label, icons, main, surface, ground,
             <p className="state-note" data-side="right" data-for="icon">{note({ token: head.icon, value: 'Icon' })}</p>
             <p className="state-note" data-side="right" data-for="heading">{note(heading)}</p>
             <p className="state-note" data-side="right" data-for="message">{note(body)}</p>
+            <p className="state-note" data-side="right" data-for="action">{note(action)}</p>
             <p className="state-note" data-side="right" data-for="surface-right">{color(surface)}</p>
           </div>
         </div>

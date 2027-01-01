@@ -38,7 +38,7 @@ export type Guide = {
     weights: Record<string, number>
     /** What the largest style says, a word of the project, and how long it is at a font size of 1. Measure it again when it changes. */
     word: { text: string; width: number; /** In the main colour on every screen, and not only on phones. */ main?: boolean }
-    /** The five text styles, from the largest. The others are the same two letters on one line below the word, in proportion to it. */
+    /** The five or six text styles, from the largest. The others are the same two letters on one line below the word, in proportion to it. */
     styles: { size: string; weight: string; font?: 'text' }[]
   }
   /** The lines and circles that the large icon really follows, as [x, y, radius] for the circles. They are counted in squares from the
@@ -289,7 +289,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-scale" ref={scale} style={{ '--length': type.word.width } as CSSProperties}>
           {step(largest)}
           <p className="guide-word" data-main={type.word.main} style={sample(largest)}>{type.word.text}</p>
-          <div className="guide-steps">
+          <div className="guide-steps" style={{ '--columns': steps.length } as CSSProperties}>
             {steps.map(style => (
               <div key={style.size}>
                 <p className="guide-sample" style={sample(style)} aria-hidden>Aa</p>
@@ -344,6 +344,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         display={spec(type.styles[1])}
         heading={spec(type.styles[3])}
         body={spec(type.styles[4])}
+        action={spec(type.styles[5] ?? type.styles[4])}
         font={title.family}
         corner={corners[0].radius ?? '0px'}
       /> : <>

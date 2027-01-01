@@ -1795,15 +1795,19 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Compare.tsx: the same thing in two forms, with a ruler below them to drag from one to the other. */
-.compare {
-  /* Below a logo there is room for the ruler, and then up to what comes next on the page. */
+/* The space below every ruler, up to what comes next on the page. */
+:root {
   --ruler-end: 64px;
-  --ruler-space: calc(88px + var(--ruler-end));
 
   @media (min-width: 720px) {
     --ruler-end: 112px;
   }
+}
+
+/* Compare.tsx: the same thing in two forms, with a ruler below them to drag from one to the other. */
+.compare {
+  /* Below a logo there is room for the ruler, and then up to what comes next on the page. */
+  --ruler-space: calc(88px + var(--ruler-end));
 
   overflow: clip;
   /* The whole of it can be pressed and dragged, not only the handle. */
@@ -2277,6 +2281,13 @@ nav[data-name='Navigation'] {
 }
 
 @font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/assets/fonts/MPlusRounded-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Roboto';
   src: url('/assets/fonts/Roboto-Regular.woff2') format('woff2');
   font-weight: 400;
@@ -2530,7 +2541,7 @@ nav[data-name='Navigation'] {
 
 .guide-steps {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(var(--columns), auto);
   justify-content: space-between;
   column-gap: 16px;
 
@@ -2703,7 +2714,11 @@ nav[data-name='Navigation'] {
 
   /* The word above has the part of the name that they share. */
   .guide-steps {
+    grid-template-columns: repeat(4, auto);
     column-gap: 8px;
+
+    /* There is only room for four. */
+    & > :nth-child(2):nth-last-child(4) { display: none; }
 
     & .guide-step > span:first-child { display: none; }
 
@@ -3851,7 +3866,6 @@ nav[data-name='Navigation'] {
 .state {
   /* All of it fits in the screen, so the ruler is always next to the card. */
   --height: clamp(500px, 86svh, 860px);
-  --row: max(96px, var(--height) * .16);
   --ease: cubic-bezier(.65, 0, .2, 1);
 
   --quiet: #a39c9c;
@@ -4038,15 +4052,27 @@ nav[data-name='Navigation'] {
 :is(.state-action, .state-done) b {
   display: inline-block;
   border-radius: 99px;
-  font-size: calc(var(--body) * var(--pixel));
-  font-weight: var(--body-weight);
+  font-size: max(12px, var(--action) * var(--pixel));
+  font-weight: var(--action-weight);
   line-height: 1.1;
   text-transform: uppercase;
   color: var(--ink);
 }
 
+/* The line of the callout goes from the button to the edge of the card. */
 .state-action {
   top: calc(410 * var(--unit));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: calc(14 * var(--unit));
+
+  &::before { content: ''; }
+
+  i {
+    height: var(--line);
+    background: var(--lead);
+  }
 
   b {
     padding: calc(17 * var(--unit)) calc(38 * var(--unit));
@@ -4080,7 +4106,7 @@ nav[data-name='Navigation'] {
   transition: opacity 350ms;
 }
 
-.state-card[data-alert] :is(.state-name, .state-action),
+.state-card[data-alert] :is(.state-name, .state-action, .state-note[data-for='action']),
 .state-card:not([data-alert]) :is(.state-message, .state-done, .state-note:is([data-for^='main'], [data-for='icon'], [data-for='heading'], [data-for='message'])) {
   opacity: 0;
 }
@@ -4127,6 +4153,7 @@ nav[data-name='Navigation'] {
   &[data-for='ground'] { --y: 500; }
   &[data-for='heading'] { --y: 132; }
   &[data-for='surface-right'] { display: none; }
+  &[data-for='action'] { --y: 438; }
   &[data-for='icon'] { --y: 71; }
   &[data-for='message'] { --y: 441; }
 
@@ -4155,10 +4182,9 @@ nav[data-name='Navigation'] {
 
 /* The states. */
 .state-row {
-  height: var(--row);
   max-width: 738px;
   margin: auto;
-  padding-inline: 8px;
+  padding: 0 8px var(--ruler-end);
   cursor: pointer;
   touch-action: pan-y;
   user-select: none;
@@ -4181,7 +4207,7 @@ nav[data-name='Navigation'] {
   .state-note {
     top: calc(100% + 30px);
 
-    &:is([data-for='ground'], [data-for='surface'], [data-for='heading'], [data-for='message']) { display: none; }
+    &:is([data-for='ground'], [data-for='surface'], [data-for='heading'], [data-for='message'], [data-for='action']) { display: none; }
     &[data-for='surface-right'] { display: block; }
 
     &::before {
@@ -4225,7 +4251,7 @@ nav[data-name='Navigation'] {
     &[data-for='value']::before { left: calc(40 * var(--unit)); }
   }
 
-  :is(.state-message, .state-head strong) i { visibility: hidden; }
+  :is(.state-message, .state-action, .state-head strong) i { visibility: hidden; }
 
   .state-value i:first-child {
     margin-left: calc(40 * var(--unit));
