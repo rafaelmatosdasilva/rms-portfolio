@@ -57,8 +57,8 @@ const board = { label: ['Electric board', 'temperature'], unit: 'ºC', scale: he
 const filter = { label: ['Filter', 'condition'], unit: '%', scale: wear, action: 'Test filter', icon: 'filter', title: 'Low Filter Condition', message: ['Please replace your filter', 'before restart.'] } satisfies Partial<State>
 /** The card of the remote control app that reads a machine, as it is in the pictures of the project. */
 const states: State[] = [
-  { ...board, name: 'Too high', value: 130, at: 4, alert: true },
-  { ...filter, name: 'Too low', value: 1, at: 0, alert: true },
+  { ...filter, name: 'Low filter', value: 1, at: 0, alert: true },
+  { ...board, name: 'High temperature', value: 130, at: 4, alert: true },
   { ...board, name: 'Temperature', value: 12, at: 1 },
   { ...filter, name: 'Filter', value: 50, at: 2 },
 ]
