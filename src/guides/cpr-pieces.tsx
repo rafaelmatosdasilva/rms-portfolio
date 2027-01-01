@@ -40,24 +40,12 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Words x={82} y={34} size={30} weight={300}>8h + 8h</Words>
     <Words x={82} y={58} size={16} weight={400} fill={grey}>Duração</Words>
   </> },
-  { name: 'the topics', art: () => <>
-    <Pill fill={raised} />
-    <circle cx="32" cy="32" r="26" fill={red} />
-    {['stethoscope', 'syringe', 'medicine', 'siren', 'ambulance'].map((name, index) => <Icon key={name} name={name} x={13 + index * 52} y={13} size={38} color={index ? undefined : black} />)}
-  </> },
   { name: 'the title of a page', art: () => <>
     <rect x="40" width="192" height="38" rx="10" fill={red} />
     <Words x={136} y={26} size={20} fill={black} anchor="middle">CALENDÁRIO</Words>
     <rect x="24" y="38" width="224" height="26" rx="8" fill={blue} />
     <Words x={136} y={56} size={13} fill={black} anchor="middle">Escolas e cursos</Words>
   </> },
-  { name: 'the days with courses', art: () => [12, 13, 14, 15, 16, 17, 18].map((day, index) => {
-    const on = day === 14 ? red : day === 17 ? blue : undefined
-    return <g key={day}>
-      {on && <circle cx={20 + index * 38.7} cy="32" r="19" fill={on} />}
-      <Words x={20 + index * 38.7} y={38} size={18} fill={on ? black : light} anchor="middle">{day}</Words>
-    </g>
-  }) },
   { name: 'the newsletter', art: () => <>
     <rect width="208" height="64" rx="10" fill={raised} />
     <Words x={18} y={39} size={18} weight={400} fill={grey}>O seu email</Words>
@@ -81,10 +69,21 @@ const pieces: Omit<Piece, 'box'>[] = [
     <circle cx="238" cy="32" r="18" fill={red} />
     <Words x={238} y={39} size={20} fill={black} anchor="middle">3</Words>
   </> },
-  { name: 'a price with a button to buy', art: () => <>
-    <Words x={0} y={53} size={58} weight={300} fill={red}>€12</Words>
-    <path d="M128 32L152 0H262A10 10 0 0 1 272 10V54A10 10 0 0 1 262 64H152Z" fill={red} />
-    <Icon name="cart" x={186} color={black} />
+  { name: 'a list or a grid', art: () => <>
+    <Pill fill={raised} />
+    <rect width="136" height="64" rx="32" fill={red} />
+    <path d="M46 22H90M46 32H90M46 42H90" stroke={black} strokeWidth="4" strokeLinecap="round" />
+    {[0, 1, 2, 3, 4, 5].map(index => <rect key={index} x={186 + (index % 3) * 13} y={20 + Math.floor(index / 3) * 13} width="9" height="9" rx="2.5" fill={light} />)}
+  </> },
+  { name: 'the chosen filters', art: () => [{ label: 'Porto', fill: red }, { label: 'Básico', fill: blue }].map(({ label, fill }, index) => <g key={label} transform={`translate(${index * 142} 0)`}>
+    <rect width="130" height="64" rx="32" fill={fill} />
+    <Words x={22} y={39} size={18} fill={black}>{label}</Words>
+    <path d="M99 27L109 37M109 27L99 37" stroke={black} strokeWidth="2.4" strokeLinecap="round" />
+  </g>) },
+  { name: 'the month', art: () => <>
+    {[0, 216].map(x => <rect key={x} x={x + .75} y=".75" width="54.5" height="62.5" rx="10" fill="none" stroke={grey} strokeWidth="1.5" />)}
+    <path d="M38 32H18M26 24L18 32L26 40M234 32H254M246 24L254 32L246 40" fill="none" stroke={red} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <Words x={136} y={40} size={23} anchor="middle">Abril, 2018</Words>
   </> },
 ]
 
