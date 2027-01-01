@@ -1,7 +1,7 @@
 import Inspect from "../../Inspect";
 import AnimatedGrid from "../../AnimatedGrid";
 import ButtonArrow from "../../ButtonArrow";
-import { ProjectScope } from "../../ProjectFacts";
+import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import IconSheet from "../../IconSheet";
 import StyleGuide from "../../StyleGuide";
@@ -101,7 +101,7 @@ function HeadlinesMobile() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
-          <ProjectScope project="wisecrop" />
+          <ProjectFacts project="wisecrop" />
         </div>
       </div>
     </div>
@@ -890,7 +890,7 @@ function HeadlinesTablet() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[var(--site-margin)] relative size-full">
           <TextTablet />
-          <ProjectScope project="wisecrop" />
+          <ProjectFacts project="wisecrop" />
         </div>
       </div>
     </div>
@@ -1639,7 +1639,7 @@ function HeadlinesLaptop() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[40px] relative size-full">
           <TextLaptop />
-          <ProjectScope project="wisecrop" />
+          <ProjectFacts project="wisecrop" />
         </div>
       </div>
     </div>
@@ -2414,7 +2414,7 @@ function HeadlinesDesktop() {
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
           <TextDesktop />
-          <ProjectScope project="wisecrop" />
+          <ProjectFacts project="wisecrop" />
         </div>
       </div>
     </div>

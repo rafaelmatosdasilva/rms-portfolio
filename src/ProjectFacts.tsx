@@ -9,10 +9,8 @@ const projects = {
   nebulae: { colors: ['--nebulae-electric-pink', '--nebulae-deep-black'], role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
   cpr: { colors: ['--cpr-circulation-red', '--cpr-oxygen-blue'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 9 },
   slagen: { colors: ['--slagen-zonen-primary', '--slagen-zonen-secondary'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 6 },
+  wisecrop: { colors: ['--wisecrop-primary', '--wisecrop-secondary'], role: 'Design System and UX Lead', scope: 'Design System and Product UX', months: 8 },
 } satisfies Record<string, Facts>
-
-/** Only the scope of Wisecrop is known, so its page shows that instead of the role and duration. */
-const scopes = { ...Object.fromEntries(Object.entries(projects).map(([name, { scope }]) => [name, scope])), wisecrop: 'Design System and Product UX' } as Record<Project | 'wisecrop', string>
 
 /** Every ruler covers the same three years, so the lengths compare between projects. */
 const scale = 36
@@ -42,11 +40,11 @@ export default function ProjectFacts({ project }: { project: Project }) {
 }
 
 /** The same table with only the scope of the work, small enough for the strips of the home page. */
-export function ProjectScope({ project }: { project: keyof typeof scopes }) {
+export function ProjectScope({ project }: { project: Project }) {
   return (
     <div className="project-facts project-scope">
       <dl>
-        <div><dt className="sr-only">Scope</dt><dd>{scopes[project]}</dd></div>
+        <div><dt className="sr-only">Scope</dt><dd>{projects[project].scope}</dd></div>
       </dl>
     </div>
   )
