@@ -51,6 +51,7 @@ const icons = [
   { name: 'signal', path: 'M14.5 21.5a13.5 13.5 0 0 1 19 0M18.5 26a8 8 0 0 1 11 0M24 31h.01', signal: true },
   { name: 'stop', path: 'M18.5 29.5v-4.5a5.5 5.5 0 0 1 11 0v4.5M15.5 32h17M24 13.5v2.5M14.5 17.5l2 2M33.5 17.5l-2 2', signal: true },
   { name: 'filter', path: 'M22 17H33L26 25V32L22 30V25L15 17H18', signal: true },
+  { name: 'drilling', path: 'M20.5 25.5V13.5H27.5V25.5L24 29L20.5 25.5M18 16.5L30 20M18 22L30 25.5M13 28H17.5L24 35L30.5 28H35' },
 ]
 
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */

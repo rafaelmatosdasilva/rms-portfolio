@@ -124,9 +124,10 @@ function leader({ at: [x, y], to: [labelX, labelY] }: Detail) {
 const labelOn = (background: string) => contrast(background, light) >= 4.5 || contrast(background, light) > contrast(background, dark) ? light : dark
 
 /** The icons, four columns of four. The components can use more of them than there are here. */
-const Icons = ({ icons, ring }: { icons: Icon[]; ring: string }) => (
+/** Without the one that is drawn large next to them. */
+const Icons = ({ icons, large, ring }: { icons: Icon[]; large: string; ring: string }) => (
   <ul className="guide-icons">
-    {icons.slice(0, 16).map(({ name, path, signal, accent }) => (
+    {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, signal, accent }) => (
       <li key={name}>
         <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path d={ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
         <span>{name}</span>
@@ -285,7 +286,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
           {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
         </div>
-        <Icons icons={icons} ring={ring} />
+        <Icons large={icon} icons={icons} ring={ring} />
       </div>
 
       {/* Next to a component of its own it is on the same colour as that one. */}

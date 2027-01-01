@@ -31,9 +31,10 @@ const icons = [
   { name: 'cycle', path: 'M40 21Q38 8 24 8Q14 8 9 17M8 27Q10 40 24 40Q34 40 39 31M9 7V18H20M39 41V30H28' },
   { name: 'mail', path: 'M10 10H38Q42 10 42 14V34Q42 38 38 38H10Q6 38 6 34V14Q6 10 10 10M7 13L22 26Q24 27.5 26 26L41 13' },
   { name: 'web', path: 'M24 7a17 17 0 1 0 0 34a17 17 0 1 0 0 -34M7 24H41M24 7C13 17 13 31 24 41M24 7C35 17 35 31 24 41' },
-  { name: 'search', path: 'M21 7a13 13 0 1 0 0 26a13 13 0 1 0 0 -26M30 30L41 41' },
-  { name: 'team', path: 'M24 7a8 8 0 1 0 0 16a8 8 0 1 0 0 -16M8 41V38Q8 29 17 29H31Q40 29 40 38V41' },
-  { name: 'close', path: 'M10 10L38 38M38 10L10 38' },
+  { name: 'container', path: 'M24 6L40 15V33L24 42L8 33V15ZM8 15L24 24L40 15M24 24V42' },
+  { name: 'balancer', path: 'M24 6a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M24 16V32M10 32V27Q10 24 13 24H35Q38 24 38 27V32M6 32H14V40H6ZM20 32H28V40H20ZM34 32H42V40H34Z' },
+  { name: 'api', path: 'M17 8H14Q11 8 11 11V20L7 24L11 28V37Q11 40 14 40H17M31 8H34Q37 8 37 11V20L41 24L37 28V37Q37 40 34 40H31M18.4 24H22M26 24H29.6' },
+  { name: 'architecture', path: 'M7 7H21V21H7ZM27 27H41V41H27ZM21 14H34V27M14 21V34H27' },
 ]
 
 /** One of the contour lines around the symbol, on the stationery and the cards. */

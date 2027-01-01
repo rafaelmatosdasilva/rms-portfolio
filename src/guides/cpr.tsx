@@ -35,6 +35,7 @@ const icons = [
   { name: 'profile', path: 'M24 7C19 7 17 11 17 15.5C17 20 20 24.5 24 24.5C28 24.5 31 20 31 15.5C31 11 29 7 24 7M19.5 27.5C13 29.5 9 32.5 9 40H39C39 32.5 35 29.5 28.5 27.5' },
   { name: 'share', path: 'M12.5 19a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M34.5 8a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M34.5 30a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M17 21.7L30 15.3M17 26.3L30 32.7' },
   { name: 'comment', path: 'M8 9.5H40V33H25L16.5 40.5V33H8Z' },
+  { name: 'menu', path: 'M9 13H39M9 35H39', accent: 'M9 24H39' },
 ]
 
 /** Only thin and light, as on the titles of the website. */

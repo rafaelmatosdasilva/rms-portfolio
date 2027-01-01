@@ -35,6 +35,7 @@ const icons = [
   { name: 'video', path: 'M8 8H40V40H8ZM20 17L32 24L20 31Z' },
   { name: 'alert', path: 'M24 7V31M24 37V41' },
   { name: 'close', path: 'M10 10L38 38M38 10L10 38' },
+  { name: 'menu', path: 'M8 13H40M8 24H40M8 35H40' },
 ]
 
 /** Light for titles and medium for labels, with the ampersand of the name. */

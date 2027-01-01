@@ -34,6 +34,7 @@ const icons = [
   { name: 'close', path: 'M12 12L36 36M36 12L12 36' },
   { name: 'expand', path: 'M28.5 10H38V19.5M38 10L27 21M19.5 38H10V28.5M10 38L21 27' },
   { name: 'more', path: 'M10.5 22.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0 -3M24 22.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0 -3M37.5 22.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0 -3' },
+  { name: 'rise', path: 'M24 40V9M12.5 20.5L24 9L35.5 20.5' },
 ]
 
 /** Imports of Port wine in 2016, in thousands of euros, as in an article of the product. */
