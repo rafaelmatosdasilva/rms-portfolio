@@ -33,49 +33,62 @@ function changing<Value>(draw: (value: Value) => void) {
   }
 }
 
-/** Draws the construction of a logo by hand. The grid comes in line by line, and then the outline is traced as with a pen. */
+/** How much of the grid and of the outline is spent on the way to the right. The rest is for the last lines to finish. */
+const sweep = .75
+
+/** The point of a line that is furthest to the left, as a part of its length, and whether it ends where it starts. */
+function leftmost(shape: SVGGeometryElement, length: number) {
+  const samples = 120
+  const points = Array.from({ length: samples + 1 }, (_, index) => shape.getPointAtLength(length * index / samples))
+  const from = points.reduce((best, { x }, index) => x < points[best].x - .01 ? index : best, 0) / samples
+  return { from, closed: Math.hypot(points[0].x - points[samples].x, points[0].y - points[samples].y) < 1 }
+}
+
+/** Draws the construction of a logo by hand, always from left to right. The upright lines of the grid come down one by one, and then
+    every line of the outline is traced from its left end to its right one. */
 function plotter(grid: Element, outline: Element) {
-  const lines = [...grid.querySelectorAll<SVGElement>('.logo-grid :is(path, circle, ellipse)')].map(line => {
-    const d = line.getAttribute('d') ?? ''
-    const x = d.match(/^M(\S+) 0V1200$/)?.[1]
-    const y = d.match(/^M-1920 (\S+)H3840$/)?.[1]
-    return changing((part: number) => {
-      if (x) line.setAttribute('d', `M${x} 0V${part < 1 ? 60 + 980 * part : 1200}`)
-      if (y) line.setAttribute('d', `M-1920 ${y}H${part < 1 ? 2720 * part - 400 : 3840}`)
-      line.style.opacity = String(x || y ? Math.ceil(part) : part)
+  // Both are measured on the first stroke, as that needs the drawing to be on the page.
+  let lines: ((drawn: number) => void)[] | undefined
+  const rule = () => {
+    const { left, width } = grid.getBoundingClientRect()
+    return [...grid.querySelectorAll<SVGElement>('.logo-grid path')].flatMap(line => {
+      const x = line.getAttribute('d')?.match(/^M(\S+) 0V1200$/)?.[1]
+      if (!x) return []
+      const place = clamp((line.getBoundingClientRect().left - left) / width) * sweep
+      const extend = changing((part: number) => line.setAttribute('d', `M${x} 0V${part < 1 ? 60 + 980 * part : 1200}`))
+      return (drawn: number) => extend(clamp((drawn - place) / (1 - sweep)))
     })
-  })
-  // One pen goes through the parts of the logo in the order they are written, each line in proportion to its length.
-  // It is measured on the first stroke, as that needs the drawing to be on the page.
+  }
   let pen: ((traced: number) => void)[] | undefined
   const pick = () => {
     const paths = [...outline.querySelectorAll('[data-trace]')].flatMap(part => {
       const [lines, holes] = [part, part.previousElementSibling].map(element => [...element?.querySelectorAll<SVGGeometryElement>('path, circle') ?? []])
       // Lines with an open middle have a mask with the same lines, which goes along.
-      return lines.map((line, index) => ({ length: line.getTotalLength(), shapes: part.hasAttribute('mask') ? [line, holes[index]] : [line] }))
+      return lines.map((line, index) => ({ line, box: line.getBoundingClientRect(), shapes: part.hasAttribute('mask') ? [line, holes[index]] : [line] }))
     })
-    const total = paths.reduce((sum, { length }) => sum + length, 0)
-    const overlap = total * .06
-    let start = 0
-    return paths.map(({ length, shapes }) => {
-      const from = start
-      start += length
+    const left = Math.min(...paths.map(({ box }) => box.left))
+    const width = Math.max(...paths.map(({ box }) => box.right)) - left
+    return paths.map(({ line, box, shapes }) => {
+      const { from, closed } = leftmost(line, line.getTotalLength())
+      const start = (box.left - left) / width * sweep
+      // A wide line takes as long as the way to its right end.
+      const time = Math.max(box.width / width * sweep, 1 - sweep)
       const trace = changing((part: number) => {
         for (const shape of shapes) {
-          shape.style.strokeDashoffset = String(1 - part)
+          // It grows from that point to both sides, and the two meet at the other end of a closed line.
+          shape.style.strokeDasharray = `${part} ${1 - part}`
+          // One whole round more changes nothing, and Safari needs it to be above 0.
+          shape.style.strokeDashoffset = String(1 + (closed ? part / 2 - from : from * (part - 1)))
           // Round ends would leave a dot where a line starts.
           shape.style.visibility = part ? '' : 'hidden'
         }
       })
-      for (const shape of shapes) {
-        shape.setAttribute('pathLength', '1')
-        shape.style.strokeDasharray = '1 1'
-      }
-      return (traced: number) => trace(clamp((traced * (total + overlap) - from) / (length + overlap)))
+      for (const shape of shapes) shape.setAttribute('pathLength', '1')
+      return (traced: number) => trace(clamp((traced - start) / time))
     })
   }
   return (drawn: number, traced: number) => {
-    lines.forEach((line, index) => line(clamp((drawn * (lines.length + 3) - index) / 4)))
+    if (drawn) (lines ??= rule()).forEach(line => line(drawn))
     ;(outline as HTMLElement).style.opacity = traced ? '1' : '0'
     if (traced) (pen ??= pick()).forEach(line => line(traced))
   }
@@ -108,6 +121,8 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     const colour = () => {
       const part = value / 100 * 3
       plot?.(clamp(part), clamp(part - 1))
+      // The grid comes in from the left, with a soft edge.
+      const reached = part / sweep * 112 - 12
       const filled = clamp(part - 2)
       let shown = `#0000 0 ${left}%`
       let hidden = `#000 0 ${left}%`
@@ -124,7 +139,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       hidden = hidden.replace('#000', `rgb(0 0 0/${clamp(1 - filled * strips / 2).toFixed(2)})`) + `,rgb(0 0 0/${clamp((1 - filled) * strips / 2).toFixed(2)}) 0`
       maskFinished(`${shown},#0000 0`)
       finished.style.visibility = filled ? '' : 'hidden'
-      maskGrid(hidden)
+      maskGrid(reached < 100 ? `#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%` : hidden)
       maskOutline(`${traced},#000 0`)
     }
 
@@ -160,7 +175,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
 
     // Until someone takes the handle, it moves with the scroll. The grid starts as soon as the frame comes in, so it is never empty.
     // The outline starts at the top of the logo, once that is on the screen, and the colour ends with the frame in the middle of the screen.
-    // The line between two pictures comes in from the right and stops in the middle.
+    // The line between two pictures comes in from the left and stops in the middle.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const scroll = () => {
       if (taken || !layers.clientHeight) return
@@ -170,7 +185,7 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       const seen = innerHeight * .9 - layers.clientHeight * .35
       const traced = seen + (end - seen) * .75
       const passed = (from: number, to: number) => clamp((from - box.top) / (from - to))
-      const next = !drawing ? 90 - 40 * (still ? 1 : passed(innerHeight * .75, (innerHeight - box.height) / 2)) : still ? 100 : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
+      const next = !drawing ? 10 + 40 * (still ? 1 : passed(innerHeight * .75, (innerHeight - box.height) / 2)) : still ? 100 : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
       if (next !== value) draw(next)
     }
 
