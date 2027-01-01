@@ -89,7 +89,7 @@ export const smartspannerGuide: Guide = {
     mosaic,
     sizes: { xxl: 64, xl: 48, l: 32, m: 24, s: 16 },
     weights: { medium: 500, bold: 700 },
-    word: { text: 'Control', width: 3.72 },
+    word: { text: 'Control', width: 3.73 },
     styles: [
       { size: 'xxl', weight: 'bold' },
       { size: 'xl', weight: 'bold' },

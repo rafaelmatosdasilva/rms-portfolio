@@ -102,7 +102,7 @@ export const osmGuide: Guide = {
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 28, s: 18, xs: 14 },
     weights: { thin: 100, light: 300, regular: 400, medium: 500 },
-    word: { text: 'HAMMER', width: 3.92 },
+    word: { text: 'HAMMER', width: 3.93 },
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'light' },
