@@ -115,7 +115,7 @@ export const osmGuide: Guide = {
   },
   icon: 'drilling',
   iconSize: 40.8,
-  iconWeight: { line: 2.16, trim: .22 },
+  iconWeight: { line: 1.84, trim: .52 },
   iconLines: { squares: 1, x: [-2, 0, 2], y: [-8, 1, 3, 7], circles: [] },
   ring,
   iconBackground: black,

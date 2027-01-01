@@ -21,10 +21,11 @@ type CompareProps = {
 
 const clamp = (value: number, max = 1) => Math.min(Math.max(value, 0), max)
 
-/** How many upright strips the finished version comes in with, from left to right, and how many of them are fading in at the same time.
-    That many makes them look almost like a gradient, with the strips still there. */
-const strips = 12
-const soft = 5
+/** The width of the upright strips that the finished version comes in with, from left to right: a part of the frame and never less than so many pixels.
+    It is the same for every logo, so a wider one has more of them. */
+const stripWidth = { part: .018, least: 9 }
+/** How many of the strips are fading in at the same time, as a part of all. That many makes them look almost like a gradient. */
+const fading = .42
 
 /** Only calls `draw` when its value changes. A drag redraws many times a second, and most lines stay as they were. */
 function changing<Value>(draw: (value: Value) => void) {
@@ -122,6 +123,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
     let taken = false
     /** Where the finished version starts and ends in the frame, in %, so every bit of the way shows something. */
     let [left, right] = [0, 100]
+    let strips = 1
 
     const colour = () => {
       const part = value / 100 * 3
@@ -131,6 +133,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       const filled = clamp(part - 2)
       let shown = `#0000 0 ${left}%`
       let hidden = ''
+      const soft = Math.max(strips * fading, 1)
       for (let strip = 0; strip < strips; strip++) {
         const part = clamp((filled * (strips + soft - 1) - strip) / soft)
         const strength = part * part * (3 - 2 * part)
@@ -175,6 +178,10 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       })
       left = clamp((Math.min(...shapes.map(shape => shape.left)) - box.left) / box.width * 100 - 1, 100)
       right = clamp((Math.max(...shapes.map(shape => shape.right)) - box.left) / box.width * 100 + 1, 100)
+      // Whole strips, so that the last one is as wide as the others.
+      const strip = Math.max(stripWidth.part, stripWidth.least / box.width) * 100
+      strips = Math.max(Math.ceil((right - left) / strip), 1)
+      right = left + strips * strip
       if (value >= 0) draw(value)
     }
 
