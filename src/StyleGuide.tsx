@@ -333,6 +333,22 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <Icons icons={icons} ring={ring} />
       </div>
 
+      {reels && !specimen && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
+
+      {/* Next to a component of its own it is on the same colour as that one. */}
+      <div className="guide-tile guide-matrix" style={{ background: specimen ? third.dark : type.background, '--ink': neutral } as CSSProperties}>
+        <ComponentMatrix
+          label={`The colour, type, corner and icon of ${project} growing into its components, such as a button, a field, a menu and a chart`}
+          words={matrix}
+          paths={Object.fromEntries(matrix.icons.map(name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return [name, ring + path + accent] }))}
+          look={{
+            main: main.dark, onMain: labelOn(main.dark), card: specimen ? second.dark : third.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${specimen ? third.dark : type.background})`,
+            font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
+            stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
+          }}
+        />
+      </div>
+
       {specimen ? <StateCard
         {...specimen}
         label={`A component of ${project} in its states`}
@@ -347,23 +363,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         action={spec(type.styles[5] ?? type.styles[4])}
         font={title.family}
         corner={corners[0].radius ?? '0px'}
-      /> : <>
-      {reels && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
-
-      <div className="guide-tile guide-matrix" style={{ background: type.background, '--ink': neutral } as CSSProperties}>
-        <ComponentMatrix
-          label={`The colour, type, corner and icon of ${project} growing into its components, such as a button, a field, a menu and a chart`}
-          words={matrix}
-          paths={Object.fromEntries(matrix.icons.map(name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return [name, ring + path + accent] }))}
-          look={{
-            main: main.dark, onMain: labelOn(main.dark), card: third.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${type.background})`,
-            font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
-            stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
-          }}
-        />
-      </div>
-
-      <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
+      /> : <div className="guide-tile guide-components" style={{ background: kit.style.background, color: labelOn(kit.style.background), '--surface': kit.style.surface, '--note': kit.style.muted } as CSSProperties}>
         <ComponentKit kit={kit} label={`Components in the style of ${project}, such as a menu, a reading and a list`} icon={name => { const { path, accent = '' } = icons.find(drawing => drawing.name === name)!; return ring + path + accent }} />
         <ul className="guide-looks">
           {corners.map(({ name, radius, path }) => (
@@ -371,9 +371,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           ))}
           {shadows.map(({ name, shadow }) => <li key={name} data-shadow><i style={{ boxShadow: shadow }} /><span>{name}</span></li>)}
         </ul>
-      </div>
-
-      </>}
+      </div>}
 
       {layouts && <div className="guide-tile guide-layouts" style={{ background: iconBackground }}>{layouts}</div>}
     </div>
