@@ -142,7 +142,7 @@ function ContentMobile1() {
     <div className="content-stretch flex gap-[12px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589416;67:1284822;79:45637">
       <NumberMobile1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] min-w-px relative text-[#ffffffe0] text-[15px]" data-node-id="I59:589416;67:1284822;67:1284633">
-        Connect brand, website and app through one design system
+        Connect brand, website, and app through one design system
       </p>
     </div>
   );
@@ -974,7 +974,7 @@ function ContentTablet1() {
     <div className="content-stretch flex gap-[12px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589393;67:1284822;79:45637">
       <NumberTablet1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] min-w-px relative text-[#ffffffe0] text-[17px]" data-node-id="I59:589393;67:1284822;67:1284633">
-        Connect brand, website and app through one design system
+        Connect brand, website, and app through one design system
       </p>
     </div>
   );
@@ -1786,7 +1786,7 @@ function ContentLaptop1() {
     <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589370;67:1284822;79:45637">
       <NumberLaptop1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px]" data-node-id="I59:589370;67:1284822;67:1284633">
-        Connect brand, website and app through one design system
+        Connect brand, website, and app through one design system
       </p>
     </div>
   );
@@ -2602,7 +2602,7 @@ function ContentDesktop1() {
     <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589347;67:1284822;79:45637">
       <NumberDesktop1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px]" data-node-id="I59:589347;67:1284822;67:1284633">
-        Connect brand, website and app through one design system
+        Connect brand, website, and app through one design system
       </p>
     </div>
   );
