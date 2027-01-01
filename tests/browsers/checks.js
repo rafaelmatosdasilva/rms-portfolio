@@ -57,22 +57,23 @@ const inPage = {
     const result = { ready: video.readyState, network: video.networkState, error: video.error ? video.error.message || video.error.code : video.dataset.problem || '' }
     return result
   },
-  compare: position => {
+  /** Taps the ruler at a part of its width, or only reads where the comparison is and where that tap should take it, from 0 to 100. */
+  compare: (position, tap) => {
     const frame = Array.from(document.querySelectorAll('.compare')).find(element => element.getClientRects().length)
     if (!frame) return null
-    const { left, top, width, height } = frame.getBoundingClientRect()
-    if (position) frame.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: left + width * position, clientY: top + height / 2 }))
-    return (frame.querySelector('.compare-line').getBoundingClientRect().left - left) / width
+    const ruler = frame.querySelector('.ruler')
+    const steps = ruler.querySelectorAll('span').length
+    if (tap) frame.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const { left, top, width, height } = ruler.getBoundingClientRect()
+    const finger = { bubbles: true, pointerId: 7, pointerType: 'touch', clientX: left + width * position, clientY: top + height / 2 }
+    if (tap) for (const type of ['pointerdown', 'pointerup']) ruler.dispatchEvent(new PointerEvent(type, finger))
+    const expected = Math.min(Math.max((position * steps - .5) / (steps - 1), 0), 1) * 100
+    return { now: Number(frame.querySelector('.compare-slider').getAttribute('aria-valuenow')), expected }
   },
-  selection: () => {
-    const words = Array.from(document.querySelectorAll('.selected-text')).filter(element => element.offsetParent)
-    return [words.length, words.filter(word => word.dataset.selected).length]
-  },
-  /** Brings a word that was missed to the middle of the screen, as a reader would. */
-  showMissed: skip => {
-    const word = Array.from(document.querySelectorAll('.selected-text')).filter(element => element.offsetParent && !element.dataset.selected)[skip]
-    if (word) word.scrollIntoView({ block: 'center', behavior: 'instant' })
-    return word ? word.textContent : ''
+  /** The highlighted words of the titles, each with its measure below the box. */
+  highlights: () => {
+    const boxes = Array.from(document.querySelectorAll('.highlight')).filter(element => element.getClientRects().length)
+    return { count: boxes.length, unmeasured: boxes.filter(box => !/\d+ \u00d7 \d+/.test(box.querySelector('small').textContent)).map(box => box.textContent) }
   },
 }
 
@@ -106,19 +107,18 @@ export async function checkPage(page, path, name) {
       expect(header.next !== null && header.next < height, `the first project starts at ${header.next}px, below the ${height}px screen`)
     }
   } else {
-    const small = width < 1140
     const start = await page.run(inPage.homeButton)
     expect(start, 'no Home button')
     if (start) {
       expect(start.left < 100 && start.top < 100, `the Home button is misplaced: ${JSON.stringify(start)}`)
       await page.run(inPage.scrollTo, 700)
       await page.wait(700)
-      const down = await settle(page, () => page.run(inPage.homeButton), button => small ? button.label < 2 : button.label > 20, 10)
-      if (small) await page.screenshot(`${file}-scrolled`)
+      const down = await settle(page, () => page.run(inPage.homeButton), button => button.label < 2, 10)
+      if (width < 1140) await page.screenshot(`${file}-scrolled`)
       await page.run(inPage.scrollTo, 660)
       await page.wait(700)
       const up = await settle(page, () => page.run(inPage.homeButton), button => button.label > 20, 10)
-      expect(small ? down.label < 2 : down.label > 20, `the Home label is ${down.label}px wide after scrolling down`)
+      expect(down.label < 2, `the Home label is ${down.label}px wide after scrolling down`)
       expect(up.label > 20, `the Home label is ${up.label}px wide after scrolling up`)
     }
   }
@@ -147,20 +147,17 @@ export async function checkPage(page, path, name) {
     expect(still && tried.ready > 1, `none of the ${media.count} videos play (${still || 'nothing holds them back'}), and one tried directly gives ${JSON.stringify(tried)}`)
   }
   if (['/smartspanner', '/osm-the-art-of-engineering', '/cpr-portuguese-resuscitation-council', '/nebulae-software', '/slagen-and-zonen'].includes(path)) {
-    await page.run(inPage.compare, .6)
-    await page.wait(1000)
-    const split = await page.run(inPage.compare)
-    expect(split !== null && Math.abs(split - .6) < .02, `the comparison line is at ${split} after a click at 0.6`)
+    for (const position of [.4, .6]) {
+      await page.run(inPage.compare, position, true)
+      const split = await settle(page, () => page.run(inPage.compare, position), value => value && Math.abs(value.now - value.expected) < 2)
+      expect(split && Math.abs(split.now - split.expected) < 2, `the comparison is at ${split?.now} after a tap that leads to ${split?.expected}`)
+    }
   }
-  // The walk above can be too quick for a slow machine, so a missed word gets a second look, at a reader's pace.
-  const missed = []
-  for (let word; (word = await page.run(inPage.showMissed, missed.length));) {
-    const [, before] = await page.run(inPage.selection)
-    await page.wait(1500)
-    const [, after] = await page.run(inPage.selection)
-    if (after === before) missed.push(word)
+  if (path !== '/wisecrop') {
+    const highlights = await settle(page, () => page.run(inPage.highlights), ({ count, unmeasured }) => count && !unmeasured.length)
+    expect(highlights.count, 'no highlighted words')
+    expect(!highlights.unmeasured.length, `highlighted words without their measure: ${highlights.unmeasured.join(', ')}`)
   }
-  expect(!missed.length, `highlighted words that were not selected: ${missed.join(', ')}`)
   const overflow = await page.run(inPage.overflow)
   expect(overflow <= 0, `the page is ${overflow}px too wide`)
   return problems
