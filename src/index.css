@@ -1193,6 +1193,8 @@ a:is(:hover, :focus-visible) .system-type svg {
   background: color-mix(in srgb, currentColor 8%, transparent);
   outline: 1px solid;
   outline-offset: -1px;
+  /* From the small corner of the site on phones to the medium one on large titles. */
+  border-radius: clamp(var(--radius-sm), .12em, var(--radius-md));
 
   small {
     position: absolute;
