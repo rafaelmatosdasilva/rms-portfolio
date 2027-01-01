@@ -3,14 +3,14 @@ import { createPortal } from 'react-dom'
 import DeviceOutline, { deviceOf, type Device } from './DeviceOutline'
 import { useDeviceName } from './device-name'
 
-/** The two main colour tokens of each project in index.css, and their values, in the order of the home page. */
-const projects: Record<string, [token: string, value: string][]> = {
-  '/eco-economia-online': [['--eco-primary', '#18d818'], ['--eco-secondary', '#0f150f']],
-  '/osm-the-art-of-engineering': [['--osm-vital-red', '#ff4747'], ['--osm-metal-black', '#1d1616']],
-  '/smartspanner': [['--smartspanner-primary', '#ffb92e'], ['--smartspanner-secondary', '#28251e']],
-  '/nebulae-software': [['--nebulae-electric-pink', '#f02da1'], ['--nebulae-deep-black', '#131320']],
-  '/cpr-portuguese-resuscitation-council': [['--cpr-circulation-red', '#ff4747'], ['--cpr-oxygen-blue', '#00a0ff']],
-  '/slagen-and-zonen': [['--slagen-zonen-primary', '#5295ff'], ['--slagen-zonen-secondary', '#131820']],
+/** The two main colour tokens of each project in index.css, in the order of the home page. */
+const projects: Record<string, string[]> = {
+  '/eco-economia-online': ['--eco-primary', '--eco-secondary'],
+  '/osm-the-art-of-engineering': ['--osm-vital-red', '--osm-metal-black'],
+  '/smartspanner': ['--smartspanner-primary', '--smartspanner-secondary'],
+  '/nebulae-software': ['--nebulae-electric-pink', '--nebulae-deep-black'],
+  '/cpr-portuguese-resuscitation-council': ['--cpr-circulation-red', '--cpr-oxygen-blue'],
+  '/slagen-and-zonen': ['--slagen-zonen-primary', '--slagen-zonen-secondary'],
 }
 
 /** The full name shown in the corner of each project page. */
@@ -92,11 +92,11 @@ const px = (value: number) => Math.round(value)
 /** The project colours as small squares next to the image. On hover each one opens to show its token name. */
 function ColorSwatches({ href, style }: { href: string; style?: CSSProperties }) {
   return (
-    <div className="system-swatches" data-long={projects[href].map(([token]) => token).join('').length > 50 || undefined} style={style}>
-      {projects[href].map(([token, value]) => (
+    <div className="system-swatches" style={style}>
+      {projects[href].map(token => (
         <span key={token}>
           <i style={{ background: `var(${token})` }} />
-          <span className="system-name"><span>{token}<span className="system-value"> {value}</span></span></span>
+          <span className="system-name"><span>{token}</span></span>
         </span>
       ))}
     </div>
@@ -160,7 +160,7 @@ function LineBoxes({ title, token }: { title: Text; token: string }) {
 }
 
 function CardDetails({ card }: { card: Card }) {
-  const [[token]] = projects[card.href]
+  const [token] = projects[card.href]
   const { image, title } = card
   // The number sits on the outer side and the colours on the side of the title, so both alternate with the image.
   const [number, colors] = image.x < title.x ? ['flex-start', 'flex-end'] : ['flex-end', 'flex-start']

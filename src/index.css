@@ -616,19 +616,7 @@ a:is(:hover, :focus-visible) .system-name {
   box-shadow: inset 0 0 0 var(--line) #ffffff3d;
 }
 
-/* Names only open when both fit whole, first with their values and then alone. */
-@container (max-width: 480px) {
-  .system-value {
-    display: none;
-  }
-}
-
-@container (max-width: 560px) {
-  [data-long] .system-value {
-    display: none;
-  }
-}
-
+/* Names only open when both fit whole. */
 @container (max-width: 380px) {
   .system-name {
     display: none;
