@@ -20,7 +20,7 @@ const half = ([x, y]: Point, [lowX, lowY]: Point, rings: number, step: number) =
     // The smallest one is closed. The others end at the line down from it.
     path += ring ? `A${size} ${size} 0 1 1 ${x - first * step} ${y + Math.sqrt(size ** 2 - (first * step) ** 2)}` : `a${size} ${size} 0 1 1 ${2 * size} 0a${size} ${size} 0 1 1 ${-2 * size} 0`
   }
-  for (let line = x - first * step + 40 * step; line > x - 60 * step; line -= step) {
+  for (let line = x - first * step + 40 * step; line > x - 90 * step; line -= step) {
     const [near, far] = [Math.abs(line - x), Math.abs(line - lowX)]
     if (near < end - step / 2) path += `M${line} ${-away}V${y - edge(near)}`
     else if (line < x && line < lowX && far < end - step / 2) path += `M${line} ${-away}V${lowY - edge(far)}`
@@ -38,11 +38,11 @@ const lines = (upper: Point, apart: number, down: number, rings: number, step: n
 
 const drawn = (content: ReturnType<typeof lines>, opacity: number, width: number, transform?: string) => <g fill="none" stroke="currentColor" strokeWidth={width} opacity={opacity} transform={transform}>{content}</g>
 
-/** Both centres, as on the card. */
-export const card = drawn(lines([352, 150], 11, 190, 8, 24), .36, 4)
-/** One centre, in the middle. */
-export const center = drawn(lines([240, 222], 50, 4000, 7, 24), .2, 4)
-/** Closer to the lower centre, as on the white covers. */
-export const close = drawn(lines([560, -60], 11, 372, 9, 32), .16, 5)
-/** The two centres the other way around. */
-export const turned = drawn(lines([330, 118], 7, 262, 6, 30), .4, 5, 'matrix(-1 0 0 1 480 0)')
+/** From far away, both centres and the lines around them. */
+export const card = drawn(lines([332, 150], 11, 180, 8, 13), .3, 2)
+/** A detail, so close that one centre fills the square. */
+export const detail = drawn(lines([262, 236], 50, 1400, 4, 56), .15, 5)
+/** One centre from far away, among the straight lines. */
+export const center = drawn(lines([240, 190], 50, 1400, 9, 15), .17, 2.5)
+/** Close to where the lines go from one centre to the other, the other way around. */
+export const turned = drawn(lines([420, 40], 7, 400, 6, 36), .26, 4, 'matrix(-1 0 0 1 480 0)')

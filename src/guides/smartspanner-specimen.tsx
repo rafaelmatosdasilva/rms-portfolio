@@ -60,13 +60,9 @@ export const specimen: Drawn = {
   ],
 }
 
-/** Wide diagonals, as on the calendar, the website and the cards: each band has its width and its colour, and they start again until the square is full. */
-export const diagonals = (...bands: [width: number, color: string][]) => {
-  const all = []
-  for (let at = 0, index = 0; at < 960; index++) {
-    const [width, color] = bands[index % bands.length]
-    all.push(<path key={at} d={`M${at} 0H${at + width}l-480 480H${at - 480}Z`} fill={color} />)
-    at += width
-  }
-  return <g shapeRendering="geometricPrecision">{all}</g>
-}
+/** Wide diagonals, as on the calendar, the website and the cards. All of them are as wide, and their colours start again until the square is full. */
+export const diagonals = (...colors: string[]) => (
+  <g shapeRendering="geometricPrecision">
+    {[0, 1, 2, 3, 4, 5].map(band => <path key={band} d={`M${band * 160} 0h160l-480 480h-160Z`} fill={colors[band % colors.length]} />)}
+  </g>
+)

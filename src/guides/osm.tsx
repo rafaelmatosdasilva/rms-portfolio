@@ -1,7 +1,7 @@
 import { badge, button, connection, dial, field, moment, nav, number, row, scale, stepper, tabs } from '../matrix-parts'
 import { Dial } from '../AtomReels'
 import { Temperature } from '../BusinessKit'
-import { card, center, close, turned } from './osm-textures'
+import { card, center, detail, turned } from './osm-textures'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { State } from '../StateCard'
@@ -122,7 +122,7 @@ export const osmGuide: Guide = {
   icons,
   reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
   specimen: { states },
-  textures: { label: 'The lines of the covers and the cards, around one centre and on to the next', textures: [{ fill: red, ink: light, pattern: card }, { fill: black, ink: light, pattern: center }, { fill: light, ink: black, pattern: close }, { fill: '#f50000', ink: light, pattern: turned }] },
+  textures: { label: 'The lines of the covers and the cards, around one centre and on to the next', textures: [{ fill: red, ink: light, pattern: card }, { fill: black, ink: light, pattern: detail }, { fill: light, ink: black, pattern: center }, { fill: '#f50000', ink: light, pattern: turned }] },
   matrix: {
     icon: 'manual',
     rows: [

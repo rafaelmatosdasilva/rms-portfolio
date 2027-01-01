@@ -110,10 +110,10 @@ export const smartspannerGuide: Guide = {
   textures: {
     label: 'Wide diagonals in the yellows and the greys of the brand',
     textures: [
-      { fill: yellow, ink: '#f5af00', pattern: diagonals([96, yellow], [96, '#f5af00']) },
-      { fill: black, ink: yellow, pattern: diagonals([64, black], [64, yellow]) },
-      { fill: raised, ink: grey, pattern: diagonals([160, raised], [80, '#80808029'], [80, grey]) },
-      { fill: light, ink: yellow, pattern: diagonals([120, light], [40, yellow], [40, light], [120, '#f4a500']) },
+      { fill: yellow, ink: '#f5af00', pattern: diagonals(yellow, '#f5af00') },
+      { fill: black, ink: yellow, pattern: diagonals(black, yellow) },
+      { fill: raised, ink: grey, pattern: diagonals(raised, '#80808029', grey) },
+      { fill: light, ink: yellow, pattern: diagonals(light, bright, yellow, '#f4a500', raised, grey) },
     ],
   },
   matrix: {
