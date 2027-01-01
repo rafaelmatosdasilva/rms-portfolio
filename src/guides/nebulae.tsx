@@ -89,7 +89,7 @@ export const nebulaeGuide: Guide = {
   look: { radius: 0 },
   // The light colours are measured on the images. The names and CMYK are those of the brand.
   colors: [
-    { token: '--nebulae-electric-pink', light: '#ec008c', dark: magenta, cmyk: '0 100 0 0' },
+    { token: '--nebulae-electric-pink', light: '#ec008c', dark: magenta, pantone: 'Rhodamine Red C', cmyk: '0 100 0 0' },
     { token: '--nebulae-deep-black', light: night, dark: raised, cmyk: '80 80 0 90' },
     { token: '--nebulae-tertiary', light, dark: black },
   ],
