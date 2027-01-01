@@ -396,6 +396,8 @@
   --section-space: 48px;
   /* Space at both sides of the content on phones. */
   --page-margin: 10px;
+  /* Buttons are 48 high, and fully round on phones and tablets. */
+  --radius-button: 24px;
   /* The side margin of the project pages, where the button back to the home page starts. */
   --site-margin: var(--page-margin);
 
@@ -419,6 +421,7 @@
 
 @media (min-width: 1140px) {
   :root {
+    --radius-button: 20px;
     --site-margin: 40px;
     --section-space: 76px;
   }
@@ -1735,7 +1738,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     [data-name='ButtonMask'] {
       z-index: 5;
       order: 2;
-      margin-top: -96px;
+      margin-top: -104px;
       padding-bottom: var(--button-space);
     }
   }
@@ -2101,18 +2104,13 @@ nav[data-name='Navigation'] {
     z-index: 1;
     top: calc(24px + var(--line) / 2);
     left: calc(var(--half) + var(--place, 0) * 2 * var(--half));
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     translate: -50% -50%;
     border-radius: var(--radius-button);
     background: #242424;
     cursor: ew-resize;
     transition: background-color 200ms ease-out;
-
-    @media (min-width: 1140px) {
-      width: 48px;
-      height: 48px;
-    }
 
     &::after {
       content: '';

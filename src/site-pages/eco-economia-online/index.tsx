@@ -35,7 +35,7 @@ function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48821">
       <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48821;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48821;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:48821;51:175550;29:284185">
@@ -646,7 +646,7 @@ function HeaderMobile3() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6684;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6684;13:7671">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6684;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6684;13:7671;52:155568">
@@ -729,7 +729,7 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48820">
       <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48820;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48820;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:48820;51:175550;29:284185">
@@ -1320,7 +1320,7 @@ function HeaderTablet3() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6683;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6683;13:7671">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6683;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6683;13:7671;52:155568">

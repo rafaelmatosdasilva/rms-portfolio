@@ -692,7 +692,7 @@ function HeaderMobile() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47407;201:19996">
-      <div className="bg-[#18d818] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
+      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c09] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47407;13:7671;52:155568">
@@ -774,7 +774,7 @@ function HeaderMobile1() {
 function ButtonMaskMobile1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47853;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47853;13:7671;52:155568">
@@ -856,7 +856,7 @@ function HeaderMobile2() {
 function ButtonMaskMobile2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583287;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0e0d0b] text-[15px] text-center whitespace-nowrap" data-node-id="I59:583287;13:7671;52:155568">
@@ -938,7 +938,7 @@ function HeaderMobile3() {
 function ButtonMaskMobile3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317799;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
+      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0a0b10] text-[15px] text-center whitespace-nowrap" data-node-id="I120:317799;13:7671;52:155568">
@@ -1020,7 +1020,7 @@ function HeaderMobile4() {
 function ButtonMaskMobile4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771519;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I61:771519;13:7671;52:155568">
@@ -1100,7 +1100,7 @@ function HeaderMobile5() {
 function ButtonMaskMobile5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24187;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c10] text-[15px] text-center whitespace-nowrap" data-node-id="I159:24187;13:7671;52:155568">
@@ -1881,7 +1881,7 @@ function HeaderTablet() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47406;201:19996">
-      <div className="bg-[#18d818] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
+      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c09] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47406;13:7671;52:155568">
@@ -1963,7 +1963,7 @@ function HeaderTablet1() {
 function ButtonMaskTablet1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47852;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47852;13:7671;52:155568">
@@ -2045,7 +2045,7 @@ function HeaderTablet2() {
 function ButtonMaskTablet2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583286;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0e0d0b] text-[17px] text-center whitespace-nowrap" data-node-id="I59:583286;13:7671;52:155568">
@@ -2127,7 +2127,7 @@ function HeaderTablet3() {
 function ButtonMaskTablet3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317798;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
+      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0a0b10] text-[17px] text-center whitespace-nowrap" data-node-id="I120:317798;13:7671;52:155568">
@@ -2209,7 +2209,7 @@ function HeaderTablet4() {
 function ButtonMaskTablet4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771520;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
+      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I61:771520;13:7671;52:155568">
@@ -2289,7 +2289,7 @@ function HeaderTablet5() {
 function ButtonMaskTablet5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24186;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c10] text-[17px] text-center whitespace-nowrap" data-node-id="I159:24186;13:7671;52:155568">
