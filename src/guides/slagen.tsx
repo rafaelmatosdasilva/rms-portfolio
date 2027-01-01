@@ -26,16 +26,16 @@ const icons = [
   { name: 'pocket', path: 'M11 8H37V33L24 41L11 33ZM11 16H37' },
   { name: 'placket', path: 'M17 7V41H31V7M24 12V14.4M24 19.5V21.9M24 27V29.4M24 34.5V36.9' },
   { name: 'fabric', path: 'M8 8H40V40H8ZM8 24L24 8M8 40L40 8M24 40L40 24' },
-  { name: 'monogram', path: 'M8 8H40V40H8ZM16 32V16L24 26L32 16V32' },
+  { name: 'hanger', path: 'M19 13A5 5 0 1 1 24 18V21.5L43 36H5L24 21.5' },
   { name: 'needle', path: 'M7 41L33 15M33 15L36 7L41 12L33 15M29 19C36 26 20 28 27 38' },
   { name: 'measure', path: 'M5 17H43V33H5ZM11 17V24M18 17V27M25 17V24M32 17V27M39 17V24' },
   { name: 'voucher', path: 'M6 13H42V35H6ZM16 13V17M16 21V27M16 31V35M23 20H35M23 28H31' },
   { name: 'booking', path: 'M8 12H40V40H8ZM8 21H40M16 7V15M32 7V15M18 31L22.5 35L31 26' },
-  { name: 'search', path: 'M20.5 8a12.5 12.5 0 1 0 0 25a12.5 12.5 0 1 0 0 -25M29.5 29.5L40 40' },
+  { name: 'bow-tie', path: 'M20 20L6 12V36L20 28ZM28 20L42 12V36L28 28ZM20 18H28V30H20Z' },
   { name: 'video', path: 'M8 8H40V40H8ZM20 17L32 24L20 31Z' },
-  { name: 'alert', path: 'M24 7V31M24 37V41' },
+  { name: 'jacket', path: 'M17 7L8 12V41H40V12L31 7L24 25ZM24 25V41M30 31H36M14 9L12 19L18 20L24 27M34 9L36 19L30 20L24 27' },
   { name: 'close', path: 'M10 10L38 38M38 10L10 38' },
-  { name: 'menu', path: 'M8 13H40M8 24H40M8 35H40' },
+  { name: 'mannequin', path: 'M20 7H28V12L36 17L32 26L35 35H13L16 26L12 17L20 12ZM24 35V42M16 42H32' },
 ]
 
 /** Light for titles and medium for labels, with the ampersand of the name. */
