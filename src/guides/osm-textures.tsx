@@ -39,10 +39,10 @@ const lines = (upper: Point, apart: number, down: number, rings: number, step: n
 const drawn = (content: ReturnType<typeof lines>, opacity: number, width: number, transform?: string) => <g fill="none" stroke="currentColor" strokeWidth={width} opacity={opacity} transform={transform}>{content}</g>
 
 /** From far away, both centres and the lines around them. */
-export const card = drawn(lines([332, 150], 11, 180, 8, 13), .3, 2)
-/** A detail, so close that one centre fills the square. */
-export const detail = drawn(lines([262, 236], 50, 1400, 4, 56), .15, 5)
-/** One centre from far away, among the straight lines. */
-export const center = drawn(lines([240, 190], 50, 1400, 9, 15), .17, 2.5)
+export const card = drawn(lines([330, 160], 12, 160, 8, 9), .32, 1.6)
+/** So close that only the circles are left. */
+export const detail = drawn(lines([310, 480], 50, 1400, 9, 78), .16, 14)
+/** Only circles as well, but thin and many, out of a corner. */
+export const center = drawn(lines([500, 500], 90, 1400, 70, 13), .26, 2.5)
 /** Close to where the lines go from one centre to the other, the other way around. */
-export const turned = drawn(lines([420, 40], 7, 400, 6, 36), .26, 4, 'matrix(-1 0 0 1 480 0)')
+export const turned = drawn(lines([420, 70], 4, 340, 5, 58), .26, 8, 'matrix(-1 0 0 1 480 0)')

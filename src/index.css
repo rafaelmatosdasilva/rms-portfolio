@@ -663,7 +663,8 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 /* Four parts of 12 by 8 cells. */
 .module-sheet {
-  --space: clamp(14px, 1.7vw, 32px);
+  /* Much more than between the blocks of one page, so it is clear which ones belong together. */
+  --space: clamp(22px, 3.6vw, 68px);
   --gap: clamp(3px, .36vw, 7px);
   --part: calc((100cqw - var(--space)) / 2);
   --tall: calc(.49 * var(--part));
@@ -768,8 +769,6 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .module-green { background: var(--eco-primary); }
-.module-deep { background: #00ab00; }
-.module-night { color: var(--eco-primary); background: #012702; }
 .module-grey { background: #636363; }
 .module-white { background: #e8e8e8; }
 .module-red { background: #ff4747; }
@@ -787,22 +786,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   background: #2b2b2b;
 }
 
-.module-chart {
-  gap: .15em;
-}
-
-.module-chart i {
-  width: .22em;
-  height: .5em;
-  translate: 0 .15em;
-  background: currentColor;
-}
-
-.module-chart i:nth-child(2) {
-  height: .8em;
-  translate: none;
-}
-
 /* A headline on an image, before it is read, with its label. */
 .module-headline {
   position: absolute;
@@ -810,47 +793,35 @@ a:is(:hover, :focus-visible) .system-type svg {
 
   i {
     display: block;
-    width: 78%;
+    width: 60%;
     height: .9em;
-    margin-top: .3em;
-    border-radius: .2em;
-    background: var(--eco-primary);
-  }
-
-  i:first-child {
-    width: 2.4em;
-    height: .6em;
-    background: #ff4747;
-  }
-
-  i:nth-child(3) { width: 56%; }
-
-  i:nth-child(n + 4) {
-    width: 48%;
-    height: .4em;
+    margin-top: .35em;
+    border-radius: .25em;
     background: #e8e8e8;
   }
 
-  i:nth-child(5) { width: 40%; }
+  i:first-child {
+    width: 28%;
+    background: #ff4747;
+  }
+
+  i:last-child { width: 35%; }
 }
 
-/* Out of the way of the headline. */
-.module-number {
-  position: absolute;
-  top: 1em;
-  right: 1em;
-}
+.module-chart {
+  gap: .15em;
 
-.module-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: var(--line);
+  i {
+    width: .22em;
+    height: .5em;
+    translate: 0 .15em;
+    background: currentColor;
+  }
 
-  path { vector-effect: non-scaling-stroke; }
+  i:nth-child(2) {
+    height: .8em;
+    translate: none;
+  }
 }
 
 .module-item {
@@ -3989,6 +3960,9 @@ nav[data-name='Navigation'] {
 
     grid-template-columns: var(--part);
   }
+
+  /* There is no room for four next to the label. */
+  .module-list > :last-child { display: none; }
 
   .kit {
     grid-template-columns: repeat(2, minmax(0, 1fr));

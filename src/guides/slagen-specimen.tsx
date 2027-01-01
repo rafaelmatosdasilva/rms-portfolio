@@ -52,9 +52,14 @@ export const specimen: Drawn = {
 const letter = (starts: string[], [x, y]: [number, number], scale: number) => (
   <path d={name.split(/(?=M)/).filter(contour => starts.some(start => contour.startsWith(start))).join('')} fill="currentColor" fillRule="evenodd" transform={`translate(240 240) scale(${scale}) translate(${-x} ${-y})`} />
 )
+/** The letter Z next to itself and in rows, from far away. Its bars go on from one to the next. */
+const zed = 'M613.7 517.8H757V544.5H613.7ZM613.7 664.2H757V690.6H613.7ZM740.4 517.8H774.7L630 690.6H596ZM613.7 517.8H640V570.4H613.7ZM730.6 637.9H757V690.6H730.6Z'
+const rows = (
+  <g fill="currentColor" transform="translate(-118 -150) scale(1.72)">{Array.from({ length: 20 }, (_, index) => <path key={index} d={zed} transform={`translate(${index % 5 * 143 - 613.7} ${Math.floor(index / 5) * 199.2 - 517.8})`} />)}</g>
+)
 export const posters = {
-  n: letter(['M1460.5 690'], [1424, 606], 5.2),
-  a: letter(['M905.8 483.8', 'M895.5 405'], [902, 384], 5.4),
-  z: letter(['M756.8 690.6'], [685.4, 612], 5.6),
+  n: letter(['M1460.5 690'], [1420, 612], 9.5),
+  a: letter(['M905.8 483.8', 'M895.5 405'], [908, 394], 3.6),
+  z: rows,
   corner: letter(['M1459.9 483.1'], [1372, 360], 5),
 }

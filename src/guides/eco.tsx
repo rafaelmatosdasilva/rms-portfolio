@@ -81,7 +81,8 @@ export const ecoGuide: Guide = {
     { token: '--eco-secondary', light: '#0d0d0d', dark: raised },
     { token: '--eco-tertiary', light, dark: black },
   ],
-  others: ['#00d815', gain, '#012702', '#2a0701', red, '#2f65d1', '#3588f5', '#1ab9fe'],
+  /** The greens, the reds of the losses and the grey, all from the screens and the layouts. */
+  others: ['#00d815', gain, '#012702', '#1f3a00', '#2a0701', '#520000', red, '#636363'],
   type: {
     background: raised,
     title: { name: 'Fira Sans', family: font, credit: 'Erik Spiekermann, Ralph du Carrois' },

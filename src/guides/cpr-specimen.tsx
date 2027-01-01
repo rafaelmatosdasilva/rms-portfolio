@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Drawn, Dress } from '../SpecimenCard'
 import { between, blend, pixel, presence } from '../drawing'
 
@@ -60,5 +61,15 @@ export const specimen: Drawn = {
   ],
 }
 
-/** The symbol over and over, as on the back of the cards. */
-export const pattern = <g fill="none" stroke="currentColor" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round">{Array.from({ length: 60 }, (_, index) => [index % 12, Math.floor(index / 12)]).map(([x, y]) => <path key={`${x} ${y}`} d={heart + lungs} transform={`translate(${x * 180 + (y % 2) * 90 - 20} ${y * 148 - 10}) rotate(${(x + y) % 2 ? 150 : -30}) scale(.27) translate(-960 -540)`} />)}</g>
+/** The symbol over and over, as on the cards. Two hearts share the line between their lungs, and the sides of all of them are on the same diagonals. */
+const reach = 653.9
+const top = 'M1227.6 607A153.2 153.2 0 1 0 1011.1 390.5L960 442.3L908.9 390.5A153.2 153.2 0 1 0 692.4 607'
+const around = Array.from({ length: 81 }, (_, index) => [index % 9 - 4, Math.floor(index / 9) - 4]).filter(([x, y]) => (x + y) % 2 === 0)
+const both = (draw: (turn: number) => ReactNode) => around.flatMap(([x, y]) => [0, 180].map(turn => <g key={`${x} ${y} ${turn}`} transform={`translate(${x * reach} ${y * reach}) rotate(${turn}) translate(-960 -220.7)`}>{draw(turn)}</g>))
+/** `at` is the point of the pattern in the middle of the square, from between two hearts. The lungs can have a colour of their own. */
+export const hearts = ({ scale, turn = 0, at: [x, y] = [0, 0], opacity, accent }: { scale: number; turn?: number; at?: [number, number]; opacity?: number; accent?: string }) => (
+  <g fill="none" stroke="currentColor" strokeWidth="34" strokeLinecap="round" strokeLinejoin="round" opacity={opacity} transform={`translate(240 240) rotate(${turn}) scale(${scale}) translate(${-x} ${-y})`}>
+    {both(() => <path d={`${top}M${960 - reach} 220.7L960 ${220.7 + reach}L${960 + reach} 220.7`} />)}
+    <g stroke={accent}>{both(() => <path d={lungs} />)}</g>
+  </g>
+)

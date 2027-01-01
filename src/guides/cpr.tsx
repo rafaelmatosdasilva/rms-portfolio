@@ -1,6 +1,6 @@
 import { button, buy, choices, day, entry, nav, search, stepper, swatches, tabs, title, waiting } from '../matrix-parts'
 import { Schedule } from '../BusinessKit'
-import { pattern, specimen } from './cpr-specimen'
+import { hearts, specimen } from './cpr-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -111,7 +111,15 @@ export const cprGuide: Guide = {
   callouts: { stroke: { is: 'closed', at: [[24, 7.2]] }, ends: { at: [33.6, 33.2], to: [39.6, 37] }, corners: { at: [9.6, 40.8], to: [16, 46] } },
   icons,
   specimen,
-  textures: { label: 'The heart and the lungs, over and over, as on the cards', pattern, textures: [{ fill: red, ink: '#7b022966' }, { fill: blue, ink: '#0170d2' }, { fill: light, ink: '#0a000024' }, { fill: black, ink: red }] },
+  textures: {
+    label: 'The heart and the lungs over and over, as on the cards, from far away and from close',
+    textures: [
+      { fill: red, ink: '#7b0229', pattern: hearts({ scale: .25, turn: 90, opacity: .4 }) },
+      { fill: blue, ink: '#0170d2', pattern: hearts({ scale: .85, turn: 90, at: [120, 300] }) },
+      { fill: light, ink: red, pattern: hearts({ scale: .125, turn: 90, accent: blue }) },
+      { fill: black, ink: red, pattern: hearts({ scale: .48, at: [0, 330], accent: blue }) },
+    ],
+  },
   matrix: {
     icon: 'member',
     rows: [
