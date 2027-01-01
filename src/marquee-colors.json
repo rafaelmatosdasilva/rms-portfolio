@@ -1,4 +1,10 @@
 {
+  "136492dca66f851654b1e683d4fed445e351eb2b": ["var(--session-color)", "#d2beba", "#987f7a"],
+  "18089e209f80d11ae0e20ccf98493a544e54ea7f": ["var(--session-color)", "#a06b4e", "#4e3429"],
+  "6ab6face4400a17187d209aef98f3b2bfdc6f325": ["var(--session-color)", "#26447f", "#0c1e3b"],
+  "6b10a90038f99dd84c0a07f0e851fe97d232a14b": ["var(--session-color)", "#f5f9fa", "#acaaa6"],
+  "25467c82e3bd88380327e2ff6ad3bf515fd04ff2": ["var(--session-color)", "#d09073", "#2f1b0f"],
+  "83bd98d8dbaba4ae5c0b2034b19605f137a72d13": ["var(--session-color)", "#bda19f", "#14171a"],
   "c80b9030ae9f4d55239e79dde5ee534612880680": ["#eb263d", "#3d67b0", "#885438"],
   "820ff06ca80eedab74b8bdf16d5ccaa2ca7349c8": ["#e9e5d5", "#8b441d", "#1c599e"],
   "8882c6bc0b4917cc74ee734712defb8c42c30fd9": ["#ddd5c1", "#cb1e2b", "#175f9f"],

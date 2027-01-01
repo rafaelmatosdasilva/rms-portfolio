@@ -41,6 +41,42 @@ function IconHashtag({ className }: { className?: string }) {
   );
 }
 
+/** Clients and colleagues, in the words of their LinkedIn recommendations. */
+const clients = {
+  andre: { name: 'André Ferreira', role: 'CEO at OSM', photo: '/assets/optimized/83bd98d8dbaba4ae5c0b2034b19605f137a72d13.webp', quote: 'I’ve been working with Rafael more than 10 years now. He’s definitely a skilled designer with a great attention to detail.' },
+  pravin: { name: 'Pravin Paratey', role: 'Co-founder and CTO at Kaizan', photo: '/assets/optimized/6ab6face4400a17187d209aef98f3b2bfdc6f325.webp', quote: 'He built a solid design system that was easy for developers to use and expand on. He incorporates things like accessibility, different screen sizes, dark/light modes by default.' },
+  glen: { name: 'Glen Calvert', role: 'CEO at Kaizan', photo: '/assets/optimized/6b10a90038f99dd84c0a07f0e851fe97d232a14b.webp', quote: 'He helped Kaizan significantly in defining our visual identity, the UI, design system for our application, as well as providing good product insights along the way.' },
+  pedro: { name: 'Pedro Coutinho', role: 'Managing Partner at Transatlantic Highway Ventures', photo: '/assets/optimized/18089e209f80d11ae0e20ccf98493a544e54ea7f.webp', quote: 'I’ve had the pleasure of working with Rafael for over 10 years, and he remains my go-to Branding and UI Designer for any project I’m involved with.' },
+  nicolas: { name: 'Nicolas Blanchot', role: 'Director at Radiant Duck', photo: '/assets/optimized/136492dca66f851654b1e683d4fed445e351eb2b.webp', quote: 'His long experience as a designer allowed him to ask the right questions, challenge assumptions and better understand the real user needs leading to better feature design and user experience.' },
+  donovan: { name: 'Donovan Fowke', role: 'Fractional CMO', photo: '/assets/optimized/25467c82e3bd88380327e2ff6ad3bf515fd04ff2.webp', quote: 'He delivers precision, high quality design, and thoughtfulness to crafting the user experience. A true professional, we are so thankful to have Rafael as an integral part of our design team.' },
+};
+
+const clientSizes = {
+  mobile: { card: 'w-[296px] p-[24px]', row: 'gap-[8px]', photo: 'size-[56px]', name: 'text-[15px] leading-[22px]', text: 'text-[14px] leading-[20px]' },
+  tablet: { card: 'w-[392px] p-[24px]', row: 'gap-[16px]', photo: 'size-[64px]', name: 'text-[17px] leading-[27px]', text: 'text-[14px] leading-[21px]' },
+  laptop: { card: 'w-[448px] p-[32px]', row: 'gap-[16px]', photo: 'size-[80px]', name: 'text-[18px] leading-[26px]', text: 'text-[16px] leading-[24px]' },
+  desktop: { card: 'w-[482px] p-[32px]', row: 'gap-[16px]', photo: 'size-[72px]', name: 'text-[18px] leading-[26px]', text: 'text-[16px] leading-[24px]' },
+};
+
+function Client({ who, size }: { who: keyof typeof clients; size: keyof typeof clientSizes }) {
+  const { name, role, photo, quote } = clients[who];
+  const style = clientSizes[size];
+  return (
+    <div className={`flex shrink-0 flex-col gap-[16px] rounded-lg bg-[var(--session-card)] font-['Manrope:Regular',sans-serif] text-[#ffffffe0] ${style.card}`} data-name={name}>
+      <div className={`flex items-center ${style.row}`}>
+        <div className={`shrink-0 overflow-clip rounded-full bg-[var(--session-color)] ${style.photo}`}>
+          <img alt="" className="pointer-events-none size-full object-cover" src={photo} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className={`font-['Manrope:Bold',sans-serif] font-bold text-[var(--session-color)] ${style.name}`}>{name}</p>
+          <p className={`font-[650] opacity-64 ${style.text}`}>{role}</p>
+        </div>
+      </div>
+      <p className={`font-[550] ${style.text}`}>{quote}</p>
+    </div>
+  );
+}
+
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[4]" data-name="Navigation" data-node-id="2024:16390">
@@ -540,6 +576,7 @@ function MarqueeMobile() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[16px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16388;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16388;87:148971">
+        <Client who="andre" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16388;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile />
@@ -548,6 +585,7 @@ function MarqueeMobile() {
             </p>
           </div>
         </div>
+        <Client who="pravin" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16388;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile1 />
@@ -564,6 +602,7 @@ function MarqueeMobile() {
             </p>
           </div>
         </div>
+        <Client who="glen" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile3 />
@@ -574,6 +613,7 @@ function MarqueeMobile() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16388;87:149109">
+        <Client who="pedro" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16388;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile4 />
@@ -582,6 +622,7 @@ function MarqueeMobile() {
             </p>
           </div>
         </div>
+        <Client who="nicolas" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16388;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile5 />
@@ -596,6 +637,7 @@ function MarqueeMobile() {
             </p>
           </div>
         </div>
+        <Client who="donovan" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16388;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile7 />
@@ -1144,6 +1186,7 @@ function MarqueeTablet() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[24px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16377;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16377;87:148971">
+        <Client who="andre" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16377;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet />
@@ -1152,6 +1195,7 @@ function MarqueeTablet() {
             </p>
           </div>
         </div>
+        <Client who="pravin" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16377;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet1 />
@@ -1168,6 +1212,7 @@ function MarqueeTablet() {
             </p>
           </div>
         </div>
+        <Client who="glen" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet3 />
@@ -1178,6 +1223,7 @@ function MarqueeTablet() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16377;87:149109">
+        <Client who="pedro" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16377;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet4 />
@@ -1186,6 +1232,7 @@ function MarqueeTablet() {
             </p>
           </div>
         </div>
+        <Client who="nicolas" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16377;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet5 />
@@ -1200,6 +1247,7 @@ function MarqueeTablet() {
             </p>
           </div>
         </div>
+        <Client who="donovan" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16377;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet7 />
@@ -1748,6 +1796,7 @@ function MarqueeLaptop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16366;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16366;87:148971">
+        <Client who="andre" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16366;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop />
@@ -1756,6 +1805,7 @@ function MarqueeLaptop() {
             </p>
           </div>
         </div>
+        <Client who="pravin" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16366;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop1 />
@@ -1772,6 +1822,7 @@ function MarqueeLaptop() {
             </p>
           </div>
         </div>
+        <Client who="glen" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop3 />
@@ -1782,6 +1833,7 @@ function MarqueeLaptop() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16366;87:149109">
+        <Client who="pedro" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16366;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop4 />
@@ -1790,6 +1842,7 @@ function MarqueeLaptop() {
             </p>
           </div>
         </div>
+        <Client who="nicolas" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16366;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop5 />
@@ -1804,6 +1857,7 @@ function MarqueeLaptop() {
             </p>
           </div>
         </div>
+        <Client who="donovan" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16366;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop7 />
@@ -2352,6 +2406,7 @@ function MarqueeDesktop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16355;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16355;87:148971">
+        <Client who="andre" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16355;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop />
@@ -2360,6 +2415,7 @@ function MarqueeDesktop() {
             </p>
           </div>
         </div>
+        <Client who="pravin" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Owais Iqbal 🇵🇰" data-node-id="I2024:16355;87:148971;2082:17038">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop1 />
@@ -2376,6 +2432,7 @@ function MarqueeDesktop() {
             </p>
           </div>
         </div>
+        <Client who="glen" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:148971;2065:16993">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop3 />
@@ -2386,6 +2443,7 @@ function MarqueeDesktop() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16355;87:149109">
+        <Client who="pedro" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16355;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop4 />
@@ -2394,6 +2452,7 @@ function MarqueeDesktop() {
             </p>
           </div>
         </div>
+        <Client who="nicolas" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Devagya Sharma 🇮🇳" data-node-id="I2024:16355;87:149109;2067:16809">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop5 />
@@ -2408,6 +2467,7 @@ function MarqueeDesktop() {
             </p>
           </div>
         </div>
+        <Client who="donovan" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Igor Brito Lima  🇧🇷" data-node-id="I2024:16355;87:149109;2141:8419">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop7 />
