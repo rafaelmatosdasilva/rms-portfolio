@@ -3329,6 +3329,7 @@ nav[data-name='Navigation'] {
 /* The components on one background. On the left the most telling one, the corners and the shadows, and next to them the small ones. */
 /* Components made with the brand. It is never wider than its largest size, but its grid is. */
 .guide-matrix {
+  overflow: clip;
   grid-column: 1 / -1;
   padding: 0;
 }
@@ -3362,24 +3363,32 @@ nav[data-name='Navigation'] {
   .guide-matrix-view { height: 106vw; }
 }
 
-/* Components with a drawing each. */
+/* Components with a drawing each. Only lines between the rows, and they run over the whole screen. */
 .pieces {
-  --line-color: color-mix(in srgb, var(--ink) 14%, transparent);
+  --columns: 4;
 
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   max-width: 1600px;
   margin-inline: auto;
-  border-bottom: 1px solid var(--line-color);
+  padding-inline: var(--site-margin);
 
   > svg { position: absolute; }
 
-  > div {
-    border-top: 1px solid var(--line-color);
-    border-left: 1px solid var(--line-color);
+  &,
+  > div { position: relative; }
+
+  &::after,
+  > div::before {
+    content: '';
+    position: absolute;
+    inset: 0 -100vw auto;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   }
 
-  > div:nth-of-type(4n + 1) { border-left: 0; }
+  &::after { inset-block: auto 0; }
+
+  > div:not(:nth-of-type(4n + 1))::before { display: none; }
 
   > div > svg {
     display: block;
@@ -3387,19 +3396,15 @@ nav[data-name='Navigation'] {
     height: auto;
   }
 
-  /* Without room for the whole drawing at a size that reads well, it comes closer. */
+  /* Larger in a small box. */
   @media (max-width: 1139px) {
-    > div > svg > g { transform: scale(var(--zoom)) translate(var(--x), var(--y)); }
+    > div > svg { transform: scale(1.16); }
   }
 
   @media (max-width: 719px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --columns: 2;
 
-    > div:nth-of-type(odd) { border-left: 0; }
-  }
-
-  @media (min-width: 1600px) {
-    border-inline: 1px solid var(--line-color);
+    > div:nth-of-type(odd)::before { display: block; }
   }
 }
 
