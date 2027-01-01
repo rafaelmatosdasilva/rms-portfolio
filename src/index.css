@@ -1009,6 +1009,33 @@ a:is(:hover, :focus-visible) .system-type svg {
   to { r: var(--to); opacity: var(--faded); }
 }
 
+/* The photo of the ECO quote is the centre of the symbol. Scrolling down sends its rings out, and scrolling up takes them back. */
+.quote-echo {
+  position: relative;
+  flex-shrink: 0;
+  view-timeline: --quote-echo block;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: visible;
+    fill: none;
+    stroke: var(--eco-primary);
+    stroke-width: 33px;
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      circle {
+        animation: loading-logo-echo linear 3 both;
+        animation-timeline: --quote-echo;
+      }
+    }
+  }
+}
+
 .loading-logo path {
   transform-origin: 700px 415.3px;
   animation: loading-logo-turn 1260ms cubic-bezier(.4, .6, .3, .9) infinite;

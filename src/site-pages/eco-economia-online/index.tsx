@@ -6,6 +6,7 @@ import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
 import LoadingLogo from "../../LoadingLogo";
+import QuoteEcho from "../../QuoteEcho";
 import ModularLayouts from "../../ModularLayouts";
 import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
@@ -545,7 +546,7 @@ function AuthorPictureMobile() {
 function ProfileMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I88:28172;67:1270106;48:42587">
-      <AuthorPictureMobile />
+      <QuoteEcho><AuthorPictureMobile /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[25px] min-w-full relative shrink-0 text-[#18d818] text-[22px] text-center w-[min-content]" role="presentation" data-node-id="I88:28172;67:1270106;48:42589">
         António Costa
       </p>
@@ -1219,7 +1220,7 @@ function AuthorPictureTablet() {
 function ProfileTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I88:28171;67:1270106;48:42587">
-      <AuthorPictureTablet />
+      <QuoteEcho><AuthorPictureTablet /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[32px] min-w-full relative shrink-0 text-[#18d818] text-[25px] text-center w-[min-content]" role="presentation" data-node-id="I88:28171;67:1270106;48:42589">
         António Costa
       </p>
@@ -1912,7 +1913,7 @@ function AuthorPictureLaptop() {
 function ProfileLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center mb-[-3px] relative shrink-0 w-full" data-name="Profile" data-node-id="I88:28170;67:1270106;48:42587">
-      <AuthorPictureLaptop />
+      <QuoteEcho><AuthorPictureLaptop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[51px] min-w-full relative shrink-0 text-[#18d818] text-[33px] text-center w-[min-content]" role="presentation" data-node-id="I88:28170;67:1270106;48:42589">
         António Costa
       </p>
@@ -2595,7 +2596,7 @@ function AuthorPictureDesktop() {
 function ProfileDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I88:28169;67:1270106;48:42587">
-      <AuthorPictureDesktop />
+      <QuoteEcho><AuthorPictureDesktop /></QuoteEcho>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] min-w-full relative shrink-0 text-[#18d818] text-[35px] text-center w-[min-content]" role="presentation" data-node-id="I88:28169;67:1270106;48:42589">
         António Costa
       </p>
