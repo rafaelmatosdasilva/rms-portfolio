@@ -120,6 +120,10 @@ export const slagenGuide: Guide = {
       '/assets/textures/slagen-tape.webp',
       { fill: '#04601a', ink: green, pattern: posters.z },
       '/assets/textures/slagen-pins.webp',
+      '/assets/textures/slagen-thimble.webp',
+      { fill: '#620708', ink: orange, pattern: posters.n },
+      '/assets/textures/slagen-collar.webp',
+      { fill: '#623c08', ink: yellow, pattern: posters.corner },
     ],
   },
   matrix: {

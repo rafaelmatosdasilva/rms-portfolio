@@ -129,6 +129,10 @@ export const osmGuide: Guide = {
       '/assets/textures/osm-worker.webp',
       { fill: light, ink: black, pattern: center },
       '/assets/textures/osm-hammer.webp',
+      '/assets/textures/osm-parts.webp',
+      { fill: red, ink: light, pattern: card },
+      '/assets/textures/osm-remote.webp',
+      { fill: '#f50000', ink: light, pattern: turned },
     ],
   },
   matrix: {

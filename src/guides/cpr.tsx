@@ -118,6 +118,10 @@ export const cprGuide: Guide = {
       '/assets/textures/cpr-hands.webp',
       { fill: light, ink: red, pattern: hearts({ scale: .125, turn: 90, accent: blue }) },
       '/assets/textures/cpr-training.webp',
+      '/assets/textures/cpr-airway.webp',
+      { fill: black, ink: red, pattern: hearts({ scale: .48, at: [0, 330], accent: blue }) },
+      '/assets/textures/cpr-instructor.webp',
+      { fill: red, ink: '#7b0229', pattern: hearts({ scale: .25, turn: 90, opacity: .4 }) },
     ],
   },
   matrix: {

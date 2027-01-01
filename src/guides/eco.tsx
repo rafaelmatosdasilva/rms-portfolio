@@ -114,6 +114,10 @@ export const ecoGuide: Guide = {
       '/assets/textures/eco-speaker.webp',
       { fill: green, ink: '#00ab00', pattern: echoes.two },
       '/assets/textures/eco-talk.webp',
+      '/assets/textures/eco-answer.webp',
+      { fill: '#012702', ink: green, pattern: echoes.four },
+      '/assets/textures/eco-panel.webp',
+      { fill: black, ink: '#012702', pattern: echoes.three },
     ],
   },
   matrix: {

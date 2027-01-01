@@ -114,6 +114,10 @@ export const smartspannerGuide: Guide = {
       '/assets/textures/smartspanner-ratchet.webp',
       { fill: raised, ink: grey, pattern: diagonals(4, raised, '#80808029', grey, '#80808029') },
       '/assets/textures/smartspanner-tools.webp',
+      '/assets/textures/smartspanner-cables.webp',
+      { fill: black, ink: yellow, pattern: diagonals(3, black, yellow) },
+      '/assets/textures/smartspanner-plate.webp',
+      { fill: light, ink: yellow, pattern: diagonals(6, light, bright, yellow, '#f4a500', raised, grey) },
     ],
   },
   matrix: {

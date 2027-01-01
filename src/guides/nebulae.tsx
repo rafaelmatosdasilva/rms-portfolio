@@ -124,6 +124,10 @@ export const nebulaeGuide: Guide = {
       '/assets/textures/nebulae-shirt.webp',
       { fill: light, ink: magenta },
       '/assets/textures/nebulae-back.webp',
+      '/assets/textures/nebulae-shirts.webp',
+      { fill: magenta, ink: '#fde3f2' },
+      '/assets/textures/nebulae-folder.webp',
+      { fill: black, ink: '#b10071' },
     ],
   },
   matrix: {
