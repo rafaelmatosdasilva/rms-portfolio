@@ -2,7 +2,7 @@
 
 /* The six corners of the site. Marks and dividers, crop marks and small videos, grid tiles, larger images and testimonials,
    buttons, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
-   space between them, so a card of 36px with 24px of space holds a button of 12px. Every button has the same corner. */
+   space between them, unless there is enough space for both to stand alone. Every button has the same corner. */
 @theme static {
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -1637,11 +1637,17 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
-    /* The button keeps this distance to the edges, and the corners of the card run parallel to those of the button. */
+    /* The button keeps this distance to the edges. */
     --button-space: 24px;
-    --card-corner: calc(var(--radius-button) + var(--button-space));
+    --card-corner: var(--radius-md);
 
     border-radius: var(--card-corner);
+
+    [data-name='Background'],
+    [data-name='Stroke'],
+    [data-name='Stroke'] > div {
+      border-radius: var(--card-corner);
+    }
 
     > div:not(.system-small) > div {
       padding-bottom: 24px;
@@ -1672,7 +1678,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
     [data-name='Image Container'] {
       margin-bottom: 20px; /* Room for the row with the number and the colours. */
-      border-radius: calc(var(--card-corner) - 16px) calc(var(--card-corner) - 16px) var(--radius-lg) var(--radius-lg);
+      border-radius: var(--radius-sm);
       overflow: hidden;
     }
 
