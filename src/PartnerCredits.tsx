@@ -47,12 +47,13 @@ export default function PartnerCredits({ partners }: { partners: Partner[] }) {
     resize.observe(element)
     resize.observe(frame)
 
+    // The same moment as the device (see DeviceOutline.tsx), so the lines follow it without waiting for the scroll to reach them.
     const view = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       setDrawn(true)
       view.disconnect()
-    })
-    view.observe(element)
+    }, { threshold: .15 })
+    view.observe(frame)
     return () => {
       resize.disconnect()
       view.disconnect()

@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import DeviceOutline, { deviceOf, type Device } from './DeviceOutline'
+import { useDeviceName } from './device-name'
 
 /** The two main colour tokens of each project in index.css, and their values, in the order of the home page. */
 const projects: Record<string, [token: string, value: string][]> = {
@@ -235,6 +236,7 @@ export default function SystemDetails({ path }: { path?: string }) {
   const [page, setPage] = useState<Page>()
   const [cards, setCards] = useState<Card[]>([])
   const [view, setView] = useState({ width: 0, height: 0 })
+  const device = useDeviceName()
 
   useEffect(() => {
     const update = () => {
@@ -260,9 +262,6 @@ export default function SystemDetails({ path }: { path?: string }) {
   }, [path])
 
   const small = view.width < 1140
-  // A tablet on its side is as wide as a laptop, so a touch screen decides the name. The layout still follows the width.
-  const touch = matchMedia('(pointer: coarse)').matches
-  const breakpoint = view.width < 720 || touch && view.height < 500 ? 'mobile' : small || touch ? 'tablet' : view.width < 1680 ? 'laptop' : 'desktop'
   if (!view.width) return null
 
   return (
@@ -272,7 +271,7 @@ export default function SystemDetails({ path }: { path?: string }) {
           ? <SmallCardDetails card={card} />
           : <div aria-hidden className="system-layer"><CardDetails card={card} /></div>, card.host, card.href))}
       {page && path && <PageDetails page={page} path={path} />}
-      <div aria-hidden className="system-edge system-edge-right">{breakpoint} {view.width} × {view.height}</div>
+      <div aria-hidden className="system-edge system-edge-right">{device} {view.width} × {view.height}</div>
       <div aria-hidden className="system-edge system-edge-left">{path ? pageNames[path] : 'Homepage'}</div>
     </>
   )

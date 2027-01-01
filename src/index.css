@@ -1932,7 +1932,7 @@ nav[data-name='Navigation'] {
 
   &[data-drawn] path[pathLength] {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 250ms cubic-bezier(.3, 0, .2, 1);
+    transition: stroke-dashoffset 250ms 400ms cubic-bezier(.3, 0, .2, 1);
   }
 
   a:is(:hover, :focus-visible) {
