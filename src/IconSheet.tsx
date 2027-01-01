@@ -3,7 +3,7 @@ import type { DrawnIcon as Drawing } from './guides/wisecrop-icons'
 import MotionDrawing from './MotionDrawing'
 
 /** Where each of the three icons of a drawing has its middle. They are 380 apart on average, and every icon gets a cell of its own. */
-const crop = (svg: string, middle: number) => svg.replace('viewBox="0 0 1401 456"', `viewBox="${middle - 180} 48 360 360"`)
+const crop = (svg: string, middle: number) => svg.replace('viewBox="0 0 1401 456"', `viewBox="${middle - 188} 40 376 376"`)
 
 /** Moving icons, and below them the still ones on the same grid as the icons of every project (see guide-icons in index.css). */
 export default function IconSheet({ moving, icons }: { moving: { svg: string; icons: [middle: number, label: string][] }[]; icons: Drawing[][] }) {
