@@ -21,18 +21,17 @@ export default function ProjectMarquee({ children, className = '', ...source }: 
   );
 }
 
-type Item = { x: number; width: number; height: number; radius: number; colors: string[] };
+type Item = { x: number; width: number; colors: string[] };
 
 /** Lines along the images in a row, as measured on the page, with three colours taken from each picture. */
 function MarqueeNotes({ items }: { items: Item[] }) {
   return (
     <div className="marquee-notes" aria-hidden="true">
-      {items.map(({ x, width, height, radius, colors }) => (
+      {items.map(({ x, width, colors }) => (
         <Fragment key={x}>
           <i style={{ left: x }} />
           <i style={{ left: x + width - 1 }} />
           <span style={{ left: x + width / 2 }}>{colors.map(color => <b key={color} style={{ background: color }} />)}</span>
-          <em style={{ left: x, width, height, '--r': `${radius}px` } as CSSProperties} />
         </Fragment>
       ))}
     </div>
@@ -59,9 +58,9 @@ export function MarqueeRow({ children, direction, itemClassName, ...source }: So
       const width = sequenceElement.getBoundingClientRect().width;
       if (!viewportWidth || !width) return;
       const start = sequenceElement.getBoundingClientRect().left;
-      setItems(Array.from(sequenceElement.querySelectorAll<HTMLElement>(':scope > [data-name="Img"]'), item => {
+      setItems(Array.from(sequenceElement.querySelectorAll<HTMLElement>(':scope > :not(.marquee-notes)'), item => {
         const box = item.getBoundingClientRect();
-        return { x: box.left - start, width: box.width, height: box.height, radius: parseFloat(getComputedStyle(item).borderTopLeftRadius) || 0, colors: colorsOf[item.querySelector('img')?.getAttribute('src')?.match(/[0-9a-f]{40}/)?.[0] ?? ''] ?? [] };
+        return { x: box.left - start, width: box.width, colors: colorsOf[item.querySelector('img')?.getAttribute('src')?.match(/[0-9a-f]{40}/)?.[0] ?? ''] ?? [] };
       }));
       const copies = Math.ceil(viewportWidth / width) + 1;
       setLayout(previous => previous.width === width && previous.copies === copies ? previous : { width, copies });
@@ -122,7 +121,7 @@ export function ProjectImageMarquee({ rows }: { rows: readonly [readonly string[
               src={src}
               alt=""
               loading="lazy"
-              className={`h-[140px] shrink-0 rounded-lg object-cover opacity-88 min-[720px]:h-[156px] min-[720px]:rounded-2xl min-[1140px]:h-[252px] min-[1680px]:h-[284px] ${index % 2 === 0 ? 'aspect-video' : 'aspect-square'}`}
+              className={`h-[140px] shrink-0 rounded-md object-cover opacity-88 min-[720px]:h-[156px] min-[720px]:rounded-lg min-[1140px]:h-[252px] min-[1680px]:h-[284px] ${index % 2 === 0 ? 'aspect-video' : 'aspect-square'}`}
             />
           ))}
         </MarqueeRow>

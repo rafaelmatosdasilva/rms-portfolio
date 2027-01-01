@@ -1,6 +1,10 @@
+import StyleGuide from "../../StyleGuide";
+import { nebulaeGuide } from "../../guides/nebulae";
+import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
 import { NebulaeLogoConstruction, NebulaeLogoFinished } from "../../logos/Nebulae";
-import SelectedText from "../../SelectedText";
+import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
+import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/92473e7d6da16195ba34a43a0e373942df150ee3.png";
@@ -15,24 +19,11 @@ const imgImg8 = "/assets/d7d0e6afc156c7fe9edd96661196762a4e3e4dec.png";
 const imgAuthorPicture = "/assets/23c7ccad360662e6266652e683755b7c222d4b9b.png";
 const imgHeroImage1 = "/assets/16f26df0308041e2bb2414b4f8f6a16c117bf1bf.png";
 
-function IconHashtag({ className }: { className?: string }) {
-  return (
-    <div className={className || "relative size-[16px]"} data-name="Icon/Hashtag" data-node-id="2138:17024">
-      <div className="absolute inset-[2.57px_1.84px]" data-name="Union" data-node-id="2138:17025">
-        <svg className="absolute block inset-0 size-full" fill="none" height="10.8672" preserveAspectRatio="none" viewBox="0 0 12.3184 10.8672" width="12.3184">
-          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[5]" data-name="Navigation" data-node-id="454:54006">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54006;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54006;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:54006;51:175550;29:284185">
@@ -83,40 +74,13 @@ function TextMobile() {
   );
 }
 
-function TagsMobile() {
-  return (
-    <div className="content-center flex flex-wrap gap-[2px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I118:316215;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316215;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I118:316215;65:865417;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316215;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I118:316215;65:865469;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I118:316215;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
-          <TagsMobile />
+          <ProjectFacts project="nebulae" />
         </div>
       </div>
     </div>
@@ -125,7 +89,7 @@ function HeadlinesMobile() {
 
 function TopMobile() {
   return (
-    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[112px] pt-[176px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I118:316215;58:565118">
+    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[80px] pt-[176px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I118:316215;58:565118">
       <BackgroundImageMobile />
       <HeadlinesMobile />
     </div>
@@ -134,7 +98,7 @@ function TopMobile() {
 
 function NumberMobile() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I118:316215;67:1284753;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I118:316215;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#0a0b10] text-[14px] whitespace-nowrap" data-node-id="I118:316215;67:1284753;68:6578">
         1
       </p>
@@ -155,7 +119,7 @@ function ContentMobile() {
 
 function NumberMobile1() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I118:316215;67:1284822;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I118:316215;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#0a0b10] text-[14px] whitespace-nowrap" data-node-id="I118:316215;67:1284822;68:6578">
         2
       </p>
@@ -176,7 +140,7 @@ function ContentMobile1() {
 
 function NumberMobile2() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I118:316215;67:1284870;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I118:316215;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#0a0b10] text-[14px] whitespace-nowrap" data-node-id="I118:316215;67:1284870;68:6578">
         3
       </p>
@@ -202,7 +166,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316215;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316215;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -210,7 +174,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316215;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316215;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -230,7 +194,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316215;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316215;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316215;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListMobile />
@@ -260,7 +224,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I118:316217;50:48283">
-        A <SelectedText color="#f02da1">galactic</SelectedText> visual identity for modern systems
+        A <Highlight color="var(--nebulae-electric-pink)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -382,7 +346,7 @@ function ContextMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="118:316218">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[var(--page-margin)] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[24px] px-[var(--page-margin)] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="120:317868">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[24px] relative size-full">
@@ -420,7 +384,7 @@ function IdentityMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316217;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316217;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -428,13 +392,14 @@ function IdentityMobile() {
       </div>
       <ContextMobile />
       <Compare
-        zoom={1.22}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.62}
+        action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316221">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -465,7 +430,7 @@ function HeaderMobile1() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I118:316246;67:1270184;50:48283">
-        From visual identity to a platform for <SelectedText color="#f02da1">growth</SelectedText>
+        From visual identity to a platform for <Highlight color="var(--nebulae-electric-pink)">growth</Highlight>
       </h3>
     </div>
   );
@@ -488,7 +453,7 @@ function TextMobile1() {
 
 function AuthorPictureMobile() {
   return (
-    <div className="bg-[#f02da1] overflow-clip relative rounded-[200px] shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I118:316246;67:1270106;48:43384">
+    <div className="bg-[#f02da1] overflow-clip relative rounded-full shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I118:316246;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -519,7 +484,7 @@ function AuthorMobile() {
 function FinalMarkerMobile() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I118:316246;201:22803">
-      <div className="bg-[#f02da1] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316246;201:22774" />
+      <div className="bg-[#f02da1] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316246;201:22774" />
     </div>
   );
 }
@@ -529,7 +494,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316246;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerMobile />
@@ -548,7 +513,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I118:316246;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>
@@ -578,40 +543,13 @@ function TitleMobile() {
   );
 }
 
-function TagsMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[2px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I195:315764;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315764;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315764;187:99099;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315764;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315764;187:99100;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderMobile2() {
   return (
     <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315764;13:7655">
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleMobile />
-          <TagsMobile1 />
+          <ProjectScope project="slagen" />
         </div>
       </div>
     </div>
@@ -621,19 +559,13 @@ function HeaderMobile2() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315764;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315764;13:7671">
+      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315764;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c10] text-[15px] text-center whitespace-nowrap" data-node-id="I195:315764;13:7671;52:155568">
               Explore the brand
             </p>
-            <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I195:315764;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315764;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#090C10" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#090C10" />
           </div>
         </div>
       </div>
@@ -660,7 +592,7 @@ function ImageContainerMobile() {
 
 function ContainerMobile5() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I195:315764;190:81801">
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container" data-node-id="I195:315764;190:81801">
       <ImageContainerMobile />
       <HeaderMobile2 />
       <ButtonMaskMobile />
@@ -672,17 +604,17 @@ function CardMobile() {
   return (
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I195:315764;231:27304">
       <ContainerMobile5 />
-      <div className="absolute inset-0 opacity-8 rounded-[24px] z-[2]" data-name="Stroke" data-node-id="I195:315764;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#5295ff] border-solid inset-0 pointer-events-none rounded-[24px]" />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I195:315764;111:255027">
+        <div aria-hidden className="absolute border-(length:--line) border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
-      <div className="absolute bg-[#131820] inset-0 rounded-[24px] z-[1]" data-name="Background" data-node-id="I195:315764;111:255026" />
+      <div className="absolute bg-[#131820] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I195:315764;111:255026" />
     </div>
   );
 }
 
 function CaseStudyCardMobile() {
   return (
-    <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315764">
+    <a className="cursor-pointer max-w-[800px] relative rounded-xl shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315764">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
@@ -710,8 +642,7 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[5]" data-name="Navigation" data-node-id="454:54005">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54005;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54005;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:54005;51:175550;29:284185">
@@ -762,50 +693,13 @@ function TextTablet() {
   );
 }
 
-function TagsTablet() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I118:316179;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316179;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I118:316179;65:865417;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316179;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I118:316179;65:865469;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316179;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I118:316179;65:865520;26:121536">
-              Technology
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I118:316179;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
           <TextTablet />
-          <TagsTablet />
+          <ProjectFacts project="nebulae" />
         </div>
       </div>
     </div>
@@ -823,7 +717,7 @@ function TopTablet() {
 
 function NumberTablet() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I118:316179;67:1284753;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I118:316179;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#0a0b10] text-[14px] whitespace-nowrap" data-node-id="I118:316179;67:1284753;68:6578">
         1
       </p>
@@ -844,7 +738,7 @@ function ContentTablet() {
 
 function NumberTablet1() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I118:316179;67:1284822;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I118:316179;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#0a0b10] text-[14px] whitespace-nowrap" data-node-id="I118:316179;67:1284822;68:6578">
         2
       </p>
@@ -865,7 +759,7 @@ function ContentTablet1() {
 
 function NumberTablet2() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I118:316179;67:1284870;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I118:316179;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#0a0b10] text-[14px] whitespace-nowrap" data-node-id="I118:316179;67:1284870;68:6578">
         3
       </p>
@@ -891,7 +785,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316179;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316179;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -899,7 +793,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316179;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316179;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -919,7 +813,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316179;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316179;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316179;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListTablet />
@@ -949,7 +843,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I118:316181;50:48283">
-        A <SelectedText color="#f02da1">galactic</SelectedText> visual identity for modern systems
+        A <Highlight color="var(--nebulae-electric-pink)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -1067,7 +961,7 @@ function ContextTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="118:316182">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[32px] px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[28px] px-[32px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="120:317867">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[36px] relative size-full">
@@ -1105,7 +999,7 @@ function IdentityTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316181;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316181;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -1113,13 +1007,14 @@ function IdentityTablet() {
       </div>
       <ContextTablet />
       <Compare
-        zoom={1.22}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.62}
+        action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316185">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1150,7 +1045,7 @@ function HeaderTablet1() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I118:316210;67:1270184;50:48283">
-        From visual identity to a platform for <SelectedText color="#f02da1">growth</SelectedText>
+        From visual identity to a platform for <Highlight color="var(--nebulae-electric-pink)">growth</Highlight>
       </h3>
     </div>
   );
@@ -1173,7 +1068,7 @@ function TextTablet1() {
 
 function AuthorPictureTablet() {
   return (
-    <div className="bg-[#f02da1] overflow-clip relative rounded-[200px] shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I118:316210;67:1270106;48:43384">
+    <div className="bg-[#f02da1] overflow-clip relative rounded-full shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I118:316210;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -1204,7 +1099,7 @@ function AuthorTablet() {
 function FinalMarkerTablet() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I118:316210;201:22803">
-      <div className="bg-[#f02da1] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316210;201:22774" />
+      <div className="bg-[#f02da1] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316210;201:22774" />
     </div>
   );
 }
@@ -1214,7 +1109,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316210;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerTablet />
@@ -1233,7 +1128,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316210;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>
@@ -1263,50 +1158,13 @@ function TitleTablet() {
   );
 }
 
-function TagsTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[4px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I195:315763;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315763;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315763;187:99099;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315763;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315763;187:99100;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315763;187:99101">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I195:315763;187:99101;26:121536">
-              Fashion
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderTablet2() {
   return (
     <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315763;13:7655">
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleTablet />
-          <TagsTablet1 />
+          <ProjectScope project="slagen" />
         </div>
       </div>
     </div>
@@ -1316,19 +1174,13 @@ function HeaderTablet2() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315763;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315763;13:7671">
+      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315763;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c10] text-[17px] text-center whitespace-nowrap" data-node-id="I195:315763;13:7671;52:155568">
               Explore the brand
             </p>
-            <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I195:315763;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315763;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#090C10" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#090C10" />
           </div>
         </div>
       </div>
@@ -1355,7 +1207,7 @@ function ImageContainerTablet() {
 
 function ContainerTablet5() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I195:315763;190:81801">
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container" data-node-id="I195:315763;190:81801">
       <ImageContainerTablet />
       <HeaderTablet2 />
       <ButtonMaskTablet />
@@ -1367,17 +1219,17 @@ function CardTablet() {
   return (
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I195:315763;231:27304">
       <ContainerTablet5 />
-      <div className="absolute inset-0 opacity-8 rounded-[32px] z-[2]" data-name="Stroke" data-node-id="I195:315763;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#5295ff] border-solid inset-0 pointer-events-none rounded-[32px]" />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I195:315763;111:255027">
+        <div aria-hidden className="absolute border-(length:--line) border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
-      <div className="absolute bg-[#131820] inset-0 rounded-[32px] z-[1]" data-name="Background" data-node-id="I195:315763;111:255026" />
+      <div className="absolute bg-[#131820] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I195:315763;111:255026" />
     </div>
   );
 }
 
 function CaseStudyCardTablet() {
   return (
-    <a className="cursor-pointer max-w-[1000px] relative rounded-[32px] shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315763">
+    <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315763">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
           <CardTablet />
@@ -1405,8 +1257,7 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[5]" data-name="Navigation" data-node-id="454:54004">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54004;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54004;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54004;51:175550;29:284185">
@@ -1457,50 +1308,13 @@ function TextLaptop() {
   );
 }
 
-function TagsLaptop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I118:316143;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316143;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I118:316143;65:865417;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316143;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I118:316143;65:865469;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316143;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I118:316143;65:865520;26:121536">
-              Technology
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesLaptop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I118:316143;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[40px] relative size-full">
           <TextLaptop />
-          <TagsLaptop />
+          <ProjectFacts project="nebulae" />
         </div>
       </div>
     </div>
@@ -1518,7 +1332,7 @@ function TopLaptop() {
 
 function NumberLaptop() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316143;67:1284753;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316143;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#0a0b10] text-[16px] whitespace-nowrap" data-node-id="I118:316143;67:1284753;68:6578">
         1
       </p>
@@ -1539,7 +1353,7 @@ function ContentLaptop() {
 
 function NumberLaptop1() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316143;67:1284822;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316143;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#0a0b10] text-[16px] whitespace-nowrap" data-node-id="I118:316143;67:1284822;68:6578">
         2
       </p>
@@ -1560,7 +1374,7 @@ function ContentLaptop1() {
 
 function NumberLaptop2() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316143;67:1284870;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316143;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#0a0b10] text-[16px] whitespace-nowrap" data-node-id="I118:316143;67:1284870;68:6578">
         3
       </p>
@@ -1586,7 +1400,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316143;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316143;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -1594,7 +1408,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316143;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316143;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -1614,7 +1428,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316143;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316143;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316143;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListLaptop />
@@ -1644,7 +1458,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I118:316145;50:48283">
-        A <SelectedText color="#f02da1">galactic</SelectedText> visual identity for modern systems
+        A <Highlight color="var(--nebulae-electric-pink)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -1762,7 +1576,7 @@ function ContextLaptop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="118:316146">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[48px] px-[40px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[20px] px-[40px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="120:317866">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[84px] relative size-full">
@@ -1800,7 +1614,7 @@ function IdentityLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316145;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316145;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -1808,13 +1622,14 @@ function IdentityLaptop() {
       </div>
       <ContextLaptop />
       <Compare
-        zoom={1.22}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.62}
+        action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316149">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1845,7 +1660,7 @@ function HeaderLaptop1() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I118:316174;67:1270184;50:48283">
-        From visual identity to a platform for <SelectedText color="#f02da1">growth</SelectedText>
+        From visual identity to a platform for <Highlight color="var(--nebulae-electric-pink)">growth</Highlight>
       </h3>
     </div>
   );
@@ -1868,7 +1683,7 @@ function TextLaptop1() {
 
 function AuthorPictureLaptop() {
   return (
-    <div className="bg-[#f02da1] overflow-clip relative rounded-[200px] shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I118:316174;67:1270106;48:43384">
+    <div className="bg-[#f02da1] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I118:316174;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -1899,7 +1714,7 @@ function AuthorLaptop() {
 function FinalMarkerLaptop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[720px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I118:316174;201:22803">
-      <div className="bg-[#f02da1] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316174;201:22774" />
+      <div className="bg-[#f02da1] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316174;201:22774" />
     </div>
   );
 }
@@ -1909,7 +1724,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316174;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerLaptop />
@@ -1928,7 +1743,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316174;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>
@@ -1949,7 +1764,7 @@ function DetailOutcomesLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315762;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I195:315762;161:24720">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315762;161:26522">
         <AnimatedGrid grid="slagen">
           <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -1970,69 +1785,26 @@ function TitleLaptop() {
   );
 }
 
-function TagsLaptop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I195:315762;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315762;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315762;187:87305;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315762;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315762;187:87350;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315762;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315762;187:87395;26:121536">
-              Fashion
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderLaptop2() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[820px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315762;4:215">
       <TitleLaptop />
-      <TagsLaptop1 />
+      <ProjectScope project="slagen" />
     </div>
   );
 }
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315762;163:51263">
-      <div className="bg-[#5295ff] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315762;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I195:315762;163:51263">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315762;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#5295ff] inset-0 rounded-[32px]" data-name="Background" data-node-id="I195:315762;6:661;203:30074" />
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <div className="absolute bg-[#5295ff] inset-0 rounded-button" data-name="Background" data-node-id="I195:315762;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#131820] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315762;6:661;52:155568">
               Discover the vision
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315762;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315762;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#131820" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#131820" />
           </div>
         </div>
       </div>
@@ -2060,7 +1832,7 @@ function ContainerLaptop5() {
 
 function CaseStudyCardLaptop() {
   return (
-    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315762">
+    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315762">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop5 />
@@ -2089,8 +1861,7 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[5]" data-name="Navigation" data-node-id="454:54003">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54003;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54003;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:54003;51:175550;29:284185">
@@ -2141,50 +1912,13 @@ function TextDesktop() {
   );
 }
 
-function TagsDesktop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I118:316107;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316107;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I118:316107;65:865417;26:121536">
-              Identity System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316107;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I118:316107;65:865469;26:121536">
-              Art Direction
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I118:316107;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I118:316107;65:865520;26:121536">
-              Technology
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesDesktop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I118:316107;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
           <TextDesktop />
-          <TagsDesktop />
+          <ProjectFacts project="nebulae" />
         </div>
       </div>
     </div>
@@ -2202,7 +1936,7 @@ function TopDesktop() {
 
 function NumberDesktop() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316107;67:1284753;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316107;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#0a0b10] text-[16px] whitespace-nowrap" data-node-id="I118:316107;67:1284753;68:6578">
         1
       </p>
@@ -2223,7 +1957,7 @@ function ContentDesktop() {
 
 function NumberDesktop1() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316107;67:1284822;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316107;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#0a0b10] text-[16px] whitespace-nowrap" data-node-id="I118:316107;67:1284822;68:6578">
         2
       </p>
@@ -2244,7 +1978,7 @@ function ContentDesktop1() {
 
 function NumberDesktop2() {
   return (
-    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316107;67:1284870;68:6632">
+    <div className="bg-[#f02da1] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I118:316107;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#0a0b10] text-[16px] whitespace-nowrap" data-node-id="I118:316107;67:1284870;68:6578">
         3
       </p>
@@ -2270,7 +2004,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316107;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316107;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -2278,7 +2012,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316107;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I118:316107;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -2298,7 +2032,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316107;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316107;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316107;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. Making that trust visible without losing technical edge came with real friction.
           </p>
           <ListDesktop />
@@ -2328,7 +2062,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I118:316109;50:48283">
-        A <SelectedText color="#f02da1">galactic</SelectedText> visual identity for modern systems
+        A <Highlight color="var(--nebulae-electric-pink)">galactic</Highlight> visual identity for modern systems
       </h3>
     </div>
   );
@@ -2446,7 +2180,7 @@ function ContextDesktop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Context" data-node-id="118:316110">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col items-center pb-[48px] px-[48px] relative size-full">
+        <div className="content-stretch flex flex-col items-center pb-[28px] px-[48px] relative size-full">
           <div className="relative shrink-0 w-full" data-name="Concept" data-node-id="120:317862">
             <div className="flex flex-row justify-center size-full">
               <div className="content-stretch flex items-start justify-center py-[84px] relative size-full">
@@ -2484,7 +2218,7 @@ function IdentityDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316109;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316109;172:65781">
               The identity blends coding and science through a spiral nebula of curly brackets, expressing technical structure. Monospaced typography reinforces its software development link while the dynamic palette of dark tech tones and warm accents helps Nebulae stand out consistently in proposals and pitch decks.
             </p>
           </div>
@@ -2492,13 +2226,14 @@ function IdentityDesktop() {
       </div>
       <ContextDesktop />
       <Compare
-        zoom={1.22}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.62}
+        action="Go from the construction of the logo to the finished logo"
         label="Nebulae Software logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1680/1080] relative shrink-0 w-full"
         before={<NebulaeLogoConstruction />}
         after={<NebulaeLogoFinished />}
       />
+      <StyleGuide guide={nebulaeGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="118:316113">
         <img alt="Collage of Nebulae Software logo designs, featuring a bold pink logo on contrasting backgrounds." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2529,7 +2264,7 @@ function HeaderDesktop1() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I118:316138;67:1270184;50:48283">
-        From visual identity to a platform for <SelectedText color="#f02da1">growth</SelectedText>
+        From visual identity to a platform for <Highlight color="var(--nebulae-electric-pink)">growth</Highlight>
       </h3>
     </div>
   );
@@ -2552,7 +2287,7 @@ function TextDesktop1() {
 
 function AuthorPictureDesktop() {
   return (
-    <div className="bg-[#f02da1] overflow-clip relative rounded-[200px] shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I118:316138;67:1270106;48:43384">
+    <div className="bg-[#f02da1] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I118:316138;67:1270106;48:43384">
       <img alt="Jorge Galrito profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -2583,7 +2318,7 @@ function AuthorDesktop() {
 function FinalMarkerDesktop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[764px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I118:316138;201:22803">
-      <div className="bg-[#f02da1] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316138;201:22774" />
+      <div className="bg-[#f02da1] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I118:316138;201:22774" />
     </div>
   );
 }
@@ -2593,7 +2328,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I118:316138;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;70:83132">
             The identity positions Nebulae as both visually distinctive and technically credible. By balancing startup energy with enterprise structure, the brand speaks confidently to both audiences in proposals and pitches, positioning cloud solutions as innovative yet reliable.
           </p>
           <FinalMarkerDesktop />
@@ -2612,7 +2347,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop1 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316138;67:1270184;172:65781">{`Nebulae Software's visual identity unified the consulting brand across pitch decks, business proposals, and marketing materials. The symbol and monospaced typography give the team a distinctive presence when presenting cloud solutions to clients with confidence.`}</p>
               </div>
             </div>
           </div>
@@ -2633,7 +2368,7 @@ function DetailOutcomesDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I195:315761;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I195:315761;161:24720">
       <div className="absolute bg-[#090c10] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I195:315761;161:26522">
         <AnimatedGrid grid="slagen">
           <img alt="Slagen and Zonen branding detail" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -2654,69 +2389,26 @@ function TitleDesktop() {
   );
 }
 
-function TagsDesktop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I195:315761;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315761;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315761;187:87305;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315761;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315761;187:87350;26:121536">
-              Web UX
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I195:315761;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I195:315761;187:87395;26:121536">
-              Fashion
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderDesktop2() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Header" data-node-id="I195:315761;4:215">
       <TitleDesktop />
-      <TagsDesktop1 />
+      <ProjectScope project="slagen" />
     </div>
   );
 }
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I195:315761;163:51263">
-      <div className="bg-[#5295ff] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I195:315761;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I195:315761;163:51263">
+      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315761;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#5295ff] inset-0 rounded-[32px]" data-name="Background" data-node-id="I195:315761;6:661;203:30074" />
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <div className="absolute bg-[#5295ff] inset-0 rounded-button" data-name="Background" data-node-id="I195:315761;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#131820] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315761;6:661;52:155568">
               Discover the vision
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I195:315761;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I195:315761;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#131820" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#131820" />
           </div>
         </div>
       </div>
@@ -2744,7 +2436,7 @@ function ContainerDesktop5() {
 
 function CaseStudyCardDesktop() {
   return (
-    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315761">
+    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="195:315761">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop5 />

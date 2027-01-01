@@ -13,7 +13,9 @@ const featuredProjects = [
 
 export function renderHomepage() {
   const intro = renderToStaticMarkup(<HomepageIntro />)
-    .replace(/<link\b[^>]*\brel="preload"[^>]*>/g, '');
+    .replace(/<link\b[^>]*\brel="preload"[^>]*>/g, '')
+    // The photo fades in as soon as it loads, before React is ready. HomeHeader continues the same fade.
+    .replace('data-name="Picture"', `$& onload="window.portraitShown=performance.now();this.closest('button').dataset.shown=''"`);
   const projects = renderToStaticMarkup(
     <noscript>
       <main className="mx-auto max-w-3xl px-4 pb-12">

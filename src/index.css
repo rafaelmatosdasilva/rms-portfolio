@@ -1,5 +1,23 @@
 @import 'tailwindcss';
 
+/* The six corners of the site. Marks and dividers, crop marks and small videos, grid tiles, larger images and testimonials,
+   buttons, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
+   space between them, so a card of 36px with 16px of space holds a button or an image of 20px. */
+@theme static {
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-button: 20px;
+  --radius-xl: 36px;
+}
+
+/* The thickness of every line on the site: guides, borders, crop marks, arrows, focus rings, the ruler,
+   and the grids and outlines of the logos. Change it here and it changes everywhere. */
+:root {
+  --line: 2px;
+}
+
 @font-face {
   font-family: 'Manrope:Regular';
   src: url('/assets/fonts/Manrope.woff2') format('woff2'), url('/assets/fonts/Manrope_wght__1') format('truetype');
@@ -18,12 +36,24 @@
   font-display: swap;
 }
 
-/* Manrope ExtraBold hex digits with merged contours, so outlined text has no inner lines. */
+/* The technical labels. Martian Mono in one width, from medium to bold. */
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
-  font-weight: 600;
+  font-family: 'Martian Mono';
+  src: url('/assets/fonts/MartianMono.woff2') format('woff2');
+  font-weight: 500 700;
   font-display: swap;
+}
+
+@property --grid-hover {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --grid-sway {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
 }
 
 @property --header-color {
@@ -71,7 +101,6 @@
 
   :root {
     --focus-ring-color: #fff;
-    --focus-ring-width: 3px;
     --focus-ring-gap: 2px;
     --focus-ring-pulse: 3px;
     --focus-ring-duration: 460ms;
@@ -94,7 +123,7 @@
   }
 
   :where(a[href], button, input, select, textarea, summary, [role='button'], [role='tab'], [tabindex]:not([tabindex='-1'])):focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline: var(--line) solid var(--focus-ring-color);
     outline-offset: var(--focus-ring-gap);
 
     @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -126,6 +155,17 @@
     top: 0;
   }
 
+  /* The grid can stay at the top until the header has gone, instead of letting go halfway. The header cuts off
+     what sticks out, and the text below the title stays in front of it. */
+  [data-name='Detail Header'] [data-name='Background Image'] {
+    bottom: -640px;
+    pointer-events: none;
+  }
+
+  [data-name='Detail Header'] [data-name='Top'] + [data-name='Container'] {
+    z-index: 3;
+  }
+
   /* The header text sits on top of this video, so its own text is blurred. */
   [data-name='Video Background'] video {
     filter: blur(3px);
@@ -142,6 +182,19 @@
       animation-delay: calc(var(--column, 0) * 70ms);
     }
 
+    /* The photo fades in together with the drawing and the labels behind it. */
+    .portrait button {
+      @media (scripting: enabled) {
+        &:not([data-shown]) {
+          opacity: 0;
+        }
+      }
+
+      &[data-shown] {
+        animation: site-image-fade-in 800ms ease-out backwards;
+      }
+    }
+
     [data-grid-tile] {
       background: #ffffff08;
     }
@@ -150,48 +203,6 @@
       animation: project-marquee-scroll var(--marquee-duration) linear infinite;
       animation-direction: var(--marquee-direction);
     }
-  }
-
-  a[data-name='Button/Secondary'] {
-    transition: scale 300ms cubic-bezier(.215, .61, .355, 1), opacity 300ms cubic-bezier(.215, .61, .355, 1);
-  }
-
-  a[data-name='Button/Secondary']:active {
-    scale: .95;
-    opacity: .9;
-  }
-
-  a[data-name='Button/Secondary'] > [aria-hidden='true'] {
-    transition: border-color 300ms cubic-bezier(0, 0, .58, 1);
-  }
-
-  a[data-name='Button/Secondary']:hover:not(:focus-visible) > [aria-hidden='true'] {
-    border-color: #ffffffe0;
-  }
-
-  a[data-name='Button/Secondary'] [data-name='Icon'] {
-    transition: opacity 300ms cubic-bezier(0, 0, .58, 1);
-  }
-
-  a[data-name='Button/Secondary']:is(:hover, :focus-visible) [data-name='Icon'] {
-    opacity: 1;
-  }
-
-  :is(a[data-name='Button/Tertiary'], [data-name='Button/Primary']) [data-name='Icon'] {
-    width: 12px;
-    height: 12px;
-  }
-
-  a[data-name='Button/Tertiary'] [data-name='Line'] {
-    width: 100%;
-    transform-origin: left center;
-    scale: 0 1;
-    transition: scale 300ms cubic-bezier(0, 0, .58, 1), opacity 300ms cubic-bezier(0, 0, .58, 1);
-  }
-
-  a[data-name='Button/Tertiary']:hover:not(:focus-visible) [data-name='Line'] {
-    opacity: 1;
-    scale: 1;
   }
 
   /* Trace the link itself, keeping the ring inside its edges to avoid clipping. */
@@ -213,9 +224,9 @@
     inset: 0;
     z-index: 10;
     pointer-events: none;
-    border: var(--focus-ring-width) solid var(--focus-ring-color);
+    border: var(--line) solid var(--focus-ring-color);
     border-radius: inherit;
-    box-shadow: inset 0 0 0 2px #050505;
+    box-shadow: inset 0 0 0 var(--line) #050505;
 
     @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
       animation: focus-overlay-enter var(--focus-ring-duration) ease-out;
@@ -232,6 +243,11 @@
       transition: opacity 400ms cubic-bezier(.42, 0, .58, 1), height 400ms cubic-bezier(.42, 0, .58, 1), margin-block-start 400ms cubic-bezier(.42, 0, .58, 1);
     }
 
+    /* A long title and its button can be taller than the image. The row keeps its height, so nothing below moves on hover. */
+    a[data-name='Case Study Card'] [data-name='Content'] {
+      margin-block: -24px;
+    }
+
     a[data-name='Case Study Card']:is(:hover, :focus-visible) > div > div > [data-name='Background'] {
       opacity: 1;
     }
@@ -243,16 +259,35 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
+      /* On hover the columns slide apart, then keep swaying slowly. The sway pauses instead of ending, so leaving is smooth too. */
+      a[data-name='Case Study Card'] div:has(> [data-grid-tile]) {
+        --grid-hover: 0;
+
+        transition: --grid-hover 900ms cubic-bezier(.22, 1, .36, 1);
+        animation: grid-sway 4.5s ease-in-out infinite alternate paused;
+      }
+
+      a[data-name='Case Study Card']:is(:hover, :focus-visible) div:has(> [data-grid-tile]) {
+        --grid-hover: 1;
+
+        animation-play-state: running;
+      }
+
+      /* While a grid flies back to its card, the card waits with its own movement (see page-transitions.ts). */
+      a[data-name='Case Study Card'] [data-landing] div:has(> [data-grid-tile]) {
+        --grid-hover: 0 !important;
+
+        transition: none;
+      }
+
       a[data-name='Case Study Card'] [data-grid-tile] {
-        transition: translate 900ms cubic-bezier(.22, 1, .36, 1);
+        --grid-slide: calc(var(--grid-hover) * (16px + var(--grid-sway) * 32px));
+
+        translate: 0 var(--grid-slide);
       }
 
-      a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='up'] {
-        translate: 0 -16px;
-      }
-
-      a[data-name='Case Study Card']:is(:hover, :focus-visible) [data-grid-tile='down'] {
-        translate: 0 16px;
+      a[data-name='Case Study Card'] [data-grid-tile='up'] {
+        translate: 0 calc(-1 * var(--grid-slide));
       }
     }
   }
@@ -273,26 +308,39 @@
         animation-direction: reverse;
       }
 
-      /* Project headers start still, so the grid lands in place when a project opens. */
+      /* Project headers start still, so the grid lands in place when a project opens. The columns keep
+         moving while the grid (389px high) fades out, and it is gone before the end of the header reaches it. */
+      [data-name='Detail Header'] {
+        --gone: max(100% - 389px, 60%);
+
+        view-timeline: --project-header block;
+      }
+
+      [data-name='Detail Header'] [data-name='Background Image'] > [data-name='Hero Image'] {
+        animation: header-fade linear both;
+        animation-timeline: --project-header;
+        animation-range: exit-crossing 12% exit-crossing calc(var(--gone) - 24px);
+      }
+
       [data-name='Detail Header'] [data-grid-tile] {
-        --header-drift: -10cqh;
+        --header-drift: -16cqh;
 
         animation: header-drift linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 100vh;
+        animation-timeline: --project-header;
+        animation-range: exit-crossing 0% exit-crossing var(--gone);
       }
 
       [data-name='Detail Header'] [data-grid-tile='down'] {
-        --header-drift: 10cqh;
+        --header-drift: 16cqh;
       }
 
       @media (min-width: 1140px) {
         [data-name='Detail Header'] [data-grid-tile] {
-          --header-drift: -24cqh;
+          --header-drift: -36cqh;
         }
 
         [data-name='Detail Header'] [data-grid-tile='down'] {
-          --header-drift: 24cqh;
+          --header-drift: 36cqh;
         }
       }
     }
@@ -326,8 +374,16 @@
   }
 }
 
+@keyframes header-fade {
+  to { opacity: 0; }
+}
+
 @keyframes header-drift {
   to { transform: translateY(var(--header-drift)); }
+}
+
+@keyframes grid-sway {
+  to { --grid-sway: 1; }
 }
 
 @keyframes grid-drift {
@@ -340,12 +396,16 @@
   --section-space: 48px;
   /* Space at both sides of the content on phones. */
   --page-margin: 20px;
+  /* The side margin of the project pages, where the button back to the home page starts. */
+  --site-margin: var(--page-margin);
 
   /* The four whites used for text, and the shared colour of the crop marks. */
   --text-title: #ffffffe0;
   --text-body: #ffffffb8;
-  --text-muted: #ffffff8f;
-  --text-note: #ffffff80;
+  --text-muted: #ffffffa3;
+  --text-note: #ffffffa3;
+  /* Every technical label uses this size, the smallest text on the site. */
+  --font-label: 500 11px / 16px 'Martian Mono', monospace;
   --line-mark: #ffffff66;
 }
 
@@ -353,42 +413,67 @@
   :root {
     --section-space: 64px;
     --page-margin: 16px;
+    --site-margin: 32px;
   }
 }
 
 @media (min-width: 1140px) {
   :root {
+    --site-margin: 40px;
     --section-space: 76px;
   }
 }
 
 @media (min-width: 1680px) {
   :root {
+    --site-margin: 48px;
     --section-space: 106px;
   }
 }
 
-/* Project colours, matching the Figma variables of the same name (OSM/1 is --osm-1). */
+/* Project colours, matching the Figma variables of the same name (OSM/Vital Red is --osm-vital-red), in Mode Dark. */
 :root {
   --background: #050505;
-  --eco-1: #18d818;
-  --eco-2: #0f150f;
-  --eco-3: #090c09;
-  --osm-1: #ff4747;
-  --osm-2: #1d1616;
-  --osm-3: #120d0d;
-  --smartspanner-1: #ffb92e;
-  --smartspanner-2: #171512;
-  --smartspanner-3: #0e0d0b;
-  --nebulae-1: #f02da1;
-  --nebulae-2: #131320;
-  --nebulae-3: #0a0b10;
-  --cpr-1: var(--osm-1);
-  --cpr-2: var(--osm-2);
-  --cpr-3: var(--osm-3);
-  --slagen-zonen-1: #5295ff;
-  --slagen-zonen-2: #131820;
-  --slagen-zonen-3: #090c10;
+  --eco-primary: #18d818;
+  --eco-secondary: #0f150f;
+  --eco-tertiary: #090c09;
+  --osm-vital-red: #ff4747;
+  --osm-metal-black: #1d1616;
+  --osm-tertiary: #120d0d;
+  --smartspanner-primary: #ffb92e;
+  --smartspanner-secondary: #28251e;
+  --smartspanner-tertiary: #0e0d0b;
+  --nebulae-electric-pink: #f02da1;
+  --nebulae-deep-black: #131320;
+  --nebulae-tertiary: #0a0b10;
+  --cpr-circulation-red: var(--osm-vital-red);
+  --cpr-oxygen-blue: #00a0ff;
+  --cpr-black: var(--osm-tertiary);
+  --slagen-zonen-primary: #5295ff;
+  --slagen-zonen-secondary: #131820;
+  --slagen-zonen-tertiary: #090c10;
+}
+
+/* The same tokens in Mode Light, for the style guides. */
+[data-mode='light'] {
+  --osm-vital-red: #f50000;
+  --osm-metal-black: #120d0d;
+  --osm-tertiary: #fafafa;
+  --smartspanner-primary: #f5af00;
+  --smartspanner-secondary: #16140d;
+  --smartspanner-tertiary: #fef9eb;
+  --cpr-circulation-red: #e60014;
+  --cpr-oxygen-blue: #0285ec;
+  --cpr-black: #0a0000;
+  --slagen-zonen-primary: #084d9b;
+  --slagen-zonen-secondary: #090c10;
+  --slagen-zonen-tertiary: #cccfd1;
+  --nebulae-electric-pink: #ec008c;
+  --nebulae-deep-black: #0a0b10;
+  --nebulae-tertiary: #ffffff;
+  --eco-primary: #00ab00;
+  --eco-secondary: #090c09;
+  --eco-tertiary: #f5f5f5;
 }
 
 /* System details: the tokens and guides behind the home page.
@@ -402,7 +487,7 @@
 .system-edge,
 .system-small {
   pointer-events: none;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font: var(--font-label);
   font-variant-ligatures: none;
   color: var(--text-note);
 }
@@ -426,13 +511,13 @@
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  border-top: 1px solid #ffffff12;
+  border-top: var(--line) solid #ffffff12;
 }
 
 .system-guide {
   position: absolute;
   inset-block: 0;
-  border-left: 1px dashed #ffffff14;
+  border-left: var(--line) dashed #ffffff14;
 }
 
 /* A small cross where each guide meets the top of the card. */
@@ -442,7 +527,7 @@
   top: -9px;
   left: -4px;
   color: #ffffff66;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font: 500 10px / 16px 'Martian Mono', monospace;
 }
 
 .system-crop {
@@ -456,10 +541,25 @@
   border: 0 solid var(--line-mark);
 }
 
-.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
-.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
-.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
-.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
+.system-crop i:nth-child(1) { top: -12px; left: -12px; border-width: var(--line) 0 0 var(--line); border-top-left-radius: var(--radius-sm); }
+.system-crop i:nth-child(2) { top: -12px; right: -12px; border-width: var(--line) var(--line) 0 0; border-top-right-radius: var(--radius-sm); }
+.system-crop i:nth-child(3) { bottom: -12px; right: -12px; border-width: 0 var(--line) var(--line) 0; border-bottom-right-radius: var(--radius-sm); }
+.system-crop i:nth-child(4) { bottom: -12px; left: -12px; border-width: 0 0 var(--line) var(--line); border-bottom-left-radius: var(--radius-sm); }
+
+.system-card-crop {
+  scale: .985;
+  opacity: 0;
+  transition: scale 500ms cubic-bezier(.22, 1, .36, 1), opacity 250ms ease-out;
+}
+
+.system-card-crop i {
+  border-color: var(--project);
+}
+
+a:is(:hover, :focus-visible) .system-card-crop {
+  scale: 1;
+  opacity: 1;
+}
 
 .system-row {
   position: absolute;
@@ -479,42 +579,448 @@
 .system-swatches > span {
   display: flex;
   align-items: center;
-  gap: 6px;
+}
+
+/* The name of a colour is folded behind its square, and unfolds when the project is hovered. */
+.system-name {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition: grid-template-columns 450ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease-out;
+}
+
+.system-name > span {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.system-name > span::before {
+  content: '';
+  padding-left: 6px;
+}
+
+a:is(:hover, :focus-visible) .system-name {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.system-swatches > span:nth-child(2) .system-name {
+  transition-delay: 60ms;
 }
 
 .system-swatches i,
 .marquee-notes b {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #ffffff3d;
+  border-radius: var(--radius-xs);
+  box-shadow: inset 0 0 0 var(--line) #ffffff3d;
 }
 
-@media (min-width: 720px) {
-  .system-swatches {
-    gap: 16px;
-  }
-}
-
-@container (max-width: 356px) {
-  .system-value {
+/* Names only open when both fit whole. */
+@container (max-width: 380px) {
+  .system-name {
     display: none;
   }
 }
 
-/* Outlines the title on hover, and moves up with it as the card button opens below. */
-.system-type {
+/* Outlines each line of the title on hover. Line by line, each box from left to right once the one above is done. */
+.system-type svg {
   position: absolute;
-  outline: 1px dashed color-mix(in srgb, var(--project) 56%, transparent);
-  outline-offset: 4px;
-  border-radius: 2px;
+  pointer-events: none;
+  fill: none;
+  stroke: color-mix(in srgb, var(--project) 56%, transparent);
+  stroke-width: var(--line);
+  stroke-dasharray: 6 4;
+  clip-path: inset(0 100% 0 0);
   opacity: 0;
-  transition: opacity 300ms ease-out, translate 400ms cubic-bezier(.42, 0, .58, 1);
+  transition: opacity 200ms ease-out, clip-path 0ms 200ms;
 }
 
-a:is(:hover, :focus-visible) .system-type {
-  translate: 0 calc((47px + var(--case-study-button-gap, 32px)) / -2);
+a:is(:hover, :focus-visible) .system-type svg {
+  clip-path: inset(0);
   opacity: 1;
+  transition: clip-path 240ms cubic-bezier(.3, 0, .3, 1) calc(var(--line-index) * 240ms);
+}
+
+/* ModularLayouts.tsx: the page layouts of ECO, large and small next to each other. Numbers and letters have one size in all of them. */
+.modules {
+  container-type: inline-size;
+  font: 600 clamp(10px, 1vw, 18px) / 1 'Manrope:Bold', sans-serif;
+  color: #0f150fd9;
+}
+
+/* Four parts of 12 by 8 cells. */
+.module-sheet {
+  /* Much more than between the blocks of one page, so it is clear which ones belong together. */
+  --space: clamp(22px, 3.6vw, 68px);
+  --gap: clamp(3px, .36vw, 7px);
+  --part: calc((100cqw - var(--space)) / 2);
+  --tall: calc(.49 * var(--part));
+  --cell-w: calc((var(--part) + 2 * var(--gap) - var(--space)) / 12);
+  --cell-h: calc((var(--tall) + var(--gap)) / 8);
+
+  display: grid;
+  grid-template-columns: repeat(2, var(--part));
+  grid-auto-rows: var(--tall);
+  gap: var(--space);
+}
+
+/* Every cell has half a gap around it. */
+.module-part > * {
+  margin: calc(var(--gap) / -2);
+}
+
+.module-halves {
+  --cell-h: calc((var(--tall) + 2 * var(--gap) - var(--space)) / 8);
+
+  display: grid;
+  gap: calc(var(--space) - var(--gap));
+}
+
+.module-row {
+  display: flex;
+}
+
+.module + .module {
+  margin-left: calc(var(--space) - var(--gap));
+}
+
+.module b {
+  font-weight: inherit;
+}
+
+.module-cell {
+  position: relative;
+  flex: none;
+  width: calc(var(--w) * var(--cell-w));
+  height: calc(var(--h) * var(--cell-h));
+}
+
+/* What is inside keeps its size while its cell opens or closes. */
+.module-column > div {
+  width: calc(var(--w) * var(--cell-w));
+}
+
+.module-column.module-x {
+  clip-path: inset(0 calc(var(--gap) / 2));
+}
+
+.module-column.module-y {
+  clip-path: inset(calc(var(--gap) / 2) 0);
+}
+
+.module-window {
+  clip-path: inset(calc(var(--gap) / 2));
+}
+
+.module-x,
+.module-y {
+  animation: module-x 12s cubic-bezier(.65, 0, .2, 1) var(--turn) infinite paused;
+}
+
+.module-y {
+  animation-name: module-y;
+}
+
+[data-back] :is(.module-x, .module-y) {
+  animation-direction: reverse;
+}
+
+.modules[data-moving] :is(.module-x, .module-y) {
+  animation-play-state: running;
+}
+
+@keyframes module-x {
+  0%, 21% { width: calc(var(--a) * var(--w) * var(--cell-w)); }
+  33%, 54% { width: calc(var(--b) * var(--w) * var(--cell-w)); }
+  66%, 87% { width: calc(var(--c) * var(--w) * var(--cell-w)); }
+  100% { width: calc(var(--a) * var(--w) * var(--cell-w)); }
+}
+
+@keyframes module-y {
+  0%, 21% { height: calc(var(--a) * var(--h) * var(--cell-h)); }
+  33%, 54% { height: calc(var(--b) * var(--h) * var(--cell-h)); }
+  66%, 87% { height: calc(var(--c) * var(--h) * var(--cell-h)); }
+  100% { height: calc(var(--a) * var(--h) * var(--cell-h)); }
+}
+
+.module-block {
+  position: absolute;
+  top: calc(var(--gap) / 2);
+  left: calc(var(--gap) / 2);
+  display: grid;
+  place-items: center;
+  width: calc(var(--w) * var(--cell-w) - var(--gap));
+  height: calc(var(--h) * var(--cell-h) - var(--gap));
+  overflow: hidden;
+}
+
+.module-green { background: var(--eco-primary); }
+.module-grey { background: #636363; }
+.module-white { background: #e8e8e8; }
+.module-red { background: #ff4747; }
+.module-dark { color: #ffffffe0; background: radial-gradient(circle at 0 0, #0000 5em, #525252 0 9em, #0000 0) #3d3d3d; }
+
+.module-grey b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4em;
+  height: 1.7em;
+  font-size: .75em;
+  color: #fff;
+  background: #2b2b2b;
+}
+
+/* A headline on an image, before it is read, with its label. */
+.module-headline {
+  position: absolute;
+  inset: auto 1em 1em;
+
+  i {
+    display: block;
+    width: 60%;
+    height: .9em;
+    margin-top: .35em;
+    background: #e8e8e8;
+  }
+
+  i:first-child {
+    width: 28%;
+    background: #ff4747;
+  }
+
+  i:last-child { width: 35%; }
+}
+
+/* The opening of an article. Its headline is green and its text white. */
+.module-opening {
+  position: absolute;
+  inset: auto 1.2em 1.2em;
+
+  i {
+    display: block;
+    width: 72%;
+    height: 1.3em;
+    margin-top: .3em;
+    background: var(--eco-primary);
+  }
+
+  i:first-child {
+    width: 3em;
+    height: .8em;
+    margin-bottom: .6em;
+    background: #ff4747;
+  }
+
+  i:nth-child(3) { width: 60%; }
+
+  i:nth-child(n + 4) {
+    width: 56%;
+    height: .5em;
+    background: #e8e8e8;
+  }
+
+  i:nth-child(4) { margin-top: .8em; }
+  i:last-child { width: 42%; }
+}
+
+.module-related {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: 0 .6em;
+  background: #3d3d3d;
+}
+
+/* Next to the label, when the story is too low for a number in the middle. */
+.module-corner {
+  position: absolute;
+  top: 1em;
+  right: 1em;
+}
+
+.module-picture {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  background: #636363;
+}
+
+.module-title {
+  flex: 1;
+  display: grid;
+  gap: .25em;
+
+  i {
+    height: .45em;
+    background: #e8e8e8;
+  }
+
+  i:last-child { width: 75%; }
+}
+
+.module-go {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: var(--eco-primary);
+}
+
+.module-divider {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5em;
+  align-items: center;
+  padding: 0 1.2em;
+
+  > :first-child i {
+    display: block;
+    height: .8em;
+    margin-top: .25em;
+    background: var(--eco-primary);
+  }
+
+  > :first-child i:first-child {
+    width: 2.6em;
+    height: .5em;
+    background: #e8e8e8;
+  }
+
+  > :first-child i:nth-child(3) { width: 88%; }
+  > :first-child i:nth-child(4) { width: 64%; }
+
+  > :first-child i:last-child {
+    width: 2.8em;
+    height: .45em;
+    background: #ffffff4d;
+  }
+
+  > :last-child {
+    display: grid;
+    gap: .8em;
+  }
+
+  > :last-child > span {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+  }
+}
+
+.module-chart {
+  gap: .15em;
+
+  i {
+    width: .22em;
+    height: .5em;
+    translate: 0 .15em;
+    background: currentColor;
+  }
+
+  i:nth-child(2) {
+    height: .8em;
+    translate: none;
+  }
+}
+
+.module-item {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: var(--gap);
+  place-items: stretch;
+}
+
+/* The best and the worst of the day. */
+.module-best { background: #1f3a00; }
+.module-worst { background: #520000; }
+
+.module-list {
+  position: absolute;
+  inset: auto 1em 1em;
+  display: grid;
+  grid-auto-rows: .6em;
+  gap: .35em;
+
+  .module-item { gap: .2em; }
+}
+
+.module-tag {
+  position: absolute;
+  top: 1em;
+  left: 1em;
+  width: 2.4em;
+  height: .6em;
+  background: var(--eco-primary);
+}
+
+.module-worst .module-tag {
+  background: #ff4747;
+}
+
+/* Topics on an image, which is as wide as they need. */
+.module-cards {
+  position: relative;
+  clip-path: inset(calc(var(--gap) / 2));
+  background: radial-gradient(circle at 0 20%, #0000 9em, #525252 0 16em, #0000 0) #3d3d3d;
+}
+
+.module-card {
+  inset: 22% 12%;
+  width: auto;
+  height: auto;
+  background: #2b2b2b;
+}
+
+.module-card b {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 50%;
+  background: var(--eco-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-x { animation: none; width: calc(var(--a) * var(--w) * var(--cell-w)); }
+  .module-y { animation: none; height: calc(var(--a) * var(--h) * var(--cell-h)); }
+}
+
+/* The loading animation of the ECO logo. */
+.loading-logo {
+  fill: none;
+  stroke-width: 33px;
+  stroke-linecap: round;
+}
+
+.loading-logo > :is(circle, path) { stroke: var(--eco-primary); }
+
+/* With every turn the rings move one step out, all with the line and the distance of the logo, and fade away. */
+.loading-echoes circle {
+  animation: loading-logo-echo 1260ms cubic-bezier(.4, .6, .3, .9) infinite;
+
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes loading-logo-echo {
+  from { r: var(--from); opacity: var(--shown); }
+  to { r: var(--to); opacity: var(--faded); }
+}
+
+.loading-logo path {
+  transform-origin: 700px 415.3px;
+  animation: loading-logo-turn 1260ms cubic-bezier(.4, .6, .3, .9) infinite;
+}
+
+.loading-logo path:last-child {
+  animation-timing-function: cubic-bezier(.4, .4, .7, 1);
+}
+
+@keyframes loading-logo-turn {
+  to { transform: rotate(360deg); }
 }
 
 /* Home header: the video shows through from behind, tinted by the running colour. */
@@ -522,14 +1028,6 @@ a:is(:hover, :focus-visible) .system-type {
   --photo: calc(min(42vw - 6px, 176px) * .9 + 8px);
   --header-space: calc(var(--section-space) + 28px);
   --brand-500: var(--header-color);
-  --brand-100: color-mix(in oklab, var(--brand-500), white 72%);
-  --brand-200: color-mix(in oklab, var(--brand-500), white 54%);
-  --brand-300: color-mix(in oklab, var(--brand-500), white 36%);
-  --brand-400: color-mix(in oklab, var(--brand-500), white 18%);
-  --brand-600: color-mix(in oklab, var(--brand-500), black 16%);
-  --brand-700: color-mix(in oklab, var(--brand-500), black 32%);
-  --brand-800: color-mix(in oklab, var(--brand-500), black 46%);
-  --brand-900: color-mix(in oklab, var(--brand-500), black 58%);
 
   position: relative;
   z-index: 4;
@@ -586,35 +1084,47 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .home-header h1 {
+
   width: calc(100% + 24px);
   max-width: 11.8em;
   margin-inline: -12px;
   font-size: calc(8.7vw - 2px);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
 /* One dashed line on each side, on purpose out of line with the project strips and at different heights. */
-/* Videos in project pages have smaller marks, with a small cross halfway along each side. */
-.system-frame .system-crop i {
-  width: 6px;
-  height: 6px;
-}
-
-.system-frame .system-crop span {
+/* The device around a video, drawn line by line. The grey is on the whole, or the lines would get lighter where they meet. */
+.device-outline {
   position: absolute;
-  width: 5px;
-  height: 5px;
-  background:
-    linear-gradient(var(--line-mark) 0 0) center / 100% 1px no-repeat,
-    linear-gradient(var(--line-mark) 0 0) center / 1px 100% no-repeat;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: var(--line);
+  opacity: .4;
 }
 
-.system-frame .system-crop span:nth-of-type(1) { top: -9px; left: calc(50% - 2.5px); }
-.system-frame .system-crop span:nth-of-type(2) { right: -9px; top: calc(50% - 2.5px); }
-.system-frame .system-crop span:nth-of-type(3) { bottom: -9px; left: calc(50% - 2.5px); }
-.system-frame .system-crop span:nth-of-type(4) { left: -9px; top: calc(50% - 2.5px); }
+.device-outline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.device-outline[data-drawn] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 450ms cubic-bezier(.3, 0, .2, 1);
+}
+
+.device-outline[data-drawn] path:not(:first-child) {
+  transition-duration: 150ms;
+  transition-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-outline path {
+    stroke-dashoffset: 0;
+  }
+}
 
 /* A line along each gallery row, above the first and below the second, with colours taken from each
    picture. It travels with the images. */
@@ -633,7 +1143,7 @@ a:is(:hover, :focus-visible) .system-type {
   content: '';
   position: absolute;
   inset: 4px 0 auto;
-  border-top: 1px solid #ffffff2e;
+  border-top: var(--line) solid #ffffff2e;
 }
 
 .marquee-notes span {
@@ -652,24 +1162,7 @@ a:is(:hover, :focus-visible) .system-type {
 .marquee-notes i {
   position: absolute;
   inset-block: 0;
-  border-left: 1px solid var(--line-mark);
-}
-
-/* The square corners that the radius cuts away. */
-.marquee-notes em {
-  position: absolute;
-  background:
-    linear-gradient(#ffffff52 0 0) 0 0 / var(--r) 1px, linear-gradient(#ffffff52 0 0) 0 0 / 1px var(--r),
-    linear-gradient(#ffffff52 0 0) 100% 0 / var(--r) 1px, linear-gradient(#ffffff52 0 0) 100% 0 / 1px var(--r),
-    linear-gradient(#ffffff52 0 0) 0 100% / var(--r) 1px, linear-gradient(#ffffff52 0 0) 0 100% / 1px var(--r),
-    linear-gradient(#ffffff52 0 0) 100% 100% / var(--r) 1px, linear-gradient(#ffffff52 0 0) 100% 100% / 1px var(--r);
-  background-repeat: no-repeat;
-  top: 21px;
-}
-
-[data-marquee-direction='right'] .marquee-notes em {
-  top: auto;
-  bottom: 21px;
+  border-left: var(--line) solid var(--line-mark);
 }
 
 @media (max-width: 719px) {
@@ -682,89 +1175,43 @@ a:is(:hover, :focus-visible) .system-type {
   margin-top: max(40px, var(--section-space) / 2);
 }
 
-/* Behind a quote. A line above and below its text, across the page. */
-.system-quote {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-}
+/* A quote only has its mark and the photo in colour. */
+[data-name='Citation'] [data-name='Profile'] p { color: #ffffffe0; }
 
-.system-quote > div,
-.system-quote i {
-  position: absolute;
-}
+/* The one highlight for words in a title: a box as in an inspector, with its size in grey below the right corner. */
+.highlight {
+  --size: clamp(9px, .17em, 11px);
 
-.system-quote > div:first-child i {
-  left: 50%;
-  width: 100vw;
-  translate: -50% 0;
-  border-top: 1px solid #ffffff2e;
-}
-
-.system-quote > div:first-child i:nth-child(1) { top: 0; }
-.system-quote > div:first-child i:nth-child(2) { bottom: 0; }
-
-/* Three evenly spaced circles around the photo, fainter the further out they are. */
-.system-arcs i {
-  inset: calc(var(--size) * var(--grow) * -1);
-  border: 1px solid var(--ring);
-  border-radius: 50%;
-  /* They dissolve before they reach the name below. */
-  mask: linear-gradient(#000 60%, transparent 88%);
-}
-
-.system-arcs i:nth-child(1) { --grow: .2; --ring: #ffffff4d; }
-.system-arcs i:nth-child(2) { --grow: .4; --ring: #ffffff29; }
-.system-arcs i:nth-child(3) { --grow: .6; --ring: #ffffff12; }
-
-.system-arcs i:nth-child(4) {
-  inset: 50% auto auto 50%;
-  width: 100vw;
-  height: 0;
-  translate: -50% 0;
-  border: 0;
-  border-top: 1px solid #ffffff1f;
-  border-radius: 0;
-}
-
-/* The selected word in the title of each project section. */
-.selected-text {
-  display: inline-block;
   position: relative;
+  display: inline-block;
+  /* Clear of the tails of the line above, with room for the size below. */
+  margin: .12em -.03em calc(var(--size) * 1.3);
+  padding: 0 .08em .21em;
+  font-style: normal;
+  /* As close to the letters above as below. */
+  line-height: .9;
   white-space: nowrap;
-  margin-inline: -.08em;
-  padding-inline: .08em;
-  background: linear-gradient(color-mix(in srgb, var(--selection) 34%, transparent) 0 0) 0 50% / 0 92% no-repeat;
-  transition: background-size 700ms cubic-bezier(.5, 0, .1, 1) 150ms;
+  color: var(--highlight);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  outline: 1px solid;
+  outline-offset: -1px;
+
+  small {
+    position: absolute;
+    right: 0;
+    top: calc(100% + var(--size) * .4);
+    font: 500 var(--size) / 1 'Martian Mono', monospace;
+    letter-spacing: -.03em;
+    color: #ffffff99;
+    user-select: none;
+  }
 }
 
-.selected-text[data-selected] {
-  background-size: 100% 92%;
-}
-
-/* With two words in a title, the second is selected after the first. */
-.selected-text ~ .selected-text {
-  transition-delay: 750ms;
-}
-
-/* Project pages: a row with the number and colours of the project, and lines where each section starts. */
-/* The start of a project shows its colours only, as small squares. */
-.system-project .system-swatches > span > span {
-  display: none;
-}
-
-.system-row.system-project {
-  top: -40px;
-  left: 50%;
-  width: var(--column-width);
-  translate: -50% 0;
-}
-
+/* Project pages: lines where each section starts. */
 .system-section {
   position: absolute;
   inset: 0 0 auto;
-  border-top: 1px solid #ffffff12;
+  border-top: var(--line) solid #ffffff12;
   pointer-events: none;
 }
 
@@ -773,7 +1220,7 @@ a:is(:hover, :focus-visible) .system-type {
   top: -9px;
   left: calc(50% - var(--column-width) / 2);
   translate: -50% 0;
-  font: normal 600 11px / 16px 'JetBrains Mono', monospace;
+  font: normal 500 10px / 16px 'Martian Mono', monospace;
   color: var(--line-mark);
 }
 
@@ -788,7 +1235,7 @@ a:is(:hover, :focus-visible) .system-type {
   top: 0;
   bottom: 34%;
   left: 7%;
-  border-left: 1px dashed #ffffff1f;
+  border-left: var(--line) dashed #ffffff1f;
 }
 
 .home-header-line + .home-header-line {
@@ -802,13 +1249,25 @@ a:is(:hover, :focus-visible) .system-type {
   position: absolute;
   bottom: -9px;
   left: -4px;
-  font: 600 11px / 16px 'JetBrains Mono', monospace;
+  font: 500 10px / 16px 'Martian Mono', monospace;
   color: var(--line-mark);
 }
 
 .home-header-line + .home-header-line::after {
   top: -9px;
   bottom: auto;
+}
+
+/* On phones they run in the page margins, clear of the title. */
+@media (max-width: 719px) {
+  .home-header > .home-header-line {
+    left: calc(var(--page-margin) - 7px);
+  }
+
+  .home-header > .home-header-line + .home-header-line {
+    left: auto;
+    right: calc(var(--page-margin) - 7px);
+  }
 }
 
 @media (min-width: 1140px) {
@@ -822,25 +1281,6 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* The two words that carry the running colour have the same crop marks as the project images. */
-.home-header em {
-  position: relative;
-  display: inline-block;
-  font-style: normal;
-  color: var(--brand-500);
-}
-
-.home-header em i {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border: 0 solid var(--line-mark);
-}
-
-.home-header em i:nth-child(1) { top: 13%; left: -5px; border-width: 1px 0 0 1px; border-top-left-radius: 3px; }
-.home-header em i:nth-child(2) { top: 13%; right: -5px; border-width: 1px 1px 0 0; border-top-right-radius: 3px; }
-.home-header em i:nth-child(3) { bottom: 0; right: -5px; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
-.home-header em i:nth-child(4) { bottom: 0; left: -5px; border-width: 0 0 1px 1px; border-bottom-left-radius: 3px; }
-
 .home-header-name {
   margin-top: 12px;
   font-size: 14px;
@@ -862,9 +1302,20 @@ a:is(:hover, :focus-visible) .system-type {
 /* On small screens the button stays exactly in the middle, with one link on each side. */
 .home-header-actions {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
   align-items: center;
   margin-top: 30px;
+}
+
+.home-header-actions [data-name='Button/Primary'] {
+  grid-area: 1 / 1 / 2 / 3;
+  justify-self: center;
+}
+
+.home-header-actions a:first-child,
+.home-header-actions a:last-child {
+  grid-row: 2;
 }
 
 .home-header-actions a:first-child {
@@ -875,30 +1326,10 @@ a:is(:hover, :focus-visible) .system-type {
   justify-self: start;
 }
 
-/* Phones: the button on its own row, with the two links side by side below. */
-@media (max-width: 719px) {
-  .home-header-actions {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 8px;
-  }
-
-  .home-header-actions [data-name='Button/Primary'] {
-    grid-area: 1 / 1 / 2 / 3;
-    justify-self: center;
-  }
-
-  .home-header-actions a:first-child,
-  .home-header-actions a:last-child {
-    grid-row: 2;
-  }
-}
-
 /* The portrait is a button that changes the colour. Everything in it is sized from the photo.
-   The tonal scale behind it is a stack of rounded bars, as wide as a circle is at their height. The same
-   circle cuts the photo and the bars at the bottom. */
+   The circle behind it is half construction drawing and half colour, like the logo comparisons. It cuts the photo at the bottom. */
 .portrait {
-  --scale-width: calc(var(--photo) * .87);
-  --scale-gap: calc(var(--scale-width) * .018 + 1px);
+  --circle: calc(var(--photo) * .87 - 4px);
 
   width: var(--photo);
   height: var(--photo);
@@ -912,32 +1343,54 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .portrait button:focus-visible {
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
 }
 
-.portrait-scale,
 .portrait-photo {
   position: absolute;
   bottom: 0;
-  left: calc(50% - var(--scale-width) / 2);
-  width: var(--scale-width);
+  left: calc(50% - var(--circle) / 2);
+  width: var(--circle);
   overflow: hidden;
-  border-radius: 0 0 calc(var(--scale-width) / 2) calc(var(--scale-width) / 2);
+  border-radius: 0 0 calc(var(--circle) / 2) calc(var(--circle) / 2);
 }
 
-.portrait-scale {
+/* The bottom of the circle, in horizontal bars of colour. */
+.portrait-tones {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   display: flex;
+  width: var(--circle);
+  height: var(--circle);
+  translate: -50%;
   flex-direction: column;
-  gap: var(--scale-gap);
-  align-items: center;
-  height: var(--scale-width);
-  /* Leaves out the first of eight bars, which would only show as two stubs beside the hair. */
-  padding-top: calc((var(--scale-width) + var(--scale-gap)) / 8);
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 50%;
 }
 
-.portrait-scale > span {
-  flex: 1;
-  border-radius: 99px;
+.portrait-tones i {
+  flex: 0 0 12.5%;
+  background: var(--brand-500);
+}
+
+/* The construction lines fade out from the first bar to the fourth. All of them are solid, so only the lines of the labels are dashed. */
+.portrait-lines {
+  position: absolute;
+  bottom: calc(var(--circle) * -.22);
+  left: calc(50% - var(--circle) * .72);
+  width: calc(var(--circle) * 1.44);
+  height: calc(var(--circle) * 1.44);
+  fill: none;
+  stroke: #ffffff4d;
+  stroke-width: var(--line);
+  mask: linear-gradient(#000 32.65%, #0000 67.35%);
+  pointer-events: none;
+}
+
+.portrait-lines * {
+  vector-effect: non-scaling-stroke;
 }
 
 .portrait-photo {
@@ -954,19 +1407,46 @@ a:is(:hover, :focus-visible) .system-type {
   translate: -50%;
 }
 
-/* Colours sampled from the photo: a dot, a hairline and a small grey label outside the circle. */
+/* Labels around the circle, all at the same distance from it. Their lines start behind the head and turn up once on the way. */
 .portrait-note {
-  --note-reach: 24px;
+  --reach: calc(var(--circle) / 2 + var(--note-gap));
+  --note-gap: 32px;
+  --rise: 16px;
+  --turn: 12px;
 
   position: absolute;
-  border-top: 1px solid #ffffff80;
-  font: 600 10px / 14px 'JetBrains Mono', monospace;
-  color: var(--text-muted);
+  top: calc(100% - var(--circle) / 2 + sin(var(--angle)) * var(--reach) + var(--rise));
+  width: calc(50% + cos(var(--angle)) * var(--reach) - var(--from));
+  font: var(--font-label);
+  color: var(--text-body);
 }
 
-.portrait-note > span {
+/* The dashed line of a label. It starts at the text, turns twice and is cut where it reaches what it names. */
+.portrait-note-line {
   position: absolute;
-  top: -7px;
+  inset: calc(var(--rise) * -1) 0 calc(var(--line) * -1);
+  overflow: hidden;
+}
+
+.portrait-note-line svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 26px;
+  fill: none;
+  stroke: #ffffffb8;
+  stroke-width: var(--line);
+  stroke-dasharray: 3 3;
+}
+
+.portrait-note-line svg:last-child {
+  display: none;
+}
+
+.portrait-note > span:last-child {
+  position: absolute;
+  top: calc(-7px - var(--rise));
   left: calc(100% + 6px);
   display: grid;
   width: max-content;
@@ -974,8 +1454,8 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 .portrait-note strong {
-  font-weight: inherit;
-  color: var(--text-body);
+  font-weight: 700;
+  color: #fffffff0;
 }
 
 .portrait-note-long {
@@ -988,46 +1468,35 @@ a:is(:hover, :focus-visible) .system-type {
   scale: -1 1;
 }
 
-.portrait-note[data-side='left'] > span {
+.portrait-note[data-side='left'] > span:last-child {
   text-align: right;
   scale: -1 1;
 }
 
-/* These lines turn up once they are outside the circle, so their labels stay clear of the smile and the headline. */
-.portrait-note:is([data-note='glasses'], [data-note='shirt']) {
-  --rise: 24px;
-  --turn: calc(var(--note-reach) * .4);
+/* The labels are only there while the photo is pressed to one of the project colours. The text comes first, and then its line reaches out to the photo. */
+.portrait-note > span:last-child {
+  transition: opacity 300ms;
+}
 
-  border-top: 0;
+.portrait-note-line {
+  clip-path: inset(0);
+  transition: clip-path 500ms cubic-bezier(.5, 0, .1, 1) 150ms;
+}
 
-  &::before,
-  &::after {
-    position: absolute;
-    box-sizing: border-box;
-    height: calc(var(--rise) / 2 + 1px);
-    border: 0 solid #ffffff80;
-    content: '';
+.home-header:not([data-portrait-color]) {
+  .portrait-note > span:last-child {
+    opacity: 0;
   }
 
-  &::before {
-    right: var(--turn);
-    bottom: -1px;
-    left: 0;
-    border-width: 0 1px 1px 0;
-    border-bottom-right-radius: 4px;
+  .portrait-note-line {
+    clip-path: inset(0 0 0 100%);
+    transition-delay: 0ms;
   }
+}
 
-  &::after {
-    top: calc(var(--rise) * -1);
-    right: 0;
-    width: calc(var(--turn) + 1px);
-    height: calc(var(--rise) / 2);
-    border-width: 1px 0 0 1px;
-    border-top-left-radius: 4px;
-  }
-
-  > span {
-    margin-top: calc(var(--rise) * -1);
+@media (prefers-reduced-motion: reduce) {
+  .portrait-note * {
+    transition: none;
   }
 }
 
@@ -1062,23 +1531,26 @@ a:is(:hover, :focus-visible) .system-type {
   }
 
   .home-header-actions {
-    gap: 12px;
+    gap: 20px;
     margin-top: 28px;
   }
 
   .portrait-note {
-    --note-reach: 40px;
-
-    font-size: 11px;
-    line-height: 16px;
+    --note-gap: 48px;
+    --rise: 24px;
+    --turn: 20px;
   }
 
-  .portrait-note > span {
-    top: -8px;
+  .portrait-note-line svg {
+    display: none;
   }
 
-  .portrait-note:is([data-note='glasses'], [data-note='shirt']) {
-    --rise: 34px;
+  .portrait-note-line svg:last-child {
+    display: block;
+  }
+
+  .portrait-note > span:last-child {
+    top: calc(-8px - var(--rise));
   }
 
   .portrait-note-long {
@@ -1090,25 +1562,14 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
-/* On scroll the head grows slightly and the notes slide out of the face, to their own side. */
+/* On scroll the head grows slightly. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .portrait-photo img,
-    .portrait-note {
+    .portrait-photo img {
+      transform-origin: 50% 100%;
       animation: head-grow linear both;
       animation-timeline: scroll(root);
       animation-range: 0 calc(var(--photo) + var(--section-space));
-    }
-
-    .portrait-photo img {
-      transform-origin: 50% 100%;
-    }
-
-    .portrait-note {
-      --out: 100%;
-
-      animation-name: note-leave;
-      animation-range: 0 calc(var(--photo) * .25);
     }
   }
 }
@@ -1117,34 +1578,27 @@ a:is(:hover, :focus-visible) .system-type {
   to { transform: scale(1.05); }
 }
 
-@keyframes note-leave {
-  40% { opacity: 1; }
-  to { opacity: 0; transform: translateX(var(--out)); }
-}
-
 @media (min-width: 1140px) {
   .home-header {
-    --photo: clamp(255px, 20vw, 323px);
+    --photo: calc(clamp(255px, 20vw, 323px) - 40px);
 
     gap: 8px;
   }
 
   .home-header-actions {
-    margin-top: 44px;
+    margin-top: 28px;
   }
 
   .home-header h1 {
-    line-height: 1.1;
-    font-size: clamp(48px, 4.45vw, 76px);
+    line-height: calc(1.1em - 2px);
+    font-size: calc(clamp(48px, 4.45vw, 76px) + 4px);
   }
 }
 
 /* Vertical notes in the page margins, clear of the content: breakpoint and screen size top right, page name bottom left. */
 .system-edge {
-  font-size: 12px;
-  color: #8f8f8f;
-  /* Turns dark over light images, so it can always be read. */
-  mix-blend-mode: difference;
+  /* The same grey over every colour. */
+  color: #a3a3a3;
   position: fixed;
   z-index: 5;
   writing-mode: vertical-rl;
@@ -1162,37 +1616,28 @@ a:is(:hover, :focus-visible) .system-type {
 }
 
 /* Phones and tablets: each card is the desktop strip in one column, with the image first and the text centred.
-   The number and the colours share a row above the image. */
+   The number and the colours share a row below the image. */
 .system-small {
   position: absolute;
   z-index: 3;
   inset: 0;
 }
 
-.system-small .system-crop i {
-  translate: var(--in-x) var(--in-y);
-}
-
-.system-small .system-crop i:nth-child(1) { --in-x: 5px; --in-y: 5px; }
-.system-small .system-crop i:nth-child(2) { --in-x: -5px; --in-y: 5px; }
-.system-small .system-crop i:nth-child(3) { --in-x: -5px; --in-y: -5px; }
-.system-small .system-crop i:nth-child(4) { --in-x: 5px; --in-y: -5px; }
-
 .system-small .system-swatches {
   position: static;
   container-type: normal;
 }
 
-/* Project cards on phones show the colours alone, without their names. */
-@media (max-width: 719px) {
-  .system-row .system-swatches > span > span {
+/* Project cards on phones and tablets show the colours alone, as there is no hover to open their names. */
+@media (max-width: 1139px) {
+  .system-row .system-name {
     display: none;
   }
 }
 
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
-    > div > div {
+    > div:not(.system-small) > div {
       padding-bottom: 24px;
 
       @media (min-width: 720px) {
@@ -1201,7 +1646,7 @@ a:is(:hover, :focus-visible) .system-type {
     }
 
     [data-name='Card'] {
-      padding: 44px 16px 16px;
+      padding: 16px;
     }
 
     [data-name='Container'] {
@@ -1211,8 +1656,10 @@ a:is(:hover, :focus-visible) .system-type {
     }
 
     [data-name='Image Container'] {
-      border-radius: 16px;
+      margin-bottom: 20px; /* Room for the row with the number and the colours. */
+      border-radius: var(--radius-lg);
       overflow: hidden;
+
     }
 
     [data-name='gradient'] {
@@ -1230,11 +1677,6 @@ a:is(:hover, :focus-visible) .system-type {
     }
   }
 
-  .system-small,
-  .system-edge {
-    font-size: 10px;
-  }
-
   .system-edge-left {
     left: 8px;
   }
@@ -1244,80 +1686,282 @@ a:is(:hover, :focus-visible) .system-type {
   }
 }
 
+/* Phones: the title comes first, and the button sits on the image, which fills the card to its edges. */
 @media (max-width: 719px) {
-  .system-small .system-value {
-    display: none;
+  .system-small {
+    --row-top: 16px;
+
+    .system-row {
+      padding-inline: 16px;
+    }
   }
 
-  .system-edge {
-    font-size: 9px;
+  #main-content a[data-name='Case Study Card'] {
+    [data-name='Card'] {
+      padding-bottom: 0;
+    }
+
+    [data-name='Container'] {
+      padding-top: 26px;
+    }
+
+    [data-name='Image Container'] {
+      order: 1;
+      width: calc(100% + 32px);
+      height: 266px;
+      margin: -4px -16px 0;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        background: linear-gradient(#0000 60%, #000b);
+        pointer-events: none;
+      }
+    }
+
+    [data-name='ButtonMask'] {
+      z-index: 5;
+      order: 2;
+      margin-top: -80px;
+      padding-bottom: 16px;
+    }
   }
 
-  .system-edge-left {
-    left: 0;
+  .system-edge { display: none; }
+}
+
+/* Scrolling down leaves only the icon of the Home button. The label comes back on hover. */
+nav[data-name='Navigation'] {
+  p {
+    max-width: 64px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 300ms cubic-bezier(.215, .61, .355, 1), opacity 200ms;
   }
 
-  .system-edge-right {
-    right: 0;
+  a > div > div {
+    transition: gap 300ms cubic-bezier(.215, .61, .355, 1);
   }
 }
 
-/* Phones and tablets: scrolling down leaves only the icon of the Home button. */
-@media (max-width: 1139px) {
-  nav[data-name='Navigation'] {
-    p {
-      max-width: 64px;
-      overflow: hidden;
-      white-space: nowrap;
-      transition: max-width 300ms cubic-bezier(.215, .61, .355, 1), opacity 200ms;
-    }
-
-    a > div > div {
-      transition: gap 300ms cubic-bezier(.215, .61, .355, 1);
-    }
-  }
-
-  [data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) p {
+[data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible, :hover) {
+  p {
     max-width: 0;
     opacity: 0;
   }
 
-  [data-navigation-compact] nav[data-name='Navigation'] a:not(:focus-visible) > div > div {
+  > div > div {
     gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav[data-name='Navigation'] :is(p, a > div > div) {
+    transition: none;
+  }
+}
+
+/* The primary button gets lighter on hover, like the secondary one. */
+[data-name='Button/Primary'] {
+  &,
+  > div > div > [data-name='Background'] {
+    box-shadow: inset 0 0 0 99px #fff0;
+    transition: box-shadow 200ms ease-out, scale 300ms cubic-bezier(.215, .61, .355, 1);
+  }
+
+  @media (hover: hover) {
+    &:hover,
+    &:hover > div > div > [data-name='Background'] {
+      box-shadow: inset 0 0 0 99px #ffffff2e;
+    }
+  }
+
+  &:active {
+    scale: .97;
+  }
+}
+
+/* The secondary button is one component, with a label, with only an icon, or as the handle of a comparison. */
+[data-name='Button/Secondary'] {
+  transition: background-color 200ms ease-out, scale 300ms cubic-bezier(.215, .61, .355, 1);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: #3a3a3ae6;
+    }
+  }
+
+  &:active {
+    scale: .95;
+  }
+}
+
+/* The main colour of each project, for the links to who built it. */
+[data-project-page='/osm-the-art-of-engineering'] { --project-main: var(--osm-vital-red); }
+[data-project-page='/smartspanner'] { --project-main: var(--smartspanner-primary); }
+[data-project-page='/eco-economia-online'] { --project-main: var(--eco-primary); }
+[data-project-page='/cpr-portuguese-resuscitation-council'] { --project-main: var(--cpr-circulation-red); }
+[data-project-page='/slagen-and-zonen'] { --project-main: var(--slagen-zonen-primary); }
+[data-project-page='/nebulae-software'] { --project-main: var(--nebulae-electric-pink); }
+
+/* PartnerCredits.tsx: the name and role of each company, at the end of a line that leaves the device above. */
+.credits {
+  --reach: 36px;
+
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  padding: 30px var(--page-margin) 48px;
+
+  > * {
+    position: relative;
+    flex: 0 1 200px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: 700 16px / 24px 'Manrope:Bold', sans-serif;
+    color: #ffffffe0;
+  }
+
+  span {
+    display: block;
+    margin-top: 2px;
+    font: var(--font-label);
+    text-transform: lowercase;
+    color: var(--text-muted);
+  }
+
+  svg:not([data-name]) {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    fill: none;
+    stroke: #ffffff66;
+    stroke-width: var(--line);
+    pointer-events: none;
+  }
+
+  path[pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  &[data-drawn] path[pathLength] {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 250ms 400ms cubic-bezier(.3, 0, .2, 1);
+  }
+
+  a strong { color: var(--project-main, #ffffffe0); }
+
+  a:is(:hover, :focus-visible) {
+    strong {
+      color: #fff;
+    }
+
+    [data-name='Icon'] {
+      translate: 3px -3px;
+    }
+  }
+
+  [data-name='Icon'] {
+    transition: translate 250ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @media (min-width: 720px) {
+    padding-block: 8px 64px;
+  }
+
+  @media (min-width: 1140px) {
+    --reach: 52px;
+
+    gap: 40px;
+    padding-block: 0 88px;
+
+    strong {
+      font-size: 20px;
+      line-height: 28px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    nav[data-name='Navigation'] :is(p, a > div > div) {
+    path[pathLength] {
+      stroke-dashoffset: 0;
       transition: none;
+    }
+
+    [data-name='Icon'] {
+      translate: none !important;
     }
   }
 }
 
-/* Compare.tsx: two versions of the same thing, with a line to drag between them. Dragging up or down still scrolls the page.
-   A click sends the line there, and the handle follows the pointer up and down. */
-@property --split {
-  syntax: '<percentage>';
-  inherits: true;
-  initial-value: 50%;
+/* The space below every ruler, up to what comes next on the page. */
+:root {
+  --ruler-end: 48px;
+
+  @media (min-width: 720px) {
+    --ruler-end: 64px;
+  }
+
+  @media (min-width: 1140px) {
+    --ruler-end: 112px;
+  }
 }
 
+/* Compare.tsx: the same thing in two forms, with a ruler below them to drag from one to the other. */
 .compare {
+  /* Below a logo there is room for the ruler, and then up to what comes next on the page. */
+  --ruler-space: calc(88px + var(--ruler-end));
+
   overflow: clip;
-  cursor: ew-resize;
+  /* The whole of it can be pressed and dragged, not only the handle. */
+  cursor: pointer;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.compare-before,
-.compare-after,
-:is(.compare-before, .compare-after) > div {
+.compare-layers,
+.compare-layers > div,
+.compare-layers > div > div {
   position: absolute;
   inset: 0;
 }
 
-:is(.compare-before, .compare-after) > div > :is(img, picture, video),
+.compare-layers {
+  bottom: var(--ruler-space);
+}
+
+/* On phones the logos are small, so they are drawn with finer lines than the rest of the page. */
+@media (max-width: 719px) {
+  .compare-layers {
+    --line: 1px;
+  }
+}
+
+.compare-layers > div > div {
+  --shown: var(--zoom, 1);
+
+  scale: var(--shown);
+
+  /* The widest logo still has to fit between the margins. */
+  @media (max-width: 719px) {
+    --shown: min(var(--zoom, 1), 1.38);
+  }
+}
+
+.compare-layers > div > div > :is(img, picture, video),
 .compare picture > img {
   width: 100%;
   height: 100%;
@@ -1325,96 +1969,2675 @@ a:is(:hover, :focus-visible) .system-type {
   pointer-events: none;
 }
 
-.compare-before {
-  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+/* The drawing of a logo is there twice, once for its grid and once for its outline. */
+.compare:has(.compare-outline) .compare-before svg > :not(.logo-grid),
+.compare-outline .logo-grid,
+.compare:not([data-ready]) :is(.compare-before, .compare-outline) {
+  display: none;
 }
 
-.compare-after {
-  clip-path: inset(0 0 0 var(--split));
+/* Logos all have the same frame, so they stay equally large, and it never takes more than 90% of the height of the screen. */
+.compare:has(.logo-grid) {
+  aspect-ratio: 14 / 9;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: 90svh;
+  /* Half of the room below the ruler is added to that height, so it takes nothing from the logo. */
+  box-sizing: content-box;
+  padding-bottom: calc(var(--ruler-end) / 2);
+
+  @media (max-width: 719px) {
+    padding-bottom: 0;
+    aspect-ratio: auto;
+    height: calc(64vw + var(--ruler-space));
+  }
 }
 
-.compare-line {
+/* The ruler of two pictures is on them, over a shade that keeps it readable. */
+.compare-pictures {
+  --ruler-space: 0px;
+  --ruler-end: clamp(16px, 3vw, 48px);
+  --ruler-rest: #ffffff80;
+  --ruler-name: #fff;
+
+  .compare-layers::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: max(140px, 30%);
+    background: linear-gradient(#0000, #000000b3);
+    pointer-events: none;
+  }
+
+  /* The line goes from margin to margin. Its ends are in the middle of the first and the last name, so it is twice as wide. */
+  .compare-slider {
+    width: calc(200% - 4 * var(--site-margin));
+
+    &:focus-visible { outline: none; }
+    &:focus-visible .ruler > i { outline: 2px solid #fff; outline-offset: 3px; }
+  }
+
+  .ruler > span:first-of-type {
+    padding-left: 50%;
+    text-align: left;
+  }
+
+  .ruler > span:last-of-type {
+    padding-right: 50%;
+    text-align: right;
+  }
+}
+
+/* The grey is on the grid as a whole, or the lines would get lighter where they cross. */
+.logo-grid {
+  opacity: .22;
+}
+
+.logo-grid * {
+  fill: none;
+  stroke: #fff;
+  stroke-width: calc(var(--line) / var(--shown, 1));
+  vector-effect: non-scaling-stroke;
+}
+
+.compare-slider {
   position: absolute;
-  inset: 0 auto 0 var(--split);
-  width: 1px;
-  translate: -50% 0;
-  background: var(--line-mark);
-}
-
-/* The handle is the round Button/Secondary, like the profile links in the header. */
-.compare-line [role='slider'] {
-  position: absolute;
-  top: var(--handle, 91%);
+  bottom: var(--ruler-end);
   left: 50%;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  translate: -50% -50%;
-  color: #ffffffe0;
-  background: #242424cc;
-  border-radius: 50%;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  width: min(722px, 100vw - 16px);
+  translate: -50% 0;
+  outline-offset: 4px;
 }
 
-.compare-line [role='slider']::before {
+/* Ruler.tsx: a line with a mark for each step, filled up to the point that is dragged. What is around it can set its colours. */
+.ruler {
+  /* Half of the room of a step, as its mark is in the middle of it. */
+  --half: calc(50% / var(--count));
+
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  font: 500 12px / 18px 'Martian Mono', monospace;
+  letter-spacing: -.02em;
+  text-align: center;
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    --tick: #000 0 var(--line), #0000 0;
+
+    content: '';
+    position: absolute;
+    inset: 24px var(--half) auto;
+    height: 10px;
+    background: var(--ruler-rest, var(--line-mark));
+    /* One shape. Drawn as separate lines, they would get lighter where they cross. */
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% var(--line) no-repeat,
+      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / (var(--count) - 1)));
+  }
+
+  &::after {
+    background: var(--ruler-on, var(--text-title));
+    clip-path: inset(0 calc(100% - var(--place, 0) / (var(--count) - 1) * 100% - var(--line) / 2) 0 0);
+  }
+
+  /* The same button as the secondary one, with an upright line. */
+  > i {
+    position: absolute;
+    z-index: 1;
+    top: calc(24px + var(--line) / 2);
+    left: calc(var(--half) + var(--place, 0) * 2 * var(--half));
+    width: 40px;
+    height: 40px;
+    translate: -50% -50%;
+    border-radius: var(--radius-button);
+    background: #242424;
+    cursor: ew-resize;
+    transition: background-color 200ms ease-out;
+
+    @media (min-width: 1140px) {
+      width: 48px;
+      height: 48px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(50% - 8px) calc(50% - var(--line) / 2);
+      background: #fafafa;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover > i { background: #3a3a3a; }
+  }
+
+  > :is(span, button) {
+    padding: 54px 0 4px;
+    color: var(--ruler-name, var(--text-muted));
+    cursor: pointer;
+    transition: color 400ms;
+
+    &[data-current] { color: var(--ruler-on, var(--text-title)); }
+  }
+}
+
+/* The table under the title has its own guides, and on narrow screens these would run through it. */
+@media (max-width: 1139px) {
+  [data-project-page] .home-header-line {
+    display: none;
+  }
+}
+
+/* Role and duration under the title of a project, drawn like the guides of the home page. */
+.project-room {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.project-facts {
+  --cross:
+    linear-gradient(var(--line-mark) 0 0) 0 50% / 6px var(--line),
+    linear-gradient(var(--line-mark) 0 0) 50% 0 / var(--line) 6px;
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 32px auto 0;
+  font-family: 'Manrope:Regular', sans-serif;
+  font-weight: 650;
+}
+
+.project-facts dl {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.project-facts dl > div {
+  position: relative;
+  padding: 16px 0 16px 14px;
+}
+
+.project-facts dl > div:last-child {
+  grid-column: 1 / -1;
+  border-top: var(--line) solid #ffffff2e;
+}
+
+.project-facts dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: #ffffffb8;
+}
+
+.project-facts dd {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* The horizontal lines. */
+.project-facts dl::before {
   content: '';
   position: absolute;
   inset: 0;
-  border: 3px solid #242424cc;
-  border-radius: inherit;
-  transition: border-color 300ms cubic-bezier(0, 0, .58, 1);
+  border-block: var(--line) solid #ffffff2e;
 }
 
-@media (hover: hover) {
-  .compare:hover [role='slider']:not(:focus-visible)::before {
-    border-color: #ffffffe0;
-  }
+/* The dashed guides, one before each fact and one at the end. */
+.project-facts dl::after,
+.project-facts dl > div::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: var(--line) dashed #ffffff1f;
 }
 
-.compare-line svg {
+.project-facts dl::after {
+  inset-inline: auto 0;
+}
+
+/* The small crosses at the two top corners. */
+.project-facts dl > div:first-child::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--line) / 2 - 3px);
+  left: calc(var(--line) / 2 - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--cross);
+  background-repeat: no-repeat;
+}
+
+.project-facts::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--line) / 2 - 3px);
+  right: calc(var(--line) / 2 - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--cross);
+  background-repeat: no-repeat;
+}
+
+.project-ruler {
   position: relative;
-  width: 16px;
-  height: 16px;
+  height: var(--line);
+  background: linear-gradient(var(--project) 0 0) 0 / calc(var(--filled) * 100%) 100% no-repeat, var(--track);
 }
 
-@media (min-width: 1140px) {
-  .compare-line [role='slider'] {
-    width: 48px;
-    height: 48px;
-  }
+.project-facts .project-ruler {
+  margin-top: calc(-1 * var(--line));
+}
 
-  .compare-line svg {
-    width: 18px;
-    height: 18px;
+/* On narrow screens the facts are a list, with each name on the left and its value on the right. */
+@container (max-width: 639.98px) {
+  .project-facts:not(.project-scope) {
+    margin-top: 24px;
+
+    dl {
+      grid-template-columns: 1fr;
+    }
+
+    dl > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+    }
+
+    dl > div + div {
+      border-top: var(--line) solid #ffffff2e;
+    }
+
+    dd {
+      margin-top: 0;
+      font-size: clamp(12px, 4.6cqw, 14px);
+      line-height: 20px;
+      text-align: right;
+      white-space: nowrap;
+    }
   }
 }
 
+/* The facts next to each other where they fit. */
+@container (min-width: 640px) {
+  .project-facts {
+    width: fit-content;
+  }
+
+  .project-facts dl {
+    grid-template-columns: repeat(2, auto);
+    white-space: nowrap;
+  }
+
+  .project-facts dl > div,
+  .project-facts dl > div:last-child {
+    grid-column: auto;
+    border: 0;
+    padding: 20px;
+  }
+
+  @media (max-width: 1139px) {
+    .project-facts:not(.project-scope) dl > div {
+      padding-block: 22px;
+    }
+  }
+
+  .project-facts dd {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+/* The strips of the home page show the scope alone, in one row. */
+.project-scope {
+  width: fit-content;
+  margin-top: 0;
+
+  dl {
+    display: block;
+  }
+
+  dl > div:last-child {
+    padding: 9px 14px;
+    border: 0;
+  }
+
+  &::before,
+  dl > div:first-child::after,
+  dl::before,
+  dl::after,
+  dl > div:last-child::before {
+    opacity: .6;
+  }
+
+  dd {
+    margin-top: 0;
+    text-align: left;
+    font-size: min(15px, 4.1vw); /* One line on the narrowest phones. */
+    line-height: 20px;
+    color: #ffffffcc;
+  }
+
+  @media (max-width: 719px) {
+    margin-top: -4px;
+
+    dd {
+      font-size: min(14px, 4.1vw);
+    }
+  }
+
+  @media (min-width: 1140px) {
+    margin-left: 0;
+
+    dd {
+      font-size: 17px;
+    }
+
+    /* The guide of the strip already runs along this side. */
+    dl > div:last-child::before {
+      display: none;
+    }
+  }
+}
+
+/* The table draws itself once when the page opens. First the lines, then the facts, and last the time. */
 @media (prefers-reduced-motion: no-preference) {
-  .compare {
-    transition: --split 600ms cubic-bezier(.215, .61, .355, 1);
+  .project-facts dl::before {
+    animation: facts-line .7s .2s cubic-bezier(.2, .7, .2, 1) backwards;
   }
 
-  .compare[data-dragging] {
-    transition-duration: 80ms;
+  .project-facts dl::after,
+  .project-facts dl > div::before {
+    animation: facts-guide .7s .2s cubic-bezier(.2, .7, .2, 1) backwards;
   }
 
-  .compare-line [role='slider'] {
-    transition: top 350ms cubic-bezier(.215, .61, .355, 1), scale 300ms cubic-bezier(.215, .61, .355, 1);
+  .project-facts::before,
+  .project-facts dl > div::after,
+  .project-facts :is(dt, dd) {
+    animation: facts-appear .5s .6s ease-out backwards;
   }
 
-  .compare:active [role='slider'] {
-    scale: .95;
-  }
-
-  /* The first time the frame is in view, the line goes to each side once and stops in the middle. */
-  .compare[data-hint] {
-    animation: compare-sides 2200ms ease-in-out;
+  .project-facts .project-ruler {
+    animation:
+      facts-line .7s .2s cubic-bezier(.2, .7, .2, 1) backwards,
+      facts-fill 1.1s .8s cubic-bezier(.3, .7, .1, 1) backwards;
   }
 }
 
-@keyframes compare-sides {
-  30% { --split: 36%; }
-  70% { --split: 64%; }
+@keyframes facts-line {
+  from { clip-path: inset(-20px 100% -20px 0); }
+  to { clip-path: inset(-20px -2px); }
+}
+
+@keyframes facts-guide {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes facts-appear {
+  from { opacity: 0; translate: 0 4px; }
+}
+
+@keyframes facts-fill {
+  from { background-size: 0 100%, auto; }
+}
+
+/* The design system of a project as a grid of tiles, below its logo (see StyleGuide.tsx). */
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/assets/fonts/MPlusRounded-100.woff2') format('woff2');
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/assets/fonts/MPlusRounded-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/assets/fonts/MPlusRounded-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/assets/fonts/MPlusRounded-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/assets/fonts/Roboto-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/assets/fonts/Roboto-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Zilla Slab';
+  src: url('/assets/fonts/ZillaSlab-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Zilla Slab';
+  src: url('/assets/fonts/ZillaSlab-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Nebulae is always bold, so this is the only weight of its typeface. */
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/assets/fonts/SpaceMono-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('/assets/fonts/FiraSans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('/assets/fonts/FiraSans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/Montserrat-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.guide {
+  --note: #5e5555;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  width: 100%;
+  flex-shrink: 0;
+  color: #120d0d;
+}
+
+.guide-tile {
+  container-type: inline-size;
+  min-width: 0;
+  padding: clamp(28px, 2.6vw, 48px);
+  overflow: hidden;
+  background: #fff;
+}
+
+.guide-tile span,
+.guide-identity {
+  display: block;
+  font: var(--font-label);
+  letter-spacing: -.02em;
+}
+
+
+.guide-iconography svg {
+  color: var(--icon, currentColor);
+}
+
+/* Grids take the neutral colour of the project. Its main colour is for what is drawn on them. */
+.guide-iconography .guide-fine,
+.guide-iconography .guide-keys {
+  stroke: var(--grid);
+}
+
+/* The colours and the typography together, in two rows of two halves. The main colour is on one side of both.
+   Every box is a whole number of cells, the squares behind the characters, and a secondary colour is as wide as two of them. */
+.guide-identity {
+  --cell: calc(100vw / 32);
+  /* Half of the space on both sides of a box. */
+  --inset: var(--site-margin);
+
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template: 'main pairs' max(8 * var(--cell), 280px) 'letter others' var(--cell) 'letter scale' calc(12 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
+  padding: 0;
+
+  &[data-arrangement='right'] { grid-template-areas: 'pairs main' 'others letter' 'scale letter'; }
+}
+
+/* The secondary colours, as a strip right below the other colours. */
+.guide-others {
+  grid-area: others;
+  display: flex;
+}
+
+.guide-others > div {
+  flex: 1;
+}
+
+.guide-main {
+  grid-area: main;
+}
+
+.guide-pairs { grid-area: pairs; }
+.guide-letter { grid-area: letter; }
+.guide-scale { grid-area: scale; }
+
+.guide-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: clamp(16px, 1.7vw, 32px) var(--site-margin);
+}
+
+/* The name of the token, as on the home page, but larger. It stays at the top of the box, over both modes. */
+.guide-box b {
+  display: block;
+  margin-bottom: auto;
+  padding-bottom: 12px;
+  font-weight: 700;
+  font-size: calc(clamp(14px, 1.12vw, 18px) - 2px);
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.guide-pairs {
+  display: grid;
+  grid-template: 1fr 1fr / minmax(0, 1fr);
+}
+
+/* Mode Light fills the whole box of a colour, and Mode Dark is set into its bottom right corner, or the left one for the second
+   colour, so the steps alternate. So the texts of both stand on the
+   same line. The main colour runs on into the box of the letter. */
+.guide-main,
+.guide-pairs > div {
+  display: grid;
+  grid-template: 1fr 1fr / minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 0;
+
+  & > .guide-box { min-height: 0; }
+  & > .guide-box:first-child { grid-area: 1 / 1 / -1 / -1; }
+  & > .guide-box:last-child { grid-area: 2 / 2; }
+  /* Long values of Mode Light go on to a new line before they reach Mode Dark. */
+  & > .guide-box:first-child p { max-width: calc(50% - 10px); }
+}
+
+.guide-pairs > :first-child {
+  & > .guide-box:last-child { grid-area: 2 / 1; }
+  & > .guide-box:first-child p { margin-left: calc(50% + var(--inset)); }
+}
+
+/* The names of the modes. */
+.guide-box p:not(.guide-credit) > span:first-child {
+  font-weight: 700;
+  font-size: calc(1em + 1.33px);
+}
+
+.guide-letter {
+  display: flex;
+}
+
+.guide-letter > .guide-box {
+  flex: 1;
+  gap: 1vw;
+}
+
+.mosaic-letter {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.3;
+  scale: .9;
+}
+
+.guide-letter :is(.guide-credit, .guide-step) { color: #ffffffb8; }
+
+.guide-letter .guide-step {
+  & b { margin: 0; padding: 0; font-size: inherit; line-height: inherit; }
+
+  /* The letter needs the room there. */
+  @media (max-width: 719px) { display: none; }
+}
+
+.mosaic-letter rect {
+  fill: var(--main);
+}
+
+.mosaic-characters {
+  display: grid;
+  /* Smaller screens show fewer of the rows. */
+  grid-template: repeat(10, calc(var(--high, 13) * var(--cell) / var(--rows, 10))) / repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  height: calc(var(--high, 13) * var(--cell));
+  overflow: clip;
+  flex: none;
+  width: calc(4 * var(--cell));
+  font-size: calc(1.35vw - 1px);
+  line-height: 1;
+}
+
+.mosaic-characters > span {
+  display: grid;
+  place-items: center;
+  font: inherit;
+  letter-spacing: 0;
+
+  &[data-large] {
+    grid-area: span 2 / span 2;
+    font-size: calc(2.4em + 1.4px);
+  }
+
+  &[data-kind='main'] { background: var(--signal); color: var(--on-signal); }
+  &[data-kind='light'] { background: var(--light); color: var(--low); }
+  &[data-kind='low'] { background: var(--low); }
+  &[data-kind='tint'] { background: color-mix(in srgb, var(--light) var(--tone), transparent); }
+}
+
+/* The text styles. One word in the largest, and below it two letters in each of the others, in proportion to the word. */
+.guide-scale {
+  --wide: 50vw;
+  /* The size that the other styles are in proportion to, at most, as a part of that. */
+  --largest: .145;
+  --side: var(--site-margin);
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 2.4vw var(--side);
+}
+
+.guide-word {
+  margin-block: auto;
+  /* As wide as there is room for, whatever the word. */
+  font-size: calc(100cqi / var(--length) * var(--fit, 1));
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: var(--signal);
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), auto);
+  /* One group, and not spread over the whole width. */
+  justify-content: start;
+  column-gap: clamp(20px, 2.4vw, 44px);
+
+  /* The letters share one line, and so do their names. */
+  & > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 1.2vw;
+  }
+}
+
+.guide-step {
+  white-space: nowrap;
+
+  & b { font-weight: 700; }
+  & span { opacity: .72; }
+  & span:last-child { display: block; }
+}
+
+.guide-steps .guide-step > * { display: block; }
+
+.guide-sample {
+  align-self: baseline;
+  font-size: calc(min(calc(100cqi / var(--length)), calc(var(--wide) * var(--largest))) * var(--part));
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+@media (max-width: 1279px) {
+  .guide-identity { --inset: 24px; }
+
+  .guide-box {
+    padding-inline: 24px;
+  }
+
+  .guide-scale {
+    --side: 24px;
+  }
+}
+
+/* Laptops and up have room for larger boxes. */
+@media (min-width: 1140px) {
+  .guide-identity {
+    /* The 13 rows of the typography are 168px higher together. */
+    --row: calc(var(--cell) + 168px / 13);
+
+    grid-template-rows: calc(7 * var(--cell) + 144px) var(--row) calc(12 * var(--row));
+  }
+
+  .mosaic-characters {
+    --cell: var(--row);
+  }
+
+  .guide-scale { --largest: .2; }
+}
+
+@media (max-width: 1139px) {
+  .module-picture { display: none; }
+
+  .guide-scale {
+    --largest: .115;
+
+    padding-block: 20px;
+  }
+
+  .guide-steps { column-gap: 12px; }
+}
+
+/* Tablets: the letter with its characters and the text styles each take the whole width. */
+@media (max-width: 959px) {
+  .guide-identity {
+    --inset: 16px;
+    --cell: calc(100vw / 16);
+
+    grid-template-rows: max(5 * var(--cell), 272px) calc(var(--cell) / 2) calc(7 * var(--cell)) minmax(calc(7.5 * var(--cell)), auto);
+    grid-template-areas: 'main pairs' 'main others' 'letter letter' 'scale scale';
+  }
+
+  .guide-identity[data-arrangement='right'] {
+    grid-template-areas: 'pairs main' 'others main' 'letter letter' 'scale scale';
+  }
+
+  .guide-box {
+    padding-inline: 16px;
+  }
+
+  .mosaic-characters {
+    --high: 7;
+    --rows: 5;
+
+    font-size: calc(2.2vw - 1px);
+  }
+
+  .guide-scale {
+    --wide: 100vw;
+    --largest: .085;
+
+    padding-block: 32px;
+  }
+
+  .guide-steps { column-gap: 24px; }
+}
+
+@media (max-width: 719px) {
+  .guide-identity {
+    --inset: calc((var(--site-margin) + 8px) / 2);
+    --cell: calc(100vw / 8);
+
+    /* The secondary colours follow the main ones, away from the icons. */
+    grid-template: 'main' auto 'letter' auto 'pairs' auto 'others' calc(var(--cell) / 2) 'scale' auto / minmax(0, 1fr) !important;
+  }
+
+  .guide-box {
+    padding-inline: var(--site-margin);
+  }
+
+  .guide-main {
+    /* As tall as an image. */
+    grid-template-rows: calc(2 * var(--cell)) calc(2.5 * var(--cell));
+  }
+
+  .guide-pairs > div {
+    grid-template-rows: repeat(2, max(1.75 * var(--cell), 78px));
+  }
+
+  .guide-main .guide-box,
+  .guide-pairs .guide-box {
+    padding-block: 18px;
+    padding-right: 8px;
+  }
+
+  .guide-box b {
+    line-height: 20px;
+  }
+
+  .guide-letter {
+    height: calc(5 * var(--cell));
+  }
+
+  .guide-letter > .guide-box {
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .mosaic-characters {
+    --high: 5;
+    --rows: 4;
+
+    font-size: calc(4.4vw - 1px);
+  }
+
+  .guide-scale {
+    --wide: 100vw;
+    --largest: .17;
+    --side: var(--site-margin);
+
+    gap: 36px;
+    padding-block: 44px;
+  }
+
+  /* The word above has the part of the name that they share. */
+  .guide-steps {
+    grid-template-columns: repeat(4, auto);
+    column-gap: 10px;
+
+    /* There is only room for four. */
+    & > :nth-child(2):nth-last-child(4) { display: none; }
+
+    & .guide-step > span:first-child { display: none; }
+
+    @media (max-width: 359px) {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 24px;
+    }
+  }
+
+  .guide-steps[data-tight] {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 24px;
+  }
+}
+
+/* Iconography, on one colour. */
+.guide-iconography {
+  grid-column: 1 / -1;
+  display: grid;
+  --size: calc(5vw - 6px);
+  --side: max(var(--site-margin), 7.5vw);
+  --between: calc(7vw - 32px);
+  /* The width of the construction. */
+  --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12);
+
+  /* How much wider the drawing is than that, so it stands out next to the icons. */
+  --more: 0px;
+
+  @media (min-width: 1140px) {
+    --size: calc(5.6vw - 8px);
+  }
+
+  @media (min-width: 1280px) {
+    --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12 + 40px);
+    --more: 64px;
+  }
+
+  grid-template-columns: calc(var(--column) + var(--more)) auto;
+  place-content: center;
+  gap: max(var(--between), 9vw);
+  /* As tall as the images of the project. */
+  aspect-ratio: 16 / 9;
+  padding: 3vw var(--side);
+}
+
+.guide-iconography svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--weight);
+  stroke-linecap: var(--cap);
+  stroke-linejoin: var(--join);
+}
+
+.guide-construction .guide-fine {
+  stroke-width: .06;
+  opacity: .07;
+}
+
+.guide-construction .guide-keys {
+  stroke-width: .1;
+  opacity: .15;
+}
+
+.guide-construction .guide-center {
+  stroke: var(--behind);
+  stroke-width: .16;
+  stroke-dasharray: .8 .7;
+}
+
+.guide-construction {
+  position: relative;
+}
+
+/* The callouts are neutral, so they do not read as part of the icon. */
+.guide-callouts {
+  stroke: var(--grid);
+  opacity: .64;
+}
+
+.guide-callouts * {
+  stroke-width: var(--line);
+  stroke-linecap: butt;
+  vector-effect: non-scaling-stroke;
+}
+
+.guide-construction p {
+  position: absolute;
+  padding-inline: 6px;
+  font: var(--font-label);
+  white-space: nowrap;
+  translate: 0 -50%;
+
+  &[data-side='left'] {
+    text-align: right;
+    translate: -100% -50%;
+  }
+
+  /* One word on each line where the drawing is too small for both. */
+  @media (max-width: 359px) {
+    width: min-content;
+    white-space: normal;
+  }
+}
+
+.guide-icons {
+  display: grid;
+  /* As tall as the square around the construction was before it got wider, and centred on it. The icons have some room around them on their own grid. */
+  --inset: calc(var(--size) * -.1);
+
+  /* As wide as it is tall, so the icons stand on the corners of perfect squares. */
+  grid-template-columns: repeat(4, var(--size));
+  place-content: space-between;
+  align-self: start;
+  width: calc(var(--frame) * var(--column) - 2 * var(--inset));
+  aspect-ratio: 1;
+  margin-top: calc(var(--frame-top) * (var(--column) + var(--more)) + var(--frame) * var(--more) / 2 + var(--inset));
+  gap: 20px;
+}
+
+.guide-icons li {
+  position: relative;
+}
+
+.guide-icons svg {
+  width: var(--size);
+  /* Finer than the large one next to them, unless the icons of the brand are that fine already. */
+  stroke-width: calc(var(--weight) * var(--fine));
+  margin-inline: auto;
+}
+
+.guide-icons .guide-solid {
+  fill: currentColor;
+  fill-rule: evenodd;
+  /* A line in the colour of the background takes a little off both edges. */
+  stroke: var(--behind);
+  stroke-width: var(--trim);
+}
+
+/* The icons stand alone. Screen readers still get their names. */
+.guide-icons span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.guide .guide-accent {
+  stroke: var(--accent);
+}
+
+.guide-icons [data-signal] {
+  stroke: var(--signal);
+}
+
+/* The foundations on reels, next to the components they make. */
+.guide-reels { grid-column: 1 / -1; }
+
+.reels {
+  --unit: calc(min(100vw, 1680px) / 1440);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  height: min(58vw, 980px);
+  overflow: hidden;
+}
+
+.reels svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  overflow: visible;
+}
+
+.reels-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: 0;
+  background: #111;
+}
+
+.reel {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reel:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
+}
+
+.reel > span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+}
+
+.reel > span > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #161616;
+  color: #e8e8e8;
+  line-height: 1;
+  opacity: .22;
+  transition: opacity 450ms;
+}
+
+.reel > span > [data-on] {
+  background: #242424;
+  opacity: 1;
+}
+
+.reel b { font-size: clamp(34px, 3.6vw, 60px); }
+.reel svg { width: 44%; }
+
+.reels-sheet {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  min-height: 0;
+}
+
+.reel-tile {
+  --back: var(--behind);
+  --ink: var(--front);
+  --strong: var(--main);
+  --over: var(--on);
+  --quiet: color-mix(in srgb, var(--ink) 20%, var(--back));
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: var(--back);
+  color: var(--ink);
+  font: var(--text) calc(17 * var(--unit))/1.2 var(--family);
+}
+
+.reel-tile,
+.reel-tile * {
+  transition: background-color 500ms, color 500ms, border-color 500ms, border-radius 500ms, stroke 500ms;
+}
+
+.reel-tile[data-look^='card'] { --back: color-mix(in srgb, var(--front) 10%, var(--behind)); }
+
+.reel-tile[data-look^='main'] {
+  --back: var(--main);
+  --ink: var(--on);
+  --strong: var(--on);
+  --over: var(--main);
+}
+
+.reel-tile[data-look='light'] {
+  --back: var(--light-behind);
+  --ink: var(--behind);
+  --strong: var(--light-main);
+  --over: var(--light-on);
+}
+
+.reel-tile [data-icon] {
+  stroke-width: var(--stroke);
+  stroke-linecap: var(--cap);
+}
+
+.reel-tile[data-look='main icon'] svg { width: calc(132 * var(--unit)); }
+
+.reel-tile[data-look='card large'] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  grid-area: span 2 / span 2;
+  padding: calc(44 * var(--unit)) calc(48 * var(--unit));
+  font-size: calc(24 * var(--unit));
+}
+
+.reel-tile > p {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--unit));
+}
+
+.reel-tile > p svg { width: calc(46 * var(--unit)); }
+
+.reel-tile > div {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.reel-tile > div > b {
+  font-size: calc(168 * var(--unit));
+  font-weight: var(--display);
+  line-height: .8;
+}
+
+.reel-dial {
+  width: 82%;
+  stroke-width: 20;
+  stroke-linecap: var(--ends);
+}
+
+.reels .reel-dial path { stroke: var(--quiet); }
+.reels .reel-dial path + path { stroke: var(--strong); }
+
+.reel-dial + b {
+  position: absolute;
+  bottom: 11%;
+}
+
+.reel-button,
+.reel-box {
+  --round: min(var(--corner) * 1px, 27 * var(--unit));
+  width: calc(176 * var(--unit));
+  height: calc(54 * var(--unit));
+  border-radius: var(--round);
+}
+
+.reel-button {
+  display: grid;
+  place-items: center;
+  background: var(--strong);
+  color: var(--over);
+}
+
+[data-look='card large'] .reel-button {
+  --round: min(var(--corner) * 1px, 37 * var(--unit));
+  width: 100%;
+  height: calc(74 * var(--unit));
+}
+
+.reel-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--quiet);
+}
+
+.reel-box > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(54 * var(--unit));
+  height: calc(54 * var(--unit));
+  border-radius: var(--round);
+  background: var(--strong);
+  color: var(--over);
+  font-style: normal;
+}
+
+.reel-select {
+  border: var(--line) solid var(--quiet);
+  padding-left: calc(20 * var(--unit));
+  background: none;
+}
+
+.reel-select > i { margin: calc(-1 * var(--line)); }
+
+.reel-select svg {
+  width: 42%;
+  stroke-width: 2;
+}
+
+.reel-tabs { width: calc(190 * var(--unit)); }
+.reel-tabs > i { width: 33.33%; }
+.reel-tabs svg { width: calc(28 * var(--unit)); }
+
+.reel-tabs > i:not(:nth-child(2)),
+.reel-stepper > i {
+  background: none;
+  color: var(--ink);
+}
+
+.reel-stepper > i { font-size: calc(24 * var(--unit)); }
+
+.reel-switch {
+  justify-content: flex-end;
+  width: calc(112 * var(--unit));
+}
+
+.reel-range {
+  position: relative;
+  width: calc(176 * var(--unit));
+  height: calc(12 * var(--unit));
+  border-radius: calc(var(--corner) * 1px);
+  background: linear-gradient(90deg, var(--strong) 62%, var(--quiet) 62%);
+}
+
+.reel-range > i {
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  width: calc(38 * var(--unit));
+  height: calc(38 * var(--unit));
+  border-radius: calc(var(--corner) * 1px);
+  background: var(--ink);
+  translate: -50% -50%;
+}
+
+.reel-list {
+  display: grid;
+  gap: calc(16 * var(--unit));
+  width: calc(184 * var(--unit));
+}
+
+.reel-list > span {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--unit));
+  white-space: nowrap;
+}
+
+.reel-list > span:not(:last-child) {
+  border-bottom: var(--line) solid var(--quiet);
+  padding-bottom: calc(16 * var(--unit));
+}
+
+.reel-list svg { width: calc(30 * var(--unit)); }
+
+@media (max-width: 819px) {
+  .reels {
+    --unit: .21vw;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  /* Three whole stops, as they are square and a quarter of the screen wide. */
+  .reels-strip { height: 75vw; }
+  .reel b { font-size: 9.8vw; }
+
+  .reels-sheet {
+    grid-template: none / repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 34vw;
+  }
+
+  .reel-tile[data-look='card large'] {
+    --unit: .19vw;
+    grid-row: span 3;
+  }
+
+  /* Two fewer, so that the sheet still fits a screen. */
+  .reel-tile:nth-child(n + 8) { display: none; }
+  .reel-list { --unit: .165vw; }
+}
+
+/* The components on one background. On the left the most telling one, the corners and the shadows, and next to them the small ones. */
+/* Components made with the brand. It is never wider than its largest size, but its grid is. */
+.guide-matrix {
+  overflow: clip;
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.guide-matrix-view { height: min(48.4vw, 696px); }
+
+.guide-matrix-view svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.matrix-grid,
+.matrix-line {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.matrix-grid { stroke-opacity: .14; }
+
+.matrix-line {
+  stroke-width: 1.5px;
+  stroke-opacity: .5;
+}
+
+@media (max-width: 999px) {
+  .guide-matrix-view { height: 54vw; }
+}
+
+@media (max-width: 719px) {
+  .guide-matrix-view { height: 106vw; }
+}
+
+/* Components with a drawing each. The lines between the rows run over the whole screen, and those between the columns are only between them. */
+.pieces {
+  --columns: 4;
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--site-margin);
+
+  --line-color: color-mix(in srgb, var(--ink) 14%, transparent);
+
+  &,
+  > div { position: relative; }
+
+  &::after,
+  > div::before {
+    content: '';
+    position: absolute;
+    inset: 0 -100vw auto;
+    border-top: 1px solid var(--line-color);
+  }
+
+  > div:not(:nth-child(4n + 1)) { box-shadow: -1px 0 var(--line-color); }
+
+  &::after { inset-block: auto 0; }
+
+  > div:not(:nth-of-type(4n + 1))::before { display: none; }
+
+  > div > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Larger in a small box. */
+  @media (max-width: 1139px) {
+    > div > svg { transform: scale(1.16); }
+  }
+
+  @media (max-width: 719px) {
+    /* Four rows of three that move sideways, so the words are large enough to read. */
+    --columns: 3;
+
+    grid-template-columns: repeat(var(--columns), 78vw);
+    grid-auto-rows: 120px;
+    /* As wide as the screen, with a part of the next column in sight. */
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--line-color);
+
+    &::-webkit-scrollbar { display: none; }
+
+    &::after,
+    > div:nth-of-type(n)::before { display: none; }
+
+    > div:nth-child(n) {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-top: 1px solid var(--line-color);
+      box-shadow: none;
+      scroll-snap-align: center;
+    }
+
+    > div:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line-color); }
+
+    > div > svg { transform: none; }
+  }
+}
+
+/* With a component of its own, the icons, the matrix and that component share one background. Then the space between each of them is the
+   same one as below a ruler, counted from the drawing, the lines and the card. On phones it already is even. */
+@media (min-width: 720px) {
+  .guide-iconography[data-joined] {
+    aspect-ratio: auto;
+    /* Without what the drawing leaves free below its frame. */
+    padding-block: var(--ruler-end) calc(var(--ruler-end) - (var(--column) + var(--more)) * (58 / 54 - var(--frame) - var(--frame-top)));
+  }
+
+  /* The lines at the top and the bottom are its edges. */
+  .guide-matrix[data-joined] {
+    overflow: clip;
+    padding-block: 1px;
+
+    .guide-matrix-view { margin-block: calc(min(48.4vw, 696px) * -.1); }
+
+    @media (max-width: 999px) {
+      .guide-matrix-view { margin-block: -5.4vw; }
+    }
+
+    & + .state { padding-top: calc(var(--ruler-end) - var(--height) * (var(--stage) - .6) / 2); }
+
+    /* Up to the callouts above the card. */
+    @media (max-width: 960px) {
+      & + .state { padding-top: 40px; }
+    }
+  }
+}
+
+.guide-components {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 64px;
+  padding: clamp(48px, 6vw, 112px) max(var(--site-margin), 5vw);
+}
+
+/* The page layouts of ECO open its section, before the sheet. */
+.guide-layouts {
+  padding: clamp(16px, 2vw, 40px) max(var(--site-margin), 5vw) clamp(48px, 6vw, 112px);
+}
+
+.guide-components > .kit {
+  container-type: inline-size;
+}
+
+/* The corners and the shadows, on one line below everything. */
+.guide-looks {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 32px 24px;
+}
+
+.guide-looks li > i,
+.guide-looks li > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 12px;
+}
+
+.guide-looks li > i {
+  border: var(--line) solid currentColor;
+  background: var(--surface);
+}
+
+.guide-looks li > svg {
+  overflow: visible;
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+
+.guide-looks svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.guide-looks [data-shadow] > i {
+  border-color: transparent;
+  background: color-mix(in srgb, currentColor 14%, var(--surface));
+}
+
+/* The basic components, plain and the same on every project. */
+.kit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  gap: 24px;
+  color: var(--ink);
+}
+
+.kit > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kit > [data-wide] { grid-column: 1 / -1; }
+
+.kit span,
+.kit b {
+  color: inherit;
+  font: 500 14px/20px var(--text), sans-serif;
+  letter-spacing: 0;
+}
+
+.kit b {
+  font-weight: var(--strong);
+}
+
+.kit svg {
+  width: 24px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: var(--cap);
+  stroke-linejoin: var(--join);
+}
+
+.kit .kit-icon {
+  width: 32px;
+  stroke-width: var(--weight);
+}
+
+.kit .kit-button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding-inline: 20px;
+  border: var(--line) solid var(--main);
+  border-radius: var(--button);
+  color: var(--main-text);
+  font-family: var(--title);
+  font-weight: 700;
+  text-transform: var(--case);
+  white-space: nowrap;
+}
+
+.kit .kit-button[data-kind='small'] {
+  height: 36px;
+  border: 0;
+  border-radius: var(--card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 13px;
+}
+
+.kit .kit-box {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: var(--line) solid var(--main);
+  border-radius: var(--field);
+}
+
+.kit .kit-box[data-on] {
+  background: var(--main);
+  color: var(--on-main);
+}
+
+.kit .kit-box[data-kind='radio'] {
+  border-radius: 99px;
+  background: none;
+}
+
+.kit-box i {
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--main);
+}
+
+.kit-switch {
+  position: relative;
+  width: 40px;
+  height: 16px;
+  border-radius: var(--button);
+  background: var(--off);
+}
+
+.kit-switch i {
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--button);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #0000004d;
+}
+
+.kit-switch[data-on] {
+  background: color-mix(in srgb, var(--main) 40%, transparent);
+}
+
+.kit-switch[data-on] i {
+  left: 18px;
+  background: var(--main);
+}
+
+.kit .kit-tag {
+  padding: 3px 12px;
+  border: 1px solid var(--muted);
+  border-radius: var(--button);
+  color: var(--muted);
+  font-family: var(--title);
+  font-size: 12px;
+  text-transform: var(--case);
+  white-space: nowrap;
+}
+
+.kit .kit-count {
+  min-width: 28px;
+  padding-inline: 6px;
+  border-radius: var(--button);
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: var(--strong);
+  font-size: 13px;
+  line-height: 28px;
+  text-align: center;
+}
+
+.kit .kit-tip {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: var(--card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.kit-tip::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+
+.kit .kit-tip > * {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.kit .kit-tip span,
+.kit .kit-rows span span {
+  color: var(--muted);
+}
+
+.kit > div:has(> .kit-menu, > .kit-card) {
+  align-items: stretch;
+}
+
+.kit .kit-menu,
+.kit .kit-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 224px;
+  overflow: hidden;
+  border-radius: var(--card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.kit .kit-menu {
+  background: var(--menu);
+  color: var(--menu-ink);
+}
+
+.kit .kit-menu > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 14px;
+  font-weight: 500;
+  text-transform: var(--case);
+}
+
+.kit .kit-menu [data-on] {
+  background: var(--menu-on);
+  color: var(--menu-on-ink);
+  font-weight: var(--strong);
+}
+
+.kit .kit-reading {
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.kit .kit-reading > b {
+  max-width: 14em;
+  font-size: 13px;
+  line-height: 16px;
+  text-transform: var(--case);
+}
+
+.kit .kit-reading > span:first-of-type {
+  font-family: var(--title);
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 1;
+}
+
+.kit .kit-reading svg {
+  width: 100%;
+  max-width: 160px;
+  stroke: none;
+}
+
+.kit .kit-rows > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 14px 8px;
+}
+
+.kit .kit-rows > span + span {
+  border-top: 1px solid var(--off);
+}
+
+.kit-rows i {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--button);
+}
+
+.kit .kit-rows b {
+  display: block;
+  color: var(--ink);
+}
+
+.kit .kit-rows span span {
+  font-size: 13px;
+}
+
+.kit-rows svg {
+  margin-left: auto;
+  color: var(--main);
+}
+
+/* The component of the business. */
+.kit .kit-chart,
+.kit .kit-heat {
+  gap: 20px;
+  padding: 20px 24px;
+  overflow: visible;
+}
+
+.kit .kit-chart > b,
+.kit .kit-heat > b {
+  font-size: 13px;
+  text-transform: var(--case);
+}
+
+.kit-plot {
+  position: relative;
+  flex: 1;
+  min-height: 190px;
+  margin: 34px 0 24px;
+}
+
+.kit .kit-step {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: 1px solid var(--off);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Courses on their dates. */
+.kit .kit-schedule {
+  display: grid;
+  padding: 20px 24px 8px;
+}
+
+.kit .kit-schedule > span {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto 7em;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 13px 0;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.kit .kit-schedule > span + span {
+  border-top: 1px solid var(--off);
+}
+
+.kit .kit-schedule b {
+  color: var(--main-text);
+  font-size: 22px;
+}
+
+.kit .kit-schedule > span > span {
+  color: var(--muted);
+}
+
+.kit .kit-schedule > span > span:nth-child(2) {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Fabrics side by side, one of them picked. */
+.kit .kit-fabrics {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 18px;
+  padding: 20px 24px 24px;
+}
+
+.kit .kit-fabrics > span {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kit .kit-fabrics i {
+  min-height: 88px;
+}
+
+.kit .kit-fabrics [data-on] {
+  outline: 2px solid var(--main);
+  outline-offset: 3px;
+}
+
+/* A brand pattern across the whole row. */
+.kit .kit-pattern {
+  height: 300px;
+  min-height: 0;
+  padding: 0;
+}
+
+.kit .kit-pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kit-bars {
+  position: absolute;
+  inset: 0 0 0 36px;
+  display: flex !important;
+  gap: 3%;
+}
+
+.kit-bars > span {
+  position: relative;
+  display: flex !important;
+  flex: 1;
+  align-items: flex-end;
+}
+
+.kit-bars > span > i {
+  position: relative;
+  width: 100%;
+  border-radius: var(--card) var(--card) 0 0;
+  background: color-mix(in srgb, var(--main) 55%, var(--surface));
+}
+
+.kit-bars [data-on] > i {
+  background: var(--main);
+}
+
+.kit .kit-bars > span > span {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: -8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.kit .kit-bars [data-on] > span {
+  color: var(--ink);
+}
+
+.kit .kit-bars .kit-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+}
+
+.kit-bars .kit-tip::after {
+  right: 6px;
+  left: auto;
+}
+
+.kit .kit-heat {
+  min-height: 0;
+  gap: 0;
+}
+
+.kit-heat-values {
+  position: relative;
+  margin-top: auto;
+  height: 96px;
+}
+
+.kit .kit-heat-values > span {
+  position: absolute;
+  bottom: 18px;
+  font-family: var(--title);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50%;
+}
+
+.kit .kit-heat-values > span span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.kit-heat-scale {
+  display: flex !important;
+}
+
+.kit-heat-scale i {
+  position: relative;
+  flex: 1;
+  height: 18px;
+}
+
+.kit-heat-scale i:first-child { border-radius: var(--button) 0 0 var(--button); }
+.kit-heat-scale i:last-child { border-radius: 0 var(--button) var(--button) 0; }
+
+.kit-heat-scale [data-on]::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+.kit-heat-steps {
+  display: flex !important;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.kit-heat-steps i {
+  width: 1px;
+  height: 6px;
+  background: var(--off);
+}
+
+.kit-heat-steps [data-long] {
+  height: 12px;
+  background: var(--muted);
+}
+
+/* Next to the edge, the limit lines up with the end of the scale. */
+@container (max-width: 700px) {
+  .kit .kit-heat-values > :last-child {
+    right: 0;
+    left: auto !important;
+    text-align: right;
+    translate: none;
+  }
+
+  .kit .kit-heat-values > :last-child span {
+    text-align: right;
+  }
+}
+
+/* On phones the longest scale and the months need less. */
+@container (max-width: 480px) {
+  .kit .kit-heat-values > span {
+    font-size: 34px;
+  }
+
+  .kit-bars > :nth-child(odd) > span {
+    display: none;
+  }
+}
+
+/* Where the columns are narrow, the longest names get a little tighter. */
+@container (max-width: 700px) {
+  .kit > div {
+    gap: 8px;
+  }
+
+  .kit .kit-button {
+    padding-inline: 14px;
+  }
+
+  .kit .kit-tag {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+
+  .kit .kit-count {
+    min-width: 24px;
+    padding-inline: 4px;
+    line-height: 24px;
+  }
+
+  .kit .kit-rows b {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1139px) {
+  .guide-components {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 719px) {
+  .kit .kit-schedule > span {
+    grid-template-columns: 1.6em minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+
+  .kit .kit-schedule > span > span:last-child {
+    display: none;
+  }
+
+  .kit .kit-fabrics > span {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .kit .kit-pattern {
+    height: auto;
+  }
+
+  .module-sheet {
+    --part: 100cqw;
+    --tall: 40cqw;
+
+    grid-template-columns: var(--part);
+  }
+
+  /* There is no room for four next to the label. */
+  .module-list > :last-child { display: none; }
+
+  .kit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .kit > :first-child,
+  .kit > :nth-child(n + 4) { grid-column: 1 / -1; }
+
+  .guide-looks {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 16px;
+  }
+
+  .guide-tile {
+    padding: 20px var(--site-margin);
+  }
+
+  .guide-identity {
+    padding: 0;
+  }
+
+  .guide-icons {
+    /* As wide as the square around the construction. */
+    --inset: 0px;
+
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  .guide-iconography {
+    --size: 36px;
+    --column: calc((100vw - 2 * var(--site-margin)) * .7);
+
+    grid-template-columns: 1fr;
+    gap: 24px;
+    aspect-ratio: auto;
+    padding: 24px var(--site-margin) 24px;
+  }
+
+  .guide-construction {
+    width: var(--column);
+    margin-inline: auto;
+  }
+}
+
+
+/* Lettering.tsx: a text drawn as outlines. It stands on the line of the text, as high as a capital. */
+.lettering {
+  display: inline-block;
+  height: .7em;
+  overflow: visible;
+  vertical-align: baseline;
+  fill: currentColor;
+}
+
+/* StateCard.tsx: one component of the project, with its states on a ruler. */
+.state {
+  /* All of it fits in the screen, so the ruler is always next to the card. */
+  --height: clamp(640px, 76svh, 720px);
+  /* How much of that the card has, with the room above and below it. */
+  --stage: .74;
+
+  @media (min-width: 1140px) {
+    --height: clamp(500px, 86svh, 860px);
+    --stage: .84;
+  }
+
+  --ease: cubic-bezier(.65, 0, .2, 1);
+
+  --quiet: #a39c9c;
+  --lead: #8f8888;
+  --ruler-on: var(--ink);
+  --ruler-name: var(--quiet);
+  --ruler-rest: color-mix(in srgb, var(--quiet) 55%, var(--ground));
+
+  grid-column: 1 / -1;
+  overflow: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font: 500 12px / 16px 'Martian Mono', monospace;
+  letter-spacing: -.02em;
+}
+
+.state-stage {
+  display: grid;
+  place-items: center;
+  height: calc(var(--height) * var(--stage));
+}
+
+/* Every size is in units of the original drawing, which is 557 wide. A pixel of a text style is 1.35 of them, which is its real size on a
+   screen of 800 high, and it gets smaller with the card. */
+.state-card {
+  --unit: calc(var(--height) * .6 / 552);
+  --pixel: calc(1.35 * var(--unit));
+  /* The same on every side of the card and of its head, up to the capitals, the icon and the buttons. */
+  --pad: calc(44 * var(--unit));
+
+  position: relative;
+  width: calc(557 * var(--unit));
+  height: calc(552 * var(--unit));
+}
+
+.state-box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--corner);
+  background: var(--card);
+  box-shadow: 0 2px 8px #00000080;
+  font-family: var(--font);
+  letter-spacing: 0;
+  text-align: center;
+  transition: box-shadow 700ms var(--ease);
+
+  > * {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+}
+
+.state-card[data-alert] .state-box {
+  box-shadow: 0 calc(28 * var(--unit)) calc(56 * var(--unit)) #000000b3;
+}
+
+.state-head {
+  top: 0;
+  height: calc(182 * var(--unit));
+  background: var(--main);
+  color: var(--ground);
+  translate: 0 -104%;
+  transition: translate 700ms var(--ease);
+
+  > svg {
+    position: absolute;
+    top: var(--pad);
+    left: calc(50% - 26 * var(--unit));
+    width: calc(52 * var(--unit));
+    height: calc(52 * var(--unit));
+  }
+
+  > svg circle { fill: currentColor; }
+
+  > svg path {
+    fill: none;
+    stroke: var(--main);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  strong {
+    position: absolute;
+    inset: calc(101 * var(--unit)) 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: calc(14 * var(--unit));
+    font: var(--heading-weight) calc(var(--heading) * var(--pixel)) / 1.2 var(--font);
+    text-transform: uppercase;
+    /* As dim as it can be and still read well on the colour. */
+    color: color-mix(in srgb, var(--ground) 80%, var(--main));
+    white-space: nowrap;
+
+    /* Empty, so the text stays in the middle. */
+    &::before { content: ''; }
+
+    i {
+      align-self: center;
+      height: var(--line);
+      background: var(--ground);
+    }
+  }
+}
+
+.state-name {
+  top: calc(38 * var(--unit));
+  font-size: calc(var(--body) * var(--pixel));
+  font-weight: var(--body-weight);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.state-value {
+  top: calc(189 * var(--unit));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: calc(14 * var(--unit));
+  font-size: calc(var(--display) * var(--pixel));
+  font-weight: var(--display-weight);
+  line-height: 1;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  transition: translate 700ms var(--ease);
+}
+
+/* The part of a callout inside the card. */
+.state-value i,
+.state-message i {
+  height: var(--line);
+  background: var(--lead);
+}
+
+.state-value i {
+  align-self: center;
+  translate: 0 calc(2 * var(--unit));
+}
+
+/* Empty, so the text stays in the middle. */
+.state-message::before { content: ''; }
+
+.state-message i {
+  order: 1;
+  align-self: center;
+}
+
+.state-scale {
+  top: calc(306 * var(--unit));
+  height: calc(24 * var(--unit));
+  transition: translate 700ms var(--ease);
+
+  p {
+    display: flex;
+    width: calc(265 * var(--unit));
+    height: 100%;
+    margin: auto;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  i { flex: 1; }
+
+  svg {
+    position: absolute;
+    top: calc(29 * var(--unit));
+    left: calc(133 * var(--unit));
+    width: calc(26 * var(--unit));
+    height: calc(13 * var(--unit));
+    fill: currentColor;
+    translate: calc((var(--mark) + .5) * 53 * var(--unit)) 0;
+    transition: translate 700ms var(--ease);
+  }
+}
+
+.state-card[data-alert] {
+  .state-head { translate: none; }
+  .state-value { translate: 0 calc(23 * var(--unit)); }
+  .state-scale { translate: 0 calc(23 * var(--unit)); }
+}
+
+/* The buttons of the card, one filled and one with an outline. */
+:is(.state-action, .state-done) b {
+  display: inline-block;
+  border-radius: 99px;
+  font-size: max(12px, var(--action) * var(--pixel));
+  font-weight: var(--action-weight);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* The line of the callout goes from the button to the edge of the card. */
+.state-action {
+  bottom: var(--pad);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: calc(14 * var(--unit));
+
+  &::before { content: ''; }
+
+  i {
+    height: var(--line);
+    background: var(--lead);
+  }
+
+  b {
+    padding: calc(17 * var(--unit)) calc(38 * var(--unit));
+    background: var(--ground);
+    box-shadow: 0 1px 4px #0000004d;
+  }
+}
+
+.state-message {
+  top: calc(387 * var(--unit));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: calc(14 * var(--unit));
+  font-size: calc(var(--body) * var(--pixel));
+  font-weight: var(--body-weight);
+  line-height: calc(29 * var(--unit));
+}
+
+.state-done {
+  bottom: var(--pad);
+  padding-right: var(--pad);
+  text-align: right;
+
+  b {
+    vertical-align: top;
+    padding: calc(10 * var(--unit)) calc(26 * var(--unit));
+    border: var(--line) solid var(--lead);
+  }
+}
+
+:is(.state-name, .state-action, .state-message, .state-done, .state-note) {
+  transition: opacity 350ms;
+}
+
+.state-card[data-alert] :is(.state-name, .state-action, .state-note[data-for='action']),
+.state-card:not([data-alert]) :is(.state-message, .state-done, .state-note:is([data-for^='main'], [data-for='icon'], [data-for='heading'], [data-for='message'])) {
+  opacity: 0;
+}
+
+.state-card[data-alert] :is(.state-message, .state-done, .state-note) {
+  transition-delay: 350ms;
+}
+
+/* The callouts: a token at the end of a line from the part that it is for. */
+.state-note {
+  --out: clamp(56px, 7vw, 130px);
+
+  position: absolute;
+  top: calc(var(--y) * var(--unit) - 8px);
+  white-space: nowrap;
+
+  small {
+    display: block;
+    font-size: inherit;
+    font-weight: 400;
+    color: var(--quiet);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(8px - var(--line) / 2);
+    width: var(--out);
+    height: var(--line);
+    background: var(--lead);
+  }
+
+  &[data-side='left'] {
+    right: calc(100% + var(--out) + 14px);
+    text-align: right;
+  }
+
+  &[data-side='left']::before { left: calc(100% + 14px); }
+  &[data-side='right'] { left: calc(100% + var(--out) + 14px); }
+  &[data-side='right']::before { right: calc(100% + 14px); }
+
+  &[data-for='main'] { --y: 97; }
+  &[data-for='surface'] { --y: 380; }
+  &[data-for='ground'] { --y: 500; }
+  &[data-for='heading'] { --y: 124; }
+  &[data-for='surface-right'] { display: none; }
+  &[data-for='action'] { --y: 480; }
+  &[data-for='icon'] { --y: 70; }
+  &[data-for='message'] { --y: 416; }
+
+  &[data-for='value'] {
+    --y: 243;
+
+    transition: top 700ms var(--ease);
+  }
+
+  /* This one is for the background, so it does not go up to the card. */
+  &[data-for='ground']::before { width: calc(var(--out) * .45); }
+
+  /* From the icon to the edge of the card, over the head. */
+  &[data-for='icon']::after {
+    content: '';
+    position: absolute;
+    top: calc(8px - var(--line) / 2);
+    right: calc(100% + 14px + var(--out));
+    width: calc(251 * var(--unit));
+    height: var(--line);
+    background: var(--ground);
+  }
+}
+
+.state-card[data-alert] .state-note[data-for='value'] { --y: 266; }
+
+/* SpecimenCard.tsx: the same, for a component that is drawn. */
+.state-box[data-bare] {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.state-box > svg {
+  height: 100%;
+  overflow: visible;
+  text-align: start;
+}
+
+.state-note[data-free] {
+  &[data-off] { opacity: 0; }
+  /* This one is for the background, so it does not go up to the card. */
+  &[data-short]::before { width: calc(var(--out) * .45); }
+
+  /* The part of the line over the card. */
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(8px - var(--line) / 2);
+    width: calc(var(--into) * var(--unit));
+    height: var(--line);
+    background: var(--lead);
+  }
+
+  &[data-over]::after { background: var(--ground); }
+  &[data-side='left']::after { left: calc(100% + 14px + var(--out)); }
+  &[data-side='right']::after { right: calc(100% + 14px + var(--out)); }
+}
+
+/* The states. */
+.state-row {
+  max-width: 738px;
+  margin: auto;
+  padding: 0 8px var(--ruler-end);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  .ruler::after, .ruler > i { transition: clip-path 600ms var(--ease), left 600ms var(--ease), background-color 200ms ease-out; }
+  .state[data-held] & .ruler::after, .state[data-held] & .ruler > i { transition: none; }
+}
+
+/* On narrow screens the callouts go above and below the card, and only the ones that fit. */
+@media (max-width: 960px) {
+  .state-stage {
+    height: auto;
+    padding: 76px 0 72px;
+  }
+
+  .state-card { --unit: min(var(--height) * .4 / 552, .136vw); }
+
+  .state-note {
+    top: calc(100% + 30px);
+
+    &:is([data-for='ground'], [data-for='surface'], [data-for='heading'], [data-for='message'], [data-for='action']) { display: none; }
+    &[data-for='surface-right'] { display: block; }
+
+    &::before {
+      top: -30px;
+      width: var(--line);
+      height: 24px;
+    }
+
+    &[data-side='left'] {
+      right: auto;
+      left: 0;
+      text-align: left;
+    }
+
+    &[data-side='right'] {
+      right: 0;
+      left: auto;
+      text-align: right;
+    }
+
+    &[data-side='left']::before { left: 0; }
+    &[data-side='right']::before { right: 0; }
+
+    &:is([data-for='main'], [data-for='icon']) {
+      top: auto;
+      bottom: calc(100% + 30px);
+
+      &::before { top: calc(100% + 6px); }
+    }
+
+    /* Down the edge of the card, and then to the icon. */
+    &[data-for='icon']::after {
+      top: calc(100% + 30px);
+      right: 0;
+      height: calc(70 * var(--unit));
+      border: solid var(--ground);
+      border-width: 0 var(--line) var(--line) 0;
+      background: none;
+    }
+
+    &[data-for='value']::before { left: var(--pad); }
+  }
+
+  .state-note[data-free] {
+    display: none;
+
+    &[data-narrow] { display: block; }
+    &::after { content: none; }
+
+    &[data-narrow='top'] {
+      top: auto;
+      bottom: calc(100% + 30px);
+
+      &::before { top: calc(100% + 6px); }
+    }
+  }
+
+  :is(.state-message, .state-action, .state-head strong) i { visibility: hidden; }
+
+  .state-value i:first-child {
+    margin-left: var(--pad);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: var(--line);
+      height: calc(400 * var(--unit));
+      background: inherit;
+    }
+  }
+}
+
+/* Textures.tsx: the patterns of the project, side by side on its colours. */
+.textures {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  & > * {
+    display: grid;
+    aspect-ratio: 1;
+    overflow: hidden;
+
+    & > * { grid-area: 1 / 1; }
+  }
+
+  svg, img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Two by two, so together they are a square as well. The photos are on a diagonal. */
+  @media (max-width: 719px) {
+    grid-template-columns: 1fr 1fr;
+
+    & > :nth-child(3) { order: 1; }
+  }
+}
+
+/* The new one pushes the one before out, up or down. */
+.texture-new { animation: texture-in 900ms cubic-bezier(.65, 0, .2, 1) var(--wait) both; }
+.texture-old { animation: texture-out 900ms cubic-bezier(.65, 0, .2, 1) var(--wait) both; }
+
+@keyframes texture-in {
+  from { transform: translateY(var(--from)); }
+}
+
+@keyframes texture-out {
+  to { transform: translateY(calc(-1 * var(--from))); }
 }

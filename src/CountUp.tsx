@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 
 const duration = 1400
 
-/** A result such as 65K+ or 4.438 that counts up from zero, once, when it comes into view. */
+/** A result such as 65K+ or 4,438 that counts up from zero, once, when it comes into view. */
 export default function CountUp({ children: result }: { children: string }) {
   const text = useRef<HTMLSpanElement>(null)
 

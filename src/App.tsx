@@ -14,7 +14,6 @@ const pages = {
   '/nebulae-software': () => import('./site-pages/nebulae-software'),
   '/slagen-and-zonen': () => import('./site-pages/slagen-and-zonen'),
   '/wisecrop': () => import('./site-pages/wisecrop'),
-  '/design-system-toolkit': () => import('./site-pages/design-system-toolkit'),
   '/book-a-session': () => import('./site-pages/book-a-session'),
 } satisfies Record<keyof typeof portfolioPages, () => Promise<{ default: React.ComponentType }>>;
 
@@ -40,16 +39,10 @@ export default function App({ initialHome }: { initialHome?: React.ComponentType
 
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[24px] focus:bg-white focus:px-4 focus:py-2.5 focus:font-['Manrope:Bold',sans-serif] focus:text-[15px] focus:font-bold focus:leading-5 focus:text-[#050505]"
-      >
-        Skip to main content
-      </a>
       <div
         id="site-content"
         data-homepage={path === '/' || undefined}
-        data-project-page={isProject || undefined}
+        data-project-page={isProject ? path : undefined}
         tabIndex={-1}
         onLoadCapture={({ target }) => {
           if (target instanceof HTMLImageElement) {

@@ -1,8 +1,13 @@
+import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
+import StyleGuide from "../../StyleGuide";
+import { osmGuide } from "../../guides/osm";
 import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
 import CountUp from "../../CountUp";
-import SelectedText from "../../SelectedText";
+import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
+import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
+import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
@@ -10,18 +15,16 @@ const imgHeroImage = "/assets/a8dbb74a7e3cebff14b90a948a424db1e45e5594.png";
 const imgImg1 = "/assets/f20f18765408831fa17d6be9ab9506809b492c23.png";
 const imgImg2 = "/assets/41a17b59ee1961cce55e7cf6df0b431fd5cbacee.png";
 const imgImg3 = "/assets/20e704974814db247ea60822be67f7299697099e.png";
-const imgImg4 = "/assets/2d3b9f11226d9996c3b1594e5fe22a560e12f1dc.png";
 const imgImg5 = "/assets/d3f666fe062dd6ada432952652201dc96f94bb78.png";
-const imgImg6 = "/assets/abb38624855e9ba7e09dd7bb9906179e04849ccf.png";
+const imgRenderModel = "/assets/ae982e5fe3ce276d9eea58675fc89d1d5f2c1803.png";
+const imgRenderFinal = "/assets/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.png";
 const imgImg7 = "/assets/f1b91ecaaa445f8c17e4a5456d52260255c82226.png";
-const imgImg8 = "/assets/b42161640fe0160934f24b921ceef7d3d14bcaf4.png";
 const imgImg9 = "/assets/279cee97439bcb266cae2cf0e7932d805229d4d7.png";
 const imgImg10 = "/assets/4652f632ad838371fc6be0f81c8af1d544e85f0d.png";
 const imgImg11 = "/assets/cd971fdadfcdd806bb0ca7faebedc51e503d822a.png";
 const imgImg12 = "/assets/b989cd0405aefee15b149bc2bcf194776e13de41.png";
 const imgImg13 = "/assets/d9fb043a38cec8e47076bee8badad10136b471ed.png";
 const imgImg14 = "/assets/64ff354e7a5d035cdbcc878aedf3f3e2327987aa.png";
-const imgImg15 = "/assets/f611b52b64f35fc43a9cb739b8c78b6e14d4e192.png";
 const imgImg16 = "/assets/d9a003ce3f27f0f5a711355720a3af48ce232e7c.png";
 const imgImg17 = "/assets/6ddcf7b5c9b1c25d5db91371877395d06b1af12e.png";
 const imgImg18 = "/assets/2611e9beef345bdcdd5fb11e50f7618410c277eb.png";
@@ -34,24 +37,11 @@ const imgImg24 = "/assets/eb4b310bfebaae7e4157e7b110cba1fd4c40cd73.png";
 const imgAuthorPicture = "/assets/83bd98d8dbaba4ae5c0b2034b19605f137a72d13.png";
 const imgHeroImage1 = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 
-function IconHashtag({ className }: { className?: string }) {
-  return (
-    <div className={className || "relative size-[16px]"} data-name="Icon/Hashtag" data-node-id="2138:17024">
-      <div className="absolute inset-[2.57px_1.84px]" data-name="Union" data-node-id="2138:17025">
-        <svg className="absolute block inset-0 size-full" fill="none" height="10.8672" preserveAspectRatio="none" viewBox="0 0 12.3184 10.8672" width="12.3184">
-          <path d="M6.06055 2.61523H7.69336L8.40332 0H10.3984L9.68848 2.61523H12.3184L11.8047 4.53418H9.1748L8.75098 6.09082H11.3809L10.8672 8.02539H8.2373L7.48145 10.8672H5.48633L6.24219 8.02539H4.61035L3.85449 10.8672H1.85938L2.62988 8.02539H0L0.513672 6.09082H3.14355L3.55176 4.53418H0.921875L1.45117 2.61523H4.06543L4.77637 0H6.77148L6.06055 2.61523ZM5.13867 6.09082H6.75586L7.17969 4.53418H5.54688L5.13867 6.09082Z" fill="white" fillOpacity="0.24" />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[8]" data-name="Navigation" data-node-id="454:10708">
       <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10708;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10708;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:10708;51:175550;29:284185">
@@ -102,40 +92,13 @@ function TextMobile() {
   );
 }
 
-function TagsMobile() {
-  return (
-    <div className="content-center flex flex-wrap gap-[2px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162436;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162436;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162436;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162436;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162436;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesMobile() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162436;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[21px] items-center px-[var(--page-margin)] relative size-full">
           <TextMobile />
-          <TagsMobile />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>
@@ -144,7 +107,7 @@ function HeadlinesMobile() {
 
 function TopMobile() {
   return (
-    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[112px] pt-[176px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I27:162436;58:565118">
+    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[80px] pt-[176px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I27:162436;58:565118">
       <BackgroundImageMobile />
       <HeadlinesMobile />
     </div>
@@ -153,7 +116,7 @@ function TopMobile() {
 
 function NumberMobile() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I27:162436;67:1284753;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I27:162436;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I27:162436;67:1284753;68:6578">
         1
       </p>
@@ -174,7 +137,7 @@ function ContentMobile() {
 
 function NumberMobile1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I27:162436;67:1284822;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I27:162436;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I27:162436;67:1284822;68:6578">
         2
       </p>
@@ -195,7 +158,7 @@ function ContentMobile1() {
 
 function NumberMobile2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[27px]" data-name="Number" data-node-id="I27:162436;67:1284870;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I27:162436;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I27:162436;67:1284870;68:6578">
         3
       </p>
@@ -221,7 +184,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162436;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162436;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -229,7 +192,7 @@ function ListMobile() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[20px] items-start justify-center max-w-[inherit] pt-[20px] relative size-full">
             <ContentMobile1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162436;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162436;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -249,7 +212,7 @@ function ContainerMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162436;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I27:162436;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I27:162436;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListMobile />
@@ -279,7 +242,7 @@ function HeaderMobile() {
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I50:48296;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight color="var(--osm-vital-red)">metal</Highlight> and <Highlight color="var(--osm-vital-red)">motion</Highlight>
       </h3>
     </div>
   );
@@ -293,9 +256,6 @@ function ContainerMobile1() {
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36521">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36522">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36523">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
@@ -311,20 +271,21 @@ function BrandMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I50:48296;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I50:48296;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
         </div>
       </div>
       <Compare
-        zoom={1.35}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.4}
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34105">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -340,7 +301,7 @@ function HeaderMobile1() {
         Renderings
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215602;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight color="var(--osm-vital-red)">precision</Highlight> through <Highlight color="var(--osm-vital-red)">stillness</Highlight>
       </h3>
     </div>
   );
@@ -353,21 +314,23 @@ function RenderingsMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215602;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215602;172:65781">
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28660">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26505"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29394">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29402">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
@@ -380,53 +343,14 @@ function HeaderMobile2() {
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215638;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight color="var(--osm-vital-red)">product</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerMobile3() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215638;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I51:215638;172:66103;65:875331">
-        Netgocio
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I51:215638;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215638;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerMobile2() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215638;172:66103;65:972405">
-      <ContainerMobile3 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215638;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksMobile() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215638;172:66102">
-      <a className="bg-[#120d0d] cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.netgocio.pt/pt/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215638;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I51:215638;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerMobile2 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Netgocio', role: 'Website Engineering', href: 'https://www.netgocio.pt/pt/' }]} />;
 }
 
 function ImgMobile() {
@@ -441,9 +365,9 @@ function ImgMobile() {
 
 function VideoMobile() {
   return (
-    <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-[6px] shrink-0" data-name="Video" data-node-id="I52:172357;57:536647">
-      <div className="absolute bg-[#120d0d] inset-0 rounded-[6px] shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I52:172357;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-[6px] shrink-0 w-[148.99px]" data-name="Video" data-node-id="I52:172357;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
+    <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I52:172357;57:536647">
+      <div className="absolute bg-[#120d0d] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I52:172357;69:33922" />
+      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I52:172357;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
     </div>
   );
 }
@@ -459,6 +383,7 @@ function ContainerMobile4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46727">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -476,20 +401,20 @@ function WebsiteMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215638;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215638;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksMobile />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165117">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
-            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:165117;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
+            <div className="h-[231px] opacity-88 relative rounded-sm shrink-0 w-[308px]" data-name="Video" data-node-id="I52:165117;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
+      <LinksMobile />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46747">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -511,53 +436,14 @@ function HeaderMobile3() {
         Application
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I51:215656;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight color="var(--osm-vital-red)">safe</Highlight> operation
       </h3>
     </div>
   );
 }
 
-function ContainerMobile6() {
-  return (
-    <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215656;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#ffffffe0] text-[15px] text-center whitespace-nowrap" data-node-id="I51:215656;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I51:215656;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215656;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-            <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerMobile5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215656;172:66103;65:972405">
-      <ContainerMobile6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215656;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215656;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215656;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I51:215656;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerMobile5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function MobileAppMobile() {
@@ -567,24 +453,21 @@ function MobileAppMobile() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215656;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I51:215656;172:65781">
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksMobile1 />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175550">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[40px] relative size-full">
-            <div className="h-[231px] opacity-88 relative rounded-[4px] shrink-0 w-[308px]" data-name="Video" data-node-id="I52:175550;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
+            <div className="h-[231px] opacity-88 relative rounded-sm shrink-0 w-[308px]" data-name="Video" data-node-id="I52:175550;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>
-      <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218886">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-90 relative shrink-0 w-full" data-name="Img" data-node-id="51:218899">
+      <LinksMobile1 />
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218899">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
     </section>
@@ -598,7 +481,7 @@ function HeaderMobile4() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I111:294180;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight color="var(--osm-vital-red)">industrial scale</Highlight>
       </h3>
     </div>
   );
@@ -624,7 +507,7 @@ function TextContainerMobile1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294180;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -704,7 +587,7 @@ function ImageCaptionMobile() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294180;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294180;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294180;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -717,31 +600,31 @@ function MarqueeMobile() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[16px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I111:294180;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeImage" data-node-id="I111:294180;87:148971">
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg18} />
         </div>
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg20} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeImage" data-node-id="I111:294180;87:149109">
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg22} />
         </div>
-        <div aria-hidden className="h-[140px] opacity-88 relative rounded-[8px] shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg23} />
+        <div aria-hidden className="h-[140px] opacity-88 relative rounded-md shrink-0 w-[248.89px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg23} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[8px] shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImg24} />
+        <div aria-hidden className="opacity-88 relative rounded-md shrink-0 size-[140px]" role="presentation" data-name="Img" data-node-id="I111:294180;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-md size-full" src={imgImg24} />
         </div>
       </MarqueeRow>
       <ImageCaptionMobile />
@@ -766,7 +649,7 @@ function TextMobile1() {
 
 function AuthorPictureMobile() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-[200px] shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I111:294180;67:1270106;48:43384">
+    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I111:294180;67:1270106;48:43384">
       <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -797,7 +680,7 @@ function AuthorMobile() {
 function FinalMarkerMobile() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I111:294180;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294180;201:22774" />
+      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294180;201:22774" />
     </div>
   );
 }
@@ -807,7 +690,7 @@ function EndMobile() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294180;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--page-margin)] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerMobile />
@@ -826,7 +709,7 @@ function DetailOutcomesMobile() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I111:294180;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
@@ -862,40 +745,13 @@ function TitleMobile() {
   );
 }
 
-function TagsMobile1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[2px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I486:6404;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6404;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I486:6404;187:99099;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6404;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I486:6404;187:99100;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderMobile5() {
   return (
     <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header" data-node-id="I486:6404;13:7655">
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleMobile />
-          <TagsMobile1 />
+          <ProjectScope project="smartspanner" />
         </div>
       </div>
     </div>
@@ -905,19 +761,13 @@ function HeaderMobile5() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6404;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6404;13:7671">
+      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6404;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[8px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0e0d0b] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6404;13:7671;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[12px]" role="presentation" data-name="Icon" data-node-id="I486:6404;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6404;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="11.8355" preserveAspectRatio="none" viewBox="0 0 11.8348 11.8355" width="11.8348">
-                  <path d="M11.834 0L11.8348 10.2166H9.68756L9.6883 3.6646L1.51741 11.8355L0 10.3181L8.17237 2.14571L1.61743 2.14645L1.61817 0H11.834Z" fill="#0E0D0B" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#0E0D0B" />
           </div>
         </div>
       </div>
@@ -944,7 +794,7 @@ function ImageContainerMobile() {
 
 function ContainerMobile7() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[24px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6404;190:81801">
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6404;190:81801">
       <ImageContainerMobile />
       <HeaderMobile5 />
       <ButtonMaskMobile />
@@ -956,17 +806,17 @@ function CardMobile() {
   return (
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6404;231:27304">
       <ContainerMobile7 />
-      <div className="absolute inset-0 opacity-8 rounded-[24px] z-[2]" data-name="Stroke" data-node-id="I486:6404;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-[24px]" />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6404;111:255027">
+        <div aria-hidden className="absolute border-(length:--line) border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
-      <div className="absolute bg-[#171512] inset-0 rounded-[24px] z-[1]" data-name="Background" data-node-id="I486:6404;111:255026" />
+      <div className="absolute bg-[#171512] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6404;111:255026" />
     </div>
   );
 }
 
 function CaseStudyCardMobile() {
   return (
-    <a className="cursor-pointer max-w-[800px] relative rounded-[24px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6404">
+    <a className="cursor-pointer max-w-[800px] relative rounded-xl shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6404">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
@@ -997,8 +847,7 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[8]" data-name="Navigation" data-node-id="454:10707">
       <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-[24px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10707;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[24px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10707;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:10707;51:175550;29:284185">
@@ -1049,50 +898,13 @@ function TextTablet() {
   );
 }
 
-function TagsTablet() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162375;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162375;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162375;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162375;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162375;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162375;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I27:162375;65:865520;26:121536">
-              Industrial
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162375;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
           <TextTablet />
-          <TagsTablet />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>
@@ -1110,7 +922,7 @@ function TopTablet() {
 
 function NumberTablet() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I27:162375;67:1284753;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I27:162375;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I27:162375;67:1284753;68:6578">
         1
       </p>
@@ -1131,7 +943,7 @@ function ContentTablet() {
 
 function NumberTablet1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I27:162375;67:1284822;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I27:162375;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I27:162375;67:1284822;68:6578">
         2
       </p>
@@ -1152,7 +964,7 @@ function ContentTablet1() {
 
 function NumberTablet2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[29px]" data-name="Number" data-node-id="I27:162375;67:1284870;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I27:162375;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I27:162375;67:1284870;68:6578">
         3
       </p>
@@ -1178,7 +990,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162375;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162375;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -1186,7 +998,7 @@ function ListTablet() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center max-w-[inherit] pt-[16px] relative size-full">
             <ContentTablet1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162375;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162375;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -1206,7 +1018,7 @@ function ContainerTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162375;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162375;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162375;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListTablet />
@@ -1236,7 +1048,7 @@ function HeaderTablet() {
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I50:48295;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight color="var(--osm-vital-red)">metal</Highlight> and <Highlight color="var(--osm-vital-red)">motion</Highlight>
       </h3>
     </div>
   );
@@ -1250,9 +1062,6 @@ function ContainerTablet1() {
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36516">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36517">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36518">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
@@ -1268,20 +1077,21 @@ function BrandTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48295;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48295;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
         </div>
       </div>
       <Compare
-        zoom={1.35}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.4}
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34101">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -1297,7 +1107,7 @@ function HeaderTablet1() {
         Renderings
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215601;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight color="var(--osm-vital-red)">precision</Highlight> through <Highlight color="var(--osm-vital-red)">stillness</Highlight>
       </h3>
     </div>
   );
@@ -1310,21 +1120,23 @@ function RenderingsTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215601;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215601;172:65781">
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28659">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26504"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29393">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29401">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
@@ -1337,53 +1149,14 @@ function HeaderTablet2() {
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215637;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight color="var(--osm-vital-red)">product</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerTablet3() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215637;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I51:215637;172:66103;65:875331">
-        Netgocio
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I51:215637;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215637;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerTablet2() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215637;172:66103;65:972405">
-      <ContainerTablet3 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215637;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksTablet() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215637;172:66102">
-      <a className="bg-[#120d0d] cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://www.netgocio.pt/pt/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215637;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I51:215637;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerTablet2 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Netgocio', role: 'Website Engineering', href: 'https://www.netgocio.pt/pt/' }]} />;
 }
 
 function ContainerTablet4() {
@@ -1392,10 +1165,11 @@ function ContainerTablet4() {
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172356">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:172356;52:165087"><PortfolioVideo assetId="4f301885c66cbe12e6c5f52435cce171488fa24b" /></div>
+            <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I52:172356;52:165087"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46728">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -1413,20 +1187,20 @@ function WebsiteTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215637;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215637;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksTablet />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165116">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:165116;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I52:165116;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
+      <LinksTablet />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46748">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -1448,53 +1222,14 @@ function HeaderTablet3() {
         Application
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I51:215655;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight color="var(--osm-vital-red)">safe</Highlight> operation
       </h3>
     </div>
   );
 }
 
-function ContainerTablet6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215655;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#ffffffe0] text-[17px] text-center whitespace-nowrap" data-node-id="I51:215655;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I51:215655;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215655;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-            <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerTablet5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215655;172:66103;65:972405">
-      <ContainerTablet6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215655;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[32px] items-start max-w-[640px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215655;172:66102">
-      <a className="cursor-pointer min-h-[40px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215655;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[14px] text-center whitespace-nowrap" data-node-id="I51:215655;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerTablet5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function MobileAppTablet() {
@@ -1504,24 +1239,21 @@ function MobileAppTablet() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215655;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215655;172:65781">
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksTablet1 />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175549">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[427.5px] opacity-88 relative rounded-[6px] shrink-0 w-[570px]" data-name="Video" data-node-id="I52:175549;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
+            <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I52:175549;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>
-      <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218885">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-90 relative shrink-0 w-full" data-name="Img" data-node-id="51:218898">
+      <LinksTablet1 />
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218898">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
     </section>
@@ -1535,7 +1267,7 @@ function HeaderTablet4() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I111:294179;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight color="var(--osm-vital-red)">industrial scale</Highlight>
       </h3>
     </div>
   );
@@ -1561,7 +1293,7 @@ function TextContainerTablet1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] min-w-full relative shrink-0 text-[#ffffffb8] text-[14px] w-[min-content]" data-node-id="I111:294179;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -1641,7 +1373,7 @@ function ImageCaptionTablet() {
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294179;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294179;130:11688">
+          <p className="font-[550] max-w-[640px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294179;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -1654,31 +1386,31 @@ function MarqueeTablet() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[24px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I111:294179;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeImage" data-node-id="I111:294179;87:148971">
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg18} />
         </div>
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg20} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeImage" data-node-id="I111:294179;87:149109">
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg22} />
         </div>
-        <div aria-hidden className="h-[156px] opacity-88 relative rounded-[16px] shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg23} />
+        <div aria-hidden className="h-[156px] opacity-88 relative rounded-lg shrink-0 w-[277.33px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg23} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg24} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[156px]" role="presentation" data-name="Img" data-node-id="I111:294179;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg24} />
         </div>
       </MarqueeRow>
       <ImageCaptionTablet />
@@ -1703,7 +1435,7 @@ function TextTablet1() {
 
 function AuthorPictureTablet() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-[200px] shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I111:294179;67:1270106;48:43384">
+    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I111:294179;67:1270106;48:43384">
       <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -1734,7 +1466,7 @@ function AuthorTablet() {
 function FinalMarkerTablet() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I111:294179;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294179;201:22774" />
+      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294179;201:22774" />
     </div>
   );
 }
@@ -1744,7 +1476,7 @@ function EndTablet() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294179;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerTablet />
@@ -1763,7 +1495,7 @@ function DetailOutcomesTablet() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
                 <HeaderTablet4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
@@ -1799,50 +1531,13 @@ function TitleTablet() {
   );
 }
 
-function TagsTablet1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[4px_12px] items-start justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I486:6403;187:99098">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6403;187:99099">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I486:6403;187:99099;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6403;187:99100">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I486:6403;187:99100;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6403;187:99101">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap" data-node-id="I486:6403;187:99101;26:121536">
-              SaaS
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderTablet5() {
   return (
     <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header" data-node-id="I486:6403;13:7655">
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleTablet />
-          <TagsTablet1 />
+          <ProjectScope project="smartspanner" />
         </div>
       </div>
     </div>
@@ -1852,19 +1547,13 @@ function HeaderTablet5() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6403;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-[24px] shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6403;13:7671">
+      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6403;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0e0d0b] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6403;13:7671;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[14px]" role="presentation" data-name="Icon" data-node-id="I486:6403;13:7671;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6403;13:7671;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="13.8081" preserveAspectRatio="none" viewBox="0 0 13.8072 13.8081" width="13.8072">
-                  <path d="M13.8063 0L13.8072 11.9193H11.3022L11.303 4.27537L1.77031 13.8081L0 12.0378L9.53444 2.50333L1.88701 2.50419L1.88787 0H13.8063Z" fill="#0E0D0B" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#0E0D0B" />
           </div>
         </div>
       </div>
@@ -1891,7 +1580,7 @@ function ImageContainerTablet() {
 
 function ContainerTablet7() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-[32px] shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6403;190:81801">
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container" data-node-id="I486:6403;190:81801">
       <ImageContainerTablet />
       <HeaderTablet5 />
       <ButtonMaskTablet />
@@ -1903,17 +1592,17 @@ function CardTablet() {
   return (
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6403;231:27304">
       <ContainerTablet7 />
-      <div className="absolute inset-0 opacity-8 rounded-[32px] z-[2]" data-name="Stroke" data-node-id="I486:6403;111:255027">
-        <div aria-hidden className="absolute border-3 border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-[32px]" />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6403;111:255027">
+        <div aria-hidden className="absolute border-(length:--line) border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
-      <div className="absolute bg-[#171512] inset-0 rounded-[32px] z-[1]" data-name="Background" data-node-id="I486:6403;111:255026" />
+      <div className="absolute bg-[#171512] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6403;111:255026" />
     </div>
   );
 }
 
 function CaseStudyCardTablet() {
   return (
-    <a className="cursor-pointer max-w-[1000px] relative rounded-[32px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6403">
+    <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6403">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
           <CardTablet />
@@ -1944,8 +1633,7 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[8]" data-name="Navigation" data-node-id="454:10706">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10706;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10706;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:10706;51:175550;29:284185">
@@ -1996,50 +1684,13 @@ function TextLaptop() {
   );
 }
 
-function TagsLaptop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162314;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162314;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162314;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162314;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162314;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162314;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162314;65:865520;26:121536">
-              Industrial
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesLaptop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162314;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[24px] items-center px-[40px] relative size-full">
           <TextLaptop />
-          <TagsLaptop />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>
@@ -2057,7 +1708,7 @@ function TopLaptop() {
 
 function NumberLaptop() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162314;67:1284753;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162314;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I27:162314;67:1284753;68:6578">
         1
       </p>
@@ -2078,7 +1729,7 @@ function ContentLaptop() {
 
 function NumberLaptop1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162314;67:1284822;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162314;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I27:162314;67:1284822;68:6578">
         2
       </p>
@@ -2099,7 +1750,7 @@ function ContentLaptop1() {
 
 function NumberLaptop2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162314;67:1284870;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162314;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I27:162314;67:1284870;68:6578">
         3
       </p>
@@ -2125,7 +1776,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162314;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162314;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -2133,7 +1784,7 @@ function ListLaptop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentLaptop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162314;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162314;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -2153,7 +1804,7 @@ function ContainerLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162314;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162314;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162314;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListLaptop />
@@ -2183,7 +1834,7 @@ function HeaderLaptop() {
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I50:48294;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight color="var(--osm-vital-red)">metal</Highlight> and <Highlight color="var(--osm-vital-red)">motion</Highlight>
       </h3>
     </div>
   );
@@ -2197,9 +1848,6 @@ function ContainerLaptop1() {
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36511">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36512">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36513">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
@@ -2215,20 +1863,21 @@ function BrandLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48294;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48294;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
         </div>
       </div>
       <Compare
-        zoom={1.35}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.4}
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34103">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -2244,7 +1893,7 @@ function HeaderLaptop1() {
         Renderings
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215600;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight color="var(--osm-vital-red)">precision</Highlight> through <Highlight color="var(--osm-vital-red)">stillness</Highlight>
       </h3>
     </div>
   );
@@ -2257,21 +1906,23 @@ function RenderingsLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215600;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215600;172:65781">
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28658">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26503"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29392">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29400">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
@@ -2284,53 +1935,14 @@ function HeaderLaptop2() {
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215636;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight color="var(--osm-vital-red)">product</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerLaptop3() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215636;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:215636;172:66103;65:875331">
-        Netgocio
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:215636;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215636;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerLaptop2() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215636;172:66103;65:972405">
-      <ContainerLaptop3 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215636;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksLaptop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215636;172:66102">
-      <a className="bg-[#120d0d] cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.netgocio.pt/pt/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215636;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I51:215636;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerLaptop2 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Netgocio', role: 'Website Engineering', href: 'https://www.netgocio.pt/pt/' }]} />;
 }
 
 function ImgLaptop() {
@@ -2345,8 +1957,8 @@ function ImgLaptop() {
 
 function VideoLaptop() {
   return (
-    <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I52:172355;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-[6px] shrink-0 w-[252.66px]" data-name="Video" data-node-id="I52:172355;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
+    <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I52:172355;57:536647">
+      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I52:172355;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
     </div>
   );
 }
@@ -2362,6 +1974,7 @@ function ContainerLaptop4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46729">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -2379,20 +1992,20 @@ function WebsiteLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215636;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215636;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksLaptop />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165115">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
-            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I52:165115;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
+            <div className="h-[540px] opacity-88 relative rounded-lg shrink-0 w-[720px]" data-name="Video" data-node-id="I52:165115;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
+      <LinksLaptop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46749">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -2414,53 +2027,14 @@ function HeaderLaptop3() {
         Application
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I51:215654;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight color="var(--osm-vital-red)">safe</Highlight> operation
       </h3>
     </div>
   );
 }
 
-function ContainerLaptop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215654;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:215654;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:215654;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215654;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerLaptop5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215654;172:66103;65:972405">
-      <ContainerLaptop6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215654;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksLaptop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[720px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215654;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215654;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I51:215654;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerLaptop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function MobileAppLaptop() {
@@ -2470,24 +2044,21 @@ function MobileAppLaptop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215654;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215654;172:65781">
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksLaptop1 />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175548">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
-            <div className="h-[540px] opacity-88 relative rounded-[12px] shrink-0 w-[720px]" data-name="Video" data-node-id="I52:175548;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
+            <div className="h-[540px] opacity-88 relative rounded-lg shrink-0 w-[720px]" data-name="Video" data-node-id="I52:175548;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>
-      <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218884">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-90 relative shrink-0 w-full" data-name="Img" data-node-id="51:218897">
+      <LinksLaptop1 />
+      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218897">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
     </section>
@@ -2501,7 +2072,7 @@ function HeaderLaptop4() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I111:294178;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight color="var(--osm-vital-red)">industrial scale</Highlight>
       </h3>
     </div>
   );
@@ -2527,7 +2098,7 @@ function TextContainerLaptop1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294178;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -2607,7 +2178,7 @@ function ImageCaptionLaptop() {
           <p className="max-w-[720px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294178;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294178;130:11688">
+          <p className="font-[550] max-w-[720px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294178;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -2620,31 +2191,31 @@ function MarqueeLaptop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I111:294178;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I111:294178;87:148971">
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg18} />
         </div>
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg20} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I111:294178;87:149109">
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg22} />
         </div>
-        <div aria-hidden className="h-[252px] opacity-88 relative rounded-[16px] shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg23} />
+        <div aria-hidden className="h-[252px] opacity-88 relative rounded-lg shrink-0 w-[448px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg23} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg24} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[252px]" role="presentation" data-name="Img" data-node-id="I111:294178;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg24} />
         </div>
       </MarqueeRow>
       <ImageCaptionLaptop />
@@ -2669,7 +2240,7 @@ function TextLaptop1() {
 
 function AuthorPictureLaptop() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-[200px] shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I111:294178;67:1270106;48:43384">
+    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I111:294178;67:1270106;48:43384">
       <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -2700,7 +2271,7 @@ function AuthorLaptop() {
 function FinalMarkerLaptop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[720px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I111:294178;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294178;201:22774" />
+      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294178;201:22774" />
     </div>
   );
 }
@@ -2710,7 +2281,7 @@ function EndLaptop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294178;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[40px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerLaptop />
@@ -2729,7 +2300,7 @@ function DetailOutcomesLaptop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294178;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
@@ -2754,7 +2325,7 @@ function DetailOutcomesLaptop() {
 
 function ImageContainerLaptop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-[16px]" data-name="Image Container" data-node-id="I486:6402;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I486:6402;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6402;161:26522">
         <AnimatedGrid grid="smartspanner">
           <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -2777,69 +2348,26 @@ function TitleLaptop() {
   );
 }
 
-function TagsLaptop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I486:6402;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6402;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I486:6402;187:87305;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6402;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I486:6402;187:87350;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6402;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[3px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I486:6402;187:87395;26:121536">
-              SaaS
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderLaptop5() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[820px] relative shrink-0 w-full" data-name="Header" data-node-id="I486:6402;4:215">
       <TitleLaptop />
-      <TagsLaptop1 />
+      <ProjectScope project="smartspanner" />
     </div>
   );
 }
 
 function ButtonMaskLaptop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I486:6402;163:51263">
-      <div className="bg-[#ffb92e] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I486:6402;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I486:6402;163:51263">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6402;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ffb92e] inset-0 rounded-[32px]" data-name="Background" data-node-id="I486:6402;6:661;203:30074" />
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <div className="absolute bg-[#ffb92e] inset-0 rounded-button" data-name="Background" data-node-id="I486:6402;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#171512] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6402;6:661;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I486:6402;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6402;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#171512" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#171512" />
           </div>
         </div>
       </div>
@@ -2867,7 +2395,7 @@ function ContainerLaptop7() {
 
 function CaseStudyCardLaptop() {
   return (
-    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6402">
+    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6402">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop7 />
@@ -2899,8 +2427,7 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[8]" data-name="Navigation" data-node-id="454:10705">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-[32px] shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10705;51:175550">
-          <div aria-hidden className="absolute border-3 border-[#242424cc] border-solid inset-0 pointer-events-none rounded-[32px]" />
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10705;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:10705;51:175550;29:284185">
@@ -2951,50 +2478,13 @@ function TextDesktop() {
   );
 }
 
-function TagsDesktop() {
-  return (
-    <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I27:162253;26:121583">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162253;65:865417">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162253;65:865417;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162253;65:865469">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162253;65:865469;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I27:162253;65:865520">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I27:162253;65:865520;26:121536">
-              Industrial
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeadlinesDesktop() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162253;24:82739">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
           <TextDesktop />
-          <TagsDesktop />
+          <ProjectFacts project="osm" />
         </div>
       </div>
     </div>
@@ -3012,7 +2502,7 @@ function TopDesktop() {
 
 function NumberDesktop() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162253;67:1284753;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162253;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I27:162253;67:1284753;68:6578">
         1
       </p>
@@ -3033,7 +2523,7 @@ function ContentDesktop() {
 
 function NumberDesktop1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162253;67:1284822;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162253;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I27:162253;67:1284822;68:6578">
         2
       </p>
@@ -3054,7 +2544,7 @@ function ContentDesktop1() {
 
 function NumberDesktop2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-[40px] shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162253;67:1284870;68:6632">
+    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I27:162253;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I27:162253;67:1284870;68:6578">
         3
       </p>
@@ -3080,7 +2570,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162253;67:1284753;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162253;67:1284753;79:45843" />
           </div>
         </div>
       </div>
@@ -3088,7 +2578,7 @@ function ListDesktop() {
         <div className="flex flex-col justify-center max-w-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start justify-center max-w-[inherit] pt-[24px] relative size-full">
             <ContentDesktop1 />
-            <div className="bg-[#ffffffe0] h-[3px] opacity-8 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162253;67:1284822;79:45843" />
+            <div className="bg-[#ffffffe0] h-(--line) opacity-18 relative shrink-0 w-full" data-name="Border" data-node-id="I27:162253;67:1284822;79:45843" />
           </div>
         </div>
       </div>
@@ -3108,7 +2598,7 @@ function ContainerDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162253;68:6790">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162253;51:86342">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162253;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
           <ListDesktop />
@@ -3138,7 +2628,7 @@ function HeaderDesktop() {
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I50:48293;50:48283">
-        Shaped by <SelectedText color="#ff4747">metal</SelectedText> and <SelectedText color="#ff4747">motion</SelectedText>
+        Shaped by <Highlight color="var(--osm-vital-red)">metal</Highlight> and <Highlight color="var(--osm-vital-red)">motion</Highlight>
       </h3>
     </div>
   );
@@ -3152,9 +2642,6 @@ function ContainerDesktop1() {
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36506">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36507">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36508">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
@@ -3170,20 +2657,21 @@ function BrandDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48293;172:65781">
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48293;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
             </p>
           </div>
         </div>
       </div>
       <Compare
-        zoom={1.35}
-        action="Compare how the logo is built with the finished logo"
+        zoom={1.4}
+        action="Go from the construction of the logo to the finished logo"
         label="OSM logo, with its construction grid on one side and the finished logo on the other."
         className="aspect-[1920/1080] relative shrink-0 w-full"
         before={<OsmLogoConstruction />}
         after={<OsmLogoFinished />}
       />
+      <StyleGuide guide={osmGuide} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="28:34107">
         <img alt="Person holds two business cards, one red with 'OSM' logo, one white with CEO André Ferreira details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg1} />
       </div>
@@ -3199,7 +2687,7 @@ function HeaderDesktop1() {
         Renderings
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215599;50:48283">
-        Revealing <SelectedText color="#ff4747">precision</SelectedText> through <SelectedText color="#ff4747">stillness</SelectedText>
+        Revealing <Highlight color="var(--osm-vital-red)">precision</Highlight> through <Highlight color="var(--osm-vital-red)">stillness</Highlight>
       </h3>
     </div>
   );
@@ -3212,21 +2700,23 @@ function RenderingsDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop1 />
-            <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215599;172:65781">
-              3D renderings created from original technical models are presented with high-contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
+            <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215599;172:65781">
+              3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
             </p>
           </div>
         </div>
       </div>
-      <div className="aspect-[1920/1080] relative shrink-0 w-full" data-name="Img" data-node-id="49:28655">
-        <img alt="Close-up of mechanical components, showing before and after the 3D rendering process." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
-      </div>
+      <Compare
+        steps={['Model', 'Render']}
+        action="Go from the 3D model to the finished render"
+        label="Three OSM hammers, as a plain gray 3D model on one side and as the finished metal render on a red background on the other."
+        className="aspect-[1920/1080] relative shrink-0 w-full"
+        before={<img alt="" src={imgRenderModel} />}
+        after={<img alt="" src={imgRenderFinal} />}
+      />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26502"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29389">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29399">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
@@ -3239,53 +2729,14 @@ function HeaderDesktop2() {
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215635;50:48283">
-        An experience shaped around the <SelectedText color="#ff4747">product</SelectedText>
+        An experience shaped around the <Highlight color="var(--osm-vital-red)">product</Highlight>
       </h3>
     </div>
   );
 }
 
-function ContainerDesktop3() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215635;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:215635;172:66103;65:875331">
-        Netgocio
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:215635;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215635;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerDesktop2() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215635;172:66103;65:972405">
-      <ContainerDesktop3 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215635;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksDesktop() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215635;172:66102">
-      <a className="bg-[#120d0d] cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://www.netgocio.pt/pt/" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215635;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I51:215635;172:66103;65:875330">
-              Website Engineering
-            </p>
-            <ContainerDesktop2 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Netgocio', role: 'Website Engineering', href: 'https://www.netgocio.pt/pt/' }]} />;
 }
 
 function ImgDesktop() {
@@ -3300,8 +2751,8 @@ function ImgDesktop() {
 
 function VideoDesktop() {
   return (
-    <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-[8px] shrink-0" data-name="Video" data-node-id="I52:172354;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-[6px] shrink-0 w-[382.89px]" data-name="Video" data-node-id="I52:172354;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
+    <div className="bg-[#120d0d] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I52:172354;57:536647">
+      <div className="h-[680.13px] opacity-88 relative rounded-md shrink-0 w-[382.89px]" data-name="Video" data-node-id="I52:172354;52:172352"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
     </div>
   );
 }
@@ -3317,6 +2768,7 @@ function ContainerDesktop4() {
           </div>
         </div>
       </div>
+      <PartnerCredits partners={[{ name: 'Netgocio', role: 'Mobile Web Engineering', href: 'https://www.netgocio.pt/pt/' }]} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46719">
         <img alt="Website header highlighting hydraulic spare parts, precision engineering, video, and catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -3334,20 +2786,20 @@ function WebsiteDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop2 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215635;172:65781">
-              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalogue for selecting solutions and requesting tailored quotes.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215635;172:65781">
+              The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
             </p>
-            <LinksDesktop />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165114">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[96px] relative size-full">
-            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I52:165114;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
+            <div className="h-[738.75px] opacity-88 relative rounded-lg shrink-0 w-[985px]" data-name="Video" data-node-id="I52:165114;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
       </div>
+      <LinksDesktop />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="50:46714">
         <img alt="Website display showcasing OSM’s pneumatic drills, featuring product details and history." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg9} />
       </div>
@@ -3369,53 +2821,14 @@ function HeaderDesktop3() {
         Application
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I51:215653;50:48283">
-        Wireless control for <SelectedText color="#ff4747">safe</SelectedText> operation
+        Wireless control for <Highlight color="var(--osm-vital-red)">safe</Highlight> operation
       </h3>
     </div>
   );
 }
 
-function ContainerDesktop6() {
-  return (
-    <div className="content-stretch flex gap-[12px] items-center relative shrink-0" data-name="Container" data-node-id="I51:215653;172:66103;65:878196">
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#ffffffe0] text-[18px] text-center whitespace-nowrap" data-node-id="I51:215653;172:66103;65:875331">
-        Waterdog
-      </p>
-      <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I51:215653;172:66103;65:875334">
-        <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I51:215653;172:66103;65:875334;90:39911">
-          <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-            <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="white" fillOpacity="0.88" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ContainerDesktop5() {
-  return (
-    <div className="content-stretch flex flex-col gap-[4px] items-start justify-center relative shrink-0" data-name="Container" data-node-id="I51:215653;172:66103;65:972405">
-      <ContainerDesktop6 />
-      <div className="bg-[#ffffffe0] h-[3px] opacity-0 relative shrink-0 w-px" data-name="Line" data-node-id="I51:215653;172:66103;65:968120" />
-    </div>
-  );
-}
-
 function LinksDesktop1() {
-  return (
-    <div className="content-start flex flex-wrap gap-[48px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Links" data-node-id="I51:215653;172:66102">
-      <a className="cursor-pointer min-h-[48px] min-w-[150px] relative shrink-0" href="https://waterdog.mobi" target="_blank" rel="noopener noreferrer" data-name="Button/Tertiary" data-node-id="I51:215653;172:66103">
-        <div className="flex flex-col justify-center min-h-[inherit] min-w-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[2px] items-start justify-center min-h-[inherit] min-w-[inherit] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-80 relative shrink-0 text-[#ffffffe0] text-[16px] text-center whitespace-nowrap" data-node-id="I51:215653;172:66103;65:875330">
-              Mobile Engineering
-            </p>
-            <ContainerDesktop5 />
-          </div>
-        </div>
-      </a>
-    </div>
-  );
+  return <PartnerCredits partners={[{ name: 'Waterdog', role: 'Mobile Engineering', href: 'https://waterdog.mobi' }]} />;
 }
 
 function MobileAppDesktop() {
@@ -3425,23 +2838,20 @@ function MobileAppDesktop() {
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop3 />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215653;172:65781">
-              The machine remote control application enables operators to safely control OSM machines wirelessly, with real-time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215653;172:65781">
+              The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
             </p>
-            <LinksDesktop1 />
           </div>
         </div>
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175547">
         <div className="flex flex-col items-center justify-center size-full">
           <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[96px] relative size-full">
-            <div className="h-[738.75px] opacity-88 relative rounded-[16px] shrink-0 w-[985px]" data-name="Video" data-node-id="I52:175547;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
+            <div className="h-[738.75px] opacity-88 relative rounded-lg shrink-0 w-[985px]" data-name="Video" data-node-id="I52:175547;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
       </div>
-      <div className="aspect-[1680/1680] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218883">
-        <img alt="UI components displaying speed, power, temperature, filter status, and connectivity for machines." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg15} />
-      </div>
+      <LinksDesktop1 />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:218893">
         <img alt="Mobile app showing power and speed metrics next to a red Veloster machine in a tech setting." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg16} />
       </div>
@@ -3456,7 +2866,7 @@ function HeaderDesktop4() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I111:294177;67:1270184;50:48283">
-        Engineering reliability at <SelectedText color="#ff4747">industrial scale</SelectedText>
+        Engineering reliability at <Highlight color="var(--osm-vital-red)">industrial scale</Highlight>
       </h3>
     </div>
   );
@@ -3482,7 +2892,7 @@ function TextContainerDesktop1() {
         <CountUp>100+</CountUp>
       </p>
       <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] min-w-full relative shrink-0 text-[#ffffffb8] text-[16px] w-[min-content]" data-node-id="I111:294177;67:1270102;17:9101">
-        systemised solutions
+        systemized solutions
       </p>
     </div>
   );
@@ -3562,7 +2972,7 @@ function ImageCaptionDesktop() {
           <p className="max-w-[764px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294177;130:10390">
             Operational consistency
           </p>
-          <p className="max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294177;130:11688">
+          <p className="font-[550] max-w-[764px] relative shrink-0 text-[#ffffffe0] w-full" data-node-id="I111:294177;130:11688">
             Across products, factories, and global exhibitions, the system maintained alignment, recognition, and performance in real industrial conditions.
           </p>
         </div>
@@ -3575,31 +2985,31 @@ function MarqueeDesktop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I111:294177;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I111:294177;87:148971">
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg17} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg17} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg18} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg18} />
         </div>
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg19} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg19} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg20} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:148971;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg20} />
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeImage" data-node-id="I111:294177;87:149109">
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148945">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg21} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148945">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg21} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148946">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg22} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148946">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg22} />
         </div>
-        <div aria-hidden className="h-[284px] opacity-88 relative rounded-[16px] shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148947">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg23} />
+        <div aria-hidden className="h-[284px] opacity-88 relative rounded-lg shrink-0 w-[504.89px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148947">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg23} />
         </div>
-        <div aria-hidden className="opacity-88 relative rounded-[16px] shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148949">
-          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[16px] size-full" src={imgImg24} />
+        <div aria-hidden className="opacity-88 relative rounded-lg shrink-0 size-[284px]" role="presentation" data-name="Img" data-node-id="I111:294177;87:149109;87:148949">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full" src={imgImg24} />
         </div>
       </MarqueeRow>
       <ImageCaptionDesktop />
@@ -3624,7 +3034,7 @@ function TextDesktop1() {
 
 function AuthorPictureDesktop() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-[200px] shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I111:294177;67:1270106;48:43384">
+    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I111:294177;67:1270106;48:43384">
       <img alt="António Costa profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -3655,7 +3065,7 @@ function AuthorDesktop() {
 function FinalMarkerDesktop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[764px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I111:294177;201:22803">
-      <div className="bg-[#ff4747] h-[4px] relative rounded-[1px] shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294177;201:22774" />
+      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I111:294177;201:22774" />
     </div>
   );
 }
@@ -3665,7 +3075,7 @@ function EndDesktop() {
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294177;231:39188">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[32px] items-center px-[48px] relative size-full">
-          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;70:83132">
+          <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
           <FinalMarkerDesktop />
@@ -3684,7 +3094,7 @@ function DetailOutcomesDesktop() {
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop4 />
-                <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;67:1270184;172:65781">
+                <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294177;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
                 </p>
               </div>
@@ -3709,7 +3119,7 @@ function DetailOutcomesDesktop() {
 
 function ImageContainerDesktop() {
   return (
-    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-[16px]" data-name="Image Container" data-node-id="I486:6401;161:24720">
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I486:6401;161:24720">
       <div className="absolute bg-[#0e0d0b] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6401;161:26522">
         <AnimatedGrid grid="smartspanner">
           <img alt="Smartspanner branding and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
@@ -3732,69 +3142,26 @@ function TitleDesktop() {
   );
 }
 
-function TagsDesktop1() {
-  return (
-    <div className="content-stretch flex gap-[16px] items-start relative shrink-0" data-name="Tags" data-node-id="I486:6401;187:87440">
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6401;187:87305">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I486:6401;187:87305;26:121536">
-              Design System
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6401;187:87350">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I486:6401;187:87350;26:121536">
-              Branding
-            </p>
-          </div>
-        </div>
-      </div>
-      <div className="relative shrink-0" data-name="Tag" data-node-id="I486:6401;187:87395">
-        <div className="flex flex-row items-center size-full">
-          <div className="content-stretch flex gap-[4px] items-center relative size-full">
-            <IconHashtag className="relative shrink-0 size-[16px]" />
-            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap" data-node-id="I486:6401;187:87395;26:121536">
-              SaaS
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function HeaderDesktop5() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Header" data-node-id="I486:6401;4:215">
       <TitleDesktop />
-      <TagsDesktop1 />
+      <ProjectScope project="smartspanner" />
     </div>
   );
 }
 
 function ButtonMaskDesktop() {
   return (
-    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-[32px] shrink-0" data-name="ButtonMask" data-node-id="I486:6401;163:51263">
-      <div className="bg-[#ffb92e] h-[48px] relative shrink-0" data-name="Button/Primary" data-node-id="I486:6401;6:661">
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I486:6401;163:51263">
+      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6401;6:661">
         <div className="flex flex-row items-center justify-center size-full">
-          <div className="content-stretch flex gap-[12px] items-center justify-center px-[16px] relative size-full">
-            <div className="absolute bg-[#ffb92e] inset-0 rounded-[32px]" data-name="Background" data-node-id="I486:6401;6:661;203:30074" />
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <div className="absolute bg-[#ffb92e] inset-0 rounded-button" data-name="Background" data-node-id="I486:6401;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#171512] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6401;6:661;52:155568">
               Explore the experience
             </p>
-            <div aria-hidden className="relative shrink-0 size-[16px]" role="presentation" data-name="Icon" data-node-id="I486:6401;6:661;52:155569">
-              <div aria-hidden className="absolute inset-[2.9%_4.73%_-1.52%_-3.35%]" role="presentation" data-name="Union" data-node-id="I486:6401;6:661;52:155569;90:39911">
-                <svg className="absolute block inset-0 size-full" fill="none" height="15.7807" preserveAspectRatio="none" viewBox="0 0 15.7797 15.7807" width="15.7797">
-                  <path d="M15.7787 0L15.7797 13.6221H12.9167L12.9177 4.88614L2.02321 15.7807L0 13.7574L10.8965 2.86095L2.15658 2.86194L2.15757 0H15.7787Z" fill="#171512" />
-                </svg>
-              </div>
-            </div>
+            <ButtonArrow color="#171512" />
           </div>
         </div>
       </div>
@@ -3822,7 +3189,7 @@ function ContainerDesktop7() {
 
 function CaseStudyCardDesktop() {
   return (
-    <a className="cursor-pointer relative rounded-[32px] shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6401">
+    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6401">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop7 />
