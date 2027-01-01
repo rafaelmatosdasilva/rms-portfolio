@@ -23,8 +23,8 @@ const clamp = (value: number, max = 1) => Math.min(Math.max(value, 0), max)
 
 /** How many upright strips the finished version comes in with, from left to right, and how many of them are fading in at the same time.
     That many makes them look almost like a gradient, with the strips still there. */
-const strips = 24
-const soft = 10
+const strips = 12
+const soft = 5
 
 /** Only calls `draw` when its value changes. A drag redraws many times a second, and most lines stay as they were. */
 function changing<Value>(draw: (value: Value) => void) {

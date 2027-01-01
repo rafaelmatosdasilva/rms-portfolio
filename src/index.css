@@ -3035,7 +3035,9 @@ nav[data-name='Navigation'] {
 .guide-icons .guide-solid {
   fill: currentColor;
   fill-rule: evenodd;
-  stroke: none;
+  /* A line in the colour of the background takes a little off both edges. */
+  stroke: var(--behind);
+  stroke-width: var(--trim);
 }
 
 /* The icons stand alone. Screen readers still get their names. */
