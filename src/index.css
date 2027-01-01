@@ -4160,11 +4160,9 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons {
-    /* From one margin of the page to the other. */
-    --inset: 0px;
-
-    justify-self: stretch;
-    width: 100%;
+    /* Close together, as wide as the square around the construction. */
+    justify-self: center;
+    gap: 0;
     margin-top: 0;
   }
 
