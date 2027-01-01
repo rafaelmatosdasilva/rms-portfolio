@@ -6,7 +6,7 @@ import { blend, between, pixel, presence } from '../drawing'
 const white = '#ffffff'
 const designs = [
   { name: 'FROGMISH', price: 90, color: '#04a653', collar: '#04a653', pocket: 0 },
-  { name: 'DIVINE SKY', price: 100, color: '#5295ff', collar: white, pocket: 0 },
+  { name: 'DIVINE SKY', price: 100, color: '#5597fc', collar: white, pocket: 0 },
   { name: 'LIQUID CARAMEL', price: 110, color: '#f1b219', collar: white, pocket: 1 },
   { name: 'THIS IS WAR!', price: 120, color: '#d33c21', collar: '#d33c21', pocket: 1 },
 ]

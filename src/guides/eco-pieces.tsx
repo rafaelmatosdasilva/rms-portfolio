@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './eco-icons'
 
-const [green, rise, deep, black, light, red, grey] = ['#18d818', '#03a303', '#012702', '#090c09', '#f5f5f5', '#df0303', '#f5f5f599']
+const [green, rise, deep, black, light, red, grey] = ['#31bd32', '#03a303', '#012702', '#090c09', '#f5f5f5', '#df0303', '#f5f5f599']
 
 /** Every line is as thick, of icons of any size and of outlines. */
 const thick = 2

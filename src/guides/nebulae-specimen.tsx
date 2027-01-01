@@ -14,7 +14,7 @@ function contour(x: number, y: number, size: number, turn = 0) {
   return `M${middle(35)}${points.map(([px, py], index) => `Q${px.toFixed(1)} ${py.toFixed(1)} ${middle(index)}`).join('')}Z`
 }
 
-const [night, magenta, white] = ['#000023', '#f02da1', '#ffffff']
+const [night, magenta, white] = ['#000023', '#e54397', '#ffffff']
 /** The sides of the business card, and the card before it is printed. */
 const sides = [
   { fill: night, lines: magenta, mark: magenta },

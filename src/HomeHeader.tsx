@@ -79,7 +79,7 @@ export default function HomeHeader() {
     const element = header.current
     if (!element || !colorBefore.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     // Blend from the colour on screen, which may be halfway through its own animation.
-    const after = color ? getComputedStyle(element).getPropertyValue('--header-color') : '#ff4747'
+    const after = color ? getComputedStyle(element).getPropertyValue('--header-color') : '#f24341'
     element.animate({ '--header-color': [colorBefore.current, after] } as PropertyIndexedKeyframes, { duration: 400, easing: 'ease-out' })
   }, [color])
 

@@ -60,15 +60,15 @@
 @property --header-color {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ff4747;
+  initial-value: #f24341;
 }
 
 /* Each colour stays for 2.1 seconds and takes 2 to become the next. A lighter blue than the page backgrounds use, so that the highlighted words stay readable. */
 @keyframes header-color {
-  0%, 12.8%, 100% { --header-color: #ff4747; }
-  25%, 37.8% { --header-color: #18d818; }
-  50%, 62.8% { --header-color: #ffb92e; }
-  75%, 87.8% { --header-color: #5295ff; }
+  0%, 12.8%, 100% { --header-color: #f24341; }
+  25%, 37.8% { --header-color: #31bd32; }
+  50%, 62.8% { --header-color: #f0ac27; }
+  75%, 87.8% { --header-color: #5597fc; }
 }
 
 @keyframes project-marquee-scroll {
@@ -439,22 +439,22 @@
 /* Project colours, matching the Figma variables of the same name (OSM/Vital Red is --osm-vital-red), in Mode Dark. */
 :root {
   --background: #050505;
-  --eco-primary: #18d818;
+  --eco-primary: #31bd32;
   --eco-secondary: #0f150f;
   --eco-tertiary: #090c09;
-  --osm-vital-red: #ff4747;
+  --osm-vital-red: #f24341;
   --osm-metal-black: #1d1616;
   --osm-tertiary: #120d0d;
-  --smartspanner-primary: #ffb92e;
+  --smartspanner-primary: #f0ac27;
   --smartspanner-secondary: #28251e;
   --smartspanner-tertiary: #0e0d0b;
-  --nebulae-electric-pink: #f02da1;
+  --nebulae-electric-pink: #e54397;
   --nebulae-deep-black: #131320;
   --nebulae-tertiary: #0a0b10;
   --cpr-circulation-red: var(--osm-vital-red);
-  --cpr-oxygen-blue: #00a0ff;
+  --cpr-oxygen-blue: #26a2fa;
   --cpr-black: var(--osm-tertiary);
-  --wisecrop-primary: #2db96c;
+  --wisecrop-primary: #27bb70;
   --wisecrop-secondary: #0f1a14;
   --wisecrop-tertiary: #09100c;
   --wisecrop-sun: #ffbb00;
@@ -483,7 +483,7 @@
   --wisecrop-sun-shade: color-mix(in srgb, var(--wisecrop-sun) 28%, var(--wisecrop-secondary));
   --wisecrop-soil-shade: color-mix(in srgb, var(--wisecrop-soil) 28%, var(--wisecrop-secondary));
   --wisecrop-steel-shade: color-mix(in srgb, var(--wisecrop-steel) 28%, var(--wisecrop-secondary));
-  --slagen-zonen-primary: #5295ff;
+  --slagen-zonen-primary: #5597fc;
   --slagen-zonen-secondary: #131820;
   --slagen-zonen-tertiary: #090c10;
 }
@@ -795,7 +795,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 .module-green { background: var(--eco-primary); }
 .module-grey { background: #636363; }
 .module-white { background: #e8e8e8; }
-.module-red { background: #ff4747; }
+.module-red { background: #f24341; }
 .module-dark { color: #ffffffe0; background: radial-gradient(circle at 0 0, #0000 5em, #525252 0 9em, #0000 0) #3d3d3d; }
 
 .module-grey b {
@@ -824,7 +824,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
   i:first-child {
     width: 28%;
-    background: #ff4747;
+    background: #f24341;
   }
 
   i:last-child { width: 35%; }
@@ -847,7 +847,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     width: 3em;
     height: .8em;
     margin-bottom: .6em;
-    background: #ff4747;
+    background: #f24341;
   }
 
   i:nth-child(3) { width: 60%; }
@@ -995,7 +995,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .module-worst .module-tag {
-  background: #ff4747;
+  background: #f24341;
 }
 
 /* Topics on an image, which is as wide as they need. */

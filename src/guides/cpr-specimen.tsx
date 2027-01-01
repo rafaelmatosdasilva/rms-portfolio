@@ -7,7 +7,7 @@ const heart = 'M960 442.3L908.9 390.5A153.2 153.2 0 1 0 692.4 607L931.1 845.8A40
 const lungs = 'M960 220.7V442.3M960 442.3L800.7 602.4M960 442.3L1119.3 602.4M781.2 509.6H893.2V622M1138.8 509.6H1026.8V622'
 
 /** The t-shirts of the shop. The symbol has other colours on each, as on the photos of them. */
-const red = '#ff4747', blue = '#00a0ff', light = '#f7f7f7'
+const red = '#f24341', blue = '#26a2fa', light = '#f7f7f7'
 const shirts = [
   { name: 'BRANCA', color: light, heart: red, lungs: blue },
   { name: 'VERMELHA', color: red, heart: light, lungs: '#ffb5b5' },

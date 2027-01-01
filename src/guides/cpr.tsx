@@ -9,11 +9,11 @@ import { icons } from './cpr-icons'
 import { cprPieces } from './cpr-pieces'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
-const red = '#ff4747'
+const red = '#f24341'
 const raised = '#1d1616'
 const black = '#120d0d'
 const light = '#f7f7f7'
-const blue = '#00a0ff'
+const blue = '#26a2fa'
 
 /** The screens use the typeface of OSM. Its files are not in this public repository. Without them the closest free one stands in for it. */
 const font = "Chevin, sans-serif"

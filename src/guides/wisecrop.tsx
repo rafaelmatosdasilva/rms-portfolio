@@ -3,7 +3,7 @@ import type { Kit } from '../ComponentKit'
 import { wisecropLetter } from './letters'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
-const green = '#2db96c'
+const green = '#27bb70'
 const raised = '#0f1a14'
 const black = '#09100c'
 const light = '#f5f5f5'

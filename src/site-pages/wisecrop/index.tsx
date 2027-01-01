@@ -723,7 +723,7 @@ function DetailOutcomesMobile() {
 function NextTitleMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I486:6544;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I486:6544;13:7656">
+      <h3 className="block leading-[22px] relative shrink-0 text-[#31bd32] text-[15px] w-full" data-node-id="I486:6544;13:7656">
         ECO - Economia Online
       </h3>
       <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I486:6544;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
@@ -747,7 +747,7 @@ function NextHeaderMobile() {
 function NextButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6544;201:19996">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6544;13:7671">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6544;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c09] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6544;13:7671;52:155568">
@@ -793,7 +793,7 @@ function NextCardMobile() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6544;231:27304">
       <NextContainerMobile />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6544;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#31bd32] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6544;111:255026" />
     </div>
@@ -1472,7 +1472,7 @@ function DetailOutcomesTablet() {
 function NextTitleTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I486:6543;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I486:6543;13:7656">
+      <h3 className="block leading-[27px] relative shrink-0 text-[#31bd32] text-[17px] w-full" data-node-id="I486:6543;13:7656">
         ECO - Economia Online
       </h3>
       <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I486:6543;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
@@ -1496,7 +1496,7 @@ function NextHeaderTablet() {
 function NextButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6543;201:19996">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6543;13:7671">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6543;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c09] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6543;13:7671;52:155568">
@@ -1542,7 +1542,7 @@ function NextCardTablet() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6543;231:27304">
       <NextContainerTablet />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6543;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#31bd32] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6543;111:255026" />
     </div>
@@ -2271,7 +2271,7 @@ function NextImageContainerLaptop() {
 function NextTitleLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I486:6542;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I486:6542;23:3011">
+      <h3 className="block leading-[26px] relative shrink-0 text-[#31bd32] text-[18px] whitespace-nowrap" data-node-id="I486:6542;23:3011">
         ECO - Economia Online
       </h3>
       <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I486:6542;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
@@ -2291,7 +2291,7 @@ function NextHeaderLaptop() {
 function NextButtonMaskLaptop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I486:6542;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6542;6:661">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6542;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6542;6:661;52:155568">
@@ -3046,7 +3046,7 @@ function NextImageContainerDesktop() {
 function NextTitleDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I486:6541;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I486:6541;23:3011">
+      <h3 className="block leading-[26px] relative shrink-0 text-[#31bd32] text-[18px] whitespace-nowrap" data-node-id="I486:6541;23:3011">
         ECO - Economia Online
       </h3>
       <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I486:6541;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
@@ -3066,7 +3066,7 @@ function NextHeaderDesktop() {
 function NextButtonMaskDesktop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I486:6541;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6541;6:661">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6541;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6541;6:661;52:155568">

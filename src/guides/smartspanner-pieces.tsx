@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './smartspanner-icons'
 
-const [yellow, bright, brown, raised, black, light, grey] = ['#ffb92e', '#ffd900', '#8c4600', '#28251e', '#0e0d0b', '#fef9eb', '#fef9eb99']
+const [yellow, bright, brown, raised, black, light, grey] = ['#f0ac27', '#ffd900', '#8c4600', '#28251e', '#0e0d0b', '#fef9eb', '#fef9eb99']
 
 /** Every line is as thick, of icons, arrows and outlines. */
 const thick = 2.2

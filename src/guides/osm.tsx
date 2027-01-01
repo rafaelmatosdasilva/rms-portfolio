@@ -11,7 +11,7 @@ import { drilling, osmIcons } from './osm-icons'
 import { osmPieces } from './osm-pieces'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
-const red = '#ff4747'
+const red = '#f24341'
 const raised = '#1d1616'
 const black = '#120d0d'
 const light = '#fafafa'
