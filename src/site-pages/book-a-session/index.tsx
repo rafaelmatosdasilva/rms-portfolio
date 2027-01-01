@@ -44,7 +44,7 @@ function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[4]" data-name="Navigation" data-node-id="2024:16390">
       <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16390;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[32px] min-w-[32px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16390;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I2024:16390;51:175550;29:284185">
@@ -641,7 +641,7 @@ function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[4]" data-name="Navigation" data-node-id="2024:16379">
       <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16379;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[32px] min-w-[32px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16379;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I2024:16379;51:175550;29:284185">
@@ -1234,7 +1234,7 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[4]" data-name="Navigation" data-node-id="2024:16368">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16368;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[32px] min-w-[32px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16368;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I2024:16368;51:175550;29:284185">
@@ -1827,7 +1827,7 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[4]" data-name="Navigation" data-node-id="2024:16357">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16357;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[32px] min-w-[32px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I2024:16357;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I2024:16357;51:175550;29:284185">

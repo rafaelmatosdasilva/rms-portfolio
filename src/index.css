@@ -8,7 +8,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-button: 24px;
+  --radius-button: 12px;
   --radius-xl: 36px;
 }
 
@@ -1804,6 +1804,13 @@ nav[data-name='Navigation'] {
 /* The secondary button is one component, with a label, with only an icon, or as the handle of a comparison. */
 [data-name='Button/Secondary'] {
   transition: background-color 200ms ease-out, scale 300ms cubic-bezier(.215, .61, .355, 1);
+
+  /* It is 32px high and still takes a touch on 48px. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
 
   @media (hover: hover) {
     &:hover {
