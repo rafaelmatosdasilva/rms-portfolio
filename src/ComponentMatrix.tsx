@@ -150,12 +150,7 @@ function draw(container: HTMLElement, words: MatrixWords, look: MatrixStyle, pat
   svg.setAttribute('aria-hidden', 'true')
   const grid = svg.appendChild(svgElement('path'))
   grid.setAttribute('class', 'matrix-grid')
-  grid.setAttribute('d', vertical.map(at => `M${at} ${-edge}V${edge}`).join('') + horizontal.map(at => `M${-w} ${at}H${w}`).join(''))
-  // The lines that close it at the top and the bottom are easier to see.
-  const ends = svg.appendChild(svgElement('path'))
-  ends.setAttribute('class', 'matrix-grid')
-  ends.setAttribute('d', `M${-w} ${-edge}H${w}M${-w} ${edge}H${w}`)
-  ends.style.strokeOpacity = '.22'
+  grid.setAttribute('d', vertical.map(at => `M${at} ${-edge}V${edge}`).join('') + [-edge, ...horizontal, edge].map(at => `M${-w} ${at}H${w}`).join(''))
 
   const parts = cells.flatMap((row, rowIndex) => row.map(({ shapes, marks }, columnIndex) => {
     const before = row[columnIndex - 1]

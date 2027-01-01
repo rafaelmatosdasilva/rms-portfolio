@@ -3176,7 +3176,7 @@ nav[data-name='Navigation'] {
   stroke: var(--ink);
 }
 
-.matrix-grid { stroke-opacity: .07; }
+.matrix-grid { stroke-opacity: .14; }
 
 .matrix-corner { stroke-width: 3px; }
 
@@ -3191,6 +3191,35 @@ nav[data-name='Navigation'] {
 
 @media (max-width: 719px) {
   .guide-matrix-view { height: 148.7vw; }
+}
+
+/* With a component of its own, the icons, the matrix and that component share one background. Then the space between each of them is the
+   same one as below a ruler, counted from the drawing, the lines and the card. On phones it already is even. */
+@media (min-width: 720px) {
+  .guide-iconography[data-joined] {
+    aspect-ratio: auto;
+    /* Without what the drawing leaves free below its frame. */
+    padding-block: var(--ruler-end) calc(var(--ruler-end) - (var(--column) + var(--more)) * (58 / 54 - var(--frame) - var(--frame-top)));
+  }
+
+  /* The lines at the top and the bottom are its edges. */
+  .guide-matrix[data-joined] {
+    overflow: clip;
+    padding-block: 1px;
+
+    .guide-matrix-view { margin-block: calc(min(48.4vw, 696px) * -.1); }
+
+    @media (max-width: 999px) {
+      .guide-matrix-view { margin-block: -6.25vw; }
+    }
+
+    & + .state { padding-top: calc(var(--ruler-end) - var(--height) * .12); }
+
+    /* Up to the callouts above the card. */
+    @media (max-width: 960px) {
+      & + .state { padding-top: 74px; }
+    }
+  }
 }
 
 .guide-components {

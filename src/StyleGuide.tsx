@@ -301,7 +301,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
 
-      <div className="guide-tile guide-iconography" style={{
+      <div className="guide-tile guide-iconography" data-joined={specimen && ''} style={{
         '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
@@ -336,7 +336,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       {reels && !specimen && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
 
       {/* Next to a component of its own it is on the same colour as that one. */}
-      <div className="guide-tile guide-matrix" style={{ background: specimen ? third.dark : type.background, '--ink': neutral } as CSSProperties}>
+      <div className="guide-tile guide-matrix" data-joined={specimen && ''} style={{ background: specimen ? third.dark : type.background, '--ink': neutral } as CSSProperties}>
         <ComponentMatrix
           label={`The colour, type, corner and icon of ${project} growing into its components, such as a button, a field, a menu and a chart`}
           words={matrix}
