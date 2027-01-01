@@ -394,8 +394,8 @@
 /* Space above and below the content of the home header and, on desktop, of every project strip. */
 :root {
   --section-space: 48px;
-  /* Space at both sides of the content on phones. */
-  --page-margin: 10px;
+  /* Space at both sides of the content on phones and tablets. */
+  --page-margin: 16px;
   /* The side margin of the project pages, where the button back to the home page starts. */
   --site-margin: var(--page-margin);
 
@@ -412,8 +412,6 @@
 @media (min-width: 720px) {
   :root {
     --section-space: 64px;
-    --page-margin: 16px;
-    --site-margin: 16px;
   }
 }
 
