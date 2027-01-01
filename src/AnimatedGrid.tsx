@@ -40,7 +40,8 @@ type ImageElement = ReactElement<{ alt?: string; className?: string; style?: CSS
 /**
  * Shows a project image as its separate tiles. In project cards, the columns slide
  * up or down on hover and while scrolling (see index.css). Columns that share a wide
- * tile move the same way, so the gaps between tiles never get shorter. The gaps are
+ * tile move the same way, so the gaps between tiles never get shorter. All tiles that go
+ * the same way move as one layer, which keeps scrolling light. The gaps are
  * transparent and show the background of the card or page.
  */
 export default function AnimatedGrid({ grid, children }: { grid: keyof typeof grids; children: ImageElement }) {
@@ -59,13 +60,17 @@ export default function AnimatedGrid({ grid, children }: { grid: keyof typeof gr
   return (
     <div ref={frame} role="img" aria-label={children.props.alt} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ containerType: 'size' }}>
       <div className="absolute left-1/2 top-1/2" style={{ width: 'max(100cqw, 177.7778cqh)', aspectRatio: '16 / 9', translate: '-50% -50%' }}>
-        {withOverflow(tiles).map(({ x, y, w, h, top }) => (
-          <div key={`${x}-${top}`} data-grid-tile={hover[Math.round((x + w - 462) / 486)]} className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(top, height), width: percent(w, width), height: percent(h, height), '--column': Math.round(x / 486), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` } as CSSProperties}>
-            {cloneElement(children, {
-              alt: '',
-              className: 'absolute max-w-none',
-              style: { left: percent(-x, w), top: percent(-y, h), width: percent(width, w), height: percent(height, h) },
-            })}
+        {(['up', 'down'] as const).map(way => (
+          <div key={way} data-grid-slide={way} className="absolute inset-0">
+            {withOverflow(tiles).filter(({ x, w }) => hover[Math.round((x + w - 462) / 486)] === way).map(({ x, y, w, h, top }) => (
+              <div key={`${x}-${top}`} data-grid-tile className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(top, height), width: percent(w, width), height: percent(h, height), '--column': Math.round(x / 486), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` } as CSSProperties}>
+                {cloneElement(children, {
+                  alt: '',
+                  className: 'absolute max-w-none',
+                  style: { left: percent(-x, w), top: percent(-y, h), width: percent(width, w), height: percent(height, h) },
+                })}
+              </div>
+            ))}
           </div>
         ))}
       </div>

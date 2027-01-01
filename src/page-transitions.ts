@@ -31,7 +31,7 @@ const cardHero = (path: Path) => firstOnScreen(`a[data-name="Case Study Card"][h
 function measure(hero: HTMLElement) {
   const container = hero.closest<HTMLElement>('[data-name="Image Container"]')
   const frame = (container ?? hero).getBoundingClientRect()
-  const tiles = Array.from(hero.querySelectorAll<HTMLElement>('[data-grid-tile]'))
+  const tiles = Array.from(hero.querySelectorAll<HTMLElement>('[data-grid-slide]'))
   const grid = tiles[0].parentElement!
   const { left, top, width } = grid.getBoundingClientRect()
   const scale = width / grid.offsetWidth
@@ -42,7 +42,7 @@ function measure(hero: HTMLElement) {
   return {
     frame: { x: frame.left + scrollX, y: frame.top + scrollY, width: frame.width, height: frame.height },
     grid: { x: left + scrollX, y: top + scrollY, width },
-    // How far each tile has slid, in parts of the grid width.
+    // How far each half of the columns has slid, in parts of the grid width.
     slides: tiles.map(tile => {
       const { translate, transform } = getComputedStyle(tile)
       return ((parseFloat(translate.split(' ')[1]) || 0) + new DOMMatrix(transform).f) * scale / width
@@ -60,10 +60,10 @@ const between = (from: number, to: number, progress: number) => from + (to - fro
  */
 function liftGrid(hero: HTMLElement) {
   const start = measure(hero)
-  const grid = hero.querySelector<HTMLElement>('[data-grid-tile]')!.parentElement!
+  const grid = hero.querySelector<HTMLElement>('[data-grid-slide]')!.parentElement!
   const layer = document.createElement('div')
   const copy = grid.cloneNode(true) as HTMLElement
-  const tiles = Array.from(copy.querySelectorAll<HTMLElement>('[data-grid-tile]'))
+  const tiles = Array.from(copy.querySelectorAll<HTMLElement>('[data-grid-slide]'))
   layer.setAttribute('aria-hidden', 'true')
   Object.assign(layer.style, {
     position: 'absolute', left: '0', top: '0', zIndex: '40', overflow: 'hidden', pointerEvents: 'none',
@@ -205,7 +205,7 @@ export function usePageTransitions(pages: Pages, initialView: () => View) {
       const visit = ++latest
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches
       const content = document.getElementById('site-content')!
-      const lifted = !still && source?.querySelector('[data-grid-tile]') ? liftGrid(source) : undefined
+      const lifted = !still && source?.querySelector('[data-grid-slide]') ? liftGrid(source) : undefined
       const leaving = still ? undefined : content.animate({ opacity: [1, 0] }, { duration: 160, easing: 'ease-out', fill: 'forwards' })
       let Page: ComponentType
       try {
@@ -230,7 +230,7 @@ export function usePageTransitions(pages: Pages, initialView: () => View) {
       content.focus({ preventScroll: true })
 
       const target = lifted && ((previous && cardHero(previous)) || headerHero())
-      if (!target?.querySelector('[data-grid-tile]')) {
+      if (!target?.querySelector('[data-grid-slide]')) {
         leaving?.cancel()
         if (!still) content.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-out' })
         void lifted?.land(undefined)

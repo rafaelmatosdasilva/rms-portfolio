@@ -262,33 +262,33 @@
 
     @media (prefers-reduced-motion: no-preference) {
       /* On hover the columns slide apart, then keep swaying slowly. The sway pauses instead of ending, so leaving is smooth too. */
-      a[data-name='Case Study Card'] div:has(> [data-grid-tile]) {
+      a[data-name='Case Study Card'] div:has(> [data-grid-slide]) {
         --grid-hover: 0;
 
         transition: --grid-hover 900ms cubic-bezier(.22, 1, .36, 1);
         animation: grid-sway 4.5s ease-in-out infinite alternate paused;
       }
 
-      a[data-name='Case Study Card']:is(:hover, :focus-visible) div:has(> [data-grid-tile]) {
+      a[data-name='Case Study Card']:is(:hover, :focus-visible) div:has(> [data-grid-slide]) {
         --grid-hover: 1;
 
         animation-play-state: running;
       }
 
       /* While a grid flies back to its card, the card waits with its own movement (see page-transitions.ts). */
-      a[data-name='Case Study Card'] [data-landing] div:has(> [data-grid-tile]) {
+      a[data-name='Case Study Card'] [data-landing] div:has(> [data-grid-slide]) {
         --grid-hover: 0 !important;
 
         transition: none;
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile] {
+      a[data-name='Case Study Card'] [data-grid-slide] {
         --grid-slide: calc(var(--grid-hover) * (16px + var(--grid-sway) * 32px));
 
         translate: 0 var(--grid-slide);
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile='up'] {
+      a[data-name='Case Study Card'] [data-grid-slide='up'] {
         translate: 0 calc(-1 * var(--grid-slide));
       }
     }
@@ -301,17 +301,17 @@
         view-timeline: --project-card block;
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile] {
+      a[data-name='Case Study Card'] [data-grid-slide] {
         animation: grid-drift linear both;
         animation-timeline: --project-card;
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile='down'] {
+      a[data-name='Case Study Card'] [data-grid-slide='down'] {
         animation-direction: reverse;
       }
 
       /* Only the grids near the screen move (see offscreen.ts). */
-      a[data-name='Case Study Card'] [data-offscreen] [data-grid-tile] {
+      a[data-name='Case Study Card'] [data-offscreen] [data-grid-slide] {
         animation-name: none;
       }
 
@@ -329,7 +329,7 @@
         animation-range: exit-crossing 12% exit-crossing calc(var(--gone) - 24px);
       }
 
-      [data-name='Detail Header'] [data-grid-tile] {
+      [data-name='Detail Header'] [data-grid-slide] {
         --header-drift: -16cqh;
 
         animation: header-drift linear both;
@@ -337,16 +337,16 @@
         animation-range: exit-crossing 0% exit-crossing var(--gone);
       }
 
-      [data-name='Detail Header'] [data-grid-tile='down'] {
+      [data-name='Detail Header'] [data-grid-slide='down'] {
         --header-drift: 16cqh;
       }
 
       @media (min-width: 1140px) {
-        [data-name='Detail Header'] [data-grid-tile] {
+        [data-name='Detail Header'] [data-grid-slide] {
           --header-drift: -36cqh;
         }
 
-        [data-name='Detail Header'] [data-grid-tile='down'] {
+        [data-name='Detail Header'] [data-grid-slide='down'] {
           --header-drift: 36cqh;
         }
       }
