@@ -1185,10 +1185,11 @@ a:is(:hover, :focus-visible) .system-type svg {
   position: relative;
   display: inline-block;
   /* Clear of the tails of the line above, with room for the size below. */
-  margin: .13em -.05em calc(var(--size) * 1.3);
-  padding: 0 .12em .05em;
+  margin: .12em -.03em calc(var(--size) * 1.3);
+  padding: 0 .08em .21em;
   font-style: normal;
-  line-height: 1.16;
+  /* As close to the letters above as below. */
+  line-height: .9;
   white-space: nowrap;
   color: var(--highlight);
   background: color-mix(in srgb, currentColor 8%, transparent);
