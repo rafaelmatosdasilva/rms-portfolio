@@ -65,7 +65,7 @@ const gitHubIcon = 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.5
 /**
  * The home page header. One colour, --header-color, runs through the background, the bars
  * behind the portrait, and the button. Pressing the portrait switches it
- * to a project colour.
+ * to a project colour and shows the notes. After the last colour both go back to how they were.
  */
 export default function HomeHeader() {
   const header = useRef<HTMLElement>(null)

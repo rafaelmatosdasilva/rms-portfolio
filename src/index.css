@@ -1366,6 +1366,33 @@ a:is(:hover, :focus-visible) .system-type svg {
   scale: -1 1;
 }
 
+/* The labels are only there while the photo is pressed to one of the project colours. The text comes first, and then its line reaches out to the photo. */
+.portrait-note > span:last-child {
+  transition: opacity 300ms;
+}
+
+.portrait-note-line {
+  clip-path: inset(0);
+  transition: clip-path 500ms cubic-bezier(.5, 0, .1, 1) 150ms;
+}
+
+.home-header:not([data-portrait-color]) {
+  .portrait-note > span:last-child {
+    opacity: 0;
+  }
+
+  .portrait-note-line {
+    clip-path: inset(0 0 0 100%);
+    transition-delay: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-note * {
+    transition: none;
+  }
+}
+
 /* The portrait comes first, then the headline. */
 .home-header .portrait {
   order: -1;
