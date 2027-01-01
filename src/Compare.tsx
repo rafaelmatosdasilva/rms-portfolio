@@ -21,9 +21,13 @@ type CompareProps = {
 
 const clamp = (value: number, max = 1) => Math.min(Math.max(value, 0), max)
 
-/** How many upright strips the finished version comes in with, from left to right, and how many of them are fading in at the same time. */
-const strips = 16
-const soft = 4
+/** How wide the soft edge is that the colour comes in with, in % of the frame. */
+const soft = 40
+/** The stops of that edge, from full to nothing, with no visible start or end. */
+const fade = [0, .2, .4, .6, .8, 1].map(part => [part, 1 - part * part * (3 - 2 * part)])
+/** A mask that is full up to the edge and empty after it, or the other way around. The edge goes from one place to the other. */
+const edge = (from: number, to: number, part: number, full: boolean) => fade.map(([place, strength]) =>
+  `rgb(0 0 0/${(full ? strength : 1 - strength).toFixed(3)}) ${(from - soft + (to - from + soft) * part + soft * place).toFixed(2)}%`).join()
 
 /** Only calls `draw` when its value changes. A drag redraws many times a second, and most lines stay as they were. */
 function changing<Value>(draw: (value: Value) => void) {
@@ -128,23 +132,11 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       // The grid comes in from the left, with a soft edge.
       const reached = part / sweep * 112 - 12
       const filled = clamp(part - 2)
-      let shown = `#0000 0 ${left}%`
-      let hidden = `#000 0 ${left}%`
-      let traced = hidden
-      for (let strip = 0; strip < strips; strip++) {
-        const strength = clamp((filled * (strips + soft - 1) - strip) / soft)
-        const place = `${left + (right - left) * strip / strips}% ${left + (right - left) * (strip + 1) / strips}%`
-        shown += `,rgb(0 0 0/${strength.toFixed(2)}) ${place}`
-        hidden += `,rgb(0 0 0/${(1 - strength).toFixed(2)}) ${place}`
-        // The outline goes once the colour covers it, or it would show as a light edge around it.
-        traced += `,${strength < 1 ? '#000' : '#0000'} ${place}`
-      }
-      // On both sides of the logo there is only the grid. On the left it goes with the first strip, and on the right with the last.
-      hidden = hidden.replace('#000', `rgb(0 0 0/${clamp(1 - filled * strips / 2).toFixed(2)})`) + `,rgb(0 0 0/${clamp((1 - filled) * strips / 2).toFixed(2)}) 0`
-      maskFinished(`${shown},#0000 0`)
+      // The outline fades while the colour covers it, and the grid goes along over the whole frame.
+      maskFinished(edge(left, right, filled, true))
       finished.style.visibility = filled ? '' : 'hidden'
-      maskGrid(reached < 100 ? `#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%` : hidden)
-      maskOutline(`${traced},#000 0`)
+      maskGrid(reached < 100 ? `#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%` : edge(0, 100, filled, false))
+      maskOutline(edge(left, right, filled, false))
     }
 
     const draw = (next: number) => {
@@ -188,7 +180,7 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       const enter = innerHeight * .95
       const end = (innerHeight - box.height) / 2
       const seen = innerHeight * .9 - layers.clientHeight * .35
-      const traced = seen + (end - seen) * .75
+      const traced = seen + (end - seen) * .55
       const passed = (from: number, to: number) => clamp((from - box.top) / (from - to))
       const next = !drawing ? 10 + 40 * (still ? 1 : passed(innerHeight * .75, (innerHeight - box.height) / 2)) : still ? 100 : (passed(enter, seen) + passed(seen, traced) + passed(traced, end)) / 3 * 100
       if (next !== value) draw(next)
