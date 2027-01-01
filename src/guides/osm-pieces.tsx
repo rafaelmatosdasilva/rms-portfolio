@@ -109,4 +109,4 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
 ]
 
-export const osmPieces: PieceSet = { font: "Chevin, 'M PLUS Rounded 1c'", ink: light, weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const osmPieces: PieceSet = { font: "Chevin, sans-serif", ink: light, weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }

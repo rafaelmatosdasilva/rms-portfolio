@@ -4120,6 +4120,15 @@ nav[data-name='Navigation'] {
 }
 
 
+/* Lettering.tsx: a text drawn as outlines. It stands on the line of the text, as high as a capital. */
+.lettering {
+  display: inline-block;
+  height: .7em;
+  overflow: visible;
+  vertical-align: baseline;
+  fill: currentColor;
+}
+
 /* StateCard.tsx: one component of the project, with its states on a ruler. */
 .state {
   /* All of it fits in the screen, so the ruler is always next to the card. */
@@ -4198,7 +4207,7 @@ nav[data-name='Navigation'] {
   translate: 0 -104%;
   transition: translate 700ms var(--ease);
 
-  svg {
+  > svg {
     position: absolute;
     top: var(--pad);
     left: calc(50% - 26 * var(--unit));
@@ -4206,9 +4215,9 @@ nav[data-name='Navigation'] {
     height: calc(52 * var(--unit));
   }
 
-  circle { fill: currentColor; }
+  > svg circle { fill: currentColor; }
 
-  path {
+  > svg path {
     fill: none;
     stroke: var(--main);
     stroke-width: 1.8;

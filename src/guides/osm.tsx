@@ -1,3 +1,4 @@
+import { chevin } from './chevin'
 import { Dial } from '../AtomReels'
 import { Temperature } from '../BusinessKit'
 import { card, turned } from './osm-textures'
@@ -15,8 +16,8 @@ const raised = '#1d1616'
 const black = '#120d0d'
 const light = '#fafafa'
 
-/** Chevin is a paid font, so its files are not in this public repository. Without them the closest free one stands in for it. */
-const [title, text] = ["Chevin, 'M PLUS Rounded 1c'", 'Roboto']
+/** Chevin is not here as a font, only the letters that the page shows, as outlines. */
+const [title, text] = ["Chevin, sans-serif", 'Roboto']
 
 /** The scale of the machine app, from cold to hot. */
 const heat = ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', red]
@@ -96,12 +97,12 @@ export const osmGuide: Guide = {
   others: ['#4baff5', '#7683b8', '#a0577a', '#cb2c3d', '#fa6c00', '#ffd700', '#80cb00', '#00be00'],
   type: {
     background: raised,
-    title: { name: 'Chevin', family: title, credit: 'Nick Cooke' },
+    title: { name: 'Chevin', family: title, credit: 'Nick Cooke', drawings: chevin },
     text: { name: 'Roboto', family: text },
     mosaic,
     sizes: { xxl: 120, xl: 80, l: 56, m: 28, s: 18, xs: 14 },
     weights: { thin: 100, light: 300, medium: 500 },
-    word: { text: 'HAMMER', width: 3.93 },
+    word: { text: 'HAMMER', width: 3.76 },
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'light' },

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Lettering } from './Lettering'
 import Ruler from './Ruler'
 import { clamp, ease, useStates } from './states'
 
@@ -77,6 +78,10 @@ export default function StateCard({ states, label, icons, main, surface, ground,
   const head = states[headed]
   const note = ({ token, value }: { token: string; value: string }) => <>{token}<small>{value}</small></>
 
+  const write = (text: string, { weight }: TextStyle, tracking?: number) => <Lettering family={font} weight={weight} tracking={tracking}>{text}</Lettering>
+  /** Short texts are in capitals. */
+  const capitals = (text: string, style: TextStyle) => write(text.toUpperCase(), style)
+
   const color = ({ token, dark }: Color) => note({ token, value: `Dark ${dark}` })
 
   return (
@@ -87,14 +92,14 @@ export default function StateCard({ states, label, icons, main, surface, ground,
           <div className="state-box">
             <div className="state-head">
               <svg viewBox="7 7 34 34" aria-hidden><circle cx="24" cy="24" r="17" /><path d={icons[head.icon]} /></svg>
-              <strong><span>{head.title}</span><i /></strong>
+              <strong><span>{capitals(head.title, heading)}</span><i /></strong>
             </div>
-            <p className="state-name">{state.label[0]}<br />{state.label[1]}</p>
-            <p className="state-value" style={{ color: state.scale[reading.at] }}><i />{reading.value}{state.unit}</p>
+            <p className="state-name">{capitals(state.label[0], body)}<br />{capitals(state.label[1], body)}</p>
+            <p className="state-value" style={{ color: state.scale[reading.at] }}><i />{write(`${reading.value}${state.unit}`, display, -.03)}</p>
             <div className="state-scale"><p>{state.scale.map(value => <i key={value} style={{ background: value }} />)}</p><svg viewBox="0 0 26 13" aria-hidden><path d="M13 0L26 13H0z" /></svg></div>
-            <p className="state-action"><b>{state.action}</b><i /></p>
-            <p className="state-message"><span>{head.message[0]}<br />{head.message[1]}</span><i /></p>
-            <p className="state-done"><b>Done</b></p>
+            <p className="state-action"><b>{capitals(state.action, action)}</b><i /></p>
+            <p className="state-message"><span>{write(head.message[0], body)}<br />{write(head.message[1], body)}</span><i /></p>
+            <p className="state-done"><b>{capitals('Done', action)}</b></p>
           </div>
           <div aria-hidden>
             <p className="state-note" data-side="left" data-for="main">{color(main)}</p>

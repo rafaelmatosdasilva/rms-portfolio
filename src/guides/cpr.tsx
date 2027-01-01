@@ -1,3 +1,4 @@
+import { chevin } from './chevin'
 import { Schedule } from '../BusinessKit'
 import { hearts, specimen } from './cpr-specimen'
 import { cprLetter } from './letters'
@@ -15,7 +16,7 @@ const light = '#f7f7f7'
 const blue = '#00a0ff'
 
 /** The screens use the typeface of OSM. Its files are not in this public repository. Without them the closest free one stands in for it. */
-const font = "Chevin, 'M PLUS Rounded 1c'"
+const font = "Chevin, sans-serif"
 
 /** Only thin and light, as on the titles of the website. */
 const mosaic: Mosaic = {
@@ -66,11 +67,11 @@ export const cprGuide: Guide = {
   others: ['#66c6ff', '#0170d2', '#011243', '#581919', '#a42e2e', '#221e1f', '#747474', '#e5e5e5'],
   type: {
     background: raised,
-    title: { name: 'Chevin', family: font, credit: 'Nick Cooke' },
+    title: { name: 'Chevin', family: font, credit: 'Nick Cooke', drawings: chevin },
     mosaic,
     sizes: { xxl: 96, xl: 64, l: 42, m: 28, s: 17 },
     weights: { thin: 100, light: 300 },
-    word: { text: 'HEART', width: 2.95 },
+    word: { text: 'HEART', width: 2.79 },
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'thin' },

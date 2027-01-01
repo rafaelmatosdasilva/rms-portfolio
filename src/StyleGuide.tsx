@@ -3,6 +3,7 @@ import AtomReels, { type ReelWords } from './AtomReels'
 import type { Brand } from './atoms'
 import ComponentKit, { type Kit } from './ComponentKit'
 import ComponentMatrix, { type Matrix } from './ComponentMatrix'
+import { DrawnFont, Lettering, type Drawings } from './Lettering'
 import Pieces, { type PieceSet } from './Pieces'
 import StateCard, { type Specimen } from './StateCard'
 import SpecimenCard, { type Drawn } from './SpecimenCard'
@@ -31,7 +32,7 @@ export type Guide = {
     /** A letter and some characters of the typeface, among the colours. */
     mosaic: Mosaic
     /** The font for titles. The CSS family has to be in index.css. */
-    title: { name: string; family: string; /** Left out until the typeface is confirmed. */ credit?: string }
+    title: { name: string; family: string; /** Left out until the typeface is confirmed. */ credit?: string; /** Its letters as outlines, when its font files cannot be used here. */ drawings?: Drawings }
     /** The colour behind the composition. */
     background: string
     /** The font for the rest of the text, when it is another one. */
@@ -200,6 +201,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const paths = Object.fromEntries(icons.map(({ name, path, accent = '' }) => [name, ring + path + accent]))
   const spec = ({ size, weight }: typeof largest) => ({ token: `${prefix}-font-size-${size}`, value: `${title.name} ${type.sizes[size]}px / ${type.weights[weight]}`, size: type.sizes[size], weight: type.weights[weight] })
   const sample = ({ size, weight, font }: typeof largest) => ({ '--part': type.sizes[size] / type.sizes[largest.size], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] }) as CSSProperties
+  const sampled = ({ weight, font }: typeof largest, content: string) => <Lettering family={font === 'text' && text ? text.family : title.family} weight={type.weights[weight]} tracking={-.02}>{content}</Lettering>
   /** The component below is made of what is shown above it. */
   const dress = {
     label: `A component of ${project} in its states`, icons: paths, main, surface: second, ground: third, ink: neutral, font: title.family, corner: corners[0].radius ?? '0px',
@@ -217,6 +219,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
     style: { background: `var(${color.token})`, color: labelOn(color[mode]), '--main': color[mode] } as CSSProperties,
   })
   return (
+    <DrawnFont.Provider value={title.drawings && { family: title.family, drawings: title.drawings }}>
     <div className="guide" role="group" aria-label={`${project} design system`} data-name="Style Guide">
       {/* The colours and the typography together: the main colour carries a letter of the typeface and who drew it. */}
       <div className="guide-tile guide-identity" data-arrangement={arrangement} style={{ background: type.background, color: labelOn(type.background), '--signal': main.dark, '--on-signal': labelOn(main.dark), '--light': neutral, '--low': colors[2].dark } as CSSProperties}>
@@ -237,15 +240,15 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             <Outline letter={type.mosaic.letter} weight={type.weights[largest.weight]} token={prefix} />
             <p className="guide-credit"><span>{title.name} font{title.credit && ' by'}</span>{title.credit && <span>{title.credit}</span>}</p>
           </div>
-          <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
+          <div style={{ fontFamily: title.family }}><Characters family={title.family} mosaic={type.mosaic} /></div>
         </div>
         <div className="guide-scale" ref={scale} style={{ '--length': type.word.width } as CSSProperties}>
           {step(largest)}
-          <p className="guide-word" style={sample(largest)}>{type.word.text}</p>
+          <p className="guide-word" style={sample(largest)}>{sampled(largest, type.word.text)}</p>
           <div className="guide-steps" style={{ '--columns': steps.length } as CSSProperties}>
             {steps.map(style => (
               <div key={style.size}>
-                <p className="guide-sample" style={sample(style)} aria-hidden>Aa</p>
+                <p className="guide-sample" style={sample(style)} aria-hidden>{sampled(style, 'Aa')}</p>
                 {step(style)}
               </div>
             ))}
@@ -303,8 +306,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       </div>
 
       {'states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />}
-
-
     </div>
+    </DrawnFont.Provider>
   )
 }

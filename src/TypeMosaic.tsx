@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { Lettering } from './Lettering'
 
 /** One letter as a path in a box of 600 by 600, in all the weights that the project uses. */
 export type Letter = {
@@ -154,7 +155,7 @@ const pickCharacters = (seed: number, brand: string, drawn: string, count: numbe
 }
 
 /** Some characters of the typeface. Some have a darker or lighter box behind, without a pattern, always in the neutral colours of the project. */
-export function Characters({ mosaic: { brand, letter, seed, weights: [first, second] } }: { mosaic: Mosaic }) {
+export function Characters({ family, mosaic: { brand, letter, seed, weights: [first, second] } }: { family: string; mosaic: Mosaic }) {
   const large = pickLarge(seed)
   const count = cells - 3 * large.length
   const beside = firstColumn(large, count)
@@ -164,7 +165,8 @@ export function Characters({ mosaic: { brand, letter, seed, weights: [first, sec
         const tone = noise(index, seed + 7)
         // The box of the outline is dark, so the ones that touch it are always lighter.
         const kind = brand.includes(character) ? 'main' : tone > .93 ? 'light' : tone > .6 || beside.has(index) ? 'tint' : tone < .3 ? 'low' : undefined
-        return <span key={character} data-kind={kind} data-large={large.includes(index) ? '' : undefined} style={{ fontWeight: /[A-Z0-9]/.test(character) ? first : second, '--tone': tone > .8 || (beside.has(index) && tone < .3) ? '15%' : '7%' } as CSSProperties}>{character}</span>
+        const weight = /[A-Z0-9]/.test(character) ? first : second
+        return <span key={character} data-kind={kind} data-large={large.includes(index) ? '' : undefined} style={{ fontWeight: weight, '--tone': tone > .8 || (beside.has(index) && tone < .3) ? '15%' : '7%' } as CSSProperties}><Lettering family={family} weight={weight}>{character}</Lettering></span>
       })}
     </div>
   )

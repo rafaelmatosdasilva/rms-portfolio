@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Drawn, Dress } from '../SpecimenCard'
+import { DrawnText } from '../Lettering'
 import { between, blend, pixel, presence } from '../drawing'
 
 const heart = 'M960 442.3L908.9 390.5A153.2 153.2 0 1 0 692.4 607L931.1 845.8A40.8 40.8 0 0 0 988.9 845.8L1227.6 607A153.2 153.2 0 1 0 1011.1 390.5Z'
@@ -14,12 +15,12 @@ const shirts = [
   { name: 'PRETA', color: '#0a0000', heart: red, lungs: blue },
 ]
 
-function Shirt({ at, main, ground, ink, display, heading, body, icons }: { at: number } & Dress) {
+function Shirt({ at, main, ground, ink, display, heading, body, icons, font }: { at: number } & Dress) {
   const color = (part: 'color' | 'heart' | 'lungs') => blend(shirts.map(shirt => shirt[part]), at)
-  const small = { fontSize: body.size * pixel, fontWeight: body.weight }
+  const small = { family: font, size: body.size * pixel, weight: body.weight }
   return (
     <>
-      {shirts.map(({ name }, index) => <text key={name} x="44" y="80" fill={main} fontSize={heading.size * pixel} fontWeight={heading.weight} opacity={presence(index, at)}>T-SHIRT {name}</text>)}
+      {shirts.map(({ name }, index) => <DrawnText key={name} x={44} y={80} fill={main} family={font} size={heading.size * pixel} weight={heading.weight} opacity={presence(index, at)}>{`T-SHIRT ${name}`}</DrawnText>)}
       <g transform="translate(42 124) scale(.84)">
         <path d="M105 16Q150 42 195 16L246 36Q262 44 268 60L296 116L244 142L230 116L232 306Q150 322 68 306L70 116L56 142L4 116L32 60Q38 44 54 36Z" fill={color('color')} stroke={ink} strokeOpacity=".28" strokeWidth="2" strokeLinejoin="round" />
         <path d="M105 16Q150 42 195 16M98 20Q150 56 202 20" fill="none" stroke={ground} strokeOpacity=".3" strokeWidth="2.500" />
@@ -27,17 +28,17 @@ function Shirt({ at, main, ground, ink, display, heading, body, icons }: { at: n
           <path d={heart} stroke={color('heart')} /><path d={lungs} stroke={color('lungs')} />
         </g>
       </g>
-      <text x="345" y="160" fill={main} {...small}>COR</text>
+      <DrawnText x={345} y={160} fill={main} {...small}>COR</DrawnText>
       {shirts.map(({ name, color: fill }, index) => <circle key={name} cx={360 + index * 46} cy="194" r="15" fill={fill} stroke={ink} strokeOpacity={index === 3 ? .4 : 0} strokeWidth="1.500" />)}
       <circle cx={360 + at * 46} cy="194" r="21" fill="none" stroke={ink} strokeWidth="2.500" />
-      <text x="345" y="268" fill={main} {...small}>TAMANHO</text>
+      <DrawnText x={345} y={268} fill={main} {...small}>TAMANHO</DrawnText>
       {['S', 'M', 'L', 'XL'].map((size, index) => (
         <g key={size}>
           <circle cx={360 + index * 46} cy="304" r="19" fill={ground} stroke={ink} strokeWidth="2.500" strokeOpacity={index === 1 ? 1 : 0} />
-          <text x={360 + index * 46} y="311" textAnchor="middle" fill={ink} fontSize={body.size * pixel * .85} fontWeight={body.weight}>{size}</text>
+          <DrawnText x={360 + index * 46} y={311} anchor="middle" fill={ink} {...small} size={body.size * pixel * .85}>{size}</DrawnText>
         </g>
       ))}
-      <text x="42" y="514" fill={main} fontSize={display.size * pixel} fontWeight={display.weight}>€12</text>
+      <DrawnText x={42} y={514} fill={main} family={font} size={display.size * pixel} weight={display.weight}>€12</DrawnText>
       <path d="M345 485L371 455H505Q513 455 513 463V507Q513 515 505 515H371Z" fill={main} />
       <path d={icons.cart} transform="translate(426 467) scale(.78)" fill="none" stroke={ground} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       <g stroke={ink} strokeWidth="2.500" strokeLinecap="round"><path d="M499 62L515 78M515 62L499 78" opacity=".7" /></g>
