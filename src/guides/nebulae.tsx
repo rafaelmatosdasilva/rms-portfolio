@@ -1,4 +1,5 @@
-import { address, badge, cards, command, envelope, nav, nodes, notebook, pencils, row, sheet, tones } from '../matrix-parts'
+import { icons } from './nebulae-icons'
+import { nebulaePieces } from './nebulae-pieces'
 import { Pattern } from '../BusinessKit'
 import { pattern, specimen } from './nebulae-specimen'
 import type { Mosaic } from '../TypeMosaic'
@@ -15,31 +16,6 @@ const night = '#000023'
 const font = 'Space Mono'
 
 const symbol = 'M37.7 35.1L34.9 35.1Q33.3 35.1 33.3 33.5L33.3 28.1Q33.3 25.1 29.9 24.0M37.7 12.9L34.9 12.9Q33.3 12.9 33.3 14.5L33.3 19.9Q33.3 22.9 29.9 24.0M7.5 30.3L9.0 27.9Q9.7 26.5 11.1 27.3L15.8 30.0Q18.4 31.5 21.1 29.1M26.8 41.4L28.2 39.0Q29.0 37.6 27.6 36.8L22.9 34.1Q20.3 32.6 21.1 29.1M26.8 6.6L28.2 9.0Q29.0 10.4 27.6 11.2L22.9 13.9Q20.3 15.4 21.1 18.9M7.5 17.7L9.0 20.1Q9.7 21.5 11.1 20.7L15.8 18.0Q18.4 16.5 21.1 18.9M24 19.6a4.4 4.4 0 1 0 0 8.8a4.4 4.4 0 1 0 0 -8.8'
-
-/** There is no digital product, so these are proposals with the thick lines, cut ends and round bends. */
-const icons = [
-  { name: 'server', path: 'M8 8H40V21H8ZM8 27H40V40H8ZM14 14.5H18M14 33.5H18' },
-  { name: 'terminal', path: 'M7 12L19 24L7 36M23 37H41' },
-  { name: 'branch', path: 'M13 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M35 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 32a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 16V32M35 16V24H13' },
-  { name: 'layers', path: 'M24 7L42 17L24 27L6 17ZM6 25L24 35L42 25M6 33L24 43L42 33' },
-  { name: 'container', path: 'M24 6L40 15V33L24 42L8 33V15ZM8 15L24 24L40 15M24 24V42' },
-  { name: 'cluster', path: 'M24 17L31 21V29L24 33L17 29V21ZM24 17V12M31 29L35.5 31.6M17 29L12.5 31.6M24 5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7M38.5 30a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7M9.5 30a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7' },
-  { name: 'api', path: 'M17 8H11V20L7 24L11 28V40H17M31 8H37V20L41 24L37 28V40H31M18.4 24H22M26 24H29.6' },
-  { name: 'balancer', path: 'M24 6a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M24 16V32M10 32V24H38V32M6 32H14V40H6ZM20 32H28V40H20ZM34 32H42V40H34Z' },
-  { name: 'hybrid', path: 'M15 24Q8 24 8 18.5Q8 12.5 15 12Q16 5 24.5 5Q32 5 33.5 11.5Q40 12 40 18Q40 24 33 24ZM24 24V32M8 32H40V42H8ZM14 37H18' },
-  { name: 'architecture', path: 'M7 7H21V21H7ZM27 27H41V41H27ZM21 14H34V27M14 21V34H27' },
-  { name: 'mesh', path: 'M11 6.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M37 6.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M11 32.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M37 32.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M15.5 11H32.5M11 15.5V32.5M37 15.5V32.5M15.5 37H32.5M14.2 14.2L33.8 33.8' },
-  { name: 'commit', path: 'M24 17a7 7 0 1 0 0 14a7 7 0 1 0 0 -14M4 24H17M31 24H44M24 4V11M24 37V44' },
-  { name: 'shell', path: 'M5 8H43V40H5ZM13 17L20 24L13 31M25 31H35' },
-  { name: 'debug', path: 'M15 18H33V32L24 42L15 32ZM24 18V42M18 18L13 7M30 18L35 7M15 26H5M33 26H43M17 34L9 41M31 34L39 41' },
-  { name: 'firewall', path: 'M6 7H42V41H6ZM6 18.3H42M6 29.7H42M24 7V18.3M15 18.3V29.7M33 18.3V29.7M24 29.7V41' },
-  { name: 'token', path: 'M5 15H23V33H5ZM23 24H43V33M33 24V32' },
-  { name: 'compute', path: 'M13.2 13.2H34.8V34.8H13.2ZM20.4 20.4H27.6V27.6H20.4ZM20.4 13.2V6M27.6 13.2V6M20.4 42V34.8M27.6 42V34.8M13.2 20.4H6M13.2 27.6H6M42 20.4H34.8M42 27.6H34.8' },
-  { name: 'code', path: 'M16 11L5 24L16 37M32 11L43 24L32 37' },
-  { name: 'cloud', path: 'M14 38Q6 38 6 30.5Q6 24 13 23.5Q14 11 24.5 11Q33 11 35 20Q42 21 42 29Q42 38 34 38Z' },
-  { name: 'data', path: 'M24 7C15 7 9 9.5 9 13C9 16.5 15 19 24 19C33 19 39 16.5 39 13C39 9.5 33 7 24 7M9 13V35C9 38.5 15 41 24 41C33 41 39 38.5 39 35V13M9 24C9 27.5 15 30 24 30C33 30 39 27.5 39 24' },
-  { name: 'deploy', path: 'M24 31.2V9.6M13.2 20.4L24 9.6L34.8 20.4M9.6 29.4V38.4H38.4V29.4' },
-]
 
 /** One of the contour lines around the symbol, on the stationery and the cards. */
 function contour(x: number, y: number, size: number) {
@@ -134,12 +110,7 @@ export const nebulaeGuide: Guide = {
       { fill: black, ink: '#b10071' },
     ],
   },
-  matrix: [
-    sheet(), envelope(), notebook(),
-    address('www.software'), command('deploy'), row('branch', '100%'),
-    badge('terminal', 'terminal'), nodes('terminal', 'cloud', 'compute'), nav('terminal', 'code', 'branch', 'data'),
-    cards(night), tones(['#2f0038', '#520047', '#7e005b', '#b10071', '#f24eae', '#f68ecc', '#fabfe2', '#fde3f2']), pencils(),
-  ],
+  matrix: nebulaePieces,
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-mark', radius: '30%' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-card', shadow: '0 14px 28px #000000b3' }],
