@@ -3363,7 +3363,7 @@ nav[data-name='Navigation'] {
   .guide-matrix-view { height: 106vw; }
 }
 
-/* Components with a drawing each. Only lines between the rows, and they run over the whole screen. */
+/* Components with a drawing each. The lines between the rows run over the whole screen, and those between the columns are only between them. */
 .pieces {
   --columns: 4;
 
@@ -3373,6 +3373,8 @@ nav[data-name='Navigation'] {
   margin-inline: auto;
   padding-inline: var(--site-margin);
 
+  --line-color: color-mix(in srgb, var(--ink) 14%, transparent);
+
   &,
   > div { position: relative; }
 
@@ -3381,8 +3383,10 @@ nav[data-name='Navigation'] {
     content: '';
     position: absolute;
     inset: 0 -100vw auto;
-    border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    border-top: 1px solid var(--line-color);
   }
+
+  > div:not(:nth-child(4n + 1)) { box-shadow: -1px 0 var(--line-color); }
 
   &::after { inset-block: auto 0; }
 
@@ -3403,6 +3407,7 @@ nav[data-name='Navigation'] {
     --columns: 2;
 
     > div:nth-of-type(odd)::before { display: block; }
+    > div:nth-child(odd) { box-shadow: none; }
   }
 }
 
