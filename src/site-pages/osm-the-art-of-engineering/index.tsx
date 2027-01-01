@@ -40,7 +40,7 @@ const imgHeroImage1 = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[8]" data-name="Navigation" data-node-id="454:10708">
-      <div className="content-stretch flex items-start p-[16px] relative size-full">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10708;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
@@ -846,7 +846,7 @@ function MobileMobile() {
 function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[8]" data-name="Navigation" data-node-id="454:10707">
-      <div className="content-stretch flex items-start p-[32px] relative size-full">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:10707;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
@@ -902,7 +902,7 @@ function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I27:162375;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[24px] items-center px-[var(--site-margin)] relative size-full">
           <TextTablet />
           <ProjectFacts project="osm" />
         </div>
@@ -1017,7 +1017,7 @@ function ContainerTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I27:162375;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I27:162375;51:86342">
             Legacy is only an asset when the brand can carry its weight, and OSM had outgrown its own. With decades of precision and innovation in stone extraction, rooted in manufacturing pneumatic drilling solutions, the company had expanded globally. Its brand was quietly falling short of its own reach.
           </p>
@@ -1075,7 +1075,7 @@ function BrandTablet() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[6]" data-name="Brand" data-node-id="51:215697">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="50:48295">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48295;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
@@ -1118,7 +1118,7 @@ function RenderingsTablet() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[5]" data-name="Renderings" data-node-id="51:215677">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:215601">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet1 />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215601;172:65781">
               3D renderings created from original technical models are presented with high‑contrast lighting and neutral backgrounds, where clean presentation and subtle detail highlight form and bring operational clarity to a traditionally utilitarian industry.
@@ -1164,7 +1164,7 @@ function ContainerTablet4() {
     <div className="bg-[#120d0d] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="99:90810">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172356">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I52:172356;52:165087"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
           </div>
         </div>
@@ -1185,7 +1185,7 @@ function WebsiteTablet() {
     <section className="content-stretch flex flex-col items-start relative shrink-0 w-full z-[4]" data-name="Website" data-node-id="51:215672">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:215637">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet2 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215637;172:65781">
               The website presents OSM’s product ecosystem through immersive visuals and interactive 360° views, enabling detailed exploration and informed configuration. It also functions as a central catalog for selecting solutions and requesting tailored quotes.
@@ -1195,7 +1195,7 @@ function WebsiteTablet() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:165116">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I52:165116;52:165087"><PortfolioVideo assetId="7c7b92ad9cd83e1a3876a736aa1f31660709f071" /></div>
           </div>
         </div>
@@ -1237,7 +1237,7 @@ function MobileAppTablet() {
     <section className="content-stretch flex flex-col items-start relative shrink-0 w-full z-[3]" data-name="Mobile App" data-node-id="51:218864">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:215655">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet3 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:215655;172:65781">
               The machine remote control application enables operators to safely control OSM machines wirelessly, with real‑time speed and power adjustments, movement control, and alerts for warnings and maintenance, improving both safety and operational control.
@@ -1247,7 +1247,7 @@ function MobileAppTablet() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:175549">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I52:175549;52:165087"><PortfolioVideo assetId="b15898048839cce2c1284779402702101f34e167" /></div>
           </div>
         </div>
@@ -1316,7 +1316,7 @@ function MetricsTablet() {
   return (
     <div className="relative shrink-0 w-full z-[4]" data-name="Metrics" data-node-id="I111:294179;67:1270100">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-start flex flex-wrap gap-[32px] items-start justify-center px-[32px] relative size-full">
+        <div className="content-start flex flex-wrap gap-[32px] items-start justify-center px-[var(--site-margin)] relative size-full">
           <div className="flex-[1_0_0] max-w-[168px] min-w-px relative" data-name="Metric" data-node-id="I111:294179;67:1270101">
             <div className="flex flex-col items-center justify-center max-w-[inherit] size-full">
               <div className="content-stretch flex flex-col gap-[6px] items-center justify-center max-w-[inherit] py-[24px] relative size-full">
@@ -1369,7 +1369,7 @@ function ImageCaptionTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I111:294179;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[32px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[var(--site-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I111:294179;130:10390">
             Operational consistency
           </p>
@@ -1475,7 +1475,7 @@ function EndTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I111:294179;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;70:83132">
             OSM demonstrates how a disciplined brand system sustains industrial growth where performance cannot fail. Built on precision and structure, it ensures engineering operates reliably, at scale, and under pressure.
           </p>
@@ -1493,7 +1493,7 @@ function DetailOutcomesTablet() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[104px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I111:294179;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[var(--site-margin)] relative size-full">
                 <HeaderTablet4 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I111:294179;67:1270184;172:65781">
                   The brand evolved into a scalable system, supporting OSM’s expanding products, international markets, and global trade fairs. Its visual framework remained unified and flexible, integrating new machines and technologies without operational fragmentation.
@@ -1505,7 +1505,7 @@ function DetailOutcomesTablet() {
           <MarqueeTablet />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I111:294179;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[32px] py-[16px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--site-margin)] py-[16px] relative size-full">
                 <TextTablet1 />
                 <AuthorTablet />
               </div>
@@ -1604,7 +1604,7 @@ function CaseStudyCardTablet() {
   return (
     <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="486:6403">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
           <CardTablet />
         </div>
       </div>

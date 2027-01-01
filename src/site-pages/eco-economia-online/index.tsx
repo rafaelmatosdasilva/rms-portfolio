@@ -34,7 +34,7 @@ const imgHeroImage1 = "/assets/a8dbb74a7e3cebff14b90a948a424db1e45e5594.png";
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48821">
-      <div className="content-stretch flex items-start p-[16px] relative size-full">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48821;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
@@ -728,7 +728,7 @@ function MobileMobile() {
 function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:48820">
-      <div className="content-stretch flex items-start p-[32px] relative size-full">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:48820;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
@@ -782,7 +782,7 @@ function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I51:94834;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[24px] items-center px-[var(--site-margin)] relative size-full">
           <TextTablet />
           <ProjectFacts project="eco" />
         </div>
@@ -897,7 +897,7 @@ function ContainerTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I51:94834;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94834;51:86342">
             Financial news was drowning in complexity, and ECO was done waiting for someone else to fix it. This digital newspaper set out to rethink how financial news is delivered, leading economic insight in Portugal at a time when data‑heavy platforms were overwhelming readers. Making editorial depth work at publication speed was uncharted ground.
           </p>
@@ -939,7 +939,7 @@ function ArquitectureTablet() {
     <section className="bg-[#0f150f] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Arquitecture" data-node-id="335:59090">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="335:59091">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:59091;172:65781">
               Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
@@ -983,7 +983,7 @@ function Frame12Tablet() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="54:411975">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I54:411975;52:165087"><PortfolioVideo assetId="91b05e0501b913080a2f3814573bdeb8d2048d7f" /></div>
           </div>
         </div>
@@ -1001,7 +1001,7 @@ function InterfacesTablet() {
     <section className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[3]" data-name="Interfaces" data-node-id="51:94835">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="51:94836">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I51:94836;172:65781">
               The web and mobile platform translates this system into a fast, mobile‑first experience. Smooth interactions and responsive layouts adapt naturally across devices, making content accessible and easy to navigate. The interface lets the editorial team publish and evolve content in real time.
@@ -1011,7 +1011,7 @@ function InterfacesTablet() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="57:544205">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I57:544205;52:165087"><PortfolioVideo assetId="785346ca3cb8e9fd7b7aedb609a4af830685b641" /></div>
           </div>
         </div>
@@ -1093,7 +1093,7 @@ function MetricsTablet() {
   return (
     <div className="relative shrink-0 w-full z-[4]" data-name="Metrics" data-node-id="I88:28171;67:1270100">
       <div className="flex flex-row justify-center size-full">
-        <div className="content-start flex flex-wrap gap-[32px] items-start justify-center px-[32px] relative size-full">
+        <div className="content-start flex flex-wrap gap-[32px] items-start justify-center px-[var(--site-margin)] relative size-full">
           <div className="flex-[1_0_0] max-w-[168px] min-w-px relative" data-name="Metric" data-node-id="I88:28171;67:1270101">
             <div className="flex flex-col items-center justify-center max-w-[inherit] size-full">
               <div className="content-stretch flex flex-col gap-[6px] items-center justify-center max-w-[inherit] py-[24px] relative size-full">
@@ -1146,7 +1146,7 @@ function ImageCaptionTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I88:28171;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[32px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[var(--site-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I88:28171;130:10390">
             Journalism in public view
           </p>
@@ -1250,7 +1250,7 @@ function EndTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I88:28171;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28171;70:83132">{`By combining real‑time updates with in‑depth analysis, ECO's platform raised expectations for financial news in Portugal, delivering faster, clearer coverage while expanding access to independent journalism in a rare landscape, proving that rigorous journalism and accessible design work together, not against each other.`}</p>
           <FinalMarkerTablet />
         </div>
@@ -1266,7 +1266,7 @@ function DetailOutcomesTablet() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[104px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I88:28171;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[var(--site-margin)] relative size-full">
                 <HeaderTablet2 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I88:28171;67:1270184;172:65781">
                   ECO reshaped how readers access financial news through a platform built for daily publishing and accessible design. The modular system enabled journalists to maintain voice and speed while making complex financial topics understandable, building reader trust across the nation.
@@ -1278,7 +1278,7 @@ function DetailOutcomesTablet() {
           <MarqueeTablet />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I88:28171;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[32px] py-[16px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--site-margin)] py-[16px] relative size-full">
                 <TextTablet1 />
                 <AuthorTablet />
               </div>
@@ -1376,7 +1376,7 @@ function CaseStudyCardTablet() {
   return (
     <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="486:6683">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
           <CardTablet />
         </div>
       </div>

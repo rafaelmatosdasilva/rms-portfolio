@@ -36,7 +36,7 @@ const imgHeroImage1 = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54036">
-      <div className="content-stretch flex items-start p-[16px] relative size-full">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54036;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
@@ -647,7 +647,7 @@ function MobileMobile() {
 function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:54035">
-      <div className="content-stretch flex items-start p-[32px] relative size-full">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
         <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:54035;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
@@ -701,7 +701,7 @@ function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I139:3325;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[24px] items-center px-[var(--site-margin)] relative size-full">
           <TextTablet />
           <ProjectFacts project="slagen" />
         </div>
@@ -816,7 +816,7 @@ function ContainerTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I139:3325;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3325;51:86342">{`Traditional tailoring is struggling to stay relevant, and Slägen & Zonen is betting it doesn't have to. This European custom men's shirt brand combines heritage craftsmanship with modern digital convenience, appealing to upper-middle-class executives. Translating that ambition into a visual identity came with real tensions.`}</p>
           <ListTablet />
         </div>
@@ -872,7 +872,7 @@ function IdentityTablet() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3326">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3327">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3327;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -919,7 +919,7 @@ function ContainerTablet4() {
     <div className="bg-[#131820] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="161:8825">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="160:8766">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I160:8766;52:165087"><PortfolioVideo assetId="ce544be50d7b28f65addd5fc46d4c7e88f9fb7be" /></div>
           </div>
         </div>
@@ -937,7 +937,7 @@ function WebsiteTablet() {
     <div className="bg-[#131820] content-stretch flex flex-col items-start relative shrink-0 w-full z-[3]" data-name="Website" data-node-id="160:3699">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="160:3640">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I160:3640;172:65781">{`The website translates tailoring's intimacy into digital form. Users construct shirts through meaningful choices that mirror tailor-client conversation, while saved measurements transform repeats into ongoing relationships. The platform prepares for the visit, making digital personalization the opening to the in‑person experience.`}</p>
           </div>
@@ -945,7 +945,7 @@ function WebsiteTablet() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="160:3704">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I160:3704;52:165087"><PortfolioVideo assetId="d070e045dafa32cc51cdf47ed554b09f25b4d3b4" /></div>
           </div>
         </div>
@@ -988,7 +988,7 @@ function ImageCaptionTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I139:3341;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[32px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[var(--site-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I139:3341;130:10390">
             Brand reach in the public eye
           </p>
@@ -1090,7 +1090,7 @@ function EndTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I139:3341;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3341;70:83132">{`The brand proved that bespoke tailoring could scale internationally without becoming commodity. By anchoring the digital experience to personalization rather than speed, Slägen & Zonen retained what makes custom tailoring distinct while making it accessible across markets.`}</p>
           <FinalMarkerTablet />
         </div>
@@ -1106,7 +1106,7 @@ function DetailOutcomesTablet() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[104px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I139:3341;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[var(--site-margin)] relative size-full">
                 <HeaderTablet2 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3341;67:1270184;172:65781">{`The brand transformed Slägen & Zonen from a regional tailor into an international service. Sales increased as the visual system and digital platform scaled custom tailoring across markets. The bold identity attracted media coverage while strengthening appeal without fragmenting recognition.`}</p>
               </div>
@@ -1115,7 +1115,7 @@ function DetailOutcomesTablet() {
           <MarqueeTablet />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I139:3341;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[32px] py-[16px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--site-margin)] py-[16px] relative size-full">
                 <TextTablet1 />
                 <AuthorTablet />
               </div>
@@ -1212,7 +1212,7 @@ function CaseStudyCardTablet() {
   return (
     <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6543">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
           <CardTablet />
         </div>
       </div>
