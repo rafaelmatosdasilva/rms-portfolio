@@ -11,6 +11,7 @@ const imgHeroImage2 = "/assets/optimized/679e88de2b6be1f95a58ee3b5c92f20de338d86
 const imgHeroImage3 = "/assets/optimized/92473e7d6da16195ba34a43a0e373942df150ee3.webp";
 const imgHeroImage4 = "/assets/optimized/dd86fd4a84476903cc2bbd746f5172637a001661.webp";
 const imgHeroImage5 = "/assets/optimized/16f26df0308041e2bb2414b4f8f6a16c117bf1bf.webp";
+const imgHeroImage6 = "/assets/7bc876d099ab41a6ac6a7e918be73fb0d96c1028.png";
 
 type TimelineCategorySymbolProps = {
   className?: string;
@@ -1153,6 +1154,84 @@ function CardMobile5() {
   );
 }
 
+function WisecropTitleMobile() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#2db96c] text-[15px] w-full">Wisecrop</h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderMobile() {
+  return (
+    <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header">
+      <div className="flex flex-col items-center max-w-[inherit] size-full">
+        <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
+          <WisecropTitleMobile />
+          <ProjectScope project="wisecrop" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropButtonMaskMobile() {
+  return (
+    <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#09100c] text-[15px] text-center whitespace-nowrap">
+              See the product
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropImageContainerMobile() {
+  return (
+    <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container">
+      <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
+        <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
+          <div className="absolute bg-[#09100c] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image">
+            <AnimatedGrid grid="wisecrop">
+              <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+            </AnimatedGrid>
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#09100c] to-[90%]" data-name="gradient" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContainerMobile() {
+  return (
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container">
+      <WisecropImageContainerMobile />
+      <WisecropHeaderMobile />
+      <WisecropButtonMaskMobile />
+    </div>
+  );
+}
+
+function WisecropCardMobile() {
+  return (
+    <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card">
+      <WisecropContainerMobile />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke">
+        <div aria-hidden className="absolute border-(length:--line) border-[#2db96c] border-solid inset-0 pointer-events-none rounded-xl" />
+      </div>
+      <div className="absolute bg-[#0f1a14] inset-0 rounded-xl z-[1]" data-name="Background" />
+    </div>
+  );
+}
+
 function ListMobile() {
   return (
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47369">
@@ -1195,6 +1274,13 @@ function ListMobile() {
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile5 />
+          </div>
+        </div>
+      </a>
+      <a className="max-w-[800px] relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
+            <WisecropCardMobile />
           </div>
         </div>
       </a>
@@ -2342,6 +2428,84 @@ function CardTablet5() {
   );
 }
 
+function WisecropTitleTablet() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#2db96c] text-[17px] w-full">Wisecrop</h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderTablet() {
+  return (
+    <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header">
+      <div className="flex flex-col items-center max-w-[inherit] size-full">
+        <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
+          <WisecropTitleTablet />
+          <ProjectScope project="wisecrop" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropButtonMaskTablet() {
+  return (
+    <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#09100c] text-[17px] text-center whitespace-nowrap">
+              See the product
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropImageContainerTablet() {
+  return (
+    <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container">
+      <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
+        <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
+          <div className="absolute bg-[#09100c] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image">
+            <AnimatedGrid grid="wisecrop">
+              <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+            </AnimatedGrid>
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#09100c] to-[90%]" data-name="gradient" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContainerTablet() {
+  return (
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container">
+      <WisecropImageContainerTablet />
+      <WisecropHeaderTablet />
+      <WisecropButtonMaskTablet />
+    </div>
+  );
+}
+
+function WisecropCardTablet() {
+  return (
+    <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card">
+      <WisecropContainerTablet />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke">
+        <div aria-hidden className="absolute border-(length:--line) border-[#2db96c] border-solid inset-0 pointer-events-none rounded-xl" />
+      </div>
+      <div className="absolute bg-[#0f1a14] inset-0 rounded-xl z-[1]" data-name="Background" />
+    </div>
+  );
+}
+
 function ListTablet() {
   return (
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47372">
@@ -2384,6 +2548,13 @@ function ListTablet() {
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
             <CardTablet5 />
+          </div>
+        </div>
+      </a>
+      <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
+            <WisecropCardTablet />
           </div>
         </div>
       </a>
@@ -3453,6 +3624,71 @@ function ContainerLaptop5() {
   );
 }
 
+function WisecropImageContainerLaptop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container">
+      <div className="absolute bg-[#09100c] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image">
+        <AnimatedGrid grid="wisecrop">
+          <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+        </AnimatedGrid>
+      </div>
+    </div>
+  );
+}
+
+function WisecropTitleLaptop() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#2db96c] text-[18px] whitespace-nowrap">Wisecrop</h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderLaptop() {
+  return (
+    <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[820px] relative shrink-0 w-full" data-name="Header">
+      <WisecropTitleLaptop />
+      <ProjectScope project="wisecrop" />
+    </div>
+  );
+}
+
+function WisecropButtonMaskLaptop() {
+  return (
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap">
+              See the product
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContentLaptop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content">
+      <WisecropHeaderLaptop />
+      <WisecropButtonMaskLaptop />
+    </div>
+  );
+}
+
+function WisecropContainerLaptop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] gap-[72px] items-center justify-center max-w-[1200px] min-w-px relative z-[2]" data-name="Container">
+      <WisecropImageContainerLaptop />
+      <WisecropContentLaptop />
+    </div>
+  );
+}
+
 function ListLaptop() {
   return (
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47373">
@@ -3501,6 +3737,14 @@ function ListLaptop() {
           <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop5 />
             <div className="absolute bg-[#131820] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I159:24185;432:79525" />
+          </div>
+        </div>
+      </a>
+      <a className="relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-row justify-center size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
+            <WisecropContainerLaptop />
+            <div className="absolute bg-[#0f1a14] inset-0 opacity-0 z-[1]" data-name="Background" />
           </div>
         </div>
       </a>
@@ -4570,6 +4814,71 @@ function ContainerDesktop5() {
   );
 }
 
+function WisecropImageContainerDesktop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container">
+      <div className="absolute bg-[#09100c] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image">
+        <AnimatedGrid grid="wisecrop">
+          <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+        </AnimatedGrid>
+      </div>
+    </div>
+  );
+}
+
+function WisecropTitleDesktop() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#2db96c] text-[18px] whitespace-nowrap">Wisecrop</h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderDesktop() {
+  return (
+    <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Header">
+      <WisecropTitleDesktop />
+      <ProjectScope project="wisecrop" />
+    </div>
+  );
+}
+
+function WisecropButtonMaskDesktop() {
+  return (
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap">
+              See the product
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContentDesktop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[456px] min-w-[764px] relative" data-name="Content">
+      <WisecropHeaderDesktop />
+      <WisecropButtonMaskDesktop />
+    </div>
+  );
+}
+
+function WisecropContainerDesktop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] gap-[80px] items-center justify-center max-w-[1440px] min-w-px relative z-[2]" data-name="Container">
+      <WisecropImageContainerDesktop />
+      <WisecropContentDesktop />
+    </div>
+  );
+}
+
 function ListDesktop() {
   return (
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47370">
@@ -4618,6 +4927,14 @@ function ListDesktop() {
           <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop5 />
             <div className="absolute bg-[#131820] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I159:24184;432:79525" />
+          </div>
+        </div>
+      </a>
+      <a className="relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-row justify-center size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
+            <WisecropContainerDesktop />
+            <div className="absolute bg-[#0f1a14] inset-0 opacity-0 z-[1]" data-name="Background" />
           </div>
         </div>
       </a>

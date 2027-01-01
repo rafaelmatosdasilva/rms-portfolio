@@ -33,7 +33,7 @@ const imgImg17 = "/assets/db14c1b2225d10d8a5e126bce04a0c74e418d275.png";
 const imgImg18 = "/assets/787bd96ff227c0b45dbcd2d667ed9d0be6b5c6e8.png";
 const imgImg19 = "/assets/786d066d033a3badb2056fa85b7ca40d00d7e2ce.png";
 const imgAuthorPicture = "/assets/b275c2ac03b7c101b79e7e13caf578383ebebcaf.png";
-const imgHeroImage1 = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
+const imgHeroImage1 = "/assets/7bc876d099ab41a6ac6a7e918be73fb0d96c1028.png";
 
 /** The ideas behind the brand, as its texts tell them. */
 const ideas: [string, string][] = [['Tailored', 'Bespoke and measured'], ['Masculine', 'Confident and executive'], ['Stable', 'Solid and timeless']]
@@ -546,10 +546,10 @@ function DetailOutcomesMobile() {
 function TitleMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I486:6544;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I486:6544;13:7656">
-        ECO - Economia Online
+      <h3 className="block leading-[22px] relative shrink-0 text-[#2db96c] text-[15px] w-full" data-node-id="I486:6544;13:7656">
+        Wisecrop
       </h3>
-      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I486:6544;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I486:6544;13:7657">Scattered farm tools rebuilt into one operating system</h4>
     </div>
   );
 }
@@ -560,7 +560,7 @@ function HeaderMobile3() {
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleMobile />
-          <ProjectScope project="eco" />
+          <ProjectScope project="wisecrop" />
         </div>
       </div>
     </div>
@@ -570,13 +570,13 @@ function HeaderMobile3() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6544;201:19996">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6544;13:7671">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6544;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c09] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6544;13:7671;52:155568">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#09100c] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6544;13:7671;52:155568">
               See the product
             </p>
-            <ButtonArrow color="#090C09" />
+            <ButtonArrow color="#09100c" />
           </div>
         </div>
       </div>
@@ -589,11 +589,11 @@ function ImageContainerMobile() {
     <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6544;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <div className="absolute bg-[#090c09] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6544;60:726019">
-            <AnimatedGrid grid="eco">
-              <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+          <div className="absolute bg-[#09100c] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6544;60:726019">
+            <AnimatedGrid grid="wisecrop">
+              <img alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
             </AnimatedGrid>
-            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c09] to-[90%]" data-name="gradient" data-node-id="I486:6544;60:726019;417:31229" />
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#09100c] to-[90%]" data-name="gradient" data-node-id="I486:6544;60:726019;417:31229" />
           </div>
         </div>
       </div>
@@ -616,16 +616,16 @@ function CardMobile() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6544;231:27304">
       <ContainerMobile5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6544;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#2db96c] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
-      <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6544;111:255026" />
+      <div className="absolute bg-[#0f1a14] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6544;111:255026" />
     </div>
   );
 }
 
 function CaseStudyCardMobile() {
   return (
-    <a className="cursor-pointer max-w-[800px] relative rounded-xl shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6544">
+    <a className="cursor-pointer max-w-[800px] relative rounded-xl shrink-0 w-full z-[1]" href="/wisecrop" target="_self" data-name="Case Study Card" data-node-id="486:6544">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
           <CardMobile />
@@ -1138,10 +1138,10 @@ function DetailOutcomesTablet() {
 function TitleTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I486:6543;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I486:6543;13:7656">
-        ECO - Economia Online
+      <h3 className="block leading-[27px] relative shrink-0 text-[#2db96c] text-[17px] w-full" data-node-id="I486:6543;13:7656">
+        Wisecrop
       </h3>
-      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I486:6543;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I486:6543;13:7657">Scattered farm tools rebuilt into one operating system</h4>
     </div>
   );
 }
@@ -1152,7 +1152,7 @@ function HeaderTablet3() {
       <div className="flex flex-col items-center max-w-[inherit] size-full">
         <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
           <TitleTablet />
-          <ProjectScope project="eco" />
+          <ProjectScope project="wisecrop" />
         </div>
       </div>
     </div>
@@ -1162,13 +1162,13 @@ function HeaderTablet3() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I486:6543;201:19996">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6543;13:7671">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I486:6543;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c09] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6543;13:7671;52:155568">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#09100c] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6543;13:7671;52:155568">
               See the product
             </p>
-            <ButtonArrow color="#090C09" />
+            <ButtonArrow color="#09100c" />
           </div>
         </div>
       </div>
@@ -1181,11 +1181,11 @@ function ImageContainerTablet() {
     <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container" data-node-id="I486:6543;203:38102">
       <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
-          <div className="absolute bg-[#090c09] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6543;60:726019">
-            <AnimatedGrid grid="eco">
-              <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+          <div className="absolute bg-[#09100c] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image" data-node-id="I486:6543;60:726019">
+            <AnimatedGrid grid="wisecrop">
+              <img alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
             </AnimatedGrid>
-            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#090c09] to-[90%]" data-name="gradient" data-node-id="I486:6543;60:726019;417:31229" />
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#09100c] to-[90%]" data-name="gradient" data-node-id="I486:6543;60:726019;417:31229" />
           </div>
         </div>
       </div>
@@ -1208,16 +1208,16 @@ function CardTablet() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I486:6543;231:27304">
       <ContainerTablet5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I486:6543;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#2db96c] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
-      <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6543;111:255026" />
+      <div className="absolute bg-[#0f1a14] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I486:6543;111:255026" />
     </div>
   );
 }
 
 function CaseStudyCardTablet() {
   return (
-    <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6543">
+    <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/wisecrop" target="_self" data-name="Case Study Card" data-node-id="486:6543">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
           <CardTablet />
@@ -1749,9 +1749,9 @@ function DetailOutcomesLaptop() {
 function ImageContainerLaptop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container" data-node-id="I486:6542;161:24720">
-      <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6542;161:26522">
-        <AnimatedGrid grid="eco">
-          <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+      <div className="absolute bg-[#09100c] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6542;161:26522">
+        <AnimatedGrid grid="wisecrop">
+          <img alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
         </AnimatedGrid>
       </div>
     </div>
@@ -1761,10 +1761,10 @@ function ImageContainerLaptop() {
 function TitleLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I486:6542;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I486:6542;23:3011">
-        ECO - Economia Online
+      <h3 className="block leading-[26px] relative shrink-0 text-[#2db96c] text-[18px] whitespace-nowrap" data-node-id="I486:6542;23:3011">
+        Wisecrop
       </h3>
-      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I486:6542;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I486:6542;1:61">Scattered farm tools rebuilt into one operating system</h4>
     </div>
   );
 }
@@ -1773,7 +1773,7 @@ function HeaderLaptop3() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[820px] relative shrink-0 w-full" data-name="Header" data-node-id="I486:6542;4:215">
       <TitleLaptop />
-      <ProjectScope project="eco" />
+      <ProjectScope project="wisecrop" />
     </div>
   );
 }
@@ -1781,13 +1781,13 @@ function HeaderLaptop3() {
 function ButtonMaskLaptop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I486:6542;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6542;6:661">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6542;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6542;6:661;52:155568">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6542;6:661;52:155568">
               See the product
             </p>
-            <ButtonArrow color="#090C09" />
+            <ButtonArrow color="#09100c" />
           </div>
         </div>
       </div>
@@ -1815,11 +1815,11 @@ function ContainerLaptop5() {
 
 function CaseStudyCardLaptop() {
   return (
-    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6542">
+    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/wisecrop" target="_self" data-name="Case Study Card" data-node-id="486:6542">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
           <ContainerLaptop5 />
-          <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6542;111:252952" />
+          <div className="absolute bg-[#0f1a14] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6542;111:252952" />
         </div>
       </div>
     </a>
@@ -2348,9 +2348,9 @@ function DetailOutcomesDesktop() {
 function ImageContainerDesktop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container" data-node-id="I486:6541;161:24720">
-      <div className="absolute bg-[#090c09] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6541;161:26522">
-        <AnimatedGrid grid="eco">
-          <img alt="ECO system and user experience detail." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
+      <div className="absolute bg-[#09100c] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image" data-node-id="I486:6541;161:26522">
+        <AnimatedGrid grid="wisecrop">
+          <img alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage1} />
         </AnimatedGrid>
       </div>
     </div>
@@ -2360,10 +2360,10 @@ function ImageContainerDesktop() {
 function TitleDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I486:6541;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I486:6541;23:3011">
-        ECO - Economia Online
+      <h3 className="block leading-[26px] relative shrink-0 text-[#2db96c] text-[18px] whitespace-nowrap" data-node-id="I486:6541;23:3011">
+        Wisecrop
       </h3>
-      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I486:6541;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h4>
+      <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I486:6541;1:61">Scattered farm tools rebuilt into one operating system</h4>
     </div>
   );
 }
@@ -2372,7 +2372,7 @@ function HeaderDesktop3() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Header" data-node-id="I486:6541;4:215">
       <TitleDesktop />
-      <ProjectScope project="eco" />
+      <ProjectScope project="wisecrop" />
     </div>
   );
 }
@@ -2380,13 +2380,13 @@ function HeaderDesktop3() {
 function ButtonMaskDesktop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I486:6541;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6541;6:661">
+      <div className="bg-[#2db96c] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I486:6541;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
-            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6541;6:661;52:155568">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6541;6:661;52:155568">
               See the product
             </p>
-            <ButtonArrow color="#090C09" />
+            <ButtonArrow color="#09100c" />
           </div>
         </div>
       </div>
@@ -2414,11 +2414,11 @@ function ContainerDesktop5() {
 
 function CaseStudyCardDesktop() {
   return (
-    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="486:6541">
+    <a className="cursor-pointer relative rounded-xl shrink-0 w-full z-[1]" href="/wisecrop" target="_self" data-name="Case Study Card" data-node-id="486:6541">
       <div className="flex flex-row justify-center size-full">
         <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
           <ContainerDesktop5 />
-          <div className="absolute bg-[#0f150f] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6541;111:252952" />
+          <div className="absolute bg-[#0f1a14] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I486:6541;111:252952" />
         </div>
       </div>
     </a>

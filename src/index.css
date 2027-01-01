@@ -448,6 +448,8 @@
   --cpr-circulation-red: var(--osm-vital-red);
   --cpr-oxygen-blue: #00a0ff;
   --cpr-black: var(--osm-tertiary);
+  --wisecrop-primary: #2db96c;
+  --wisecrop-secondary: #0f1a14;
   --slagen-zonen-primary: #5295ff;
   --slagen-zonen-secondary: #131820;
   --slagen-zonen-tertiary: #090c10;
@@ -1965,6 +1967,9 @@ nav[data-name='Navigation'] {
   }
 }
 
+/* In the header of a project page the scope stands in the middle, under the title. */
+[data-name='Headlines'] .project-scope { align-self: center; margin-inline: auto; }
+
 /* The main colour of each project, for the links to who built it and the rings behind the photo of its quote. */
 [data-project-page='/osm-the-art-of-engineering'] { --project-main: var(--osm-vital-red); }
 [data-project-page='/smartspanner'] { --project-main: var(--smartspanner-primary); }
@@ -1972,7 +1977,7 @@ nav[data-name='Navigation'] {
 [data-project-page='/cpr-portuguese-resuscitation-council'] { --project-main: var(--cpr-circulation-red); }
 [data-project-page='/slagen-and-zonen'] { --project-main: var(--slagen-zonen-primary); }
 [data-project-page='/nebulae-software'] { --project-main: var(--nebulae-electric-pink); }
-[data-project-page='/wisecrop'] { --project-main: #2db96c; }
+[data-project-page='/wisecrop'] { --project-main: var(--wisecrop-primary); }
 
 /* PartnerCredits.tsx: the name and role of each company, at the end of a line that leaves the device above. */
 .credits {

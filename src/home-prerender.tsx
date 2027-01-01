@@ -9,6 +9,7 @@ const featuredProjects = [
   '/nebulae-software',
   '/cpr-portuguese-resuscitation-council',
   '/slagen-and-zonen',
+  '/wisecrop',
 ] as const;
 
 export function renderHomepage() {
