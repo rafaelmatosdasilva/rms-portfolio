@@ -5,10 +5,8 @@ export type Device = 'phone' | 'tablet'
 /** The device drawn around a screen: upright ones are phones and the others are tablets. */
 export const deviceOf = (w: number, h: number): Device => h > w ? 'phone' : 'tablet'
 
-const isSmall = (device: Device, w: number) => w < 200 || (device !== 'phone' && w < 400)
-
-/** The space between a screen and its device. */
-export const outlineGap = (device: Device, w: number) => isSmall(device, w) ? 12 : device === 'tablet' ? 24 : 18
+/** The space between a screen and its device. Phones are close around their screen. */
+export const outlineGap = (device: Device, w: number) => device === 'phone' ? 8 : w < 400 ? 12 : 24
 
 /** Every line of a device around a screen of the given size. The corners follow those of the screen. */
 function linesOf(device: Device, w: number, h: number, radius: number) {
