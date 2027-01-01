@@ -59,7 +59,7 @@ export type Guide = {
   /** The second colour of icons with two. */
   iconAccent?: string
   /** What the icons are like. */
-  traits: { stroke: keyof typeof strokeWidth; ends: 'round' | 'square'; corners: 'round' | 'square' }
+  traits: { stroke: keyof typeof strokeWidth; ends: 'round' | 'square' | 'serif'; corners: 'round' | 'square' }
   /** What the large icon shows of that, on its 48px grid. */
   callouts: {
     /** Whether its line comes back to where it starts. An open one can have both ends of the gap, to measure it. */
