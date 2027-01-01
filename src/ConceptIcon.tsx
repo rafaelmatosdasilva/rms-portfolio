@@ -53,7 +53,7 @@ const icons: Record<string, { project: string; path: string; accent?: string }> 
   },
   bright: {
     project: 'smartspanner',
-    path: 'M28 4L48 15V31L37 41H19L8 31V15ZM21 41V24L28 31L35 24V41M18 47H38M22 53H34',
+    path: 'M28 5L46.8 15.3V30.4L36.5 39.8H19.5L9.2 30.4V15.3ZM21.4 39.8V23.8L28 30.4L34.6 23.8V39.8M18.6 45.4H37.4M22.4 51H33.6',
   },
   alert: {
     project: 'smartspanner',
@@ -61,7 +61,7 @@ const icons: Record<string, { project: string; path: string; accent?: string }> 
   },
   technical: {
     project: 'smartspanner',
-    path: 'M9 4H47V17H9ZM18 17V44L28 53L38 44V17M18 30L38 23M18 41L38 34',
+    path: 'M12 7.4H44V18.3H12ZM19.6 18.3V41L28 48.6L36.4 41V18.3M19.6 29.3L36.4 23.4M19.6 38.5L36.4 32.6',
   },
 }
 
