@@ -11,8 +11,6 @@ import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
 import { useActiveBreakpoint } from "./breakpoint";
 const imgHeroImage = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
-const imgBlockDivider = "/assets/50df3f6506a83fb9991148b9e96522211e26eb89.png";
-const imgHugeExample = "/assets/eb61e6a45cec73154a8fdb885a41a6b226ea9556.png";
 const imgImg = "/assets/8506c7313af365410e09dd1cb0457983efdd1020.png";
 const imgImg1 = "/assets/552d665e4c7761ae3e3f36c2ee2398533ca694f1.png";
 const imgImg2 = "/assets/48d96c189865f24407f600dbd9833e238dc9cdf3.png";
@@ -232,26 +230,11 @@ function HeaderMobile() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58465;172:65869">
       <h2 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I335:58465;50:48282">
-        Architecture
+        Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I335:58465;50:48283">
-        <Highlight color="var(--eco-primary)">Modular</Highlight> Editorial Layouts
+        One <Highlight color="var(--eco-primary)">identity</Highlight> for every story
       </h3>
-    </div>
-  );
-}
-
-function ModulesMobile() {
-  return (
-    <div className="content-stretch flex flex-col gap-[48px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60800">
-      <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41672">
-        <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="h-[177.396px] opacity-88 relative shrink-0 w-[316px]" data-name="Huge Example" data-node-id="374:6204">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="Big Headline layout block." className="absolute h-[101.34%] left-0 max-w-none top-[-0.67%] w-full" src={imgHugeExample} />
-        </div>
-      </div>
     </div>
   );
 }
@@ -264,7 +247,7 @@ function ArquitectureMobile() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I335:58465;172:65781">
-              Journalists needed flexibility without sacrificing consistency when composing at publication speed. This framework defines content hierarchies and layout typologies for that balance. Content blocks, text, advertising, topics, opinions, and imagery combine within a modular system supporting diverse storytelling while maintaining coherence.
+              ECO had to be recognised in every headline, chart and screen, not only by its logo. The rings of the symbol became an echo that runs through covers and pictures, next to one vivid green, one typeface and one family of icons. Light and dark modes, components and page layouts share the same tokens, so journalists can publish at speed and every story still feels like ECO.
             </p>
           </div>
         </div>
@@ -273,7 +256,6 @@ function ArquitectureMobile() {
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <StyleGuide guide={ecoGuide} />
-      <ModulesMobile />
     </section>
   );
 }
@@ -939,26 +921,11 @@ function HeaderTablet() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:59091;172:65869">
       <h2 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I335:59091;50:48282">
-        Architecture
+        Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I335:59091;50:48283">
-        <Highlight color="var(--eco-primary)">Modular</Highlight> Editorial Layouts
+        One <Highlight color="var(--eco-primary)">identity</Highlight> for every story
       </h3>
-    </div>
-  );
-}
-
-function ModulesTablet() {
-  return (
-    <div className="content-stretch flex flex-col gap-[64px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60799">
-      <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41671">
-        <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="h-[314.373px] opacity-88 relative shrink-0 w-[560px]" data-name="Huge Example" data-node-id="374:6203">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="Big Headline layout block." className="absolute h-[101.34%] left-0 max-w-none top-[-0.67%] w-full" src={imgHugeExample} />
-        </div>
-      </div>
     </div>
   );
 }
@@ -971,7 +938,7 @@ function ArquitectureTablet() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:59091;172:65781">
-              Journalists needed flexibility without sacrificing consistency when composing at publication speed. This framework defines content hierarchies and layout typologies for that balance. Content blocks, text, advertising, topics, opinions, and imagery combine within a modular system supporting diverse storytelling while maintaining coherence.
+              ECO had to be recognised in every headline, chart and screen, not only by its logo. The rings of the symbol became an echo that runs through covers and pictures, next to one vivid green, one typeface and one family of icons. Light and dark modes, components and page layouts share the same tokens, so journalists can publish at speed and every story still feels like ECO.
             </p>
           </div>
         </div>
@@ -980,7 +947,6 @@ function ArquitectureTablet() {
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <StyleGuide guide={ecoGuide} />
-      <ModulesTablet />
     </section>
   );
 }
@@ -1626,26 +1592,11 @@ function HeaderLaptop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58342;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] w-full" data-node-id="I335:58342;50:48282">
-        Architecture
+        Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I335:58342;50:48283">
-        <Highlight color="var(--eco-primary)">Modular</Highlight> Editorial Layouts
+        One <Highlight color="var(--eco-primary)">identity</Highlight> for every story
       </h3>
-    </div>
-  );
-}
-
-function ModulesLaptop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[104px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60801">
-      <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41670">
-        <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="h-[456.965px] opacity-88 relative shrink-0 w-[814.004px]" data-name="Huge Example" data-node-id="374:6202">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="Big Headline layout block." className="absolute h-[101.34%] left-0 max-w-none top-[-0.67%] w-full" src={imgHugeExample} />
-        </div>
-      </div>
     </div>
   );
 }
@@ -1658,7 +1609,7 @@ function ArquitectureLaptop() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58342;172:65781">
-              Journalists needed flexibility without sacrificing consistency when composing at publication speed. This framework defines content hierarchies and layout typologies for that balance. Content blocks, text, advertising, topics, opinions, and imagery combine within a modular system supporting diverse storytelling while maintaining coherence.
+              ECO had to be recognised in every headline, chart and screen, not only by its logo. The rings of the symbol became an echo that runs through covers and pictures, next to one vivid green, one typeface and one family of icons. Light and dark modes, components and page layouts share the same tokens, so journalists can publish at speed and every story still feels like ECO.
             </p>
           </div>
         </div>
@@ -1667,7 +1618,6 @@ function ArquitectureLaptop() {
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <StyleGuide guide={ecoGuide} />
-      <ModulesLaptop />
     </section>
   );
 }
@@ -2322,26 +2272,11 @@ function HeaderDesktop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58588;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] w-full" data-node-id="I335:58588;50:48282">
-        Architecture
+        Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I335:58588;50:48283">
-        <Highlight color="var(--eco-primary)">Modular</Highlight> Editorial Layouts
+        One <Highlight color="var(--eco-primary)">identity</Highlight> for every story
       </h3>
-    </div>
-  );
-}
-
-function ModulesDesktop() {
-  return (
-    <div className="content-stretch flex flex-col gap-[112px] items-center relative shrink-0 w-full" data-name="Modules" data-node-id="335:60802">
-      <div className="aspect-[3840/1264] opacity-88 relative shrink-0 w-full" data-name="Block Divider" data-node-id="372:41668">
-        <img alt="Block divider layout." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgBlockDivider} />
-      </div>
-      <div className="h-[663.551px] opacity-88 relative shrink-0 w-[1182px]" data-name="Huge Example" data-node-id="374:6201">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="Big Headline layout block." className="absolute h-[101.34%] left-0 max-w-none top-[-0.67%] w-full" src={imgHugeExample} />
-        </div>
-      </div>
     </div>
   );
 }
@@ -2354,7 +2289,7 @@ function ArquitectureDesktop() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58588;172:65781">
-              Journalists needed flexibility without sacrificing consistency when composing at publication speed. This framework defines content hierarchies and layout typologies for that balance. Content blocks, text, advertising, topics, opinions, and imagery combine within a modular system supporting diverse storytelling while maintaining coherence.
+              ECO had to be recognised in every headline, chart and screen, not only by its logo. The rings of the symbol became an echo that runs through covers and pictures, next to one vivid green, one typeface and one family of icons. Light and dark modes, components and page layouts share the same tokens, so journalists can publish at speed and every story still feels like ECO.
             </p>
           </div>
         </div>
@@ -2363,7 +2298,6 @@ function ArquitectureDesktop() {
         <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
       </div>
       <StyleGuide guide={ecoGuide} />
-      <ModulesDesktop />
     </section>
   );
 }

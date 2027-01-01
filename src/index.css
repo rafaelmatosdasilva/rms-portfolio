@@ -655,29 +655,45 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 /* ModularLayouts.tsx: the page layouts of ECO. Everything is sized from the width of a layout, and only the share of each block changes. */
+/* Large and small next to each other, on a grid of squares. */
 .modules {
+  --space: clamp(14px, 1.7vw, 32px);
+
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: clamp(16px, 2.4vw, 48px);
+  grid-template-areas:
+    'front front front front front article article article phone phone pair pair'
+    'front front front front front article article article phone phone pair pair'
+    'front front front front front best best best phone phone chart chart'
+    'front front front front front best best best phone phone chart chart'
+    'tall tall tall topics topics topics live live live live live live'
+    'tall tall tall topics topics topics live live live live live live'
+    'tall tall tall strip strip strip live live live live live live'
+    'tall tall tall strip strip strip live live live live live live';
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space);
+  aspect-ratio: 12 / 8;
 }
 
 .module {
   display: flex;
-  aspect-ratio: 3 / 2;
+  min-width: 0;
+  min-height: 0;
   contain: strict;
   container-type: size;
 }
 
 .module > * {
-  --unit: calc(100cqw / 300);
-  --gap: max(calc(3 * var(--unit)), 1.5px);
+  --unit: min(100cqw / 300, 100cqh / 200);
+  --gap: clamp(3px, .36vw, 7px);
 
-  font: 600 max(6cqw, 10px) / 1 'Manrope:Bold', sans-serif;
+  font: 600 clamp(10px, 5cqmin, 22px) / 1 'Manrope:Bold', sans-serif;
   color: #0f150fd9;
 }
 
 .module-row {
   display: flex;
+  gap: var(--gap);
 }
 
 .module-column {
@@ -712,10 +728,12 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .module-green { background: var(--eco-primary); }
+.module-deep { background: #00ab00; }
+.module-night { color: var(--eco-primary); background: #012702; }
 .module-grey { background: #636363; }
 .module-white { background: #e8e8e8; }
 .module-red { background: #ff4747; }
-.module-dark { color: #ffffffe0; background: #3d3d3d; }
+.module-dark { color: #ffffffe0; background: radial-gradient(circle at 0 0, #0000 24cqmin, #525252 0 42cqmin, #0000 0) #3d3d3d; }
 .module-card { background: #2b2b2b; }
 
 .module-grey b {
@@ -747,23 +765,61 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 /* A headline on an image, with its label. */
-.module-text {
+.module-headline {
   position: absolute;
-  inset: auto calc(16 * var(--unit)) calc(16 * var(--unit));
+  inset: auto calc(14 * var(--unit)) calc(14 * var(--unit));
+
+  i {
+    display: block;
+    width: 78%;
+    height: calc(12 * var(--unit));
+    margin-top: calc(3.5 * var(--unit));
+    border-radius: calc(2.5 * var(--unit));
+    background: var(--eco-primary);
+  }
+
+  i:first-child {
+    width: 24%;
+    height: calc(8 * var(--unit));
+    background: #ff4747;
+  }
+
+  i:nth-child(3) { width: 62%; }
+  i:nth-child(4) { width: 40%; }
+
+  i:nth-child(n + 5) {
+    width: 56%;
+    height: calc(5 * var(--unit));
+    background: #e8e8e8;
+  }
+
+  i:nth-child(6) { width: 48%; }
 }
 
-.module-text i {
-  display: block;
-  width: calc(82 * var(--unit));
-  max-width: 100%;
-  height: calc(17 * var(--unit));
-  margin-top: calc(4.6 * var(--unit));
-  border-radius: calc(4 * var(--unit));
-  background: #ff4747;
+/* Out of the way of the headline. */
+.module-number {
+  position: absolute;
+  top: calc(12 * var(--unit));
+  right: calc(14 * var(--unit));
 }
 
-.module-text i:nth-child(n + 2) { width: calc(179 * var(--unit)); background: #e8e8e8; }
-.module-text i:nth-child(3) { width: calc(104 * var(--unit)); }
+.module-line {
+  position: absolute;
+  inset: 20% 0 0;
+  width: 100%;
+  height: 80%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--line);
+
+  path { vector-effect: non-scaling-stroke; }
+
+  path:first-child {
+    stroke: none;
+    fill: currentColor;
+    opacity: .28;
+  }
+}
 
 /* The best and the worst of the day. */
 .module-panels {
@@ -3886,9 +3942,26 @@ nav[data-name='Navigation'] {
   }
 
   .modules {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    grid-template-areas:
+      'front front front front front front'
+      'front front front front front front'
+      'front front front front front front'
+      'front front front front front front'
+      'phone phone article article article article'
+      'phone phone article article article article'
+      'phone phone best best best best'
+      'phone phone best best best best'
+      'pair pair chart chart tall tall'
+      'pair pair chart chart tall tall'
+      'topics topics topics topics tall tall'
+      'topics topics topics topics tall tall';
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    aspect-ratio: 6 / 12;
   }
+
+  /* There is room for eight. */
+  .module:is([style*='strip'], [style*='live']) { display: none; }
 
   .kit {
     grid-template-columns: repeat(2, minmax(0, 1fr));

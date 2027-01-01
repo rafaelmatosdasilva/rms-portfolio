@@ -50,11 +50,11 @@ export const specimen: Drawn = {
   ],
 }
 
-/** The rings of the symbol, like an echo, as large as on the pictures of the product. They come in from the corners, some of them alone. */
-const rings = (x: number, y: number, ...sizes: number[]) => <g fill="none" stroke="currentColor" strokeWidth="58">{sizes.map(size => <circle key={size} cx={x} cy={y} r={size} />)}</g>
+/** The rings of the symbol, like an echo, as large as on the pictures of the product. They come in from one corner or side, each time with other widths. */
+const rings = (x: number, y: number, ...all: [radius: number, width: number][]) => <g fill="none" stroke="currentColor">{all.map(([radius, width]) => <circle key={radius} cx={x} cy={y} r={radius} strokeWidth={width} />)}</g>
 export const echoes = {
-  four: rings(0, 480, 60, 170, 280, 390),
-  two: rings(480, 0, 210, 330),
-  one: <>{rings(480, 480, 330)}{rings(0, 0, 90)}</>,
-  three: rings(480, 250, 90, 200, 310),
+  four: rings(0, 480, [60, 44], [160, 50], [272, 58], [396, 66]),
+  one: rings(480, 0, [300, 150]),
+  two: rings(480, 480, [150, 76], [338, 124]),
+  three: rings(480, 250, [84, 36], [190, 58], [326, 88]),
 }

@@ -16,54 +16,57 @@ const Chart = ({ of }: { of?: Shares }) => <Block of={of} look="grey"><b classNa
 
 /** Rows of a list, each with a value next to it. */
 const list = (count: number, look: string, [text, value]: [number, number]) => Array.from({ length: count }, (_, index) => {
-  const grown = value * [1.9, 1.3, 1.6, .8, 1.4, 1.1][index]
-  const shrunk = value * [.7, 1.5, .6, 1.8, .9, 1.6][index]
+  const grown = value * [1.9, 1.3, 1.6, .8, 1.4, 1.1, 1.7][index]
+  const shrunk = value * [.7, 1.5, .6, 1.8, .9, 1.6, .8][index]
   const total = text + value
   return <Row key={index}><Block of={[text, total - grown, total - shrunk]} look="white" /><Block of={[value, grown, shrunk]} look={look} /></Row>
 })
 
-const layouts = [
-  <Row>
-    <Column of={[298, 236, 330]}><Block of={[140, 196, 92]}>1</Block><Row of={[144, 88, 192]}><Block of={[1, 1.8, 1]}>2</Block><Block of={[1, 1, 1.9]}>3</Block></Row></Column>
+/** A headline on bars of colour, before it is read, with its label and the lines of the text below it. */
+const Headline = ({ lines = 2, text = 0 }: { lines?: number; text?: number }) => (
+  <span className="module-headline"><i />{Array.from({ length: lines }, (_, index) => <i key={index} />)}{Array.from({ length: text }, (_, index) => <i key={`t${index}`} />)}</span>
+)
+/** The main story, on a picture with the rings of the symbol. */
+const Story = ({ of, lines, text, children }: { of?: Shares; lines?: number; text?: number; children?: ReactNode }) => <Block of={of} look="dark"><span className="module-number">{children}</span><Headline lines={lines} text={text} /></Block>
+const line = 'M0 34L9 29 18 31 27 20 36 24 45 14 54 18 63 9 72 15 81 6 90 10 100 2'
+const Quote = ({ of }: { of?: Shares }) => <Block of={of} look="night"><svg viewBox="0 0 100 40" preserveAspectRatio="none" className="module-line"><path d={`${line}V40H0Z`} /><path d={line} /></svg></Block>
+
+/** Every layout has its own shape and size on the sheet, from a front page to a phone (see index.css). */
+const layouts: Record<string, ReactNode> = {
+  front: <Row>
+    <Column of={[300, 250, 336]}><Story of={[150, 118, 168]} lines={3} text={2}>1</Story><Row of={[62, 94, 44]}><Block of={[1, 1.5, 1]}>2</Block><Block of={[1, 1, 1.6]} look="deep">3</Block><Block of={[1, .8, 1]}>4</Block></Row></Column>
+    <Column of={[130, 180, 94]}><Ad of={[90, 60, 120]} /><Quote of={[60, 90, 50]} /><Block of={[60, 60, 40]} look="deep">5</Block></Column>
+  </Row>,
+  article: <Row>
+    <Column of={[298, 236, 330]}><Block of={[140, 196, 92]}>1</Block><Row of={[144, 88, 192]}><Block of={[1, 1.8, 1]} look="deep">2</Block><Block of={[1, 1, 1.9]} look="deep">3</Block></Row></Column>
     <Ad of={[149, 211, 117]} />
   </Row>,
-  <Row>
-    <Block of={[298, 224, 340]} look="dark">1<span className="module-text"><i /><i /><i /></span></Block>
-    <Column of={[149, 223, 107]}><Block of={[1, 1, 1.4]}>2</Block><Block of={[1, 2.1, 1]}>3</Block><Block of={[1, .9, .8]}>4</Block><Block of={[1, .9, 1.7]}>5</Block></Column>
-  </Row>,
-  <Row>
-    <Column of={[193, 132, 236]}><Block of={[189, 110, 150]}>1</Block><Block of={[94, 173, 133]}>2</Block></Column>
-    <Block of={[96, 188, 72]}>3</Block>
-    <Column of={[149, 118, 130]}><Ad of={[1, 1.7, .8]} /><Chart of={[1, .8, 1.6]} /></Column>
-  </Row>,
-  <Row>
-    <Column of={[67, 48, 92]}><Block of={[2, 1, 1.3]}>1</Block><Block of={[1, 1.9, 1]}>2</Block></Column>
-    <Column of={[67, 100, 52]}><Block of={[1, 1.8, 1]}>3</Block><Block of={[1, 1, 1.4]}>4</Block><Block of={[1, .9, 1.9]}>5</Block><Block of={[1, 1.2, 1]}>6</Block></Column>
-    <Column of={[112, 98, 102]}><Ad of={[80, 128, 64]} /><Chart of={[120, 72, 136]} /></Column>
-  </Row>,
-  <Row>
-    <Column of={[51, 70, 42]}>{list(6, 'green', [36, 12])}</Column>
-    <Column of={[198, 179, 207]}><Row of={[1, 1.5, .7]}><Block of={[1, 1.8, 1]}>1</Block><Block of={[1, 1, 1.7]}>2</Block></Row><Block of={[1, .8, 1.4]}>3</Block></Column>
-  </Row>,
-  <div className="module-row module-panels">
+  phone: <Column>
+    <Story of={[150, 110, 180]} lines={2}>1</Story>
+    <Row of={[70, 100, 54]}><Block of={[1, 1.7, 1]}>2</Block><Block of={[1, 1, 1.6]} look="deep">3</Block></Row>
+    <Ad of={[34, 34, 60]} />
+    <Block of={[62, 90, 40]}>4</Block>
+    <Quote of={[70, 50, 60]} />
+  </Column>,
+  pair: <Column><Block of={[1, 1.9, .8]}>1</Block><Row><Block of={[1, 1, 1.9]} look="deep">2</Block><Block of={[1, 1.8, 1]} look="night">3</Block></Row></Column>,
+  best: <div className="module-row module-panels">
     <Block of={[1, 1.4, .8]} look="best"><i /><div className="module-row module-column">{list(4, 'green', [78, 26])}</div></Block>
     <Block of={[1, .8, 1.4]} look="worst"><i /><div className="module-row module-column">{list(4, 'red', [78, 26])}</div></Block>
   </div>,
-  <Column>
-    <Ad of={[21, 21, 42]} />
-    <Row of={[88, 62, 96]}><Block of={[1, 1.7, 1]}>1</Block><Block of={[1, 1, 1.6]}>2</Block></Row>
-    <Row of={[88, 114, 59]}><Block of={[1, .8, 1.6]}>3</Block><Block of={[1, 1.7, 1]}>4</Block><Chart of={[2.1, 1.6, 1.5]} /></Row>
-  </Column>,
-  <Row><Block of={[1, 1.9, .8]}>1</Block><Block of={[1, .8, .8]}>2</Block><Block of={[1, .8, 1.9]}>3</Block></Row>,
-  <div className="module-row module-cards">
+  chart: <Column><Quote of={[150, 110, 170]} /><Row of={[50, 90, 40]}><Block of={[1, .7, 1.6]}>1</Block><Chart of={[1, 1.4, .8]} /></Row></Column>,
+  tall: <Row>
+    <Column of={[110, 150, 84]}><Block of={[2, 1, 1.3]}>1</Block><Block of={[1, 1.9, 1]} look="deep">2</Block><Block of={[1, .8, 1.7]} look="night">3</Block></Column>
+    <Column of={[150, 110, 176]}><Block of={[1, 1.8, 1]} look="deep">4</Block><Ad of={[1.6, 1, 1.2]} /><Block of={[1, .9, 1.9]}>5</Block><Chart of={[1, 1.2, .8]} /></Column>
+  </Row>,
+  topics: <div className="module-row module-cards">
     <Block of={[1, 1.5, .9]} look="card"><b>1</b></Block><Block of={[1, .9, 1.5]} look="card"><b>2</b></Block><Block of={[1, .9, .9]} look="card"><b>3</b></Block><Block of={[1, .9, .9]} look="card"><b>4</b></Block>
   </div>,
-  <Row>
-    <Block of={[219, 150, 252]}>1</Block>
-    <Column of={[109, 164, 92]}><Block of={[1, 1.6, .8]}>2</Block><Block of={[1, .8, 1.5]}>4</Block></Column>
-    <Column of={[109, 123, 93]}><Block of={[1, .8, 1.5]}>3</Block><Block of={[1, 1.7, .8]}>5</Block></Column>
+  strip: <Row><Block of={[1, 1.9, .8]}>1</Block><Block of={[1, .8, .8]} look="deep">2</Block><Block of={[1, .8, 1.9]} look="night">3</Block></Row>,
+  live: <Row>
+    <Column of={[96, 130, 78]}>{list(7, 'green', [70, 24])}</Column>
+    <Column of={[250, 216, 268]}><Row of={[100, 130, 76]}><Block of={[1.6, 1, 1.9]}>1</Block><Block of={[1, 1.6, 1]} look="deep">2</Block></Row><Row of={[90, 60, 114]}><Block of={[1, 1.2, .7]} look="night">3</Block><Story of={[1.9, 1.5, 2.2]} lines={2}>4</Story></Row></Column>
   </Row>,
-]
+}
 
 /** The page layouts of ECO, from the same blocks. The blocks grow and shrink from one layout to the next while they are on the screen (see index.css). */
 export default function ModularLayouts({ label }: { label: string }) {
@@ -78,7 +81,7 @@ export default function ModularLayouts({ label }: { label: string }) {
 
   return (
     <div ref={modules} role="img" aria-label={label} className="modules">
-      {layouts.map((layout, index) => <div key={index} aria-hidden className="module" style={{ '--module': index % 5 } as CSSProperties}>{layout}</div>)}
+      {Object.entries(layouts).map(([name, layout], index) => <div key={name} aria-hidden className="module" style={{ gridArea: name, '--module': index % 5 } as CSSProperties}>{layout}</div>)}
     </div>
   )
 }
