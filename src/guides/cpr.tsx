@@ -112,12 +112,12 @@ export const cprGuide: Guide = {
   icons,
   specimen,
   textures: {
-    label: 'The heart and the lungs over and over, as on the cards, from far away and from close',
+    label: 'The heart and the lungs over and over, as on the cards, next to hands that resuscitate in red and in blue',
     textures: [
-      { fill: red, ink: '#7b0229', pattern: hearts({ scale: .25, turn: 90, opacity: .4 }) },
       { fill: blue, ink: '#0170d2', pattern: hearts({ scale: .85, turn: 90, at: [120, 300] }) },
+      '/assets/textures/cpr-hands.webp',
       { fill: light, ink: red, pattern: hearts({ scale: .125, turn: 90, accent: blue }) },
-      { fill: black, ink: red, pattern: hearts({ scale: .48, at: [0, 330], accent: blue }) },
+      '/assets/textures/cpr-training.webp',
     ],
   },
   matrix: {

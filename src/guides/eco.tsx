@@ -107,7 +107,15 @@ export const ecoGuide: Guide = {
   callouts: { stroke: { is: 'closed', at: [[24, 6]] }, ends: { at: [24, 27.6], to: [38, 38] }, corners: { at: [24, 42], to: [30, 46] } },
   icons,
   specimen,
-  textures: { label: 'The rings of the symbol, like an echo, from one to four of them out of a corner', textures: [{ fill: '#012702', ink: green, pattern: echoes.four }, { fill: light, ink: '#0d0d0d1a', pattern: echoes.one }, { fill: green, ink: '#00ab00', pattern: echoes.two }, { fill: black, ink: '#012702', pattern: echoes.three }] },
+  textures: {
+    label: 'The rings of the symbol, like an echo out of a corner, next to people who speak at events in green',
+    textures: [
+      { fill: light, ink: '#0d0d0d1a', pattern: echoes.one },
+      '/assets/textures/eco-speaker.webp',
+      { fill: green, ink: '#00ab00', pattern: echoes.two },
+      '/assets/textures/eco-talk.webp',
+    ],
+  },
   matrix: {
     icon: 'comment',
     rows: [

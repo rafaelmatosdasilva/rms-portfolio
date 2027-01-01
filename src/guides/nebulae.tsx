@@ -116,7 +116,16 @@ export const nebulaeGuide: Guide = {
   callouts: { stroke: { is: 'open', at: [[24, 10.2]] }, ends: { at: [34.8, 20.4], to: [38.6, 16.6] }, corners: { at: [10.6, 37.4], to: [16, 42.8] } },
   icons,
   specimen,
-  textures: { label: 'The contour lines of the stationery', pattern, textures: [{ fill: night, ink: magenta }, { fill: magenta, ink: '#fde3f2' }, { fill: light, ink: magenta }, { fill: black, ink: '#b10071' }] },
+  textures: {
+    label: 'The contour lines of the stationery, next to the same lines on shirts in pink',
+    pattern,
+    textures: [
+      { fill: night, ink: magenta },
+      '/assets/textures/nebulae-shirt.webp',
+      { fill: light, ink: magenta },
+      '/assets/textures/nebulae-back.webp',
+    ],
+  },
   matrix: {
     icon: 'terminal',
     rows: [

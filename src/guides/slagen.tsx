@@ -113,7 +113,15 @@ export const slagenGuide: Guide = {
   callouts: { stroke: { is: 'closed', at: [[33.6, 7.2]] }, ends: { at: [14.4, 40.8], to: [20.4, 45.8] } },
   icons,
   specimen,
-  textures: { label: 'Letters of the logo, so large that only their diagonals are left, as on the posters', textures: [{ fill: '#620708', ink: orange, pattern: posters.n }, { fill: blue, ink: '#193f97', pattern: posters.a }, { fill: '#04601a', ink: green, pattern: posters.z }, { fill: '#623c08', ink: yellow, pattern: posters.corner }] },
+  textures: {
+    label: 'Letters of the logo, so large that only their diagonals are left, next to a measuring tape in yellow and a pincushion in blue',
+    textures: [
+      { fill: blue, ink: '#193f97', pattern: posters.a },
+      '/assets/textures/slagen-tape.webp',
+      { fill: '#04601a', ink: green, pattern: posters.z },
+      '/assets/textures/slagen-pins.webp',
+    ],
+  },
   matrix: {
     icon: 'shirt',
     rows: [

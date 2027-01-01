@@ -4607,12 +4607,17 @@ nav[data-name='Navigation'] {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 
-  svg {
+  & > * {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 1;
   }
 
-  /* Two by two, so together they are a square as well. */
-  @media (max-width: 719px) { grid-template-columns: 1fr 1fr; }
+  /* Two by two, so together they are a square as well. The photos are on a diagonal. */
+  @media (max-width: 719px) {
+    grid-template-columns: 1fr 1fr;
+
+    & > :nth-child(3) { order: 1; }
+  }
 }

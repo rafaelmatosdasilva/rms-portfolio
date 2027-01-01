@@ -122,7 +122,15 @@ export const osmGuide: Guide = {
   icons,
   reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
   specimen: { states },
-  textures: { label: 'The lines of the covers and the cards, around one centre and on to the next', textures: [{ fill: red, ink: light, pattern: card }, { fill: black, ink: light, pattern: detail }, { fill: light, ink: black, pattern: center }, { fill: '#f50000', ink: light, pattern: turned }] },
+  textures: {
+    label: 'The lines of the covers and the cards, next to a worker with a drill and a pneumatic hammer in red',
+    textures: [
+      { fill: black, ink: light, pattern: detail },
+      '/assets/textures/osm-worker.webp',
+      { fill: light, ink: black, pattern: center },
+      '/assets/textures/osm-hammer.webp',
+    ],
+  },
   matrix: {
     icon: 'manual',
     rows: [

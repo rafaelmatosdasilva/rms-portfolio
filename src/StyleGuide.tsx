@@ -5,7 +5,7 @@ import ComponentKit, { type Kit } from './ComponentKit'
 import ComponentMatrix, { type Matrix } from './ComponentMatrix'
 import StateCard, { type Specimen } from './StateCard'
 import SpecimenCard, { type Drawn } from './SpecimenCard'
-import Textures, { type Texture } from './Textures'
+import Textures, { type Photo, type Texture } from './Textures'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
 type Detail = { at: [number, number]; to: [number, number] }
@@ -75,7 +75,7 @@ export type Guide = {
   /** One real component with its states. It takes the place of the reels, the matrix and the components. */
   specimen: Specimen | Drawn
   /** The patterns of the project, below that component. */
-  textures: { textures: Texture[]; pattern?: ReactNode; label: string }
+  textures: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
   /** The components that grow out of the foundations, with the ones that are only of this project. */
   matrix: Matrix
   /** The components, on one background. */
