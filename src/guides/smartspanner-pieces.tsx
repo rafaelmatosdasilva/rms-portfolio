@@ -90,7 +90,6 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the way in', art: () => <>
     <Box line={grey} />
     <Words x={20} y={38} fill={grey}>Username</Words>
-    <Line d="M120 21V43" color={yellow} width={2} />
     <Box x={208} width={64} fill={yellow} />
     <Arrow x={240} />
   </> },
