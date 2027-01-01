@@ -113,7 +113,7 @@ export const nebulaeGuide: Guide = {
   iconBackground: black,
   iconColor: magenta,
   traits: { stroke: 'bold', ends: 'square', corners: 'round' },
-  callouts: { stroke: { is: 'open', at: [[24, 10.2]] }, ends: { at: [9.6, 29.4], to: [4.4, 24] }, corners: { at: [37.4, 37.4], to: [43.6, 42.4] } },
+  callouts: { stroke: { is: 'open', at: [[24, 10.2]] }, ends: { at: [34.8, 20.4], to: [38.6, 16.6] }, corners: { at: [10.6, 37.4], to: [16, 42.8] } },
   icons,
   specimen,
   textures: { label: 'The contour lines of the stationery', pattern, textures: [{ fill: night, ink: magenta }, { fill: magenta, ink: '#fde3f2' }, { fill: light, ink: magenta }, { fill: black, ink: '#b10071' }] },
