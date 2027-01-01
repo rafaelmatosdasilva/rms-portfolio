@@ -78,7 +78,7 @@ function TextMobile() {
         Smartspanner
       </h2>
       <h1 className="block leading-[33px] max-w-[600px] relative shrink-0 text-[#ffffffe0] text-[30px] w-full" data-node-id="I59:589416;24:82919">
-        Proactive maintenance tools designed for global operations
+        Maintenance software shaped into a trusted industrial brand
       </h1>
     </div>
   );
@@ -142,7 +142,7 @@ function ContentMobile1() {
     <div className="content-stretch flex gap-[12px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589416;67:1284822;79:45637">
       <NumberMobile1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] min-w-px relative text-[#ffffffe0] text-[15px]" data-node-id="I59:589416;67:1284822;67:1284633">
-        Make asset maintenance intuitive and available on the move
+        Connect brand, website and app through one design system
       </p>
     </div>
   );
@@ -910,7 +910,7 @@ function TextTablet() {
         Smartspanner
       </h2>
       <h1 className="block leading-[60px] max-w-[792px] relative shrink-0 text-[#ffffffe0] text-[57px] w-full" data-node-id="I59:589393;24:82919">
-        Proactive maintenance tools designed for global operations
+        Maintenance software shaped into a trusted industrial brand
       </h1>
     </div>
   );
@@ -974,7 +974,7 @@ function ContentTablet1() {
     <div className="content-stretch flex gap-[12px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589393;67:1284822;79:45637">
       <NumberTablet1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] min-w-px relative text-[#ffffffe0] text-[17px]" data-node-id="I59:589393;67:1284822;67:1284633">
-        Make asset maintenance intuitive and available on the move
+        Connect brand, website and app through one design system
       </p>
     </div>
   );
@@ -1722,7 +1722,7 @@ function TextLaptop() {
         Smartspanner
       </h2>
       <h1 className="block leading-[72px] max-w-[860px] relative shrink-0 text-[#ffffffe0] text-[68px] w-full" data-node-id="I59:589370;24:82919">
-        Proactive maintenance tools designed for global operations
+        Maintenance software shaped into a trusted industrial brand
       </h1>
     </div>
   );
@@ -1786,7 +1786,7 @@ function ContentLaptop1() {
     <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589370;67:1284822;79:45637">
       <NumberLaptop1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px]" data-node-id="I59:589370;67:1284822;67:1284633">
-        Make asset maintenance intuitive and available on the move
+        Connect brand, website and app through one design system
       </p>
     </div>
   );
@@ -2538,7 +2538,7 @@ function TextDesktop() {
         Smartspanner
       </h2>
       <h1 className="block leading-[89px] max-w-[1080px] relative shrink-0 text-[#ffffffe0] text-[84px] w-full" data-node-id="I59:589347;24:82919">
-        Proactive maintenance tools designed for global operations
+        Maintenance software shaped into a trusted industrial brand
       </h1>
     </div>
   );
@@ -2602,7 +2602,7 @@ function ContentDesktop1() {
     <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full" data-name="Content" data-node-id="I59:589347;67:1284822;79:45637">
       <NumberDesktop1 />
       <p className="[word-break:break-word] flex-[1_0_0] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] min-w-px relative text-[#ffffffe0] text-[18px]" data-node-id="I59:589347;67:1284822;67:1284633">
-        Make asset maintenance intuitive and available on the move
+        Connect brand, website and app through one design system
       </p>
     </div>
   );
