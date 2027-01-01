@@ -1,4 +1,4 @@
-import { badge, banner, checks, choices, fabrics, field, nav, number, select, tabs, tag, tape } from '../matrix-parts'
+import { pieces } from './slagen-pieces'
 import { Fabrics } from '../BusinessKit'
 import { posters, specimen } from './slagen-specimen'
 import type { Mosaic } from '../TypeMosaic'
@@ -132,12 +132,7 @@ export const slagenGuide: Guide = {
       { fill: '#623c08', ink: yellow, pattern: posters.corner },
     ],
   },
-  matrix: [
-    tag('ADD TO CART'), fabrics(['#193f97', green, orange, yellow], 0), banner('CUSTOMIZE'),
-    number('€120'), tape(101), field('Monogram'),
-    badge('shirt', 'CATALOG'), nav('shirt', 'collar', 'cuff', 'pocket'), choices(['1', '2', '3'], 1),
-    checks('For myself', 'As a gift'), select('Classic'), tabs('Collar', 'Fabric'),
-  ],
+  matrix: pieces,
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-arrow', path: 'M20 0H96V64H20L0 32Z' }, { name: 'corner-diagonal', path: 'M0 0H96L56 64H0Z' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-paper', shadow: '0 14px 28px #000000b3' }],

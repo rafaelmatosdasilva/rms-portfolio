@@ -3,6 +3,7 @@ import AtomReels, { type ReelWords } from './AtomReels'
 import type { Brand } from './atoms'
 import ComponentKit, { type Kit } from './ComponentKit'
 import ComponentMatrix, { type Matrix } from './ComponentMatrix'
+import Pieces, { type PieceSet } from './Pieces'
 import StateCard, { type Specimen } from './StateCard'
 import SpecimenCard, { type Drawn } from './SpecimenCard'
 import Textures, { type Photo, type Texture } from './Textures'
@@ -79,7 +80,7 @@ export type Guide = {
   /** The patterns of the project, below that component. */
   textures: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
   /** Twelve components of the project, with the ones that only its business needs. */
-  matrix: Matrix
+  matrix: Matrix | PieceSet
   /** The components, on one background. */
   components: {
     /** The corners and the shadows of the brand, by the names of their tokens. A corner with a path has the shape of that path, on 96 by 64. */
@@ -289,7 +290,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
 
       {/* Next to a component of its own it is on the same colour as that one. */}
       <div className="guide-tile guide-matrix" data-joined="" style={{ background: third.dark, '--ink': neutral } as CSSProperties}>
-        <ComponentMatrix
+        {'pieces' in matrix ? <Pieces set={matrix} project={project} /> : <ComponentMatrix
           label={`The colour, type, corner and icon of ${project} next to components made with them, such as a button, a field, a menu and a chart`}
           matrix={matrix}
           paths={paths}
@@ -298,7 +299,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
             stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
           }}
-        />
+        />}
       </div>
 
       {'states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />}

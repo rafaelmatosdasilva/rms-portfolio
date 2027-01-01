@@ -3362,6 +3362,47 @@ nav[data-name='Navigation'] {
   .guide-matrix-view { height: 106vw; }
 }
 
+/* Components with a drawing each. */
+.pieces {
+  --line-color: color-mix(in srgb, var(--ink) 14%, transparent);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1600px;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--line-color);
+
+  > svg { position: absolute; }
+
+  > div {
+    border-top: 1px solid var(--line-color);
+    border-left: 1px solid var(--line-color);
+  }
+
+  > div:nth-of-type(4n + 1) { border-left: 0; }
+
+  > div > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Without room for the whole drawing at a size that reads well, it comes closer. */
+  @media (max-width: 1139px) {
+    > div > svg > g { transform: scale(var(--zoom)) translate(var(--x), var(--y)); }
+  }
+
+  @media (max-width: 719px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > div:nth-of-type(odd) { border-left: 0; }
+  }
+
+  @media (min-width: 1600px) {
+    border-inline: 1px solid var(--line-color);
+  }
+}
+
 /* With a component of its own, the icons, the matrix and that component share one background. Then the space between each of them is the
    same one as below a ruler, counted from the drawing, the lines and the card. On phones it already is even. */
 @media (min-width: 720px) {
