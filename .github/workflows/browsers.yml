@@ -1,0 +1,176 @@
+name: Check browsers
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Shares the media saved by the publishing workflow, to spare the monthly LFS download allowance.
+      - name: List media versions
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > lfs-oids.txt
+      - uses: actions/cache@v6
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('lfs-oids.txt') }}
+          restore-keys: lfs-
+      - name: Fetch new media
+        run: git lfs pull
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.34.3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build --mode public-site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          retention-days: 1
+          compression-level: 0
+
+  computers:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, browser: chrome }
+          - { os: windows-latest, browser: msedge }
+          - { os: windows-latest, browser: firefox }
+          - { os: macos-latest, browser: chrome }
+          - { os: macos-latest, browser: firefox }
+          - { os: macos-latest, browser: safari }
+          - { os: ubuntu-latest, browser: chromium }
+          - { os: ubuntu-latest, browser: firefox }
+    name: ${{ matrix.browser }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: tests/browsers
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - run: npm install --no-audit --no-fund
+      - name: Install the browser
+        if: matrix.browser != 'safari'
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Start the Safari driver
+        if: matrix.browser == 'safari'
+        run: |
+          sudo safaridriver --enable
+          nohup safaridriver -p 4444 > safaridriver.log 2>&1 &
+          sleep 3
+      - run: node run.js ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.browser }}-${{ matrix.os }}
+          path: tests/browsers/screenshots
+          retention-days: 7
+
+  iphone:
+    needs: build
+    name: Safari on iPhone
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: tests/browsers
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - name: Start an iPhone
+        run: |
+          xcrun simctl list devices available
+          udid=$(xcrun simctl list devices available --json | node -e '
+            const { devices } = JSON.parse(require("fs").readFileSync(0))
+            const phones = Object.entries(devices).filter(([runtime]) => runtime.includes("iOS")).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).flatMap(([, list]) => list).filter(device => device.name.startsWith("iPhone"))
+            console.log(phones.at(-1).udid)')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl launch "$udid" com.apple.mobilesafari
+          sleep 30
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+      - name: Start the Safari driver
+        run: |
+          sudo safaridriver --enable
+          nohup safaridriver -p 4444 > safaridriver.log 2>&1 &
+          sleep 3
+      - run: node run.js ios
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: safari-iphone
+          path: tests/browsers/screenshots
+          retention-days: 7
+
+  android:
+    needs: build
+    name: Chrome on Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+      - run: npm install --no-audit --no-fund
+        working-directory: tests/browsers
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          working-directory: tests/browsers
+          script: |
+            adb reverse tcp:4173 tcp:4173
+            node run.js android
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: chrome-android
+          path: tests/browsers/screenshots
+          retention-days: 7
