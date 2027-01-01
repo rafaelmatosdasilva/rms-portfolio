@@ -40,8 +40,8 @@ type Mark = { x: number; size: number; color: string } & (
 )
 type Cell = { shapes: Shape[]; marks: Mark[] }
 
-/** Every component fills the same box, and the four foundations have the same width. */
-const [width, height, base] = [208, 52, 64]
+/** Every component fills the same box, and the four foundations are as high as that. */
+const [width, height, base] = [208, 52, 52]
 /** Between the edge of a box and its text. */
 const inset = 22
 
@@ -77,7 +77,7 @@ function rows(words: MatrixWords, look: MatrixStyle, paths: Record<string, strin
   const sign = (d: string, x: number, color: string): Mark => ({ kind: 'path', d, x, color, size: 48, width: line + .2 })
 
   const letters = measure('Aa', 100, display)
-  const lettersSize = base / (letters.actualBoundingBoxLeft + letters.actualBoundingBoxRight) * 100
+  const lettersSize = base / letters.actualBoundingBoxAscent * 100
   const [first, second, third] = words.icons
   const probe = svgElement('svg')
   const drawing = probe.appendChild(svgElement('path')) as SVGPathElement
@@ -86,7 +86,7 @@ function rows(words: MatrixWords, look: MatrixStyle, paths: Record<string, strin
   const bounds = drawing.getBBox()
   probe.remove()
   const heavy = Math.max(1.7, stroke * 1.4)
-  const iconSize = (base - heavy) / Math.max(bounds.width, bounds.height * .9) * 48
+  const iconSize = (base - heavy) / Math.max(bounds.width, bounds.height) * 48
   const foundation = (layer: Layer): Shape => ({ layer, x: 0, y: 0, w: base, h: base, r: Math.min(18, look.corner * base / height) })
   const start = -edge + inset
   const end = edge - inset
@@ -100,7 +100,7 @@ function rows(words: MatrixWords, look: MatrixStyle, paths: Record<string, strin
     ],
     [
       { shapes: [], marks: [text(0, 'Aa', ink, 'middle', lettersSize, display)] },
-      { shapes: [], marks: [text(0, words.value, main, 'middle', 54, display)] },
+      { shapes: [], marks: [text(0, words.value, main, 'middle', lettersSize, display)] },
       { shapes: [box('card')], marks: [text(start, words.item, ink, 'start'), text(end, words.detail, main, 'end')] },
       { shapes: [box('line')], marks: [text(start, words.label, ink, 'start'), sign('M0 -11V11', start + measure(words.label, 16, weight).width + 7, main)] },
     ],
@@ -133,15 +133,15 @@ function origin(part: Shape, before: Cell | undefined, column: number, row: numb
 
 /** The places of the columns and rows for the room there is. Phones have one component per row, which changes in place. */
 function layout(room: number) {
-  if (room < 720) return { box: [390, 580], x: [-137, 65, 65, 65], y: [-186, -62, 62, 186], vertical: [], horizontal: [-248, -124, 0, 124, 248], single: true }
-  const rest = { y: [-180, -60, 60, 180], horizontal: [-240, -120, 0, 120, 240], single: false }
+  if (room < 720) return { box: [390, 580], x: [-137, 65, 65, 65], y: [-186, -62, 62, 186], vertical: [], horizontal: [-124, 0, 124], edge: 248, single: true }
+  const rest = { y: [-180, -60, 60, 180], horizontal: [-120, 0, 120], edge: 240, single: false }
   if (room < 1000) return { ...rest, box: [960, 600], x: [-408, -208, 64, 336], vertical: [-344, -72, 200] }
   return { ...rest, box: [1240, 600], x: [-468, -228, 84, 396], vertical: [-384, -72, 240] }
 }
 
 function draw(container: HTMLElement, words: MatrixWords, look: MatrixStyle, paths: Record<string, string>) {
   const cells = rows(words, look, paths)
-  const { box, x, y, vertical, horizontal, single } = layout(container.clientWidth)
+  const { box, x, y, vertical, horizontal, edge, single } = layout(container.clientWidth)
   const scale = container.clientHeight / box[1]
   const [w, h] = [container.clientWidth / scale, box[1]]
   const svg = svgElement('svg')
@@ -149,7 +149,12 @@ function draw(container: HTMLElement, words: MatrixWords, look: MatrixStyle, pat
   svg.setAttribute('aria-hidden', 'true')
   const grid = svg.appendChild(svgElement('path'))
   grid.setAttribute('class', 'matrix-grid')
-  grid.setAttribute('d', vertical.map(at => `M${at} ${-h}V${h}`).join('') + horizontal.map(at => `M${-w} ${at}H${w}`).join(''))
+  grid.setAttribute('d', vertical.map(at => `M${at} ${-edge}V${edge}`).join('') + horizontal.map(at => `M${-w} ${at}H${w}`).join(''))
+  // The lines that close it at the top and the bottom are easier to see.
+  const ends = svg.appendChild(svgElement('path'))
+  ends.setAttribute('class', 'matrix-grid')
+  ends.setAttribute('d', `M${-w} ${-edge}H${w}M${-w} ${edge}H${w}`)
+  ends.style.strokeOpacity = '.22'
 
   const parts = cells.flatMap((row, rowIndex) => row.map(({ shapes, marks }, columnIndex) => {
     const before = row[columnIndex - 1]
