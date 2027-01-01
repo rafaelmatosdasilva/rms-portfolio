@@ -1,3 +1,4 @@
+import Inspect from "../../Inspect";
 import AnimatedGrid from "../../AnimatedGrid";
 import ButtonArrow from "../../ButtonArrow";
 import { ProjectScope } from "../../ProjectFacts";
@@ -301,8 +302,8 @@ function WeatherMobile() {
         </div>
       </div>
       <LinksMobile />
-      <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10976">
-        <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10976">
+        <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7487">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
@@ -375,8 +376,8 @@ function MonitoringMobile() {
         </div>
       </div>
       <LinksMobile1 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6102">
-        <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6102">
+        <Inspect screen="monitoring" alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." src={imgImg6} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163262">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
@@ -444,8 +445,8 @@ function NutritionalMobile() {
         </div>
       </div>
       <LinksMobile2 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15237">
-        <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15237">
+        <Inspect screen="nutrition" alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." src={imgImg11} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15240">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
@@ -1087,8 +1088,8 @@ function WeatherTablet() {
         </div>
       </div>
       <LinksTablet />
-      <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10975">
-        <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10975">
+        <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7486">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
@@ -1141,8 +1142,8 @@ function MonitoringTablet() {
         </div>
       </div>
       <LinksTablet1 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6101">
-        <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6101">
+        <Inspect screen="monitoring" alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." src={imgImg6} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163237">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
@@ -1190,8 +1191,8 @@ function NutritionalTablet() {
         </div>
       </div>
       <LinksTablet2 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15229">
-        <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15229">
+        <Inspect screen="nutrition" alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." src={imgImg11} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15232">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
@@ -1833,8 +1834,8 @@ function WeatherLaptop() {
         </div>
       </div>
       <LinksLaptop />
-      <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10974">
-        <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10974">
+        <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7485">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
@@ -1906,8 +1907,8 @@ function MonitoringLaptop() {
         </div>
       </div>
       <LinksLaptop1 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6100">
-        <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6100">
+        <Inspect screen="monitoring" alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." src={imgImg6} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163212">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
@@ -1974,8 +1975,8 @@ function NutritionalLaptop() {
         </div>
       </div>
       <LinksLaptop2 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15221">
-        <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15221">
+        <Inspect screen="nutrition" alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." src={imgImg11} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15224">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
@@ -2605,8 +2606,8 @@ function WeatherDesktop() {
         </div>
       </div>
       <LinksDesktop />
-      <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10973">
-        <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10973">
+        <Inspect screen="weather" alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" src={imgImg} />
       </div>
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7484">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
@@ -2678,8 +2679,8 @@ function MonitoringDesktop() {
         </div>
       </div>
       <LinksDesktop1 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6098">
-        <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6098">
+        <Inspect screen="monitoring" alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." src={imgImg6} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163187">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
@@ -2746,8 +2747,8 @@ function NutritionalDesktop() {
         </div>
       </div>
       <LinksDesktop2 />
-      <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15213">
-        <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
+      <div className="inspect-stage opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15213">
+        <Inspect screen="nutrition" alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." src={imgImg11} />
       </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15216">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
