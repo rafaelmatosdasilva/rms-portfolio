@@ -18,22 +18,22 @@ const symbol = 'M37.7 35.1L34.9 35.1Q33.3 35.1 33.3 33.5L33.3 28.1Q33.3 25.1 29.
 
 /** There is no digital product, so these are proposals with the thick lines, cut ends and round bends. */
 const icons = [
-  { name: 'server', path: 'M11 8H37Q40 8 40 11V18Q40 21 37 21H11Q8 21 8 18V11Q8 8 11 8M11 27H37Q40 27 40 30V37Q40 40 37 40H11Q8 40 8 37V30Q8 27 11 27M14 14.5H18M14 33.5H18' },
-  { name: 'terminal', path: 'M7 12L18 23Q19 24 18 25L7 36M23 37H41' },
-  { name: 'code', path: 'M16 11L6 22.5Q5 24 6 25.5L16 37M32 11L42 22.5Q43 24 42 25.5L32 37' },
-  { name: 'branch', path: 'M13 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M35 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 32a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 16V32M35 16V19Q35 24 30 24H18Q13 24 13 29' },
+  { name: 'server', path: 'M8 8H40V21H8ZM8 27H40V40H8ZM14 14.5H18M14 33.5H18' },
+  { name: 'terminal', path: 'M7 12L19 24L7 36M23 37H41' },
+  { name: 'code', path: 'M16 11L5 24L16 37M32 11L43 24L32 37' },
+  { name: 'branch', path: 'M13 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M35 7a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 32a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M13 16V32M35 16V24H13' },
   { name: 'cloud', path: 'M14 38Q6 38 6 30.5Q6 24 13 23.5Q14 11 24.5 11Q33 11 35 20Q42 21 42 29Q42 38 34 38Z' },
   { name: 'data', path: 'M24 7C15 7 9 9.5 9 13C9 16.5 15 19 24 19C33 19 39 16.5 39 13C39 9.5 33 7 24 7M9 13V35C9 38.5 15 41 24 41C33 41 39 38.5 39 35V13M9 24C9 27.5 15 30 24 30C33 30 39 27.5 39 24' },
   { name: 'compute', path: 'M13 13H35V35H13ZM20.5 20.5H27.5V27.5H20.5ZM18 13V6M30 13V6M18 42V35M30 42V35M13 18H6M13 30H6M42 18H35M42 30H35' },
-  { name: 'deploy', path: 'M24 31.2V11M13.2 20.4L22.5 11.1Q24 9.6 25.5 11.1L34.8 20.4M9.6 29.4V34.8Q9.6 38.4 13.2 38.4H34.8Q38.4 38.4 38.4 34.8V29.4' },
-  { name: 'layers', path: 'M24 7L42 17L24 27L6 17ZM6 25L22.5 34Q24 35 25.5 34L42 25M6 33L22.5 41.5Q24 42 25.5 41.5L42 33' },
+  { name: 'deploy', path: 'M24 31.2V9.6M13.2 20.4L24 9.6L34.8 20.4M9.6 29.4V38.4H38.4V29.4' },
+  { name: 'layers', path: 'M24 7L42 17L24 27L6 17ZM6 25L24 35L42 25M6 33L24 43L42 33' },
   { name: 'mesh', path: 'M11 6.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M37 6.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M11 32.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M37 32.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0 -9M15.5 11H32.5M11 15.5V32.5M37 15.5V32.5M15.5 37H32.5M14.2 14.2L33.8 33.8' },
   { name: 'commit', path: 'M24 17a7 7 0 1 0 0 14a7 7 0 1 0 0 -14M4 24H17M31 24H44M24 4V11M24 37V44' },
   { name: 'cluster', path: 'M24 17L31 21V29L24 33L17 29V21ZM24 17V12M31 29L35.5 31.6M17 29L12.5 31.6M24 5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7M38.5 30a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7M9.5 30a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0 -7' },
   { name: 'hybrid', path: 'M15 24Q8 24 8 18.5Q8 12.5 15 12Q16 5 24.5 5Q32 5 33.5 11.5Q40 12 40 18Q40 24 33 24ZM24 24V32M8 32H40V42H8ZM14 37H18' },
   { name: 'container', path: 'M24 6L40 15V33L24 42L8 33V15ZM8 15L24 24L40 15M24 24V42' },
-  { name: 'balancer', path: 'M24 6a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M24 16V32M10 32V27Q10 24 13 24H35Q38 24 38 27V32M6 32H14V40H6ZM20 32H28V40H20ZM34 32H42V40H34Z' },
-  { name: 'api', path: 'M17 8H14Q11 8 11 11V20L7 24L11 28V37Q11 40 14 40H17M31 8H34Q37 8 37 11V20L41 24L37 28V37Q37 40 34 40H31M18.4 24H22M26 24H29.6' },
+  { name: 'balancer', path: 'M24 6a5 5 0 1 0 0 10a5 5 0 1 0 0 -10M24 16V32M10 32V24H38V32M6 32H14V40H6ZM20 32H28V40H20ZM34 32H42V40H34Z' },
+  { name: 'api', path: 'M17 8H11V20L7 24L11 28V40H17M31 8H37V20L41 24L37 28V40H31M18.4 24H22M26 24H29.6' },
   { name: 'architecture', path: 'M7 7H21V21H7ZM27 27H41V41H27ZM21 14H34V27M14 21V34H27' },
 ]
 
@@ -114,7 +114,7 @@ export const nebulaeGuide: Guide = {
   iconBackground: black,
   iconColor: magenta,
   traits: { stroke: 'bold', ends: 'square', corners: 'round' },
-  callouts: { stroke: { is: 'open', at: [[24, 10.2]] }, ends: { at: [34.8, 20.4], to: [38.6, 16.6] }, corners: { at: [10.6, 37.4], to: [16, 42.8] } },
+  callouts: { stroke: { is: 'open', at: [[24, 9.6]] }, ends: { at: [34.8, 20.4], to: [38.6, 16.6] }, corners: { at: [9.6, 38.4], to: [15.6, 44.4] } },
   icons,
   specimen,
   textures: {

@@ -13,7 +13,7 @@ type Detail = { at: [number, number]; to: [number, number] }
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
-type Icon = { name: string; path: string; /** Filled and without a line or a ring. */ solid?: boolean; /** Asks for attention, so it takes the main colour. */ signal?: boolean; /** The part of the icon in the second colour. */ accent?: string }
+type Icon = { name: string; path: string; /** Filled, without a line. */ solid?: boolean; /** How thick its line is. */ width?: number; /** Stands without the ring. */ bare?: boolean; /** Asks for attention, so it takes the main colour. */ signal?: boolean; /** The part of the icon in the second colour. */ accent?: string }
 
 /** Everything a project has to give to fill the sheet. The layout is the same on every project; only this changes. */
 export type Guide = {
@@ -125,13 +125,12 @@ function leader({ at: [x, y], to: [labelX, labelY] }: Detail) {
 /** The label colour that reads best on a background. */
 const labelOn = (background: string) => contrast(background, light) >= 4.5 || contrast(background, light) > contrast(background, dark) ? light : dark
 
-/** The icons, four columns of four. The components can use more of them than there are here. */
-/** Without the one that is drawn large next to them. */
+/** The icons, four columns of four, without the one that is drawn large next to them. The components can use more of them than there are here. */
 const Icons = ({ icons, large, ring }: { icons: Icon[]; large: string; ring: string }) => (
   <ul className="guide-icons">
-    {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, solid, signal, accent }) => (
+    {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, solid, width, signal, accent }) => (
       <li key={name}>
-        <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path className={solid ? 'guide-solid' : undefined} d={solid ? path : ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
+        <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path className={solid ? 'guide-solid' : undefined} style={width ? { strokeWidth: width } : undefined} d={solid || width ? path : ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
         <span>{name}</span>
       </li>
     ))}
@@ -178,6 +177,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const frame = useId()
   const scale = useFit()
   const large = icons.find(({ name }) => name === icon)!
+  const drawing = (large.bare ? '' : ring) + large.path
   const [main, second, third] = colors
   const { neutral = third.light } = guide
   const square = strokeWidth[traits.stroke] * drawn / iconLines.squares
@@ -273,9 +273,9 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
             </g>
             <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
             <g transform={`translate(${shrink(0)} ${shrink(0)}) scale(${drawn})`}>
-              <path d={ring + large.path} />
+              <path d={drawing} />
               {large.accent && <path className="guide-accent" d={large.accent} />}
-              <path className="guide-center" d={ring + large.path + (large.accent ?? '')} />
+              <path className="guide-center" d={drawing + (large.accent ?? '')} />
             </g>
             <g className="guide-callouts">
               <path d={callouts.stroke.at.map(([x, y], index) => `M${x} ${y}V${top - .8}M${x} ${top}${index ? 'h1.6' : 'h-1.2'}`).join('')} />

@@ -6,7 +6,7 @@ import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { State } from '../StateCard'
 import type { Guide } from '../StyleGuide'
-import { osmIcons } from './osm-icons'
+import { machining, osmIcons } from './osm-icons'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const red = '#ff4747'
@@ -40,7 +40,7 @@ const icons = [
   { name: 'list', path: 'M16.5 18.5H31.5M16.5 24H31.5M16.5 29.5H31.5' },
   { name: 'price', path: 'M24 13.5V34.5M29 19a5 4 0 0 0 -5 -2.5h-1a3.7 3.7 0 0 0 0 7.5h2a3.7 3.7 0 0 1 0 7.5h-1a5 4 0 0 1 -5 -2.5' },
   { name: 'quality', path: 'M24 13.8L26.8 20.9L34.5 21.4L28.6 26.3L30.5 33.7L24 29.6L17.5 33.7L19.4 26.3L13.5 21.4L19 21' },
-  { name: 'safety', path: 'M28.5 13.5L33 15V18A22.5 22.5 0 0 1 24 36A22.5 22.5 0 0 1 15 18V15L24 12M24 19.5V28.5M19.5 24H28.5' },
+  { name: 'machining', path: machining, bare: true },
   { name: 'quiet', path: 'M24 20.5V16L18 21H14V27H18L24 32V27.5M28.5 21l5.5 6M34 21l-5.5 6' },
   { name: 'treatment', path: 'M24 12.5c1 5 8 8 8 14.5a8 8 0 0 1 -16 0c0 -4 2 -6 4 -8c0 3 1 4 2 4.5c1 -1.5 1.6 -3 1.9 -4.7' },
   { name: 'cnc', path: 'M20 19V22.5L24 28.5L28 22.5V12.5H20V15M23.5 18H28M15.5 33.5h17' },
@@ -113,13 +113,13 @@ export const osmGuide: Guide = {
       { size: 'xs', weight: 'medium' },
     ],
   },
-  icon: 'safety',
-  iconSize: 40.5,
-  iconLines: { squares: 1, x: [-6, 0, 6], y: [0], circles: [[0, 0, 13], [-9, -4, 15], [9, -4, 15]] },
+  icon: 'machining',
+  iconSize: 40.8,
+  iconLines: { squares: 1, x: [-3, 0, 3], y: [-8, 1, 4, 8], circles: [] },
   ring,
   iconBackground: black,
-  traits: { stroke: 'thin', ends: 'round', corners: 'round' },
-  callouts: { stroke: { is: 'open', at: [[32.29, 6.35], [40.88, 14.24]] }, ends: { at: [24, 12], to: [12.6, 1.8] }, corners: { at: [24, 36], to: [33.6, 45] } },
+  traits: { stroke: 'regular', ends: 'round', corners: 'round' },
+  callouts: { stroke: { is: 'open', at: [[20.27, 4.8], [25.31, 4.8]] }, ends: { at: [23.2, 43.2], to: [30, 49] }, corners: { at: [16.8, 4.8], to: [9.4, 10.5] } },
   icons,
   gridIcons: osmIcons,
   reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
