@@ -102,7 +102,6 @@ export const smartspannerGuide: Guide = {
   iconSize: 33.6,
   iconLines: { squares: 2, x: [0], y: [-13], circles: [[0, 2, 11]] },
   iconBackground: black,
-  iconColor: yellow,
   traits: { stroke: 'regular', ends: 'square', corners: 'square' },
   callouts: { stroke: { is: 'closed', at: [[16.5, 15.54]] }, ends: { at: [35.88, 14.52], to: [39.5, 11.5] } },
   icons,

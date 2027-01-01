@@ -107,7 +107,6 @@ export const ecoGuide: Guide = {
   iconSize: 36,
   iconLines: { squares: 1, x: [0], y: [-1, 1], circles: [[1, 0, 4], [0, 0, 7]] },
   iconBackground: black,
-  iconColor: green,
   traits: { stroke: 'regular', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'open', at: [[27.6, 14.5]] }, ends: { at: [32.82, 31.13], to: [41.6, 39.9] } },
   icons,

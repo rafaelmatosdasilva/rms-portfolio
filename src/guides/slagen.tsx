@@ -109,7 +109,6 @@ export const slagenGuide: Guide = {
   iconSize: 36,
   iconLines: { squares: 1, x: [-4, 4], y: [-5, 7], circles: [[-4, -5, 2], [4, -5, 2]] },
   iconBackground: black,
-  iconColor: blue,
   traits: { stroke: 'regular', ends: 'square', corners: 'square' },
   callouts: { stroke: { is: 'closed', at: [[33.6, 7.2]] }, ends: { at: [14.4, 40.8], to: [20.4, 45.8] } },
   icons,

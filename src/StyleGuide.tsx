@@ -54,8 +54,6 @@ export type Guide = {
   ring?: string
   /** The colour behind the icons. */
   iconBackground: string
-  /** White or black by default, whichever reads better. */
-  iconColor?: string
   /** The second colour of icons with two. */
   iconAccent?: string
   /** What the icons are like. */
@@ -165,7 +163,7 @@ function useFit() {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit }, closing } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconAccent, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit }, closing } = guide
   const { title, text } = type
   const { traits } = guide
   const drawn = drawnSize / iconSize
@@ -260,7 +258,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       <Textures {...textures} />
 
       <div className="guide-tile guide-iconography" data-joined="" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">

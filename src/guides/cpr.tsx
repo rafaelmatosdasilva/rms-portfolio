@@ -106,7 +106,6 @@ export const cprGuide: Guide = {
   iconSize: 36,
   iconLines: { squares: 1, x: [-6, -2, 2, 6], y: [-7, -4, 7], circles: [] },
   iconBackground: black,
-  iconColor: red,
   iconAccent: blue,
   traits: { stroke: 'regular', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'closed', at: [[24, 7.2]] }, ends: { at: [33.6, 33.2], to: [39.6, 37] }, corners: { at: [9.6, 40.8], to: [16, 46] } },
