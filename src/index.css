@@ -1172,14 +1172,17 @@ a:is(:hover, :focus-visible) .system-type svg {
 [data-name='Citation'] [data-name='Profile'] p { color: #ffffffe0; }
 
 /* The one highlight for words in a title: the typeface of the technical notes, in the colour of the project.
-   Its small letters are taller than those of the title, so it is set smaller to look the same size. */
+   Its small letters are taller than those of the title, so it is set smaller until both are equally tall (547 / 625 of their size). */
 .highlight {
   font-family: 'Martian Mono', monospace;
   font-style: normal;
-  font-weight: 600;
-  font-size: .86em;
+  /* The same thickness of line as the title, once at this size. */
+  font-weight: 620;
+  font-size: .875em;
   letter-spacing: -.07em;
   word-spacing: -.22em;
+  /* Gives back what the letter spacing takes from the space after the last letter. */
+  margin-right: .07em;
   /* It never makes a line of the title taller. */
   line-height: 0;
   white-space: nowrap;
