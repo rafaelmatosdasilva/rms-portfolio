@@ -2615,9 +2615,9 @@ nav[data-name='Navigation'] {
     grid-template-rows: calc(2 * var(--cell)) calc(3 * var(--cell));
   }
 
-  /* 40px more for the two colours below the typeface together. */
+  /* 40px more for each of the two colours below the typeface. */
   .guide-pairs > div {
-    grid-template-rows: calc(2 * var(--cell) + 10px) calc(2 * var(--cell) + 10px);
+    grid-template-rows: calc(2 * var(--cell) + 20px) calc(2 * var(--cell) + 20px);
   }
 
   :is(.guide-main, .guide-pairs > div) > .guide-box:first-child {
