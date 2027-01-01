@@ -21,35 +21,10 @@ type CompareProps = {
 
 const clamp = (value: number, max = 1) => Math.min(Math.max(value, 0), max)
 
-/** How wide the soft edge is that the grid leaves with, in % of the frame. */
-const soft = 40
-/** The stops of that edge, from full to nothing, with no visible start or end. */
-const fade = [0, .2, .4, .6, .8, 1].map(part => [part, 1 - part * part * (3 - 2 * part)])
-/** A mask that is empty up to the edge and full after it. The edge goes over the whole frame. */
-const edge = (part: number) => fade.map(([place, strength]) =>
-  `rgb(0 0 0/${(1 - strength).toFixed(3)}) ${(-soft + (100 + soft) * part + soft * place).toFixed(2)}%`).join()
-
-/** A square of the colour, by its centre, and when it starts to show, from 0 to 1. */
-type Pixel = { x: number, y: number, start: number }
-/** How much of the colour is spent on the way to the right, how far apart squares of one column can be, and how long one takes to grow. */
-const [crossing, scatter, growing] = [.5, .38, .12]
-
-/** Squares that cover a box. They fill it from left to right, in an order that looks random but is always the same. */
-function pixels(left: number, top: number, width: number, height: number) {
-  const size = Math.max(Math.round(width / 44), 7)
-  const [columns, rows] = [Math.ceil(width / size), Math.ceil(height / size)]
-  const all: Pixel[] = Array.from({ length: columns * rows }, (_, index) => {
-    const [column, row] = [index % columns, Math.floor(index / columns)]
-    const noise = Math.sin(column * 127.1 + row * 311.7) * 43758.5453
-    return { x: left + (column + .5) * size, y: top + (row + .5) * size, start: column / columns * crossing + (noise - Math.floor(noise)) * scatter }
-  })
-  return { size, all }
-}
-/** The outline of the squares that show by now. */
-const filledPath = ({ size, all }: ReturnType<typeof pixels>, part: number) => all.map(({ x, y, start }) => {
-  const side = size * clamp((part - start) / growing)
-  return side ? `M${(x - side / 2).toFixed(1)} ${(y - side / 2).toFixed(1)}h${side.toFixed(1)}v${side.toFixed(1)}h${(-side).toFixed(1)}z` : ''
-}).join('')
+/** How many upright strips the finished version comes in with, from left to right, and how many of them are fading in at the same time.
+    That many makes them look almost like a gradient, with the strips still there. */
+const strips = 24
+const soft = 10
 
 /** Only calls `draw` when its value changes. A drag redraws many times a second, and most lines stay as they were. */
 function changing<Value>(draw: (value: Value) => void) {
@@ -138,22 +113,15 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
     const labels = [...ruler.querySelectorAll('span')]
     const outline = drawing ? find('outline') : undefined
     const plot = outline && plotter(grid, outline)
-    const maskGrid = changing((mask: string) => { grid.style.mask = `linear-gradient(to right,${mask})` })
+    const maskOf = (layer?: HTMLElement) => changing((mask: string) => { if (layer) layer.style.mask = `linear-gradient(to right,${mask})` })
+    const [maskFinished, maskGrid, maskOutline] = [finished, grid, outline].map(maskOf)
     const list = names.split(',')
     const events = new AbortController()
     const { signal } = events
     let value = -1
     let taken = false
-    /** The squares over the finished version, so every bit of the way shows something. */
-    let squares = pixels(0, 0, 0, 0)
-    const fill = (part: number) => {
-      finished.style.visibility = part ? '' : 'hidden'
-      outline!.style.visibility = part < 1 ? '' : 'hidden'
-      const path = part && part < 1 ? filledPath(squares, part) : ''
-      finished.style.clipPath = part && part < 1 ? `path("${path || 'M0 0'}")` : ''
-      // The outline is everywhere that the colour is not.
-      outline!.style.clipPath = path && `path(evenodd,"M-9999 -9999H9999V9999H-9999z${path}")`
-    }
+    /** Where the finished version starts and ends in the frame, in %, so every bit of the way shows something. */
+    let [left, right] = [0, 100]
 
     const colour = () => {
       const part = value / 100 * 3
@@ -161,9 +129,22 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       // The grid comes in from the left, with a soft edge.
       const reached = part / sweep * 112 - 12
       const filled = clamp(part - 2)
-      // The colour takes the place of the outline square by square, and the grid fades over the whole frame.
-      fill(filled)
-      maskGrid(reached < 100 ? `#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%` : edge(filled))
+      let shown = `#0000 0 ${left}%`
+      let hidden = ''
+      for (let strip = 0; strip < strips; strip++) {
+        const part = clamp((filled * (strips + soft - 1) - strip) / soft)
+        const strength = part * part * (3 - 2 * part)
+        const place = `${left + (right - left) * strip / strips}% ${left + (right - left) * (strip + 1) / strips}%`
+        shown += `,rgb(0 0 0/${strength.toFixed(3)}) ${place}`
+        // The outline and the grid fade strip by strip while the colour covers them.
+        hidden += `,rgb(0 0 0/${(1 - strength).toFixed(3)}) ${place}`
+      }
+      // On both sides of the logo there is only the grid. On the left it goes with the first strips, and on the right with the last.
+      hidden = `rgb(0 0 0/${clamp(1 - filled * 3).toFixed(3)}) 0 ${left}%${hidden},rgb(0 0 0/${clamp((1 - filled) * 3).toFixed(3)}) 0`
+      maskFinished(`${shown},#0000 0`)
+      finished.style.visibility = filled ? '' : 'hidden'
+      maskGrid(reached < 100 ? `#000 ${reached.toFixed(1)}%,#0000 ${(reached + 12).toFixed(1)}%` : hidden)
+      maskOutline(hidden)
     }
 
     const draw = (next: number) => {
@@ -186,14 +167,14 @@ export default function Compare({ before, after, steps, action, label, zoom, cla
       if (!box.width) return
       layers.style.setProperty('--unit', String(Math.min(layers.clientWidth / 1920, layers.clientHeight / 1080) * Number(getComputedStyle(finished.firstElementChild!).scale)))
       const shapes = [...finished.querySelectorAll(':is(path, circle, ellipse, line):not(clipPath *, mask *)')].map(shape => {
-        const { left, right, top, bottom } = shape.getBoundingClientRect()
+        const { left, right } = shape.getBoundingClientRect()
         // The box leaves out the thickness of the line.
         const { stroke, strokeWidth } = getComputedStyle(shape)
         const line = stroke === 'none' ? 0 : parseFloat(strokeWidth) / 2 * ((shape as SVGGraphicsElement).getScreenCTM()?.a ?? 1)
-        return { left: left - line, right: right + line, top: top - line, bottom: bottom + line }
+        return { left: left - line, right: right + line }
       })
-      const [left, top] = [Math.min(...shapes.map(shape => shape.left)) - 1, Math.min(...shapes.map(shape => shape.top)) - 1]
-      squares = pixels(left - box.left, top - box.top, Math.max(...shapes.map(shape => shape.right)) + 1 - left, Math.max(...shapes.map(shape => shape.bottom)) + 1 - top)
+      left = clamp((Math.min(...shapes.map(shape => shape.left)) - box.left) / box.width * 100 - 1, 100)
+      right = clamp((Math.max(...shapes.map(shape => shape.right)) - box.left) / box.width * 100 + 1, 100)
       if (value >= 0) draw(value)
     }
 
