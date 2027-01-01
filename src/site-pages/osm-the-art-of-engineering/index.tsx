@@ -15,12 +15,10 @@ const imgHeroImage = "/assets/a8dbb74a7e3cebff14b90a948a424db1e45e5594.png";
 const imgImg1 = "/assets/f20f18765408831fa17d6be9ab9506809b492c23.png";
 const imgImg2 = "/assets/41a17b59ee1961cce55e7cf6df0b431fd5cbacee.png";
 const imgImg3 = "/assets/20e704974814db247ea60822be67f7299697099e.png";
-const imgImg4 = "/assets/2d3b9f11226d9996c3b1594e5fe22a560e12f1dc.png";
 const imgImg5 = "/assets/d3f666fe062dd6ada432952652201dc96f94bb78.png";
 const imgRenderModel = "/assets/ae982e5fe3ce276d9eea58675fc89d1d5f2c1803.png";
 const imgRenderFinal = "/assets/c1ede1e1ce5ca3299905dba71baf5c932e3f4546.png";
 const imgImg7 = "/assets/f1b91ecaaa445f8c17e4a5456d52260255c82226.png";
-const imgImg8 = "/assets/b42161640fe0160934f24b921ceef7d3d14bcaf4.png";
 const imgImg9 = "/assets/279cee97439bcb266cae2cf0e7932d805229d4d7.png";
 const imgImg10 = "/assets/4652f632ad838371fc6be0f81c8af1d544e85f0d.png";
 const imgImg11 = "/assets/cd971fdadfcdd806bb0ca7faebedc51e503d822a.png";
@@ -259,9 +257,6 @@ function ContainerMobile1() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36521">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36522">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36523">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -336,9 +331,6 @@ function RenderingsMobile() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26505"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29394">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29402">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
@@ -1071,9 +1063,6 @@ function ContainerTablet1() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36516">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36517">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36518">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -1148,9 +1137,6 @@ function RenderingsTablet() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26504"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29393">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29401">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
@@ -1863,9 +1849,6 @@ function ContainerLaptop1() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36511">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36512">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36513">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -1940,9 +1923,6 @@ function RenderingsLaptop() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26503"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29392">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29400">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
@@ -2663,9 +2643,6 @@ function ContainerDesktop1() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36506">
         <img alt="OSM's engineering catalog, showcasing pneumatic spares, hammers, and machinery components." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg3} />
       </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36507">
-        <img alt="Three notebooks featuring a stylized 'OSM' logo and spiral pattern design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg4} />
-      </div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="490:36508">
         <img alt="Two men in black polo shirts stand confidently with arms crossed in a spacious engineering workshop." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -2740,9 +2717,6 @@ function RenderingsDesktop() {
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Video" data-node-id="49:26502"><PortfolioVideo assetId="67c4ad7df036675425efc8ebefdec6594431eeda" /></div>
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29389">
         <img alt="A collection of intricate metal mechanical components, including gears, screws, and fittings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg7} />
-      </div>
-      <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="49:29399">
-        <img alt=" Metallic and rubber industrial components showing various shapes and sizes." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
     </section>
   );
