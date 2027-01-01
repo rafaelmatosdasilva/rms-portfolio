@@ -2,6 +2,7 @@ import { icons } from './nebulae-icons'
 import { nebulaePieces } from './nebulae-pieces'
 import { Pattern } from '../BusinessKit'
 import { pattern, specimen } from './nebulae-specimen'
+import { nebulaeLetter } from './letters'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -32,10 +33,7 @@ const Symbol = ({ at, color }: { at: string; color: string }) => <path d={symbol
 
 const mosaic: Mosaic = {
   arrangement: 'right',
-  outline: {
-    path: 'M78.1 545L78.1 68.5L199.1 68.5L199.1 139.5L216.4 139.5Q232.7 99.2 269.3 77.1Q305.8 55 354.8 55Q400.9 55 438.8 74.7Q476.8 94.4 499.4 136.2Q521.9 178 521.9 243.3L521.9 545L400.9 545L400.9 274.1Q400.9 223.1 376.4 193.8Q351.9 164.5 305.8 164.5Q252.9 164.5 226 200.6Q199.1 236.6 199.1 297.1L199.1 545Z',
-    points: [[78, 545], [78, 68], [199, 68], [199, 140], [355, 55], [522, 243], [522, 545], [401, 545], [401, 274], [306, 164], [199, 297], [199, 545]],
-  },
+  letter: nebulaeLetter,
   weights: [700, 700],
   brand: 'nebula',
   seed: 23,

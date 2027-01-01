@@ -1,10 +1,20 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
+
+/** One letter as a path in a box of 600 by 600, in all the weights that the project uses. */
+export type Letter = {
+  character: string
+  /** The commands of the path, such as MQQZ. They are the same in every weight, and only the numbers change. */
+  commands: string
+  /** Which of its points are drawn, counted from the start of the path. */
+  points: number[]
+  weights: Record<number, number[]>
+}
 
 export type Mosaic = {
   /** Where the blocks go, so that the projects do not all look the same: the main colour on the left or on the right. */
   arrangement: 'left' | 'right'
-  /** The first letter of the brand as an open outline with its points, drawn in a box of 600 by 600. */
-  outline: { path: string; points: [number, number][] }
+  /** The letter drawn as an outline with its points. It is not among the characters. */
+  letter: Letter
   /** The weight of the capitals and figures, and the one of everything else. */
   weights: [number, number]
   /** Its letters are always among the characters, in a coloured box. */
@@ -13,13 +23,73 @@ export type Mosaic = {
   seed: number
 }
 
-/** The first letter of the brand over its points. */
-export function Outline({ outline }: { outline: Mosaic['outline'] }) {
+const counts: Record<string, number> = { M: 1, L: 1, Q: 2, Z: 0 }
+
+const pathOf = (commands: string, numbers: number[]) => {
+  let at = 0
+  return [...commands].map(command => command + numbers.slice(at, at += counts[command] * 2).map(value => value.toFixed(1)).join(' ')).join('')
+}
+
+/** How long it stays in one weight, and how long it takes to get to the next, in milliseconds. */
+const [rest, change] = [1100, 1300]
+
+/** A letter of the typeface over its points. It gets heavier and lighter, through the weights of the project only. */
+export function Outline({ letter: { commands, points, weights }, weight, token }: { letter: Letter; weight: number; token: string }) {
+  const root = useRef<SVGSVGElement>(null)
+  const label = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const svg = root.current!
+    const steps = Object.keys(weights).map(Number)
+    if (steps.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Up to the heaviest and back.
+    const order = [...steps, ...steps.slice(1, -1).reverse()]
+    const first = order.indexOf(weight)
+    const path = svg.querySelector('path')!
+    const handles = svg.querySelectorAll('rect')
+    let frame = 0
+    let time = 0
+    let last = 0
+
+    const draw = (now: number) => {
+      // It goes on where it was after it was out of view.
+      time += Math.min(Math.max(now - last, 0), 50)
+      last = now
+      const step = Math.floor(time / (rest + change))
+      const part = Math.max(0, time % (rest + change) - rest) / change
+      const eased = part * part * (3 - 2 * part)
+      const [from, to] = [order[(first + step) % order.length], order[(first + step + 1) % order.length]]
+      const numbers = weights[from].map((value, index) => value + (weights[to][index] - value) * eased)
+      path.setAttribute('d', pathOf(commands, numbers))
+      points.forEach((point, index) => {
+        handles[index].setAttribute('x', `${numbers[point * 2] - 7}`)
+        handles[index].setAttribute('y', `${numbers[point * 2 + 1] - 7}`)
+      })
+      label.current!.textContent = `${Math.round(from + (to - from) * eased)}`
+      frame = requestAnimationFrame(draw)
+    }
+    const view = new IntersectionObserver(([{ isIntersecting }]) => {
+      cancelAnimationFrame(frame)
+      if (!isIntersecting) return
+      last = performance.now()
+      frame = requestAnimationFrame(draw)
+    })
+    view.observe(svg)
+    return () => {
+      view.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [commands, points, weights, weight])
+
+  const numbers = weights[weight]
   return (
-    <svg className="mosaic-letter" viewBox="60 30 480 540" aria-hidden>
-      <path d={outline.path} />
-      {outline.points.map(([x, y]) => <rect key={`${x} ${y}`} x={x - 7} y={y - 7} width="14" height="14" />)}
-    </svg>
+    <>
+      <p className="guide-step"><span>{token}-</span><b>font-weight</b><span ref={label}>{weight}</span></p>
+      <svg ref={root} className="mosaic-letter" viewBox="60 30 480 540" aria-hidden>
+        <path d={pathOf(commands, numbers)} />
+        {points.map(point => <rect key={point} x={numbers[point * 2] - 7} y={numbers[point * 2 + 1] - 7} width="14" height="14" />)}
+      </svg>
+    </>
   )
 }
 
@@ -76,21 +146,21 @@ const firstColumn = (large: number[], count: number) => {
   return first
 }
 
-const pickCharacters = (seed: number, brand: string, count: number) => {
+const pickCharacters = (seed: number, brand: string, drawn: string, count: number) => {
   const shuffle = (list: string[], turn: number) => list.map((character, index) => ({ character, place: noise(index, seed + turn) })).sort((a, b) => a.place - b.place).map(({ character }) => character)
-  const letters = [...new Set(brand)]
-  const others = shuffle(pool.filter(character => !letters.includes(character)), 11)
+  const letters = [...new Set(brand)].filter(character => character !== drawn)
+  const others = shuffle(pool.filter(character => character !== drawn && !letters.includes(character)), 11)
   return shuffle([...letters, ...others.slice(0, count - letters.length)], 23)
 }
 
 /** Some characters of the typeface. Some have a darker or lighter box behind, without a pattern, always in the neutral colours of the project. */
-export function Characters({ mosaic: { brand, seed, weights: [first, second] } }: { mosaic: Mosaic }) {
+export function Characters({ mosaic: { brand, letter, seed, weights: [first, second] } }: { mosaic: Mosaic }) {
   const large = pickLarge(seed)
   const count = cells - 3 * large.length
   const beside = firstColumn(large, count)
   return (
     <div className="mosaic-characters" aria-hidden>
-      {pickCharacters(seed, brand, count).map((character, index) => {
+      {pickCharacters(seed, brand, letter.character, count).map((character, index) => {
         const tone = noise(index, seed + 7)
         // The box of the outline is dark, so the ones that touch it are always lighter.
         const kind = brand.includes(character) ? 'main' : tone > .93 ? 'light' : tone > .6 || beside.has(index) ? 'tint' : tone < .3 ? 'low' : undefined

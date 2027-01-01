@@ -998,9 +998,16 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .loading-logo > :is(circle, path) { stroke: var(--eco-primary); }
 
+/* With every turn the rings move one step out, all with the line and the distance of the logo, and fade away. */
 .loading-echoes circle {
-  stroke-width: var(--line);
-  vector-effect: non-scaling-stroke;
+  animation: loading-logo-echo 1260ms cubic-bezier(.4, .6, .3, .9) infinite;
+
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes loading-logo-echo {
+  from { r: var(--from); opacity: var(--shown); }
+  to { r: var(--to); opacity: var(--faded); }
 }
 
 .loading-logo path {
@@ -2618,7 +2625,14 @@ nav[data-name='Navigation'] {
   scale: .9;
 }
 
-.guide-letter .guide-credit { color: #ffffffb8; }
+.guide-letter :is(.guide-credit, .guide-step) { color: #ffffffb8; }
+
+.guide-letter .guide-step {
+  & b { margin: 0; padding: 0; font-size: inherit; line-height: inherit; }
+
+  /* The letter needs the room there. */
+  @media (max-width: 719px) { display: none; }
+}
 
 .mosaic-letter rect {
   fill: var(--main);

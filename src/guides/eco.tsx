@@ -2,6 +2,7 @@ import { BarChart } from '../BusinessKit'
 import { icons } from './eco-icons'
 import { ecoPieces } from './eco-pieces'
 import { echoes, specimen } from './eco-specimen'
+import { ecoLetter } from './letters'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -22,10 +23,7 @@ const imports = [79, 42, 40, 30, 29, 13, 12, 12, 5.7, 4.5].map((value, index) =>
 /** The words of the product, on the same tiles as every project. */
 const mosaic: Mosaic = {
   arrangement: 'left',
-  outline: {
-    path: 'M443.6 50L433.5 120.9L249 120.9L249 260.6L409.6 260.6L409.6 331.5L249 331.5L249 478.4L446.5 478.4L446.5 550L153.5 550L153.5 50Z',
-    points: [[444, 50], [434, 121], [249, 121], [249, 261], [410, 261], [410, 332], [249, 332], [249, 478], [447, 478], [447, 550], [154, 550], [154, 50]],
-  },
+  letter: ecoLetter,
   weights: [500, 400],
   brand: 'ECO',
   seed: 5,
@@ -80,10 +78,12 @@ export const ecoGuide: Guide = {
   },
   icon: 'eurozone',
   iconSize: 36,
-  iconLines: { squares: 1, x: [0], y: [-1, 1], circles: [[1, 0, 4], [0, 0, 7]] },
+  // 17 lines side by side are as wide as the large icon.
+  iconWeight: { line: 36 / 17, trim: 0, small: .97 },
+  iconLines: { squares: 1, x: [0], y: [-1, 1], circles: [[1, 0, 5], [0, 0, 8]] },
   iconBackground: black,
   traits: { stroke: 'regular', ends: 'round', corners: 'round' },
-  callouts: { stroke: { is: 'closed', at: [[26.4, 14.4]] }, ends: { at: [32.82, 31.13], to: [41.6, 39.9] } },
+  callouts: { stroke: { is: 'closed', at: [[26.12, 13.41]] }, ends: { at: [33.2, 31.87], to: [41.6, 39.9] } },
   icons,
   specimen,
   textures: {

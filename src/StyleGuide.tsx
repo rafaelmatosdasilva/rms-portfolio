@@ -47,7 +47,7 @@ export type Guide = {
   /** The lines and circles that the large icon really follows, as [x, y, radius] for the circles. They are counted in squares from the
       middle of the grid. The stroke is one or two squares wide, so it always fills whole squares. */
   /** The thickness of the lines, for icons finer than their stroke. The ones that are outlines already lose the difference on their edges. */
-  iconWeight?: { line: number; trim: number }
+  iconWeight?: { line: number; trim: number; small?: number }
   iconLines: { squares: 1 | 2; x: number[]; y: number[]; circles: [number, number, number][] }
   /** The icon that is drawn large, over its construction. */
   icon: string
@@ -234,7 +234,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         </div>
         <div className="guide-letter">
           <div className="guide-box" style={{ background: third.dark, color: main.dark, '--main': main.dark } as CSSProperties}>
-            <Outline outline={type.mosaic.outline} />
+            <Outline letter={type.mosaic.letter} weight={type.weights[largest.weight]} token={prefix} />
             <p className="guide-credit"><span>{title.name} font{title.credit && ' by'}</span>{title.credit && <span>{title.credit}</span>}</p>
           </div>
           <div style={{ fontFamily: title.family }}><Characters mosaic={type.mosaic} /></div>
@@ -257,7 +257,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       <Textures {...textures} />
 
       <div className="guide-tile guide-iconography" data-joined="" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
+        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
       } as CSSProperties}>
         <div className="guide-construction">
