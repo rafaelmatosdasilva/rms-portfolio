@@ -3885,7 +3885,12 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons svg {
-    width: 50px;
+    width: 45px;
+  }
+
+  .guide-construction {
+    width: 85%;
+    margin-inline: auto;
   }
 }
 
