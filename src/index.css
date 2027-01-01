@@ -2577,7 +2577,8 @@ nav[data-name='Navigation'] {
   min-height: 0;
   fill: none;
   stroke: currentColor;
-  stroke-width: 3;
+  stroke-width: 3.3;
+  scale: .9;
 }
 
 .mosaic-letter rect {
@@ -2639,8 +2640,9 @@ nav[data-name='Navigation'] {
 .guide-steps {
   display: grid;
   grid-template-columns: repeat(var(--columns), auto);
-  justify-content: space-between;
-  column-gap: 16px;
+  /* One group, and not spread over the whole width. */
+  justify-content: start;
+  column-gap: clamp(20px, 2.4vw, 44px);
 
   /* The letters share one line, and so do their names. */
   & > div {
@@ -2698,6 +2700,8 @@ nav[data-name='Navigation'] {
 
     padding-block: 20px;
   }
+
+  .guide-steps { column-gap: 12px; }
 }
 
 /* Tablets: the letter with its characters and the text styles each take the whole width. */
@@ -2739,6 +2743,8 @@ nav[data-name='Navigation'] {
 
     padding-block: 32px;
   }
+
+  .guide-steps { column-gap: 24px; }
 }
 
 @media (max-width: 719px) {
@@ -2832,7 +2838,7 @@ nav[data-name='Navigation'] {
   /* The word above has the part of the name that they share. */
   .guide-steps {
     grid-template-columns: repeat(4, auto);
-    column-gap: 8px;
+    column-gap: 10px;
 
     /* There is only room for four. */
     & > :nth-child(2):nth-last-child(4) { display: none; }
