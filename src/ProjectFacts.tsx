@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 type Facts = { colors: [main: string, second: string]; role: string; scope: string; months: number }
 
 const projects = {
-  eco: { colors: ['--eco-primary', '--eco-secondary'], role: 'Design System and Product UX Lead', scope: 'Design System and Product UX', months: 12 },
+  eco: { colors: ['--eco-primary', '--eco-secondary'], role: 'Design System and UX Lead', scope: 'Design System and Product UX', months: 12 },
   osm: { colors: ['--osm-vital-red', '--osm-metal-black'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 30 },
   smartspanner: { colors: ['--smartspanner-primary', '--smartspanner-secondary'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 31 },
   nebulae: { colors: ['--nebulae-electric-pink', '--nebulae-deep-black'], role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
