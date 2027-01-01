@@ -2811,6 +2811,303 @@ nav[data-name='Navigation'] {
   stroke: var(--signal);
 }
 
+/* The foundations on reels, next to the components they make. */
+.guide-reels { grid-column: 1 / -1; }
+
+.reels {
+  --unit: calc(min(100vw, 1680px) / 1440);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  height: min(58vw, 980px);
+  overflow: hidden;
+}
+
+.reels svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  overflow: visible;
+}
+
+.reels-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: 0;
+  background: #111;
+}
+
+.reel {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reel:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
+}
+
+.reel > span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+}
+
+.reel > span > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #161616;
+  color: #e8e8e8;
+  line-height: 1;
+  opacity: .22;
+  transition: opacity 450ms;
+}
+
+.reel > span > [data-on] {
+  background: #242424;
+  opacity: 1;
+}
+
+.reel b { font-size: clamp(34px, 3.6vw, 60px); }
+.reel svg { width: 44%; }
+
+.reels-sheet {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  min-height: 0;
+}
+
+.reel-tile {
+  --back: var(--behind);
+  --ink: var(--front);
+  --strong: var(--main);
+  --over: var(--on);
+  --quiet: color-mix(in srgb, var(--ink) 20%, var(--back));
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: var(--back);
+  color: var(--ink);
+  font: var(--text) calc(17 * var(--unit))/1.2 var(--family);
+}
+
+.reel-tile,
+.reel-tile * {
+  transition: background-color 500ms, color 500ms, border-color 500ms, border-radius 500ms, stroke 500ms;
+}
+
+.reel-tile[data-look^='card'] { --back: color-mix(in srgb, var(--front) 10%, var(--behind)); }
+
+.reel-tile[data-look^='main'] {
+  --back: var(--main);
+  --ink: var(--on);
+  --strong: var(--on);
+  --over: var(--main);
+}
+
+.reel-tile[data-look='light'] {
+  --back: var(--light-behind);
+  --ink: var(--behind);
+  --strong: var(--light-main);
+  --over: var(--light-on);
+}
+
+.reel-tile [data-icon] {
+  stroke-width: var(--stroke);
+  stroke-linecap: var(--cap);
+}
+
+.reel-tile[data-look='main icon'] svg { width: calc(132 * var(--unit)); }
+
+.reel-tile[data-look='card large'] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  grid-area: span 2 / span 2;
+  padding: calc(44 * var(--unit)) calc(48 * var(--unit));
+  font-size: calc(24 * var(--unit));
+}
+
+.reel-tile > p {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--unit));
+}
+
+.reel-tile > p svg { width: calc(46 * var(--unit)); }
+
+.reel-tile > div {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.reel-tile > div > b {
+  font-size: calc(168 * var(--unit));
+  font-weight: var(--display);
+  line-height: .8;
+}
+
+.reel-dial {
+  width: 82%;
+  stroke-width: 20;
+  stroke-linecap: var(--ends);
+}
+
+.reels .reel-dial path { stroke: var(--quiet); }
+.reels .reel-dial path + path { stroke: var(--strong); }
+
+.reel-dial + b {
+  position: absolute;
+  bottom: 11%;
+}
+
+.reel-button,
+.reel-box {
+  --round: min(var(--corner) * 1px, 27 * var(--unit));
+  width: calc(176 * var(--unit));
+  height: calc(54 * var(--unit));
+  border-radius: var(--round);
+}
+
+.reel-button {
+  display: grid;
+  place-items: center;
+  background: var(--strong);
+  color: var(--over);
+}
+
+[data-look='card large'] .reel-button {
+  --round: min(var(--corner) * 1px, 37 * var(--unit));
+  width: 100%;
+  height: calc(74 * var(--unit));
+}
+
+.reel-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--quiet);
+}
+
+.reel-box > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(54 * var(--unit));
+  height: calc(54 * var(--unit));
+  border-radius: var(--round);
+  background: var(--strong);
+  color: var(--over);
+  font-style: normal;
+}
+
+.reel-select {
+  border: var(--line) solid var(--quiet);
+  padding-left: calc(20 * var(--unit));
+  background: none;
+}
+
+.reel-select > i { margin: calc(-1 * var(--line)); }
+
+.reel-select svg {
+  width: 42%;
+  stroke-width: 2;
+}
+
+.reel-tabs { width: calc(190 * var(--unit)); }
+.reel-tabs > i { width: 33.33%; }
+.reel-tabs svg { width: calc(28 * var(--unit)); }
+
+.reel-tabs > i:not(:nth-child(2)),
+.reel-stepper > i {
+  background: none;
+  color: var(--ink);
+}
+
+.reel-stepper > i { font-size: calc(24 * var(--unit)); }
+
+.reel-switch {
+  justify-content: flex-end;
+  width: calc(112 * var(--unit));
+}
+
+.reel-range {
+  position: relative;
+  width: calc(176 * var(--unit));
+  height: calc(12 * var(--unit));
+  border-radius: calc(var(--corner) * 1px);
+  background: linear-gradient(90deg, var(--strong) 62%, var(--quiet) 62%);
+}
+
+.reel-range > i {
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  width: calc(38 * var(--unit));
+  height: calc(38 * var(--unit));
+  border-radius: calc(var(--corner) * 1px);
+  background: var(--ink);
+  translate: -50% -50%;
+}
+
+.reel-list {
+  display: grid;
+  gap: calc(16 * var(--unit));
+  width: calc(184 * var(--unit));
+}
+
+.reel-list > span {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--unit));
+  white-space: nowrap;
+}
+
+.reel-list > span:not(:last-child) {
+  border-bottom: var(--line) solid var(--quiet);
+  padding-bottom: calc(16 * var(--unit));
+}
+
+.reel-list svg { width: calc(30 * var(--unit)); }
+
+@media (max-width: 819px) {
+  .reels {
+    --unit: .82px;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .reels-strip { height: 64vw; }
+  .reel b { font-size: 38px; }
+
+  .reels-sheet {
+    grid-template: none / repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 34vw;
+  }
+
+  .reel-tile[data-look='card large'] {
+    --unit: .74px;
+    grid-row: span 3;
+  }
+
+  /* Two fewer, so that the sheet still fits a screen. */
+  .reel-tile:nth-child(n + 8) { display: none; }
+  .reel-list { --unit: .7px; }
+}
+
+@media (min-width: 600px) and (max-width: 819px) {
+  .reels { --unit: 1.3px; }
+  .reel-tile[data-look='card large'] { --unit: 1.4px; }
+  .reel-list { --unit: 1.2px; }
+}
+
 /* The components on one background. On the left the most telling one, the corners and the shadows, and next to them the small ones. */
 /* The foundations growing into components. It is never wider than its largest size, but its grid is. */
 .guide-matrix {

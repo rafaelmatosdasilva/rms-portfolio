@@ -1,3 +1,4 @@
+import { Dial } from '../AtomReels'
 import { Temperature } from '../BusinessKit'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
@@ -103,6 +104,7 @@ export const osmGuide: Guide = {
   traits: { stroke: 'thin', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'open', at: [[32.29, 6.35], [40.88, 14.24]] }, ends: { at: [24, 12], to: [12.6, 1.8] }, corners: { at: [24, 36], to: [33.6, 45] } },
   icons,
+  reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
   matrix: { action: 'Automatic', other: 'Manual', label: 'Speed', option: 'Power', item: 'Session', value: '43', detail: '17:43', icons: ['manual', 'play', 'statistics'] },
   components: {
     corners: [{ name: 'corner-card', radius: '3px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],

@@ -1,4 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import AtomReels, { type ReelWords } from './AtomReels'
+import type { Brand } from './atoms'
 import ComponentKit, { type Kit } from './ComponentKit'
 import ComponentMatrix, { type MatrixWords } from './ComponentMatrix'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
@@ -63,6 +65,8 @@ export type Guide = {
   }
   /** Icons on a 48px grid. */
   icons: Icon[]
+  /** The foundations on reels, next to the components they make. Left out until the project has them. */
+  reels?: { brand: Brand; words: ReelWords }
   /** What the components say that grow out of the foundations. */
   matrix: MatrixWords
   /** The components, on one background. */
@@ -178,7 +182,7 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, matrix, components: { corners, shadows, kit }, layouts } = guide
+  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, matrix, components: { corners, shadows, kit }, layouts } = guide
   const { title, text } = type
   const { traits, callouts } = guide
   const details = ([['ends', callouts.ends], ['corners', callouts.corners]] as const).flatMap(([name, detail]) => detail ? [{ ...detail, label: `${traits[name]} ${name}` }] : [])
@@ -284,6 +288,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         </div>
         <Icons icons={icons} ring={ring} />
       </div>
+
+      {reels && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
 
       <div className="guide-tile guide-matrix" style={{ background: type.background, '--ink': neutral } as CSSProperties}>
         <ComponentMatrix
