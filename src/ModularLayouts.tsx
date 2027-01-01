@@ -23,7 +23,13 @@ const Module = ({ children }: { children: ReactNode }) => <div className="module
 const Ad = (cells: Size) => <Block {...cells} look="grey"><b>AD</b></Block>
 const Chart = (cells: Size) => <Block {...cells} look="grey"><b className="module-chart"><i /><i /><i /></b></Block>
 /** The main story, on a picture with the rings of the symbol, with its label and the lines of its headline. */
-const Story = ({ children, ...cells }: Size) => <Block {...cells} look="dark"><span>{children}</span><span className="module-headline"><i /><i /><i /></span></Block>
+const Story = ({ children, ...cells }: Size) => <Block {...cells} look="dark"><span className="module-corner">{children}</span><span className="module-headline"><i /><i /><i /></span></Block>
+/** The large opening of an article, with its label, headline and text. */
+const Opening = (cells: Size) => <Block {...cells} look="dark"><span className="module-opening"><i /><i /><i /><i /><i /><i /></span></Block>
+/** A related article with its picture, title and arrow. */
+const Related = (cells: Size) => <Block {...cells} look="related"><i className="module-picture" /><span className="module-title"><i /><i /></span><i className="module-go" /></Block>
+/** A wide break between the news, with a headline next to the articles that go with it. */
+const Divider = (cells: Size) => <Block {...cells} look="dark"><span className="module-divider"><span><i /><i /><i /><i /><i /></span><span>{[1, 2, 3].map(row => <span key={row}><span className="module-title"><i /><i /></span><i className="module-go" /></span>)}</span></span></Block>
 /** A row of a list, with a value next to its text. */
 const Item = ({ look = 'green' }: { look?: string }) => <><i className="module-white" /><i className={`module-${look}`} /></>
 const Market = ({ look, value, ...cells }: Size & { look: string; value: string }) => <Block {...cells} look={look}><i className="module-tag" /><div className="module-list">{[1, 2, 3, 4].map(row => <div key={row} className="module-item"><Item look={value} /></div>)}</div></Block>
@@ -36,8 +42,8 @@ const List = ({ rows, y }: { rows: number; y?: Turns }) => <Column w={4} h={rows
 const parts: ReactNode[] = [
   <Row key="front" turn={0}>
     <Module><Row>
-      <Story w={6} h={8}>1</Story>
-      <Column w={3} h={8} x={[1, 1, 0]}><Block w={3} h={2}>2</Block><Block w={3} h={2}>3</Block><Block w={3} h={2}>4</Block><Block w={3} h={2} y={[1, 0, 0]}>5</Block><Ad w={3} h={2} y={[0, 1, 1]} /></Column>
+      <Column w={6} h={8}><Opening w={6} h={6} /><Row><Related w={2} h={2} /><Related w={2} h={2} /><Related w={2} h={2} /></Row></Column>
+      <Column w={3} h={8} x={[1, 1, 0]}><Block w={3} h={2}>1</Block><Block w={3} h={2}>2</Block><Block w={3} h={2}>3</Block><Block w={3} h={2} y={[1, 0, 0]}>4</Block><Ad w={3} h={2} y={[0, 1, 1]} /></Column>
     </Row></Module>
     <Module><Row>
       <Column w={3} h={8}><Block w={3} h={5}>1</Block><Block w={3} h={3}>2</Block></Column>
@@ -50,16 +56,16 @@ const parts: ReactNode[] = [
       <Ad w={4} h={3} y={[0, 1, 0]} /><Chart w={4} h={4} y={[0, 0, 1]} />
     </Column></Row></Module>
     <Module>
+      <Ad w={8} h={1} />
       <Row><Block w={4} h={4}>1</Block><Block w={4} h={4}>2</Block></Row>
-      <Row turn={9.4}><Block w={8} h={4} x={[1, 1, 0]}>3</Block><Block w={4} h={4} x={[0, 0, 1]}>3</Block><Block w={4} h={4} x={[0, 0, 1]}>4</Block></Row>
+      <Row turn={9.4}><Block w={2} h={3}>3</Block><Block w={2} h={3}>4</Block><Chart w={4} h={3} x={[1, 1, 0]} /><Block w={2} h={3} x={[0, 0, 1]}>5</Block><Chart w={2} h={3} x={[0, 0, 1]} /></Row>
     </Module>
   </Row>,
   <div key="market" className="module-halves">
     <Row turn={4.4} back>
       <Module><Row><Market w={3} h={4} look="best" value="green" x={[1, 1, 0]} /><Market w={3} h={4} look="worst" value="red" x={[1, 0, 1]} /></Row></Module>
       <Module><Row>
-        <Column w={3} h={4}><Block w={3} h={2}>1</Block><Block w={3} h={2}>3</Block></Column><Column w={3} h={4}><Block w={3} h={2}>2</Block><Block w={3} h={2}>4</Block></Column>
-        <Column w={3} h={4} x={[0, 1, 1]}><Ad w={3} h={2} /><Block w={3} h={2}>5</Block></Column>
+        <Divider w={6} h={4} /><Ad w={3} h={4} x={[0, 1, 1]} />
       </Row></Module>
     </Row>
     <Row turn={10.8}>
@@ -74,7 +80,7 @@ const parts: ReactNode[] = [
       <Column w={2} h={8} x={[1, 0, 0]}><Ad w={2} h={3} /><Chart w={2} h={5} /></Column>
     </Row></Module>
     <Module><Row>
-      <Column w={6} h={8}><Block w={6} h={4}>1</Block><Row><Block w={3} h={4}>2</Block><Block w={3} h={4}>3</Block></Row></Column>
+      <Column w={6} h={8}><Story w={6} h={4}>1</Story><Row><Block w={3} h={4}>2</Block><Block w={3} h={4}>3</Block></Row></Column>
       <Ad w={2} h={8} x={[0, 1, 1]} />
       <Column w={2} h={8} x={[0, 0, 1]}><Chart w={2} h={4} /><Block w={2} h={4}>4</Block></Column>
     </Row></Module>
