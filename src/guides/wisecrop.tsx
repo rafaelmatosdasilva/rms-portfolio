@@ -1,12 +1,7 @@
-import IconSheet from '../IconSheet'
-import crops from '../motion/wisecrop-crops.svg?raw'
-import monitoring from '../motion/wisecrop-monitoring.svg?raw'
-import weather from '../motion/wisecrop-weather.svg?raw'
 import type { Guide } from '../StyleGuide'
 import type { Kit } from '../ComponentKit'
 import { wisecropLetter } from './letters'
-import { cropsIcons, monitoringIcons, weatherIcons } from './wisecrop-icons'
-import { wisecropPieces } from './wisecrop-pieces'
+import { weatherIcons } from './wisecrop-icons'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const green = '#2db96c'
@@ -71,12 +66,6 @@ export const wisecropGuide: Guide = {
   callouts: { stroke: { is: 'closed', at: [[28.4, 17.3]] }, ends: { at: [35.88, 35.88], to: [42.4, 42.4] } },
   icons: [{ name: 'sun', path: sun }],
   gridIcons: weatherIcons.map(icon => ({ ...icon, path: '' })),
-  moreIcons: <IconSheet icons={[monitoringIcons, cropsIcons]} moving={[
-    { svg: weather, icons: [[222, 'Sun with rain'], [686, 'A thunderstorm'], [1150, 'Sun behind a passing cloud']] },
-    { svg: monitoring, icons: [[221, 'Water filtering into the ground'], [707, 'The sun crossing a field'], [1167, 'A fan over water']] },
-    { svg: crops, icons: [[250, 'Olives'], [671, 'Corn'], [1182, 'Cherries']] },
-  ]} />,
-  matrix: wisecropPieces,
   components: {
     corners: [{ name: 'corner-small', radius: '4px' }, { name: 'corner-card', radius: '8px' }, { name: 'corner-pill', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }],

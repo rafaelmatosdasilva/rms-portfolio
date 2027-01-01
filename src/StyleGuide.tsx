@@ -77,8 +77,6 @@ export type Guide = {
   icons: Icon[]
   /** The small icons, when they differ from the ones the components use. */
   gridIcons?: Icon[]
-  /** Other icons below those, moving ones too. */
-  moreIcons?: ReactNode
   /** The foundations on reels, next to the components they make. Left out until the project has them. */
   reels?: { brand: Brand; words: ReelWords }
   /** One real component with its states. It takes the place of the reels, the matrix and the components. */
@@ -86,7 +84,7 @@ export type Guide = {
   /** The patterns of the project, below that component. */
   textures?: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
   /** Twelve components of the project, with the ones that only its business needs. */
-  matrix: Matrix | PieceSet
+  matrix?: Matrix | PieceSet
   /** The components, on one background. */
   components: {
     /** The corners and the shadows of the brand, by the names of their tokens. A corner with a path has the shape of that path, on 96 by 64. */
@@ -173,7 +171,7 @@ function useFit() {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconAccent, iconColor = colors[0].dark, moreIcons, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit } } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconAccent, iconColor = colors[0].dark, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit } } = guide
   const { title, text } = type
   const { traits } = guide
   const drawn = drawnSize / iconSize
@@ -299,21 +297,21 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <Icons large={icon} icons={gridIcons} ring={ring} />
       </div>
 
-      {moreIcons}
-
       {/* Next to a component of its own it is on the same colour as that one. */}
-      <div className="guide-tile guide-matrix" data-joined="" style={{ background: third.dark, '--ink': neutral } as CSSProperties}>
-        {'pieces' in matrix ? <Pieces set={matrix} project={project} /> : <ComponentMatrix
-          label={`The colour, type, corner and icon of ${project} next to components made with them, such as a button, a field, a menu and a chart`}
-          matrix={matrix}
-          paths={paths}
-          look={{
-            main: main.dark, onMain: labelOn(main.dark), card: (specimen && 'card' in specimen && specimen.card) || second.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${third.dark})`,
-            font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
-            stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
-          }}
-        />}
-      </div>
+      {matrix && (
+        <div className="guide-tile guide-matrix" data-joined="" style={{ background: third.dark, '--ink': neutral } as CSSProperties}>
+          {'pieces' in matrix ? <Pieces set={matrix} project={project} /> : <ComponentMatrix
+            label={`The colour, type, corner and icon of ${project} next to components made with them, such as a button, a field, a menu and a chart`}
+            matrix={matrix}
+            paths={paths}
+            look={{
+              main: main.dark, onMain: labelOn(main.dark), card: (specimen && 'card' in specimen && specimen.card) || second.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${third.dark})`,
+              font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
+              stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
+            }}
+          />}
+        </div>
+      )}
 
       {drafts && specimen && ('states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />)}
     </div>

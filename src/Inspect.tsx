@@ -56,7 +56,7 @@ export default function Inspect({ screen, src, alt }: { screen: keyof typeof scr
   if (stage) {
     const { width, height } = stage
     const side = Math.max(width, height)
-    Object.assign(world, { width: side, height: side, transform: `translate(${(width - side) / 2}px, ${(height - side) / 2}px)` })
+    Object.assign(world, { width: side, height: side, transform: `translate(${(width - side) / 2}px, 0)` })
     if (part) {
       const [x, y, w, h] = part
       // As large as fits. Wide ones stay smaller on large screens, where the picture would lose its sharpness.
