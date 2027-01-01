@@ -722,7 +722,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .module-window {
-  clip-path: inset(calc(var(--gap) / 2) round var(--gap));
+  clip-path: inset(calc(var(--gap) / 2));
 }
 
 .module-x,
@@ -765,7 +765,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   width: calc(var(--w) * var(--cell-w) - var(--gap));
   height: calc(var(--h) * var(--cell-h) - var(--gap));
   overflow: hidden;
-  border-radius: var(--gap);
 }
 
 .module-green { background: var(--eco-primary); }
@@ -780,7 +779,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   justify-content: center;
   width: 2.4em;
   height: 1.7em;
-  border-radius: .7em;
   font-size: .75em;
   color: #fff;
   background: #2b2b2b;
@@ -796,7 +794,6 @@ a:is(:hover, :focus-visible) .system-type svg {
     width: 60%;
     height: .9em;
     margin-top: .35em;
-    border-radius: .25em;
     background: #e8e8e8;
   }
 
@@ -818,7 +815,6 @@ a:is(:hover, :focus-visible) .system-type svg {
     width: 72%;
     height: 1.3em;
     margin-top: .3em;
-    border-radius: .2em;
     background: var(--eco-primary);
   }
 
@@ -826,7 +822,6 @@ a:is(:hover, :focus-visible) .system-type svg {
     width: 3em;
     height: .8em;
     margin-bottom: .6em;
-    border-radius: 1em;
     background: #ff4747;
   }
 
@@ -861,7 +856,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   flex: none;
   width: 1.5em;
   height: 1.5em;
-  border-radius: .2em;
   background: #636363;
 }
 
@@ -872,7 +866,6 @@ a:is(:hover, :focus-visible) .system-type svg {
 
   i {
     height: .45em;
-    border-radius: .15em;
     background: #e8e8e8;
   }
 
@@ -900,7 +893,6 @@ a:is(:hover, :focus-visible) .system-type svg {
     display: block;
     height: .8em;
     margin-top: .25em;
-    border-radius: .2em;
     background: var(--eco-primary);
   }
 
@@ -952,7 +944,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   grid-template-columns: 3fr 1fr;
   gap: var(--gap);
   place-items: stretch;
-  border-radius: 0;
 
   i { border-radius: var(--gap); }
 }
@@ -978,7 +969,6 @@ a:is(:hover, :focus-visible) .system-type svg {
   left: 1em;
   width: 2.4em;
   height: .6em;
-  border-radius: .2em;
   background: var(--eco-primary);
 }
 
@@ -989,7 +979,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* Topics on an image, which is as wide as they need. */
 .module-cards {
   position: relative;
-  clip-path: inset(calc(var(--gap) / 2) round var(--gap));
+  clip-path: inset(calc(var(--gap) / 2));
   background: radial-gradient(circle at 0 20%, #0000 9em, #525252 0 16em, #0000 0) #3d3d3d;
 }
 
