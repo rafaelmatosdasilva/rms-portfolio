@@ -2615,6 +2615,11 @@ nav[data-name='Navigation'] {
     grid-template-rows: calc(2 * var(--cell)) calc(3 * var(--cell));
   }
 
+  /* 40px more for the two colours below the typeface together. */
+  .guide-pairs > div {
+    grid-template-rows: calc(2 * var(--cell) + 10px) calc(2 * var(--cell) + 10px);
+  }
+
   :is(.guide-main, .guide-pairs > div) > .guide-box:first-child {
     grid-area: 1 / 1 / -1 / -1;
   }
