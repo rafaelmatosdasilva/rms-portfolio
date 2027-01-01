@@ -3383,38 +3383,33 @@ nav[data-name='Navigation'] {
   }
 
   @media (max-width: 719px) {
-    /* Four rows of three that move sideways, so the words are large enough to read. */
-    --columns: 3;
+    /* All of them in sight, as wide as the screen. */
+    --columns: 2;
 
-    grid-template-columns: repeat(var(--columns), 78vw);
-    grid-auto-rows: 120px;
-    /* As wide as the screen, with a part of the next column in sight. */
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     padding-inline: 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    border-bottom: 1px solid var(--line-color);
 
-    &::-webkit-scrollbar { display: none; }
+    /* Three in a row on a phone held sideways, and two on one held upright. */
+    @media (min-width: 520px) {
+      --columns: 3;
 
-    &::after,
-    > div:nth-of-type(n)::before { display: none; }
+      > div:not(:nth-child(3n + 1)) { box-shadow: -1px 0 var(--line-color); }
 
-    > div:nth-child(n) {
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border-top: 1px solid var(--line-color);
-      box-shadow: none;
-      scroll-snap-align: center;
+      > div:nth-child(3n + 1) { box-shadow: none; }
+
+      > div:nth-of-type(3n + 1)::before { display: block; }
     }
 
-    > div:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line-color); }
+    @media (max-width: 519px) {
+      > div:nth-child(even) { box-shadow: -1px 0 var(--line-color); }
 
-    > div > svg { transform: none; }
+      > div:nth-child(odd) { box-shadow: none; }
+
+      > div:nth-of-type(odd)::before { display: block; }
+
+      > div > svg { margin-block: -2vw; }
+    }
   }
 }
 

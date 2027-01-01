@@ -21,7 +21,7 @@ function fit([x, y, width, height]: Piece['box']) {
 }
 
 /**
- * Twelve components of a project, four by three. Phones have three columns that move sideways. They all follow the same rules:
+ * Twelve components of a project, four by three. Phones have two by six, or three by four when held sideways. They all follow the same rules:
  * a button is filled, or has an outline in a brand colour, a field has a grey outline, what is chosen is filled and the rest grey,
  * and what only informs stands on a dark surface. Everything is 64 high and a label in it 40, with the corners of the project.
  */
