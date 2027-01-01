@@ -1,5 +1,5 @@
 /** The icons of the ideas behind a brand, in a box of 56. They have the line and the ends of the other icons of their project (see index.css). */
-const icons: Record<string, { project: string; path: string; accent?: string; transform?: string }> = {
+const icons: Record<string, { project: string; path: string; accent?: string }> = {
   metal: {
     project: 'osm',
     path: 'M26 8H44C45.1 8 46 8.9 46 10V15C46 16.1 45.1 17 44 17H34C32.9 17 32 17.9 32 19V28M32 34V37C32 38.1 32.9 39 34 39H44C45.1 39 46 39.9 46 41V46C46 47.1 45.1 48 44 48H30M24 48H12C10.9 48 10 47.1 10 46V41C10 39.9 10.9 39 12 39H22C23.1 39 24 38.1 24 37V19C24 17.9 23.1 17 22 17H12C10.9 17 10 16.1 10 15V10C10 8.9 10.9 8 12 8H20',
@@ -27,6 +27,18 @@ const icons: Record<string, { project: string; path: string; accent?: string; tr
     path: 'M6 34H12.5C15 34 16.8 34.6 18.8 36L22 38.2H30.5C33 38.2 34.6 39.8 34.6 41.8C34.6 43.8 33 45.2 30.5 45.2H23M34.4 40.4L45.6 33.8C47.8 32.5 50.2 33 51 34.8C51.8 36.6 51 38.6 49 39.8L34.5 48.8C32.6 50 30.8 50.4 28.6 50.2L6 48',
     accent: 'M30 29C23.8 24.8 19 20.4 19 15.2C19 11.4 21.8 8.6 25 8.6C27.2 8.6 29 9.6 30 11.4C31 9.6 32.8 8.6 35 8.6C38.2 8.6 41 11.4 41 15.2C41 20.4 36.2 24.8 30 29Z',
   },
+  tailoring: {
+    project: 'slagen',
+    path: 'M11 6H45M11 50H45M16 6L20 13M40 6L36 13M16 50L20 43M40 50L36 43M19 13H37V43H19ZM19 24L37 18M19 31L37 25M19 38L37 32M37 38H46V28M42 28H50',
+  },
+  strength: {
+    project: 'slagen',
+    path: 'M17 6H39M22 6L24.5 16H31.5L34 6M24.5 16L19 42L28 51L37 42L31.5 16M22 28L35.5 35.5M20.2 36.5L33.8 45',
+  },
+  color: {
+    project: 'slagen',
+    path: 'M4 9H52M9 9V47H21V9M5 47H25M21 38H35V9M35 29H47V9M21 23L35 9M21 38L35 23',
+  },
   space: {
     project: 'nebulae',
     path: 'M15.9 28.2a12.1 12.1 0 1 0 24.2 0a12.1 12.1 0 1 0-24.2 0M16.1 4.4H17.6A22.6 22.6 0 0 1 40.1 27V28.2M51.8 16.4V17.9A22.6 22.6 0 0 1 29.2 40.3H28M39.9 51.6H38.4A22.6 22.6 0 0 1 15.9 29V28.2M4.2 40.2V38.7A22.6 22.6 0 0 1 26.8 16.1H28M12.2 49.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M46.1 41.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3.8 14.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M39 6.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
@@ -41,22 +53,19 @@ const icons: Record<string, { project: string; path: string; accent?: string; tr
   },
   bright: {
     project: 'smartspanner',
-    transform: 'translate(6.7 .9)',
-    path: 'M26.5826 52.4179H15.8477M28.2151 45.6771H14.2152M26.5826 23.6401H15.8477M21.1942 38.3141V23.6401M21.2589 1.5C10.3471 1.5 1.5 10.3564 1.5 21.2795C1.5 28.5778 5.50823 34.883 11.3794 38.3141H31.1383C37.0256 34.883 41.0177 28.5778 41.0177 21.2795C41.0177 10.3564 32.1706 1.5 21.2589 1.5Z',
+    path: 'M14 20H42L36 30H20ZM20 30V52H36V30M28 36V43M28 3V13M12 6L17 14M44 6L39 14',
   },
   alert: {
     project: 'smartspanner',
-    transform: 'translate(-1.5 .9)',
-    path: 'M29.489 32.5108V19.976M29.489 41.4245V37.6162M29.489 3L56.38 49.5765H2.59808L29.489 3Z',
+    path: 'M14 40V29A14 14 0 0 1 42 29V40M7 40H49V51H7ZM28 24V33M28 3V9M8 9L13 14.5M48 9L43 14.5',
   },
   technical: {
     project: 'smartspanner',
-    transform: 'translate(14.5 1.8)',
-    path: 'M18.7335 24.1313V46.8864L13.4915 50.8016L8.24952 46.8864V24.1313M1.5 13.3541C1.5 8.3026 4.62369 3.98065 9.04485 2.21448V12.9516L13.4918 16.2173L17.9387 12.9516V2.21514C22.359 3.98172 25.4819 8.30323 25.4819 13.3541C25.4819 19.9765 20.1134 25.3451 13.4909 25.3451C6.86853 25.3451 1.5 19.9765 1.5 13.3541Z',
+    path: 'M12 5H44V17H12ZM23 5V17M33 5V17M20 17V45L28 52L36 45V17M20 27L36 22M20 35L36 30M20 43L36 38',
   },
 }
 
 export default function ConceptIcon({ name }: { name: string }) {
-  const { project, path, accent, transform } = icons[name]
-  return <svg aria-hidden className="concept-icon" data-project={project} viewBox="0 0 56 56"><path transform={transform} d={path} />{accent && <path className="concept-accent" d={accent} />}</svg>
+  const { project, path, accent } = icons[name]
+  return <svg aria-hidden className="concept-icon" data-project={project} viewBox="0 0 56 56"><path d={path} />{accent && <path className="concept-accent" d={accent} />}</svg>
 }

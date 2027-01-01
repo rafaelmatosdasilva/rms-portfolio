@@ -1039,6 +1039,8 @@ a:is(:hover, :focus-visible) .system-type svg {
     stroke-linejoin: round;
   }
 
+  &[data-project='slagen'] { stroke: var(--slagen-zonen-primary); }
+
   .concept-accent { stroke: var(--cpr-oxygen-blue); }
 
   &[data-project='nebulae'] {
@@ -1050,7 +1052,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 }
 
-/* The ideas behind OSM and CPR, with the sizes that Nebulae and Smartspanner have in Figma. */
+/* The ideas behind OSM, CPR and Slägen & Zonen, with the sizes that Nebulae and Smartspanner have in Figma. */
 .concept {
   --icon: 56px;
   --plus: 10px;

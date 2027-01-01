@@ -3,6 +3,7 @@ import StyleGuide from "../../StyleGuide";
 import { slagenGuide } from "../../guides/slagen";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
+import Concept from "../../Concept";
 import { SlagenLogoConstruction, SlagenLogoFinished } from "../../logos/Slagen";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
@@ -33,6 +34,9 @@ const imgImg18 = "/assets/787bd96ff227c0b45dbcd2d667ed9d0be6b5c6e8.png";
 const imgImg19 = "/assets/786d066d033a3badb2056fa85b7ca40d00d7e2ce.png";
 const imgAuthorPicture = "/assets/b275c2ac03b7c101b79e7e13caf578383ebebcaf.png";
 const imgHeroImage1 = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
+
+/** The ideas behind the brand, as its texts tell them. */
+const ideas: [string, string][] = [['Tailoring', 'Bespoke and personal'], ['Strength', 'Masculine and confident'], ['Color', 'Vivid and contrasting']]
 
 function NavigationMobile() {
   return (
@@ -262,7 +266,7 @@ function IdentityMobile() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3347">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3348">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I139:3348;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -270,6 +274,7 @@ function IdentityMobile() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
@@ -873,7 +878,7 @@ function IdentityTablet() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3326">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3327">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[var(--site-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3327;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -881,6 +886,7 @@ function IdentityTablet() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
@@ -1464,7 +1470,7 @@ function IdentityLaptop() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3305">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3306">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3306;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -1472,6 +1478,7 @@ function IdentityLaptop() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
@@ -2062,7 +2069,7 @@ function IdentityDesktop() {
     <section className="bg-[#131820] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="139:3284">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="139:3285">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I139:3285;172:65781">
               The service required a custom typeface because tailoring demands conceptual alignment. Letterforms channel masculine strength while the ampersand becomes a needle. The color palette pairs emotional contrasts: yellow and red for adventurous energy, green and blue for confidence, balancing personalization with coherence.
@@ -2070,6 +2077,7 @@ function IdentityDesktop() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.27}
         action="Go from the construction of the logo to the finished logo"
