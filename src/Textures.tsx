@@ -21,7 +21,8 @@ export default function Textures({ textures, pattern, label }: { textures: (Text
   const [shown, setShown] = useState<{ now: number; before?: number; up?: boolean; second?: boolean }[]>(() => Array.from({ length: squares }, (_, now) => ({ now })))
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // With only four of them there is nothing to change.
+    if (textures.length <= squares || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let timer = 0
     let turn = 0
     const now = Array.from({ length: squares }, (_, index) => index)

@@ -1,7 +1,7 @@
 import { badge, button, connection, dial, field, moment, nav, number, row, scale, stepper, tabs } from '../matrix-parts'
 import { Dial } from '../AtomReels'
 import { Temperature } from '../BusinessKit'
-import { card, center, detail, turned } from './osm-textures'
+import { card, turned } from './osm-textures'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { State } from '../StateCard'
@@ -123,16 +123,12 @@ export const osmGuide: Guide = {
   reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
   specimen: { states },
   textures: {
-    label: 'The lines of the covers and the cards, next to a worker with a drill and a pneumatic hammer in red',
+    label: 'The lines of the covers and the cards, next to a worker with a drill and the logo on a machine in red',
     textures: [
-      { fill: black, ink: light, pattern: detail },
-      '/assets/textures/osm-worker.webp',
-      { fill: light, ink: black, pattern: center },
-      '/assets/textures/osm-hammer.webp',
-      '/assets/textures/osm-parts.webp',
-      { fill: red, ink: light, pattern: card },
-      '/assets/textures/osm-remote.webp',
       { fill: '#f50000', ink: light, pattern: turned },
+      '/assets/textures/osm-worker.webp',
+      { fill: light, ink: black, pattern: card },
+      '/assets/textures/osm-badge.webp',
     ],
   },
   matrix: {

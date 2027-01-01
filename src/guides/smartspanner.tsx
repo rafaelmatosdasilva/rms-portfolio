@@ -108,16 +108,12 @@ export const smartspannerGuide: Guide = {
   icons,
   specimen,
   textures: {
-    label: 'Wide diagonals in the colours of the brand, next to a hand with a ratchet and a spanner in yellow',
+    label: 'Wide diagonals in the colours of the brand, next to a hand with a ratchet and a gauge in yellow',
     textures: [
-      { fill: yellow, ink: '#f5af00', pattern: diagonals(2, yellow, '#f5af00') },
-      '/assets/textures/smartspanner-ratchet.webp',
       { fill: raised, ink: grey, pattern: diagonals(4, raised, '#80808029', grey, '#80808029') },
-      '/assets/textures/smartspanner-tools.webp',
-      '/assets/textures/smartspanner-cables.webp',
-      { fill: black, ink: yellow, pattern: diagonals(3, black, yellow) },
-      '/assets/textures/smartspanner-plate.webp',
-      { fill: light, ink: yellow, pattern: diagonals(6, light, bright, yellow, '#f4a500', raised, grey) },
+      '/assets/textures/smartspanner-ratchet.webp',
+      { fill: bright, ink: yellow, pattern: diagonals(4, bright, yellow, '#f4a500', black) },
+      '/assets/textures/smartspanner-gauge.webp',
     ],
   },
   matrix: {
