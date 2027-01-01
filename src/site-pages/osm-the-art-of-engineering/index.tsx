@@ -361,7 +361,7 @@ function LinksMobile() {
 
 function ImgMobile() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I52:172357;52:173446">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+15.37px)]" data-name="Img" data-node-id="I52:172357;52:173446">
       <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I52:172357;52:172372">
         <img alt="Three mobile app screens for OSM: HQ location map, machinery parts close-up, and tool catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg12} />
       </div>
@@ -383,7 +383,7 @@ function ContainerMobile4() {
     <div className="bg-[#120d0d] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="99:90812">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172357">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] pb-[48px] pt-[80px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -1171,7 +1171,7 @@ function ContainerTablet4() {
     <div className="bg-[#120d0d] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="99:90810">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172356">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] pb-[72px] pt-[120px] relative size-full">
             <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I52:172356;52:165087"><PortfolioVideo assetId="0553ebf1a74b1fe5ac6f34c2b8c63000297d726a" /></div>
           </div>
         </div>
@@ -1955,7 +1955,7 @@ function LinksLaptop() {
 
 function ImgLaptop() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.71px)]" data-name="Img" data-node-id="I52:172355;52:173446">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+23.29px)]" data-name="Img" data-node-id="I52:172355;52:173446">
       <div className="blur-[0px] h-[707.26px] opacity-92 relative shrink-0 w-[1257.36px]" data-name="Img" data-node-id="I52:172355;52:172372">
         <img alt="Three mobile app screens for OSM: HQ location map, machinery parts close-up, and tool catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg12} />
       </div>
@@ -1976,7 +1976,7 @@ function ContainerLaptop4() {
     <div className="bg-[#120d0d] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="99:90811">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172355">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[40px] pb-[96px] pt-[144px] relative size-full">
             <ImgLaptop />
             <VideoLaptop />
           </div>
@@ -2750,7 +2750,7 @@ function LinksDesktop() {
 
 function ImgDesktop() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.37px)]" data-name="Img" data-node-id="I52:172354;52:173446">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+23.63px)]" data-name="Img" data-node-id="I52:172354;52:173446">
       <div className="blur-[0px] h-[878.65px] opacity-92 relative shrink-0 w-[1562.05px]" data-name="Img" data-node-id="I52:172354;52:172372">
         <img alt="Three mobile app screens for OSM: HQ location map, machinery parts close-up, and tool catalog." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg12} />
       </div>
@@ -2771,7 +2771,7 @@ function ContainerDesktop4() {
     <div className="bg-[#120d0d] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="99:90813">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="52:172354">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[120px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[48px] pb-[120px] pt-[168px] relative size-full">
             <ImgDesktop />
             <VideoDesktop />
           </div>

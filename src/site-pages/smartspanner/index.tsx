@@ -470,7 +470,7 @@ function LinksMobile1() {
 
 function ImgMobile() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I60:709957;52:173446">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+15.37px)]" data-name="Img" data-node-id="I60:709957;52:173446">
       <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I60:709957;52:172372">
         <img alt="Mobile screen with apps on Benfica news, stock updates, and WhatsApp tech tips." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
@@ -492,7 +492,7 @@ function ContainerMobile9() {
     <div className="bg-[#171512] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="98:88715">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709957">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] pb-[48px] pt-[80px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -1305,7 +1305,7 @@ function ContainerTablet9() {
     <div className="bg-[#171512] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="98:88713">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709942">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] pb-[72px] pt-[120px] relative size-full">
             <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I60:709942;52:165087"><PortfolioVideo assetId="ed66e1bbc4308ecb0e02935301d0d932e261f5cd" /></div>
           </div>
         </div>
@@ -2110,7 +2110,7 @@ function LinksLaptop1() {
 
 function ImgLaptop() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.71px)]" data-name="Img" data-node-id="I60:709927;52:173446">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+23.29px)]" data-name="Img" data-node-id="I60:709927;52:173446">
       <div className="blur-[0px] h-[707.26px] opacity-92 relative shrink-0 w-[1257.36px]" data-name="Img" data-node-id="I60:709927;52:172372">
         <img alt="Mobile screen with apps on Benfica news, stock updates, and WhatsApp tech tips." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
@@ -2131,7 +2131,7 @@ function ContainerLaptop9() {
     <div className="bg-[#171512] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="98:88714">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709927">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[40px] pb-[96px] pt-[144px] relative size-full">
             <ImgLaptop />
             <VideoLaptop />
           </div>
@@ -2930,7 +2930,7 @@ function LinksDesktop1() {
 
 function ImgDesktop() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.37px)]" data-name="Img" data-node-id="I60:709972;52:173446">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+23.63px)]" data-name="Img" data-node-id="I60:709972;52:173446">
       <div className="blur-[0px] h-[878.65px] opacity-92 relative shrink-0 w-[1562.05px]" data-name="Img" data-node-id="I60:709972;52:172372">
         <img alt="Screenshot of Smartspanner app showing oil change task, login screen, and profile details." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
@@ -2951,7 +2951,7 @@ function ContainerDesktop9() {
     <div className="bg-[#171512] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="98:88716">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="60:709972">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[120px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[48px] pb-[120px] pt-[168px] relative size-full">
             <ImgDesktop />
             <VideoDesktop />
           </div>
