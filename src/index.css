@@ -1731,9 +1731,10 @@ a:is(:hover, :focus-visible) .system-type svg {
       &::after {
         content: '';
         position: absolute;
-        inset: 0;
+        inset: auto 0 0;
         z-index: 4;
-        background: linear-gradient(#0000 60%, #000b);
+        height: 130px;
+        background: linear-gradient(#0000, #000b);
         pointer-events: none;
       }
     }
