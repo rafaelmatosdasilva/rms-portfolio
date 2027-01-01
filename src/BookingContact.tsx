@@ -1,5 +1,5 @@
-/** The address and the file (in public) behind the two buttons below the calendar. */
-const email = ''
+/** The address, the same one the calendar uses, and the file (in public) behind the two buttons below the calendar. */
+const email = 'hello@rafaelmatosdasilva.com'
 const cv = ''
 
 /** A button without its address or file shows only in builds with VITE_DRAFTS, never on the public site. */
