@@ -27,31 +27,46 @@ const Action = ({ fill, icon, action, size, x, children }: { fill: string; icon:
 
 /** They all are as wide and as high, after the site and its shop. */
 const pieces: Omit<Piece, 'box'>[] = [
-  { name: 'a way to become a member', art: () => <Action fill={red} icon="member" action="edit" size={19} x={70}>Torne-se sócio</Action> },
+  { name: 'the basket', art: () => <>
+    <Pill fill={raised} />
+    <Icon name="cart" x={16} />
+    <Words x={74} y={39} size={20}>Cesto</Words>
+    <circle cx="238" cy="32" r="18" fill={red} />
+    <Words x={238} y={39} size={20} fill={black} anchor="middle">3</Words>
+  </> },
+  { name: 'the chosen filters', art: () => [{ label: 'Porto', fill: red }, { label: 'Básico', fill: blue }].map(({ label, fill }, index) => <g key={label} transform={`translate(${index * 142} 0)`}>
+    <rect width="130" height="64" rx="32" fill={fill} />
+    <Words x={22} y={39} size={18} fill={black}>{label}</Words>
+    <path d="M99 27L109 37M109 27L99 37" stroke={black} strokeWidth="2.4" strokeLinecap="round" />
+  </g>) },
+  { name: 'a list or a grid', art: () => <>
+    <Pill fill={raised} />
+    <rect width="136" height="64" rx="32" fill={red} />
+    <path d="M46 22H90M46 32H90M46 42H90" stroke={black} strokeWidth="4" strokeLinecap="round" />
+    {[0, 1, 2, 3, 4, 5].map(index => <rect key={index} x={186 + (index % 3) * 13} y={20 + Math.floor(index / 3) * 13} width="9" height="9" rx="2.5" fill={light} />)}
+  </> },
+  { name: 'the month', art: () => <>
+    {[0, 216].map(x => <rect key={x} x={x + .75} y=".75" width="54.5" height="62.5" rx="10" fill="none" stroke={grey} strokeWidth="1.5" />)}
+    <path d="M38 32H18M26 24L18 32L26 40M234 32H254M246 24L254 32L246 40" fill="none" stroke={red} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <Words x={136} y={40} size={23} anchor="middle">Abril, 2018</Words>
+  </> },
   { name: 'a way to find a course', art: () => <Action fill={blue} icon="course" action="search" size={16} x={61}>Encontre um curso</Action> },
+  { name: 'the duration of a course', art: () => <>
+    <Icon name="duration" x={0} y={0} size={64} />
+    <Words x={82} y={34} size={30} weight={300}>8h + 8h</Words>
+    <Words x={82} y={58} size={16} weight={400} fill={grey}>Duração</Words>
+  </> },
   { name: 'a course on the calendar', art: () => <>
     <Words x={0} y={50} size={50} weight={300} fill={red}>21</Words>
     <Words x={72} y={28} size={19}>CB SBV</Words>
     <Words x={72} y={51} size={16} weight={400} fill={grey}>Matosinhos</Words>
     <Words x={272} y={40} size={21} fill={blue} anchor="end">€200</Words>
   </> },
-  { name: 'the duration of a course', art: () => <>
-    <Icon name="duration" x={0} y={0} size={64} />
-    <Words x={82} y={34} size={30} weight={300}>8h + 8h</Words>
-    <Words x={82} y={58} size={16} weight={400} fill={grey}>Duração</Words>
-  </> },
   { name: 'the title of a page', art: () => <>
     <rect x="40" width="192" height="38" rx="10" fill={red} />
     <Words x={136} y={26} size={20} fill={black} anchor="middle">CALENDÁRIO</Words>
     <rect x="24" y="38" width="224" height="26" rx="8" fill={blue} />
     <Words x={136} y={56} size={13} fill={black} anchor="middle">Escolas e cursos</Words>
-  </> },
-  { name: 'the newsletter', art: () => <>
-    <rect width="208" height="64" rx="10" fill={raised} />
-    <Words x={18} y={39} size={18} weight={400} fill={grey}>O seu email</Words>
-    <path d="M118 21V43" stroke={blue} strokeWidth="2" />
-    <rect x="208" width="64" height="64" rx="10" fill={blue} />
-    <Icon name="mail" x={220} y={12} size={40} color={black} />
   </> },
   { name: 'the search', art: () => <>
     <Pill fill={raised} />
@@ -62,28 +77,13 @@ const pieces: Omit<Piece, 'box'>[] = [
     {[light, red, blue, black].map((color, index) => <circle key={color} cx={32 + index * 69.3} cy="32" r="23" fill={color} stroke={color === black ? grey : undefined} strokeWidth="1.5" />)}
     <circle cx="32" cy="32" r="30" fill="none" stroke={light} strokeWidth="2" />
   </> },
-  { name: 'the basket', art: () => <>
-    <Pill fill={raised} />
-    <Icon name="cart" x={16} />
-    <Words x={74} y={39} size={20}>Cesto</Words>
-    <circle cx="238" cy="32" r="18" fill={red} />
-    <Words x={238} y={39} size={20} fill={black} anchor="middle">3</Words>
-  </> },
-  { name: 'a list or a grid', art: () => <>
-    <Pill fill={raised} />
-    <rect width="136" height="64" rx="32" fill={red} />
-    <path d="M46 22H90M46 32H90M46 42H90" stroke={black} strokeWidth="4" strokeLinecap="round" />
-    {[0, 1, 2, 3, 4, 5].map(index => <rect key={index} x={186 + (index % 3) * 13} y={20 + Math.floor(index / 3) * 13} width="9" height="9" rx="2.5" fill={light} />)}
-  </> },
-  { name: 'the chosen filters', art: () => [{ label: 'Porto', fill: red }, { label: 'Básico', fill: blue }].map(({ label, fill }, index) => <g key={label} transform={`translate(${index * 142} 0)`}>
-    <rect width="130" height="64" rx="32" fill={fill} />
-    <Words x={22} y={39} size={18} fill={black}>{label}</Words>
-    <path d="M99 27L109 37M109 27L99 37" stroke={black} strokeWidth="2.4" strokeLinecap="round" />
-  </g>) },
-  { name: 'the month', art: () => <>
-    {[0, 216].map(x => <rect key={x} x={x + .75} y=".75" width="54.5" height="62.5" rx="10" fill="none" stroke={grey} strokeWidth="1.5" />)}
-    <path d="M38 32H18M26 24L18 32L26 40M234 32H254M246 24L254 32L246 40" fill="none" stroke={red} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    <Words x={136} y={40} size={23} anchor="middle">Abril, 2018</Words>
+  { name: 'a way to become a member', art: () => <Action fill={red} icon="member" action="edit" size={19} x={70}>Torne-se sócio</Action> },
+  { name: 'the newsletter', art: () => <>
+    <rect width="208" height="64" rx="10" fill={raised} />
+    <Words x={18} y={39} size={18} weight={400} fill={grey}>O seu email</Words>
+    <path d="M118 21V43" stroke={blue} strokeWidth="2" />
+    <rect x="208" width="64" height="64" rx="10" fill={blue} />
+    <Icon name="mail" x={220} y={12} size={40} color={black} />
   </> },
 ]
 

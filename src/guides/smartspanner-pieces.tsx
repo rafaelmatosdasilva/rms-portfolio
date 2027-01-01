@@ -24,6 +24,54 @@ const types = [
 
 /** They all are as wide and as high, after the product, its app and its site. */
 const pieces: Omit<Piece, 'box'>[] = [
+  { name: 'the way in', art: () => <>
+    <Box width={208} fill={raised} />
+    <Words x={18} y={38} size={16} fill={grey}>USERNAME</Words>
+    <Line d="M122 21V43" color={yellow} width={2} />
+    <Box x={208} width={64} fill={yellow} />
+    <Arrow x={240} />
+  </> },
+  { name: 'the tabs of a task', art: () => <>
+    <Box fill={yellow} />
+    <Words x={18} y={38} size={16} fill={black}>SCHEDULE</Words>
+    <Words x={134} y={38} size={16} fill={black}>LOGS</Words>
+    <Words x={254} y={38} size={16} fill={black} anchor="end">PARTS</Words>
+    <Box x={18} y={58} width={92} height={6} fill={black} />
+  </> },
+  { name: 'a message to undo', art: () => <>
+    <Box fill={raised} />
+    <Words x={18} y={38} size={17}>Task deleted</Words>
+    <Words x={254} y={38} size={17} fill={yellow} anchor="end">UNDO</Words>
+  </> },
+  { name: 'the part of a chart to look at', art: () => <>
+    <Box fill={raised} />
+    {downtime.map((hours, index) => <rect key={index} x={10 + index * 14} y={54 - hours * 2.2} width="9" height={hours * 2.2} fill={yellow} opacity={index > 7 && index < 15 ? 1 : .35} />)}
+    <Box x={118} width={106} line={light} />
+  </> },
+  { name: 'the days', art: () => ['M', 'T', 'W'].map((day, index) => <g key={day}>
+    <Box x={index * 93} width={86} fill={index === 1 ? yellow : raised} />
+    <Words x={43 + index * 93} y={24} size={14} fill={index === 1 ? black : grey} anchor="middle">{day}</Words>
+    <Words x={43 + index * 93} y={51} size={24} fill={index === 1 ? black : light} anchor="middle">{8 + index}</Words>
+  </g>) },
+  { name: 'the types of task', art: () => <>
+    {types.map(({ name, color, size, from }) => <circle key={name} cx="32" cy="32" r="25" fill="none" stroke={color} strokeWidth="13" strokeDasharray={`${size * round} ${round}`} strokeDashoffset={-from * round} transform="rotate(-90 32 32)" />)}
+    {types.map(({ name, count, color }, index) => <g key={name}>
+      <Box x={86} y={4 + index * 23} width={12} height={12} fill={color} />
+      <Words x={108} y={15 + index * 23} size={15}>{name}</Words>
+      <Words x={272} y={15 + index * 23} size={15} fill={grey} anchor="end">{count}</Words>
+    </g>)}
+  </> },
+  { name: 'the menu', art: () => <>
+    <Box fill="#000" />
+    <Box width={6} fill={yellow} />
+    <path d={icons.find(({ name }) => name === 'tasks')?.path} transform={`translate(20 10) scale(${44 / 48})`} fill="none" stroke={yellow} strokeWidth="3" />
+    <Words x={80} y={39} size={19}>TASKS</Words>
+  </> },
+  { name: 'the button for a free trial', art: () => <>
+    <Box fill={yellow} />
+    <Words x={20} y={39} size={19} fill={black}>START FREE TRIAL</Words>
+    <Arrow x={250} />
+  </> },
   { name: 'a list or a calendar', art: () => <>
     <Box line={yellow} />
     <Box x={136} width={136} fill={yellow} />
@@ -37,38 +85,6 @@ const pieces: Omit<Piece, 'box'>[] = [
       <Words x={64 + index * 144} y={49} size={16} fill={light} anchor="middle">{date}</Words>
     </g>)}
     <Words x={136} y={49} size={18} fill={grey} anchor="middle">-</Words>
-  </> },
-  { name: 'the types of task', art: () => <>
-    {types.map(({ name, color, size, from }) => <circle key={name} cx="32" cy="32" r="25" fill="none" stroke={color} strokeWidth="13" strokeDasharray={`${size * round} ${round}`} strokeDashoffset={-from * round} transform="rotate(-90 32 32)" />)}
-    {types.map(({ name, count, color }, index) => <g key={name}>
-      <Box x={86} y={4 + index * 23} width={12} height={12} fill={color} />
-      <Words x={108} y={15 + index * 23} size={15}>{name}</Words>
-      <Words x={272} y={15 + index * 23} size={15} fill={grey} anchor="end">{count}</Words>
-    </g>)}
-  </> },
-  { name: 'the button for a free trial', art: () => <>
-    <Box fill={yellow} />
-    <Words x={20} y={39} size={19} fill={black}>START FREE TRIAL</Words>
-    <Arrow x={250} />
-  </> },
-  { name: 'the way in', art: () => <>
-    <Box width={208} fill={raised} />
-    <Words x={18} y={38} size={16} fill={grey}>USERNAME</Words>
-    <Line d="M122 21V43" color={yellow} width={2} />
-    <Box x={208} width={64} fill={yellow} />
-    <Arrow x={240} />
-  </> },
-  { name: 'the part of a chart to look at', art: () => <>
-    <Box fill={raised} />
-    {downtime.map((hours, index) => <rect key={index} x={10 + index * 14} y={54 - hours * 2.2} width="9" height={hours * 2.2} fill={yellow} opacity={index > 7 && index < 15 ? 1 : .35} />)}
-    <Box x={118} width={106} line={light} />
-  </> },
-  { name: 'the tabs of a task', art: () => <>
-    <Box fill={yellow} />
-    <Words x={18} y={38} size={16} fill={black}>SCHEDULE</Words>
-    <Words x={134} y={38} size={16} fill={black}>LOGS</Words>
-    <Words x={254} y={38} size={16} fill={black} anchor="end">PARTS</Words>
-    <Box x={18} y={58} width={92} height={6} fill={black} />
   </> },
   { name: 'the bar of the app', art: () => <>
     <Box fill={yellow} />
@@ -84,22 +100,6 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Words x={136} y={39} size={20} fill={light} anchor="middle">JUNE 2018</Words>
     <Box x={208} width={64} fill={raised} />
     <Arrow x={240} color={yellow} />
-  </> },
-  { name: 'the menu', art: () => <>
-    <Box fill="#000" />
-    <Box width={6} fill={yellow} />
-    <path d={icons.find(({ name }) => name === 'tasks')?.path} transform={`translate(20 10) scale(${44 / 48})`} fill="none" stroke={yellow} strokeWidth="3" />
-    <Words x={80} y={39} size={19}>TASKS</Words>
-  </> },
-  { name: 'the days', art: () => ['M', 'T', 'W'].map((day, index) => <g key={day}>
-    <Box x={index * 93} width={86} fill={index === 1 ? yellow : raised} />
-    <Words x={43 + index * 93} y={24} size={14} fill={index === 1 ? black : grey} anchor="middle">{day}</Words>
-    <Words x={43 + index * 93} y={51} size={24} fill={index === 1 ? black : light} anchor="middle">{8 + index}</Words>
-  </g>) },
-  { name: 'a message to undo', art: () => <>
-    <Box fill={raised} />
-    <Words x={18} y={38} size={17}>Task deleted</Words>
-    <Words x={254} y={38} size={17} fill={yellow} anchor="end">UNDO</Words>
   </> },
 ]
 
