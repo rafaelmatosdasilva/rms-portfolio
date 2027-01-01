@@ -92,6 +92,9 @@ export type Guide = {
   }
 }
 
+/** The textures and the large component are still being worked on, so only builds with VITE_DRAFTS show them, never the public site. */
+const drafts = import.meta.env.VITE_DRAFTS === '1'
+
 /** The choices behind a set of icons, each drawn on 48 by 32. */
 const strokeWidth = { thin: 1.5, regular: 2.4, bold: 3.6 }
 
@@ -257,7 +260,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
 
-      <Textures {...textures} />
+      {drafts && <Textures {...textures} />}
 
       <div className="guide-tile guide-iconography" data-joined="" style={{
         '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
@@ -305,7 +308,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         />}
       </div>
 
-      {'states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />}
+      {drafts && ('states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />)}
     </div>
     </DrawnFont.Provider>
   )
