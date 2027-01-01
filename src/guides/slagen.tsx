@@ -86,7 +86,7 @@ export const slagenGuide: Guide = {
   // The light colours are measured on the images, and CMYK is worked out from them.
   colors: [
     { token: '--slagen-zonen-primary', light: '#084d9b', dark: blue, cmyk: '95 50 0 39' },
-    { token: '--slagen-zonen-secondary', light: navy, dark: raised, cmyk: '100 44 0 90' },
+    { token: '--slagen-zonen-secondary', light: black, dark: raised, cmyk: '44 25 0 94' },
     { token: '--slagen-zonen-tertiary', light, dark: black },
   ],
   others: [green, '#04601a', yellow, '#623c08', orange, '#620708', '#193f97', '#969da3'],

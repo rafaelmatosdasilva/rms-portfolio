@@ -86,14 +86,15 @@ export const cprGuide: Guide = {
     { token: '--cpr-black', light: '#0a0000', dark: black, pantone: 'Black', cmyk: '60 30 30 100' },
   ],
   neutral: light,
-  others: ['#66c6ff', '#0170d2', '#632773', '#7b0229', raised, '#171921', '#e5e5e7', light],
+  // The blues down to the darkest, the reds up from there, and the greys.
+  others: ['#66c6ff', '#0170d2', '#011243', '#581919', '#a42e2e', '#221e1f', '#747474', '#e5e5e5'],
   type: {
     background: raised,
     title: { name: 'Chevin', family: font, credit: 'Nick Cooke' },
     mosaic,
     sizes: { xxl: 96, xl: 64, l: 42, m: 28, s: 17 },
     weights: { thin: 100, light: 300 },
-    word: { text: 'CURSOS', width: 3.43 },
+    word: { text: 'HEART', width: 2.95 },
     styles: [
       { size: 'xxl', weight: 'thin' },
       { size: 'xl', weight: 'thin' },

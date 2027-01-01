@@ -7,7 +7,7 @@ import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const yellow = '#ffb92e'
-const raised = '#171512'
+const raised = '#28251e'
 const black = '#0e0d0b'
 const light = '#fef9eb'
 const bright = '#ffd900'

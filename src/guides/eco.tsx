@@ -83,7 +83,7 @@ export const ecoGuide: Guide = {
   // The light colours are measured on the screens of the product. A website only, so no Pantone or CMYK.
   colors: [
     { token: '--eco-primary', light: '#00ab00', dark: green },
-    { token: '--eco-secondary', light: '#0d0d0d', dark: raised },
+    { token: '--eco-secondary', light: black, dark: raised },
     { token: '--eco-tertiary', light, dark: black },
   ],
   /** The greens, the reds of the losses and the grey, all from the screens and the layouts. */

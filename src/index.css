@@ -441,7 +441,7 @@
   --osm-metal-black: #1d1616;
   --osm-tertiary: #120d0d;
   --smartspanner-primary: #ffb92e;
-  --smartspanner-secondary: #171512;
+  --smartspanner-secondary: #28251e;
   --smartspanner-tertiary: #0e0d0b;
   --nebulae-electric-pink: #f02da1;
   --nebulae-deep-black: #131320;
@@ -466,13 +466,13 @@
   --cpr-oxygen-blue: #0285ec;
   --cpr-black: #0a0000;
   --slagen-zonen-primary: #084d9b;
-  --slagen-zonen-secondary: #000e19;
+  --slagen-zonen-secondary: #090c10;
   --slagen-zonen-tertiary: #cccfd1;
   --nebulae-electric-pink: #ec008c;
-  --nebulae-deep-black: #000023;
+  --nebulae-deep-black: #0a0b10;
   --nebulae-tertiary: #ffffff;
   --eco-primary: #00ab00;
-  --eco-secondary: #0d0d0d;
+  --eco-secondary: #090c09;
   --eco-tertiary: #f5f5f5;
 }
 
@@ -2656,6 +2656,12 @@ nav[data-name='Navigation'] {
 .guide-box p:not(.guide-credit) > span:first-child {
   font-weight: 700;
   font-size: calc(1em + 1.33px);
+}
+
+/* Their values. */
+.guide-box p:not(.guide-credit) > span:not(:first-child) {
+  font-size: calc(1em - 2px);
+  line-height: 14px;
 }
 
 .guide-letter {

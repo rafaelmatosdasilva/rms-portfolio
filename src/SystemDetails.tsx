@@ -6,7 +6,7 @@ import DeviceOutline, { deviceOf, type Device } from './DeviceOutline'
 const projects: Record<string, [token: string, value: string][]> = {
   '/eco-economia-online': [['--eco-primary', '#18d818'], ['--eco-secondary', '#0f150f']],
   '/osm-the-art-of-engineering': [['--osm-vital-red', '#ff4747'], ['--osm-metal-black', '#1d1616']],
-  '/smartspanner': [['--smartspanner-primary', '#ffb92e'], ['--smartspanner-secondary', '#171512']],
+  '/smartspanner': [['--smartspanner-primary', '#ffb92e'], ['--smartspanner-secondary', '#28251e']],
   '/nebulae-software': [['--nebulae-electric-pink', '#f02da1'], ['--nebulae-deep-black', '#131320']],
   '/cpr-portuguese-resuscitation-council': [['--cpr-circulation-red', '#ff4747'], ['--cpr-oxygen-blue', '#00a0ff']],
   '/slagen-and-zonen': [['--slagen-zonen-primary', '#5295ff'], ['--slagen-zonen-secondary', '#131820']],
