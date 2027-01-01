@@ -87,7 +87,8 @@ function rows(words: MatrixWords, look: MatrixStyle, paths: Record<string, strin
   probe.remove()
   const heavy = Math.max(1.7, stroke * 1.4)
   const iconSize = (base - heavy) / Math.max(bounds.width, bounds.height) * 48
-  const foundation = (layer: Layer): Shape => ({ layer, x: 0, y: 0, w: base, h: base, r: Math.min(18, look.corner * base / height) })
+  // With the same corner as the components that come out of it.
+  const foundation = (layer: Layer): Shape => ({ layer, x: 0, y: 0, w: base, h: base, r: Math.min(look.corner, base / 2) })
   const start = -edge + inset
   const end = edge - inset
 
