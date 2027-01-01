@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 
 /** A component of the project, drawn after its real screens. `art` gets what the ids in it start with. */
 export type Piece = {
@@ -7,7 +7,8 @@ export type Piece = {
   /** The bounds of the drawing, from which it gets its size. */
   box: [x: number, y: number, width: number, height: number]
 }
-export type PieceSet = { font: string; pieces: Piece[] }
+/** The weights are those of the words and of the large numbers. */
+export type PieceSet = { font: string; weights: [text: number, large: number]; pieces: Piece[] }
 
 /** Every component fills the same room, on 360 by 240. */
 function fit([x, y, width, height]: Piece['box']) {
@@ -16,10 +17,10 @@ function fit([x, y, width, height]: Piece['box']) {
 }
 
 /** Twelve components of a project, four by three. Phones have two columns. */
-export default function Pieces({ set: { font, pieces }, project }: { set: PieceSet; project: string }) {
+export default function Pieces({ set: { font, weights, pieces }, project }: { set: PieceSet; project: string }) {
   const id = `piece${useId().replace(/\W/g, '')}-`
   return (
-    <div className="pieces" role="img" aria-label={`Components of ${project}: ${pieces.map(({ name }) => name).join(', ')}`} style={{ fontFamily: font }}>
+    <div className="pieces" role="img" aria-label={`Components of ${project}: ${pieces.map(({ name }) => name).join(', ')}`} style={{ fontFamily: font, '--text-weight': weights[0], '--large-weight': weights[1] } as CSSProperties}>
       {pieces.map(({ name, art, box }) => (
         <div key={name}>
           <svg viewBox="0 0 360 240"><g transform={fit(box)}>{art(id)}</g></svg>
@@ -29,7 +30,10 @@ export default function Pieces({ set: { font, pieces }, project }: { set: PieceS
   )
 }
 
+/** All the components of all the projects share these three sizes. */
+const sizes = { small: 13, text: 16, large: 40 }
+
 /** Words in a component. */
-export const Words = ({ x, y, size = 14, weight = 500, fill = '#fff', anchor, children }: { x: number; y: number; size?: number; weight?: number; fill?: string; anchor?: 'middle' | 'end'; children: ReactNode }) => (
-  <text x={x} y={y} fontSize={size} fontWeight={weight} fill={fill} textAnchor={anchor}>{children}</text>
+export const Words = ({ x, y, size = 'text', fill = '#fff', anchor, children }: { x: number; y: number; size?: keyof typeof sizes; fill?: string; anchor?: 'middle' | 'end'; children: ReactNode }) => (
+  <text x={x} y={y} fontSize={sizes[size]} style={{ fontWeight: size === 'large' ? 'var(--large-weight)' : 'var(--text-weight)' }} fill={fill} textAnchor={anchor}>{children}</text>
 )

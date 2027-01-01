@@ -36,24 +36,24 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the button that stops the machine', art: () => <>
     <Pill fill={red} />
     <Sign name="stop" color={black} />
-    <Words x={152} y={38} size={17} fill={black} anchor="middle">STOP MACHINE</Words>
+    <Words x={152} y={38} fill={black} anchor="middle">Stop machine</Words>
   </> },
   { name: 'the alarm logs', art: () => <>
-    <rect width="272" height="64" rx="14" fill={raised} />
+    <Pill fill={raised} />
     <Sign name="alarm" />
-    <Words x={70} y={38} size={17} fill={light}>Alarm logs</Words>
+    <Words x={70} y={38} fill={light}>Alarm logs</Words>
     <circle cx="238" cy="32" r="16" fill={red} />
-    <Words x={238} y={37} size={16} fill={black} anchor="middle">2</Words>
+    <Words x={238} y={37} fill={black} anchor="middle">2</Words>
   </> },
   { name: 'the filter test', art: () => <>
     <Pill line={red} />
-    <Words x={136} y={38} size={17} fill={red} anchor="middle">TEST FILTER</Words>
+    <Words x={136} y={38} fill={red} anchor="middle">Test filter</Words>
   </> },
   { name: 'a connected machine', art: () => <>
-    <rect width="272" height="64" rx="14" fill={raised} />
+    <Pill fill={raised} />
     <Sign name="signal" />
-    <Words x={70} y={29} size={17} fill={light}>Veloster A1</Words>
-    <Words x={70} y={49} fill={green}>Connected</Words>
+    <Words x={70} y={29} fill={light}>Veloster A1</Words>
+    <Words x={70} y={49} size="small" fill={green}>Connected</Words>
     {[0, 1, 2, 3].map(bar => <rect key={bar} x={224 + bar * 8} y={38 - bar * 6} width="5" height={6 + bar * 6} rx="1.5" fill={green} />)}
   </> },
   { name: 'the side movement', art: () => <>
@@ -68,24 +68,24 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Pill line={grey} />
     <circle cx="32" cy="32" r="26" fill={red} />
     <Arrow x={33} color={black} />
-    <Words x={160} y={38} size={17} fill={grey} anchor="middle">Slide to start</Words>
+    <Words x={160} y={38} fill={grey} anchor="middle">Slide to start</Words>
   </> },
   { name: 'the tabs of a product', art: () => <>
     <Pill width={112} line={red} />
-    <Words x={56} y={38} size={15} fill={red} anchor="middle">360º view</Words>
-    <Words x={162} y={38} size={15} fill={grey} anchor="middle">Materials</Words>
-    <Words x={246} y={38} size={15} fill={grey} anchor="middle">Parts</Words>
+    <Words x={56} y={38} fill={red} anchor="middle">360º view</Words>
+    <Words x={162} y={38} fill={grey} anchor="middle">Materials</Words>
+    <Words x={248} y={38} fill={grey} anchor="middle">Parts</Words>
   </> },
   { name: 'a warning', art: () => <>
-    <rect width="272" height="64" rx="14" fill={red} />
+    <Pill fill={red} />
     <Sign name="heat" color={black} />
-    <Words x={70} y={29} size={17} fill={black}>High temperature</Words>
-    <Words x={70} y={49} weight={400} fill={black}>Cool down to 50ºC</Words>
+    <Words x={70} y={29} fill={black}>High temperature</Words>
+    <Words x={70} y={49} size="small" fill={black}>Cool down to 50ºC</Words>
   </> },
   { name: 'the speed', art: () => <>
     <Pill width={64} line={grey} />
     <path d="M22 32H42" stroke={light} strokeWidth="2" strokeLinecap="round" />
-    <Text x={136} y={51} size={52} weight={300} fill={light} anchor="middle">43</Text>
+    <Text x={136} y={46} size="large" fill={light} anchor="middle">43</Text>
     <Pill x={208} width={64} fill={red} />
     <path d="M230 32H250M240 22V42" stroke={black} strokeWidth="2" strokeLinecap="round" />
   </> },
@@ -97,16 +97,16 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'manual or automatic', art: () => <>
     <Pill line={grey} />
     <Pill x={136} width={136} fill={red} />
-    <Words x={70} y={38} size={17} fill={light} anchor="middle">Manual</Words>
-    <Words x={204} y={38} size={17} fill={black} anchor="middle">Automatic</Words>
+    <Words x={70} y={38} fill={light} anchor="middle">Manual</Words>
+    <Words x={204} y={38} fill={black} anchor="middle">Automatic</Words>
   </> },
   { name: 'the cutting speed', art: () => <>
-    <Words x={0} y={14} fill={light}>CUTTING SPEED</Words>
-    <Words x={272} y={14} size={15} fill={red} anchor="end">28 m/s</Words>
+    <Words x={0} y={14} fill={light}>Cutting speed</Words>
+    <Words x={272} y={14} fill={red} anchor="end">28 m/s</Words>
     <rect y="40" width="272" height="6" rx="3" fill={raised} />
     <rect y="40" width="170" height="6" rx="3" fill={red} />
     <circle cx="170" cy="43" r="13" fill={light} />
   </> },
 ]
 
-export const osmPieces: PieceSet = { font: "Chevin, 'M PLUS Rounded 1c'", pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const osmPieces: PieceSet = { font: "Chevin, 'M PLUS Rounded 1c'", weights: [500, 300], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }

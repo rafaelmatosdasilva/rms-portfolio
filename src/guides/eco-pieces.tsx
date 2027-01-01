@@ -13,10 +13,10 @@ const Box = ({ x = 0, width = 272, fill = 'none', line }: { x?: number; width?: 
 /** An index of the stock market, with how much it went up or down today. */
 const Index = ({ name, change, down }: { name: string; change: string; down?: boolean }) => (
   <>
-    <Words x={0} y={46} size={34}>{name}</Words>
-    <Box x={150} width={122} fill={down ? red : rise} />
-    <path d={down ? 'M174.400 25V39M169.400 34L174.400 39L179.400 34' : 'M174.400 39V25M169.400 30L174.400 25L179.400 30'} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    <Words x={223} y={39} size={20} anchor="middle">{change}</Words>
+    <Words x={0} y={46} size="large">{name}</Words>
+    <Box x={160} width={112} fill={down ? red : rise} />
+    <path d={down ? 'M184 25V39M179 34L184 39L189 34' : 'M184 39V25M179 30L184 25L189 30'} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <Words x={226} y={38} anchor="middle">{change}</Words>
   </>
 )
 const Tools = ({ names, on, filled }: { names: string[]; on: number; filled?: boolean }) => (
@@ -35,7 +35,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the period of a chart', art: () => <>
     <Box fill={deep} />
     <Box x={181.3} width={45.3} fill={green} />
-    {['1D', '1M', '3M', '6M', '1A', '5A'].map((period, index) => <Words key={period} x={22.7 + index * 45.3} y={38} size={16} fill={index === 4 ? black : light} anchor="middle">{period}</Words>)}
+    {['1D', '1M', '3M', '6M', '1A', '5A'].map((period, index) => <Words key={period} x={22.7 + index * 45.3} y={38} fill={index === 4 ? black : light} anchor="middle">{period}</Words>)}
   </> },
   { name: 'the bar of the app', art: () => <Tools names={['open', 'markets', 'favourites', 'explore', 'profile']} on={3} /> },
   { name: 'an interview to listen to', art: () => <>
@@ -45,28 +45,29 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the best and the worst of the day', art: () => <>
     <Box width={132} fill={deep} line={green} />
-    <Words x={66} y={39} size={19} fill={green} anchor="middle">Melhores</Words>
+    <Words x={66} y={38} fill={green} anchor="middle">Melhores</Words>
     <Box x={140} width={132} fill={wine} line={red} />
-    <Words x={206} y={39} size={19} fill={light} anchor="middle">Piores</Words>
+    <Words x={206} y={38} fill={light} anchor="middle">Piores</Words>
   </> },
   { name: 'a link to read more', art: () => <>
-    <circle cx="32" cy="32" r="30" fill="none" stroke={green} strokeWidth="2" />
-    <path d="M18.5 32H45.5M33.5 20L45.5 32L33.5 44" fill="none" stroke={green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    <Words x={80} y={40} size={26} fill={green}>Ler mais</Words>
+    <Box line={green} />
+    <Words x={18} y={38} fill={green}>Ler mais</Words>
+    <circle cx="236" cy="32" r="15" fill="none" stroke={green} strokeWidth="2" />
+    <path d="M229 32H243M237 26L243 32L237 38" fill="none" stroke={green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </> },
   { name: 'an index that goes down', art: () => <Index name="FTSE" change="4,77%" down /> },
   { name: 'shares and comments', art: () => <>
     <Icon name="share" x={0} y={8} size={48} color={green} />
-    <Words x={56} y={41} size={26}>272</Words>
+    <Words x={56} y={46} size="large">272</Words>
     <Icon name="comment" x={150} y={8} size={48} color={green} />
-    <Words x={206} y={41} size={26}>18</Words>
+    <Words x={206} y={46} size="large">18</Words>
   </> },
   { name: 'an index that goes up', art: () => <Index name="PSI 20" change="0,91%" /> },
   { name: 'a link to copy', art: () => <>
     <Box fill={deep} />
-    <Words x={18} y={39} size={19} weight={400} fill={light}>eco.pt/R9JR6</Words>
+    <Words x={18} y={38} fill={light}>eco.pt/R9JR6</Words>
     <Box x={178} width={94} fill={green} />
-    <Words x={225} y={39} size={19} fill={black} anchor="middle">Copiar</Words>
+    <Words x={225} y={38} fill={black} anchor="middle">Copiar</Words>
   </> },
   { name: 'the line of the market', art: () => <>
     <path d={`M${market}V64H0Z`} fill={green} opacity=".18" />
@@ -76,8 +77,8 @@ const pieces: Omit<Piece, 'box'>[] = [
   { name: 'the topics', art: () => <Tools names={['banknote', 'taxes', 'central-bank', 'gold', 'crypto']} on={0} filled /> },
   { name: 'the most read', art: () => [1, 2, 3, 4, 5].map((place, index) => <g key={place}>
     <circle cx={23 + index * 56.5} cy="32" r="22" fill={index ? 'none' : green} stroke={green} strokeWidth="2" />
-    <Words x={23 + index * 56.5} y={40} size={23} fill={index ? green : black} anchor="middle">{place}</Words>
+    <Words x={23 + index * 56.5} y={38} fill={index ? green : black} anchor="middle">{place}</Words>
   </g>) },
 ]
 
-export const ecoPieces: PieceSet = { font: 'Fira Sans', pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
+export const ecoPieces: PieceSet = { font: 'Fira Sans', weights: [500, 500], pieces: pieces.map(piece => ({ ...piece, box: [0, 0, 272, 64] })) }
