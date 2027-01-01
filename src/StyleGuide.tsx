@@ -235,7 +235,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           ))}
         </div>
         <div className="guide-letter">
-          <div className="guide-box" {...box(main, 'dark')}>
+          <div className="guide-box" style={{ background: third.dark, color: main.dark, '--main': main.dark } as CSSProperties}>
             <Outline outline={type.mosaic.outline} />
             <p className="guide-credit"><span>{title.name} font{title.credit && ' by'}</span>{title.credit && <span>{title.credit}</span>}</p>
           </div>

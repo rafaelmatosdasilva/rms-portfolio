@@ -62,6 +62,20 @@ const pickLarge = (seed: number) => {
   return []
 }
 
+/** The characters in the first column, which is next to the outline of the letter. */
+const firstColumn = (large: number[], count: number) => {
+  const taken = new Set<number>()
+  const first = new Set<number>()
+  for (let index = 0; index < count; index++) {
+    const shape = large.includes(index) ? [0, 1, columns, columns + 1] : [0]
+    let cell = 0
+    while (shape.some(step => taken.has(cell + step)) || (shape.length > 1 && cell % columns === columns - 1)) cell++
+    shape.forEach(step => taken.add(cell + step))
+    if (cell % columns === 0) first.add(index)
+  }
+  return first
+}
+
 const pickCharacters = (seed: number, brand: string, count: number) => {
   const shuffle = (list: string[], turn: number) => list.map((character, index) => ({ character, place: noise(index, seed + turn) })).sort((a, b) => a.place - b.place).map(({ character }) => character)
   const letters = [...new Set(brand)]
@@ -73,12 +87,14 @@ const pickCharacters = (seed: number, brand: string, count: number) => {
 export function Characters({ mosaic: { brand, seed, weights: [first, second] } }: { mosaic: Mosaic }) {
   const large = pickLarge(seed)
   const count = cells - 3 * large.length
+  const beside = firstColumn(large, count)
   return (
     <div className="mosaic-characters" aria-hidden>
       {pickCharacters(seed, brand, count).map((character, index) => {
         const tone = noise(index, seed + 7)
-        const kind = brand.includes(character) ? 'main' : tone > .93 ? 'light' : tone > .6 ? 'tint' : tone < .3 ? 'low' : undefined
-        return <span key={character} data-kind={kind} data-large={large.includes(index) ? '' : undefined} style={{ fontWeight: /[A-Z0-9]/.test(character) ? first : second, '--tone': tone > .8 ? '15%' : '7%' } as CSSProperties}>{character}</span>
+        // The box of the outline is dark, so the ones that touch it are always lighter.
+        const kind = brand.includes(character) ? 'main' : tone > .93 ? 'light' : tone > .6 || beside.has(index) ? 'tint' : tone < .3 ? 'low' : undefined
+        return <span key={character} data-kind={kind} data-large={large.includes(index) ? '' : undefined} style={{ fontWeight: /[A-Z0-9]/.test(character) ? first : second, '--tone': tone > .8 || (beside.has(index) && tone < .3) ? '15%' : '7%' } as CSSProperties}>{character}</span>
       })}
     </div>
   )

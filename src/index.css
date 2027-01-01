@@ -2591,6 +2591,8 @@ nav[data-name='Navigation'] {
   scale: .9;
 }
 
+.guide-letter .guide-credit { color: #ffffffb8; }
+
 .mosaic-letter rect {
   fill: var(--main);
 }
