@@ -344,7 +344,7 @@ function LinksMobile1() {
 function ImgMobile() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I172:163266;52:173446">
-      <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I172:163266;52:172372">
+      <div className="h-[495.08px] opacity-92 relative shrink-0 w-[880.15px]" data-name="Img" data-node-id="I172:163266;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
     </div>
@@ -416,7 +416,7 @@ function LinksMobile2() {
 function ImgMobile1() {
   return (
     <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I396:15236;52:173446">
-      <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I396:15236;52:172372">
+      <div className="h-[495.08px] opacity-92 relative shrink-0 w-[880.15px]" data-name="Img" data-node-id="I396:15236;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
