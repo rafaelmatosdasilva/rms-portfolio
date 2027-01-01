@@ -1,4 +1,5 @@
-import { cloneElement, type CSSProperties, type ReactElement } from 'react'
+import { cloneElement, useRef, type CSSProperties, type ReactElement } from 'react'
+import { useOffscreen } from './offscreen'
 
 type Tile = readonly [x: number, y: number, width: number, height: number]
 
@@ -44,9 +45,11 @@ type ImageElement = ReactElement<{ alt?: string; className?: string; style?: CSS
  */
 export default function AnimatedGrid({ grid, children }: { grid: keyof typeof grids; children: ImageElement }) {
   const { hover, tiles } = grids[grid]
+  const frame = useRef<HTMLDivElement>(null)
+  useOffscreen(frame)
 
   return (
-    <div role="img" aria-label={children.props.alt} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ containerType: 'size' }}>
+    <div ref={frame} role="img" aria-label={children.props.alt} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ containerType: 'size' }}>
       <div className="absolute left-1/2 top-1/2" style={{ width: 'max(100cqw, 177.7778cqh)', aspectRatio: '16 / 9', translate: '-50% -50%' }}>
         {withOverflow(tiles).map(({ x, y, w, h, top }) => (
           <div key={`${x}-${top}`} data-grid-tile={hover[Math.round((x + w - 462) / 486)]} className="absolute overflow-hidden" style={{ left: percent(x, width), top: percent(top, height), width: percent(w, width), height: percent(h, height), '--column': Math.round(x / 486), borderRadius: `${percent(radius, w)} / ${percent(radius, h)}` } as CSSProperties}>

@@ -167,8 +167,9 @@
     z-index: 3;
   }
 
-  /* The header text sits on top of this video, so its own text is blurred. */
-  [data-name='Video Background'] video {
+  /* The header text sits on top of this video, so its own text is blurred. The optimized file and the
+     poster are blurred already, because blurring every frame here makes scrolling heavy. */
+  [data-name='Video Background'] video[src]:not([src*='/optimized/']) {
     filter: blur(3px);
   }
 
@@ -307,6 +308,11 @@
 
       a[data-name='Case Study Card'] [data-grid-tile='down'] {
         animation-direction: reverse;
+      }
+
+      /* Only the grids near the screen move (see offscreen.ts). */
+      a[data-name='Case Study Card'] [data-offscreen] [data-grid-tile] {
+        animation-name: none;
       }
 
       /* Project headers start still, so the grid lands in place when a project opens. The columns keep
@@ -1195,6 +1201,11 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .home-header[data-portrait-color] {
   animation: none;
+}
+
+/* Away from the screen the colour waits (see offscreen.ts). */
+.home-header[data-offscreen] {
+  animation-play-state: paused;
 }
 
 /* On phones the header takes 85% of the screen, with the first project showing below. */

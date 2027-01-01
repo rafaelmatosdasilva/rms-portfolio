@@ -1,6 +1,7 @@
 import ButtonArrow from './ButtonArrow'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Highlight from './Highlight'
+import { useOffscreen } from './offscreen'
 import { homepagePortrait, homepagePortraitSet, homepagePortraitSizes } from '../homepage-images'
 
 /** Colour tokens from index.css. The first variant keeps the colours changing by themselves. */
@@ -72,6 +73,7 @@ export default function HomeHeader() {
   const colorBefore = useRef('')
   const [variant, setVariant] = useState(0)
   const color = variants[variant]
+  useOffscreen(header)
 
   useEffect(() => {
     const element = header.current
