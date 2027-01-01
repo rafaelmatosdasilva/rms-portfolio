@@ -88,7 +88,7 @@ export const ecoGuide: Guide = {
     mosaic,
     sizes: { xxl: 72, xl: 56, l: 34, m: 26, s: 18 },
     weights: { regular: 400, medium: 500 },
-    word: { text: 'Mercados', width: 4.21 },
+    word: { text: 'Markets', width: 3.51 },
     styles: [
       { size: 'xxl', weight: 'medium' },
       { size: 'xl', weight: 'medium' },

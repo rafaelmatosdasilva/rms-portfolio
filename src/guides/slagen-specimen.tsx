@@ -55,6 +55,6 @@ const letter = (starts: string[], [x, y]: [number, number], scale: number) => (
 export const posters = {
   n: letter(['M1460.5 690'], [1424, 606], 5.2),
   a: letter(['M905.8 483.8', 'M895.5 405'], [902, 384], 5.4),
-  z: letter(['M756.8 690.6'], [690, 612], 5.2),
+  z: letter(['M756.8 690.6'], [685.4, 612], 5.6),
   corner: letter(['M1459.9 483.1'], [1372, 360], 5),
 }

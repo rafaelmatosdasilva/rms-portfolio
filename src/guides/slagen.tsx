@@ -95,7 +95,7 @@ export const slagenGuide: Guide = {
     mosaic,
     sizes: { xxl: 88, xl: 60, l: 40, m: 24, s: 18 },
     weights: { light: 300, medium: 500 },
-    word: { text: 'CANDY', width: 3.2 },
+    word: { text: 'TAILOR', width: 3.27 },
     styles: [
       { size: 'xxl', weight: 'light' },
       { size: 'xl', weight: 'light' },
