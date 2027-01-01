@@ -97,6 +97,7 @@ export const smartspannerGuide: Guide = {
     ],
   },
   icon: 'tasks',
+  iconSize: 33.6,
   iconLines: { squares: 2, x: [0], y: [-13], circles: [[0, 2, 11]] },
   iconBackground: black,
   iconColor: yellow,

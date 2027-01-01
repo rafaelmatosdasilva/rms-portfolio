@@ -100,6 +100,7 @@ export const cprGuide: Guide = {
     ],
   },
   icon: 'member',
+  iconSize: 36,
   iconLines: { squares: 1, x: [-6, -2, 2, 6], y: [-7, -4, 7], circles: [] },
   iconBackground: black,
   iconColor: red,

@@ -96,6 +96,7 @@ export const ecoGuide: Guide = {
     ],
   },
   icon: 'comment',
+  iconSize: 39,
   iconLines: { squares: 1, x: [0], y: [-1], circles: [[0, -1, 6.5]] },
   iconBackground: black,
   iconColor: green,

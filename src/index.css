@@ -3084,14 +3084,14 @@ nav[data-name='Navigation'] {
 
 @media (max-width: 819px) {
   .reels {
-    --unit: .82px;
+    --unit: .21vw;
     grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
 
   /* Three whole stops, as they are square and a quarter of the screen wide. */
   .reels-strip { height: 75vw; }
-  .reel b { font-size: 38px; }
+  .reel b { font-size: 9.8vw; }
 
   .reels-sheet {
     grid-template: none / repeat(2, minmax(0, 1fr));
@@ -3099,19 +3099,13 @@ nav[data-name='Navigation'] {
   }
 
   .reel-tile[data-look='card large'] {
-    --unit: .74px;
+    --unit: .19vw;
     grid-row: span 3;
   }
 
   /* Two fewer, so that the sheet still fits a screen. */
   .reel-tile:nth-child(n + 8) { display: none; }
-  .reel-list { --unit: .7px; }
-}
-
-@media (min-width: 600px) and (max-width: 819px) {
-  .reels { --unit: 1.3px; }
-  .reel-tile[data-look='card large'] { --unit: 1.4px; }
-  .reel-list { --unit: 1.2px; }
+  .reel-list { --unit: .165vw; }
 }
 
 /* The components on one background. On the left the most telling one, the corners and the shadows, and next to them the small ones. */

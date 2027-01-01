@@ -104,6 +104,7 @@ export const nebulaeGuide: Guide = {
     ],
   },
   icon: 'symbol',
+  iconSize: 38.4,
   iconLines: { squares: 1, x: [], y: [], circles: [[0, 0, 1.22], [0, 0, 4.6]] },
   iconBackground: black,
   iconColor: magenta,

@@ -45,6 +45,8 @@ export type Guide = {
   iconLines: { squares: 1 | 2; x: number[]; y: number[]; circles: [number, number, number][] }
   /** The icon that is drawn large, over its construction. */
   icon: string
+  /** Its longest side with the line, on the 48px grid. Every project scales its icon from this to the same size. */
+  iconSize: number
   /** The line around every icon, if there is one. */
   ring?: string
   /** The colour behind the icons. */
@@ -100,9 +102,8 @@ function contrast(a: string, b: string) {
   return (high + .05) / (low + .05)
 }
 
-/** How large the icon is over its construction, where 1 fills the frame. Its grid and its callouts follow. */
-const drawn = .9
-const shrink = (value: number) => 24 + (value - 24) * drawn
+/** The longest side of the icon over its construction, the same on every project. Its grid and its callouts follow. */
+const drawnSize = 34
 
 /** From the circle around a detail, slanted to the height of the label and then level to where that starts. */
 const reach = 2.4
@@ -186,9 +187,11 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, matrix, components: { corners, shadows, kit }, layouts } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, matrix, components: { corners, shadows, kit }, layouts } = guide
   const { title, text } = type
   const { traits } = guide
+  const drawn = drawnSize / iconSize
+  const shrink = (value: number) => 24 + (value - 24) * drawn
   const point = ([x, y]: [number, number]): [number, number] => [shrink(x), shrink(y)]
   const detail = ({ at, to }: Detail): Detail => ({ at: point(at), to: point(to) })
   const callouts = { stroke: { ...guide.callouts.stroke, at: guide.callouts.stroke.at.map(point) }, ends: detail(guide.callouts.ends), corners: guide.callouts.corners && detail(guide.callouts.corners) }
@@ -199,7 +202,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const { neutral = third.light } = guide
   const square = strokeWidth[traits.stroke] * drawn / iconLines.squares
   /** A stroke of one square has its middle in the middle of a square, and one of two squares has it on a line. */
-  const squares = 2 * Math.round(24 / square) + iconLines.squares % 2
+  const odd = iconLines.squares % 2
+  const squares = 2 * Math.round((48 / square - odd) / 2) + odd
   const half = iconLines.squares / 2
   const start = 24 - squares * square / 2
   const end = 48 - start

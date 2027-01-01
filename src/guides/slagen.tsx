@@ -103,6 +103,7 @@ export const slagenGuide: Guide = {
     ],
   },
   icon: 'fitting',
+  iconSize: 36,
   iconLines: { squares: 1, x: [-4, 4], y: [-5, 7], circles: [[-4, -5, 2], [4, -5, 2]] },
   iconBackground: black,
   iconColor: blue,
