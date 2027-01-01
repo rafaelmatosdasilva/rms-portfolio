@@ -6,6 +6,7 @@ import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { State } from '../StateCard'
 import type { Guide } from '../StyleGuide'
+import { osmIcons } from './osm-icons'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const red = '#ff4747'
@@ -51,7 +52,6 @@ const icons = [
   { name: 'signal', path: 'M14.5 21.5a13.5 13.5 0 0 1 19 0M18.5 26a8 8 0 0 1 11 0M24 31h.01', signal: true },
   { name: 'stop', path: 'M18.5 29.5v-4.5a5.5 5.5 0 0 1 11 0v4.5M15.5 32h17M24 13.5v2.5M14.5 17.5l2 2M33.5 17.5l-2 2', signal: true },
   { name: 'filter', path: 'M22 17H33L26 25V32L22 30V25L15 17H18', signal: true },
-  { name: 'drilling', path: 'M20.5 25.5V13.5H27.5V25.5L24 29L20.5 25.5M18 16.5L30 20M18 22L30 25.5M13 28H17.5L24 35L30.5 28H35' },
 ]
 
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
@@ -121,6 +121,7 @@ export const osmGuide: Guide = {
   traits: { stroke: 'thin', ends: 'round', corners: 'round' },
   callouts: { stroke: { is: 'open', at: [[32.29, 6.35], [40.88, 14.24]] }, ends: { at: [24, 12], to: [12.6, 1.8] }, corners: { at: [24, 36], to: [33.6, 45] } },
   icons,
+  gridIcons: osmIcons,
   reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
   specimen: { states },
   textures: {

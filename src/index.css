@@ -3073,6 +3073,12 @@ nav[data-name='Navigation'] {
   margin-inline: auto;
 }
 
+.guide-icons .guide-solid {
+  fill: currentColor;
+  fill-rule: evenodd;
+  stroke: none;
+}
+
 /* The icons stand alone. Screen readers still get their names. */
 .guide-icons span {
   position: absolute;
