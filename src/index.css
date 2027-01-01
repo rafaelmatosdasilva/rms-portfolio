@@ -2621,7 +2621,7 @@ nav[data-name='Navigation'] {
   margin-bottom: auto;
   padding-bottom: 12px;
   font-weight: 700;
-  font-size: clamp(14px, 1.12vw, 18px);
+  font-size: calc(clamp(14px, 1.12vw, 18px) - 2px);
   line-height: 24px;
   white-space: nowrap;
 }
@@ -2656,12 +2656,6 @@ nav[data-name='Navigation'] {
 .guide-box p:not(.guide-credit) > span:first-child {
   font-weight: 700;
   font-size: calc(1em + 1.33px);
-}
-
-/* Their values. */
-.guide-box p:not(.guide-credit) > span:not(:first-child) {
-  font-size: calc(1em - 2px);
-  line-height: 14px;
 }
 
 .guide-letter {
