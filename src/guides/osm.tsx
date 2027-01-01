@@ -1,4 +1,3 @@
-import { badge, button, connection, dial, field, moment, nav, number, row, scale, stepper, tabs } from '../matrix-parts'
 import { Dial } from '../AtomReels'
 import { Temperature } from '../BusinessKit'
 import { card, turned } from './osm-textures'
@@ -7,6 +6,7 @@ import type { Kit } from '../ComponentKit'
 import type { State } from '../StateCard'
 import type { Guide } from '../StyleGuide'
 import { drilling, osmIcons } from './osm-icons'
+import { osmPieces } from './osm-pieces'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const red = '#ff4747'
@@ -134,12 +134,7 @@ export const osmGuide: Guide = {
       '/assets/textures/osm-badge.webp',
     ],
   },
-  matrix: [
-    tabs('Manual', 'Automatic'), stepper('43'), moment('Spyder launch', ['2012', '2016']),
-    badge('manual', 'Manual control'), nav('manual', 'statistics', 'discovery', 'alarm'), connection('manual', 'Veloster A1', 'Connected', '#00be00'),
-    button('TEST FILTER'), scale(heat, 4), dial('43', .68),
-    number('130ºC'), row('Session', '17:43'), field('Catalog'),
-  ],
+  matrix: osmPieces,
   components: {
     corners: [{ name: 'corner-card', radius: '20px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-alert', shadow: '0 14px 28px #000000b3' }],
