@@ -992,9 +992,15 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* The loading animation of the ECO logo. */
 .loading-logo {
   fill: none;
-  stroke: var(--eco-primary);
   stroke-width: 33px;
   stroke-linecap: round;
+}
+
+.loading-logo > :is(circle, path) { stroke: var(--eco-primary); }
+
+.loading-echoes circle {
+  stroke-width: var(--line);
+  vector-effect: non-scaling-stroke;
 }
 
 .loading-logo path {
@@ -3421,11 +3427,6 @@ nav[data-name='Navigation'] {
 /* The page layouts of ECO open its section, before the sheet. */
 .guide-layouts {
   padding: clamp(16px, 2vw, 40px) max(var(--site-margin), 5vw) clamp(48px, 6vw, 112px);
-}
-
-.guide-closing {
-  grid-column: 1 / -1;
-  padding: 0;
 }
 
 .guide-components > .kit {

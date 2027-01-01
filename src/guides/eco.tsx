@@ -1,5 +1,4 @@
 import { BarChart } from '../BusinessKit'
-import LoadingLogo from '../LoadingLogo'
 import { icons } from './eco-icons'
 import { ecoPieces } from './eco-pieces'
 import { echoes, specimen } from './eco-specimen'
@@ -106,5 +105,4 @@ export const ecoGuide: Guide = {
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-tip', shadow: '0 14px 28px #000000b3' }],
     kit,
   },
-  closing: <LoadingLogo label="Logo loading animation" className="w-full opacity-88" />,
 }

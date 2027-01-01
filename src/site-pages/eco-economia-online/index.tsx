@@ -5,6 +5,7 @@ import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
+import LoadingLogo from "../../LoadingLogo";
 import ModularLayouts from "../../ModularLayouts";
 import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
@@ -299,6 +300,9 @@ function VideoMobile() {
 function Frame12Mobile() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6213">
+      <div className="aspect-[1440/726] max-[719px]:aspect-square relative shrink-0 w-full" data-name="Img">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
       <div className="aspect-[360/360] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95960">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -971,6 +975,9 @@ function LinksTablet() {
 function Frame12Tablet() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6212">
+      <div className="aspect-[1440/726] max-[719px]:aspect-square relative shrink-0 w-full" data-name="Img">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
       <div className="aspect-[768/768] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95959">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -1660,6 +1667,9 @@ function VideoLaptop() {
 function Frame12Laptop() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6214">
+      <div className="aspect-[1440/726] max-[719px]:aspect-square relative shrink-0 w-full" data-name="Img">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
       <div className="aspect-[1140/1140] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95958">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
@@ -2340,6 +2350,9 @@ function VideoDesktop() {
 function Frame12Desktop() {
   return (
     <div className="bg-[#0f150f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="315:6215">
+      <div className="aspect-[1440/726] max-[719px]:aspect-square relative shrink-0 w-full" data-name="Img">
+        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      </div>
       <div className="aspect-[1680/1680] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95957">
         <img alt="Four mobile screens with news articles and data analytics in a sleek, vibrant design." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg5} />
       </div>
