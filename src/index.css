@@ -2578,6 +2578,8 @@ nav[data-name='Navigation'] {
    Every box is a whole number of cells, the squares behind the characters, and a secondary colour is as wide as two of them. */
 .guide-identity {
   --cell: calc(100vw / 32);
+  /* Half of the space on both sides of a box. */
+  --inset: var(--site-margin);
 
   grid-column: 1 / -1;
   display: grid;
@@ -2629,7 +2631,8 @@ nav[data-name='Navigation'] {
   grid-template: 1fr 1fr / minmax(0, 1fr);
 }
 
-/* Mode Light fills the whole box of a colour, and Mode Dark is set into its bottom right corner. So the texts of both stand on the
+/* Mode Light fills the whole box of a colour, and Mode Dark is set into its bottom right corner, or the left one for the second
+   colour, so the steps alternate. So the texts of both stand on the
    same line. The main colour runs on into the box of the letter. */
 .guide-main,
 .guide-pairs > div {
@@ -2642,6 +2645,17 @@ nav[data-name='Navigation'] {
   & > .guide-box:last-child { grid-area: 2 / 2; }
   /* Long values of Mode Light go on to a new line before they reach Mode Dark. */
   & > .guide-box:first-child p { max-width: calc(50% - 10px); }
+}
+
+.guide-pairs > :first-child {
+  & > .guide-box:last-child { grid-area: 2 / 1; }
+  & > .guide-box:first-child p { margin-left: calc(50% + var(--inset)); }
+}
+
+/* The names of the modes. */
+.guide-box p:not(.guide-credit) > span:first-child {
+  font-weight: 700;
+  font-size: calc(1em + 1.33px);
 }
 
 .guide-letter {
@@ -2754,6 +2768,8 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 1279px) {
+  .guide-identity { --inset: 24px; }
+
   .guide-box {
     padding-inline: 24px;
   }
@@ -2794,6 +2810,7 @@ nav[data-name='Navigation'] {
 /* Tablets: the letter with its characters and the text styles each take the whole width. */
 @media (max-width: 959px) {
   .guide-identity {
+    --inset: 16px;
     --cell: calc(100vw / 16);
 
     grid-template-rows: max(5 * var(--cell), 272px) calc(var(--cell) / 2) calc(7 * var(--cell)) minmax(calc(7.5 * var(--cell)), auto);
@@ -2826,6 +2843,7 @@ nav[data-name='Navigation'] {
 
 @media (max-width: 719px) {
   .guide-identity {
+    --inset: calc((var(--site-margin) + 8px) / 2);
     --cell: calc(100vw / 8);
 
     /* The secondary colours follow the main ones, away from the icons. */
