@@ -2760,7 +2760,7 @@ nav[data-name='Navigation'] {
     /* The 13 rows of the typography are 128px higher together. */
     --row: calc(var(--cell) + 128px / 13);
 
-    grid-template-rows: calc(7 * var(--cell) + 64px) var(--row) calc(12 * var(--row));
+    grid-template-rows: calc(7 * var(--cell) + 104px) var(--row) calc(12 * var(--row));
   }
 
   .mosaic-characters {
