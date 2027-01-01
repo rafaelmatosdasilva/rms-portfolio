@@ -1,6 +1,6 @@
 import { button, chart, headline, link, nav, player, ranges, reactions, row, search, share, topic } from '../matrix-parts'
 import { BarChart } from '../BusinessKit'
-import ModularLayouts from '../ModularLayouts'
+import LoadingLogo from '../LoadingLogo'
 import { echoes, specimen } from './eco-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
@@ -121,5 +121,5 @@ export const ecoGuide: Guide = {
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-card', shadow: '0 2px 8px #00000080' }, { name: 'shadow-tip', shadow: '0 14px 28px #000000b3' }],
     kit,
   },
-  layouts: <ModularLayouts label="Ten page layouts of the same blocks, large and small, for articles, lists, charts, topics and ads." />,
+  closing: <LoadingLogo label="Logo loading animation" className="w-full opacity-88" />,
 }

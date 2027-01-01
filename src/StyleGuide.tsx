@@ -86,8 +86,8 @@ export type Guide = {
     /** The small ones, which are the same on every project and dressed by its kit. */
     kit: Kit
   }
-  /** The page layouts of the project, when it has a system for them. They close the sheet. */
-  layouts?: ReactNode
+  /** What closes the sheet, if there is anything after the components. */
+  closing?: ReactNode
 }
 
 /** The choices behind a set of icons, each drawn on 48 by 32. */
@@ -220,7 +220,7 @@ function useFit() {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, specimen, textures, matrix, components: { corners, kit }, layouts } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, specimen, textures, matrix, components: { corners, kit }, closing } = guide
   const { title, text } = type
   const { traits } = guide
   const drawn = drawnSize / iconSize
@@ -362,7 +362,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       {'states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />}
 
 
-      {layouts && <div className="guide-tile guide-layouts" style={{ background: iconBackground }}>{layouts}</div>}
+      {closing && <div className="guide-tile guide-closing" style={{ background: iconBackground }}>{closing}</div>}
     </div>
   )
 }

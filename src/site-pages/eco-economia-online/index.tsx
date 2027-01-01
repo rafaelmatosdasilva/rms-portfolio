@@ -5,7 +5,7 @@ import CountUp from "../../CountUp";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
 import AnimatedGrid from '../../AnimatedGrid';
-import LoadingLogo from "../../LoadingLogo";
+import ModularLayouts from "../../ModularLayouts";
 import PartnerCredits from "../../PartnerCredits";
 import PortfolioVideo from "../../PortfolioVideo";
 import ProjectMarquee, { MarqueeRow } from "../../ProjectMarquee";
@@ -252,8 +252,8 @@ function ArquitectureMobile() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1440/726] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95954">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      <div className="guide-layouts w-full" data-name="Img" data-node-id="51:95954">
+        <ModularLayouts label="Ten page layouts of the same blocks, large and small, for articles, lists, charts, topics and ads." />
       </div>
       <StyleGuide guide={ecoGuide} />
     </section>
@@ -943,8 +943,8 @@ function ArquitectureTablet() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1440/726] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95953">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      <div className="guide-layouts w-full" data-name="Img" data-node-id="51:95953">
+        <ModularLayouts label="Ten page layouts of the same blocks, large and small, for articles, lists, charts, topics and ads." />
       </div>
       <StyleGuide guide={ecoGuide} />
     </section>
@@ -1614,8 +1614,8 @@ function ArquitectureLaptop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1440/726] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95952">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      <div className="guide-layouts w-full" data-name="Img" data-node-id="51:95952">
+        <ModularLayouts label="Ten page layouts of the same blocks, large and small, for articles, lists, charts, topics and ads." />
       </div>
       <StyleGuide guide={ecoGuide} />
     </section>
@@ -2294,8 +2294,8 @@ function ArquitectureDesktop() {
           </div>
         </div>
       </div>
-      <div className="aspect-[1440/726] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="51:95951">
-        <LoadingLogo label="Logo loading animation" className="absolute inset-0 size-full" />
+      <div className="guide-layouts w-full" data-name="Img" data-node-id="51:95951">
+        <ModularLayouts label="Ten page layouts of the same blocks, large and small, for articles, lists, charts, topics and ads." />
       </div>
       <StyleGuide guide={ecoGuide} />
     </section>
