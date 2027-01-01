@@ -1797,10 +1797,10 @@ nav[data-name='Navigation'] {
 
 /* The space below every ruler, up to what comes next on the page. */
 :root {
-  --ruler-end: 64px;
+  --ruler-end: 48px;
 
   @media (min-width: 720px) {
-    --ruler-end: 112px;
+    --ruler-end: clamp(64px, 5.6vw, 112px);
   }
 }
 
@@ -2395,7 +2395,8 @@ nav[data-name='Navigation'] {
 
   grid-column: 1 / -1;
   display: grid;
-  grid-template: 'main pairs' calc(7 * var(--cell) + 64px) 'letter scale' calc(11 * var(--cell)) 'others others' calc(2 * var(--cell)) / minmax(0, 1fr) minmax(0, 1fr);
+  /* 18 cells, so all of it is as tall as one of the images that follow. */
+  grid-template: 'main pairs' calc(8 * var(--cell)) 'letter scale' calc(9 * var(--cell)) 'others others' var(--cell) / minmax(0, 1fr) minmax(0, 1fr);
   padding: 0;
 
   &[data-arrangement='right'] { grid-template-areas: 'pairs main' 'scale letter' 'others others'; }
@@ -2455,7 +2456,7 @@ nav[data-name='Navigation'] {
 }
 
 .guide-pairs > div {
-  grid-template-rows: calc(4 * var(--cell) + 32px) calc(3 * var(--cell) + 32px);
+  grid-template-rows: calc(5 * var(--cell)) calc(3 * var(--cell));
   min-width: 0;
 }
 
@@ -2494,8 +2495,11 @@ nav[data-name='Navigation'] {
 
 .mosaic-characters {
   display: grid;
-  grid-template: repeat(11, var(--cell)) / repeat(4, minmax(0, 1fr));
+  /* Smaller screens show fewer of the rows. */
+  grid-template: repeat(9, var(--cell)) / repeat(4, minmax(0, 1fr));
   grid-auto-flow: dense;
+  height: calc(var(--rows, 9) * var(--cell));
+  overflow: clip;
   flex: none;
   width: calc(4 * var(--cell));
   font-size: 1.35vw;
@@ -2522,8 +2526,10 @@ nav[data-name='Navigation'] {
 /* The text styles. One word in the largest, and below it two letters in each of the others, in proportion to the word. */
 .guide-scale {
   --wide: 50vw;
+  /* The largest the word gets, as a part of that. */
+  --largest: .145;
   --side: var(--site-margin);
-  --word: calc(min(calc((var(--wide) - 2 * var(--side)) / var(--length)), calc(var(--wide) * .2)) * var(--fit, 1));
+  --word: calc(min(calc((var(--wide) - 2 * var(--side)) / var(--length)), calc(var(--wide) * var(--largest))) * var(--fit, 1));
 
   display: flex;
   flex-direction: column;
@@ -2581,12 +2587,20 @@ nav[data-name='Navigation'] {
   }
 }
 
+@media (max-width: 1139px) {
+  .guide-scale {
+    --largest: .115;
+
+    padding-block: 20px;
+  }
+}
+
 /* Tablets: the letter with its characters and the text styles each take the whole width. */
 @media (max-width: 959px) {
   .guide-identity {
     --cell: calc(100vw / 16);
 
-    grid-template-rows: auto calc(10 * var(--cell)) calc(10 * var(--cell)) var(--cell);
+    grid-template-rows: max(5 * var(--cell), 240px) calc(7 * var(--cell)) calc(6.5 * var(--cell)) calc(var(--cell) / 2);
     grid-template-areas: 'main pairs' 'letter letter' 'scale scale' 'others others';
   }
 
@@ -2594,30 +2608,29 @@ nav[data-name='Navigation'] {
     grid-template-areas: 'pairs main' 'letter letter' 'scale scale' 'others others';
   }
 
-  .guide-pairs {
-    grid-template-columns: 1fr;
-  }
-
   .guide-pairs > div {
-    grid-template-rows: auto auto;
+    grid-template-rows: 5fr 3fr;
   }
 
-  .guide-pairs .guide-box {
-    min-height: 104px;
-    padding-block: calc(clamp(16px, 1.7vw, 32px) + 8px);
+  .guide-box {
+    padding-inline: 16px;
+  }
+
+  /* A long name goes on after the name of the project. */
+  .guide-box b {
+    line-height: 20px;
+    white-space: normal;
   }
 
   .mosaic-characters {
-    grid-template-rows: repeat(10, var(--cell));
-    font-size: 2.2vw;
-  }
+    --rows: 7;
 
-  .mosaic-characters > [data-extra] {
-    display: none;
+    font-size: 2.2vw;
   }
 
   .guide-scale {
     --wide: 100vw;
+    --largest: .085;
 
     padding-block: 32px;
   }
@@ -2628,7 +2641,7 @@ nav[data-name='Navigation'] {
     --cell: calc(100vw / 8);
 
     /* The secondary colours follow the main ones, away from the icons. */
-    grid-template: 'main' auto 'letter' auto 'pairs' auto 'others' var(--cell) 'scale' auto / minmax(0, 1fr) !important;
+    grid-template: 'main' auto 'letter' auto 'pairs' auto 'others' calc(var(--cell) / 2) 'scale' auto / minmax(0, 1fr) !important;
   }
 
   .guide-box {
@@ -2648,12 +2661,16 @@ nav[data-name='Navigation'] {
   }
 
   .guide-main {
-    grid-template-rows: calc(2 * var(--cell)) calc(3 * var(--cell));
+    /* As tall as an image. */
+    grid-template-rows: calc(2 * var(--cell)) calc(2.5 * var(--cell));
   }
 
-  /* 40px more for each of the two colours below the typeface. */
+  .guide-pairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .guide-pairs > div {
-    grid-template-rows: calc(2 * var(--cell) + 20px) calc(2 * var(--cell) + 20px);
+    grid-template-rows: repeat(2, max(1.75 * var(--cell), 78px));
   }
 
   :is(.guide-main, .guide-pairs > div) > .guide-box:first-child {
@@ -2667,7 +2684,7 @@ nav[data-name='Navigation'] {
   .guide-main .guide-box,
   .guide-pairs .guide-box {
     min-height: 0;
-    padding-block: 20px;
+    padding-block: 18px;
     padding-right: 8px;
   }
 
@@ -2676,14 +2693,12 @@ nav[data-name='Navigation'] {
   }
 
   .guide-letter {
-    flex-direction: column;
+    height: calc(5 * var(--cell));
   }
 
   .guide-letter > .guide-box {
-    flex: none;
-    height: calc(6 * var(--cell) + 48px);
-    gap: calc(1vw + 24px);
-    padding-top: 40px;
+    gap: 16px;
+    padding-top: 24px;
   }
 
   .guide-foot > div {
@@ -2695,17 +2710,18 @@ nav[data-name='Navigation'] {
   }
 
   .mosaic-characters {
-    grid-template: repeat(5, var(--cell)) / repeat(8, minmax(0, 1fr));
-    width: 100%;
+    --rows: 5;
+
     font-size: 4.4vw;
   }
 
   .guide-scale {
     --wide: 100vw;
+    --largest: .17;
     --side: var(--site-margin);
 
-    gap: 40px;
-    padding-block: 40px;
+    gap: 24px;
+    padding-block: 32px;
   }
 
   /* The word above has the part of the name that they share. */
@@ -2734,7 +2750,7 @@ nav[data-name='Navigation'] {
 .guide-iconography {
   grid-column: 1 / -1;
   display: grid;
-  --size: calc(5.6vw - 8px);
+  --size: calc(5vw - 6px);
   --side: max(var(--site-margin), 7.5vw);
   --between: calc(7vw - 32px);
   /* The width of the construction. */
@@ -2744,6 +2760,8 @@ nav[data-name='Navigation'] {
   --more: 0px;
 
   @media (min-width: 1280px) {
+    --size: calc(4.2vw - 4px);
+    --side: 18vw;
     --column: calc((100vw - 2 * var(--side) - var(--between)) * 5 / 12 + 40px);
     --more: 64px;
   }
@@ -3156,7 +3174,7 @@ nav[data-name='Navigation'] {
   padding: 0;
 }
 
-.guide-matrix-view { height: min(48.4vw, 696px); }
+.guide-matrix-view { height: min(42vw, 604px); }
 
 .guide-matrix-view svg {
   display: block;
@@ -3181,11 +3199,11 @@ nav[data-name='Navigation'] {
 }
 
 @media (max-width: 999px) {
-  .guide-matrix-view { height: 62.5vw; }
+  .guide-matrix-view { height: 54vw; }
 }
 
 @media (max-width: 719px) {
-  .guide-matrix-view { height: 126.4vw; }
+  .guide-matrix-view { height: 106vw; }
 }
 
 /* With a component of its own, the icons, the matrix and that component share one background. Then the space between each of them is the
@@ -3202,17 +3220,17 @@ nav[data-name='Navigation'] {
     overflow: clip;
     padding-block: 1px;
 
-    .guide-matrix-view { margin-block: calc(min(48.4vw, 696px) * -.1); }
+    .guide-matrix-view { margin-block: calc(min(42vw, 604px) * -.1); }
 
     @media (max-width: 999px) {
-      .guide-matrix-view { margin-block: -6.25vw; }
+      .guide-matrix-view { margin-block: -5.4vw; }
     }
 
-    & + .state { padding-top: calc(var(--ruler-end) - var(--height) * .12); }
+    & + .state { padding-top: calc(var(--ruler-end) - var(--height) * .07); }
 
     /* Up to the callouts above the card. */
     @media (max-width: 960px) {
-      & + .state { padding-top: 74px; }
+      & + .state { padding-top: 40px; }
     }
   }
 }
@@ -3872,24 +3890,24 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons {
-    gap: 28px 12px;
+    gap: 20px 12px;
     height: auto;
     margin-top: 0;
   }
 
   .guide-iconography {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 24px;
     aspect-ratio: auto;
-    padding: 24px var(--site-margin) 32px;
+    padding: 24px var(--site-margin) 24px;
   }
 
   .guide-icons svg {
-    width: 45px;
+    width: 36px;
   }
 
   .guide-construction {
-    width: 85%;
+    width: 70%;
     margin-inline: auto;
   }
 }
@@ -3898,7 +3916,7 @@ nav[data-name='Navigation'] {
 /* StateCard.tsx: one component of the project, with its states on a ruler. */
 .state {
   /* All of it fits in the screen, so the ruler is always next to the card. */
-  --height: clamp(500px, 86svh, 860px);
+  --height: clamp(640px, 76svh, 720px);
   --ease: cubic-bezier(.65, 0, .2, 1);
 
   --quiet: #a39c9c;
@@ -3911,14 +3929,14 @@ nav[data-name='Navigation'] {
   overflow: clip;
   background: var(--ground);
   color: var(--ink);
-  font: 500 12px / 18px 'Martian Mono', monospace;
+  font: 500 12px / 16px 'Martian Mono', monospace;
   letter-spacing: -.02em;
 }
 
 .state-stage {
   display: grid;
   place-items: center;
-  height: calc(var(--height) * .84);
+  height: calc(var(--height) * .74);
 }
 
 /* Every size is in units of the original drawing, which is 557 wide. A pixel of a text style is 1.35 of them, which is its real size on a
@@ -4155,7 +4173,7 @@ nav[data-name='Navigation'] {
   --out: clamp(56px, 7vw, 130px);
 
   position: absolute;
-  top: calc(var(--y) * var(--unit) - 9px);
+  top: calc(var(--y) * var(--unit) - 8px);
   white-space: nowrap;
 
   small {
@@ -4168,7 +4186,7 @@ nav[data-name='Navigation'] {
   &::before {
     content: '';
     position: absolute;
-    top: calc(9px - var(--line) / 2);
+    top: calc(8px - var(--line) / 2);
     width: var(--out);
     height: var(--line);
     background: var(--lead);
@@ -4205,7 +4223,7 @@ nav[data-name='Navigation'] {
   &[data-for='icon']::after {
     content: '';
     position: absolute;
-    top: calc(9px - var(--line) / 2);
+    top: calc(8px - var(--line) / 2);
     right: calc(100% + 14px + var(--out));
     width: calc(251 * var(--unit));
     height: var(--line);
@@ -4237,7 +4255,7 @@ nav[data-name='Navigation'] {
   &::after {
     content: '';
     position: absolute;
-    top: calc(9px - var(--line) / 2);
+    top: calc(8px - var(--line) / 2);
     width: calc(var(--into) * var(--unit));
     height: var(--line);
     background: var(--lead);
@@ -4267,7 +4285,7 @@ nav[data-name='Navigation'] {
 @media (max-width: 960px) {
   .state-stage {
     height: auto;
-    padding: 104px 0;
+    padding: 76px 0 72px;
   }
 
   .state-card { --unit: min(var(--height) * .4 / 552, .136vw); }
@@ -4358,12 +4376,10 @@ nav[data-name='Navigation'] {
   svg {
     display: block;
     width: 100%;
-    height: clamp(360px, 32vw, 620px);
+    height: 20vw;
   }
 
   @media (max-width: 719px) {
-    grid-template-columns: 1fr 1fr;
-
-    svg { height: 62vw; }
+    svg { height: 44vw; }
   }
 }
