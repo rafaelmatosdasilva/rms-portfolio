@@ -1637,6 +1637,12 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
+    /* The button keeps this distance to the edges, and the corners of the card run parallel to those of the button. */
+    --button-space: 32px;
+    --card-corner: calc(var(--radius-button) + var(--button-space));
+
+    border-radius: var(--card-corner);
+
     > div:not(.system-small) > div {
       padding-bottom: 24px;
 
@@ -1646,7 +1652,16 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Card'] {
-      padding: 16px;
+      padding: 16px 16px var(--button-space);
+    }
+
+    /* The card already has 16px of its own. */
+    [data-name='ButtonMask'] {
+      padding-inline: calc(var(--button-space) - 16px);
+    }
+
+    .system-row {
+      padding-inline: var(--button-space);
     }
 
     [data-name='Container'] {
@@ -1657,9 +1672,8 @@ a:is(:hover, :focus-visible) .system-type svg {
 
     [data-name='Image Container'] {
       margin-bottom: 20px; /* Room for the row with the number and the colours. */
-      border-radius: var(--radius-lg);
+      border-radius: calc(var(--card-corner) - 16px) calc(var(--card-corner) - 16px) var(--radius-lg) var(--radius-lg);
       overflow: hidden;
-
     }
 
     [data-name='gradient'] {
@@ -1689,11 +1703,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* Phones: the title comes first, and the button sits on the image, which fills the card to its edges. */
 @media (max-width: 719px) {
   .system-small {
-    --row-top: 16px;
-
-    .system-row {
-      padding-inline: 16px;
-    }
+    --row-top: 24px;
   }
 
   #main-content a[data-name='Case Study Card'] {
@@ -1702,7 +1712,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Container'] {
-      padding-top: 26px;
+      padding-top: 34px;
     }
 
     [data-name='Image Container'] {
@@ -1710,7 +1720,7 @@ a:is(:hover, :focus-visible) .system-type svg {
       width: calc(100% + 32px);
       height: 266px;
       margin: -4px -16px 0;
-      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      border-radius: 0 0 var(--card-corner) var(--card-corner);
 
       &::after {
         content: '';
@@ -1725,8 +1735,8 @@ a:is(:hover, :focus-visible) .system-type svg {
     [data-name='ButtonMask'] {
       z-index: 5;
       order: 2;
-      margin-top: -80px;
-      padding-bottom: 16px;
+      margin-top: -96px;
+      padding-bottom: var(--button-space);
     }
   }
 
