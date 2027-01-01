@@ -40,6 +40,40 @@ function IconHashtag({ className }: { className?: string }) {
   );
 }
 
+/** What clients say on the project pages, mixed with the mentees. */
+const clients = {
+  andre: { name: 'André Ferreira', role: 'CEO at OSM', photo: '/assets/optimized/83bd98d8dbaba4ae5c0b2034b19605f137a72d13.webp', quote: 'Rooted in our heritage, the new identity delivers the clarity, strength, and consistency our engineering demands.' },
+  tiago: { name: 'Tiago Sá', role: 'Co-Founder and CEO at Wisecrop', photo: '/assets/7a6efd360eaf7127ce58ed061bcc87d086e21b0e.png', quote: 'We realized success when farmers stopped calling it software and started calling it their farm system.' },
+  patrick: { name: 'Patrick Chester', role: 'Founder at Smartspanner', photo: '/assets/optimized/068f9e22f190b4ca9857cfe2e601cdcb2816a9b4.webp', quote: 'Built on clarity and function, our brand turns complex maintenance into confident action and control.' },
+  antonio: { name: 'António Costa', role: 'Editorial Director at ECO', photo: '/assets/optimized/47a91fc428ad24db18a4288a2a71a1e8b06c3e10.webp', quote: 'Our product transformed financial news into a tool readers actively rely on every day nationwide.' },
+};
+
+const clientSizes = {
+  mobile: { card: 'w-[296px] p-[24px]', row: 'gap-[8px]', photo: 'size-[56px]', name: 'text-[15px] leading-[22px]', text: 'text-[14px] leading-[20px]' },
+  tablet: { card: 'w-[392px] p-[24px]', row: 'gap-[16px]', photo: 'size-[64px]', name: 'text-[17px] leading-[27px]', text: 'text-[14px] leading-[21px]' },
+  laptop: { card: 'w-[448px] p-[32px]', row: 'gap-[16px]', photo: 'size-[80px]', name: 'text-[18px] leading-[26px]', text: 'text-[16px] leading-[24px]' },
+  desktop: { card: 'w-[482px] p-[32px]', row: 'gap-[16px]', photo: 'size-[72px]', name: 'text-[18px] leading-[26px]', text: 'text-[16px] leading-[24px]' },
+};
+
+function Client({ who, size }: { who: keyof typeof clients; size: keyof typeof clientSizes }) {
+  const { name, role, photo, quote } = clients[who];
+  const style = clientSizes[size];
+  return (
+    <div className={`flex shrink-0 flex-col gap-[16px] rounded-lg bg-[var(--session-card)] font-['Manrope:Regular',sans-serif] text-[#ffffffe0] ${style.card}`} data-name={name}>
+      <div className={`flex items-center ${style.row}`}>
+        <div className={`shrink-0 overflow-clip rounded-full bg-[var(--session-color)] ${style.photo}`}>
+          <img alt="" className="pointer-events-none size-full object-cover" src={photo} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className={`font-['Manrope:Bold',sans-serif] font-bold text-[var(--session-color)] ${style.name}`}>{name}</p>
+          <p className={`font-[650] opacity-64 ${style.text}`}>{role}</p>
+        </div>
+      </div>
+      <p className={`font-[550] ${style.text}`}>{quote}</p>
+    </div>
+  );
+}
+
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[4]" data-name="Navigation" data-node-id="2024:16390">
@@ -89,7 +123,7 @@ function TextMobile() {
         Book a Session
       </h2>
       <h1 className="block leading-[33px] max-w-[600px] relative shrink-0 text-[#ffffffe0] text-[30px] w-full" data-node-id="I2024:16381;24:82919">
-        Free 1:1 session with Rafael Matos da Silva
+        Let’s talk about your project, product, or career
       </h1>
     </div>
   );
@@ -98,6 +132,16 @@ function TextMobile() {
 function TagsMobile() {
   return (
     <div className="content-center flex flex-wrap gap-[2px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I2024:16381;26:121583">
+      <div className="relative shrink-0" data-name="Tag">
+        <div className="flex flex-row items-center size-full">
+          <div className="content-stretch flex gap-[3px] items-center relative size-full">
+            <IconHashtag className="relative shrink-0 size-[16px]" />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap">
+              New Project
+            </p>
+          </div>
+        </div>
+      </div>
       <div className="relative shrink-0" data-name="Tag" data-node-id="I2024:16381;65:865417">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[3px] items-center relative size-full">
@@ -172,10 +216,10 @@ function HeaderMobile() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I2024:16388;67:1270184;172:65869">
       <h2 className="block leading-[22px] relative shrink-0 text-[var(--session-color)] text-[15px] w-full" data-node-id="I2024:16388;67:1270184;50:48282">
-        Giving back
+        How I can help
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I2024:16388;67:1270184;50:48283">
-        Helping others with the <Highlight color="var(--session-color)">support</Highlight> I once needed
+        Over 20 years helping teams and designers build <Highlight color="var(--session-color)">better</Highlight> products
       </h3>
     </div>
   );
@@ -529,6 +573,7 @@ function MarqueeMobile() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[16px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16388;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16388;87:148971">
+        <Client who="andre" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16388;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile />
@@ -545,6 +590,7 @@ function MarqueeMobile() {
             </p>
           </div>
         </div>
+        <Client who="patrick" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile2 />
@@ -563,6 +609,7 @@ function MarqueeMobile() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[16px] pl-[16px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16388;87:149109">
+        <Client who="tiago" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16388;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile4 />
@@ -577,6 +624,7 @@ function MarqueeMobile() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[20px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16388;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
+        <Client who="antonio" size="mobile" />
         <div className="bg-[var(--session-card)] max-w-[296px] relative rounded-lg shrink-0 w-[296px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16388;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeMobile6 />
@@ -609,9 +657,9 @@ function DetailOutcomesMobile() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pt-[88px] px-[var(--page-margin)] relative size-full">
                 <HeaderMobile />
                 <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full whitespace-pre-wrap" data-node-id="I2024:16388;67:1270184;172:65781">
-                  <p className="leading-[27px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
+                  <p className="leading-[27px] mb-0">{`Founders and product teams bring me a new brand, a design system, or a product that has outgrown its design. Designers bring me a portfolio to review, career advice, or a freelance rate to sanity check. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
                   <p className="leading-[27px] mb-0">​</p>
-                  <p className="leading-[27px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
+                  <p className="leading-[27px]">{`The first conversation is free. For mentoring, it's my way of giving back.`}</p>
                 </div>
               </div>
             </div>
@@ -686,7 +734,7 @@ function TextTablet() {
         Book a Session
       </h2>
       <h1 className="block leading-[60px] max-w-[792px] relative shrink-0 text-[#ffffffe0] text-[57px] w-full" data-node-id="I2024:16370;24:82919">
-        Free 1:1 session with Rafael Matos da Silva
+        Let’s talk about your project, product, or career
       </h1>
     </div>
   );
@@ -695,6 +743,16 @@ function TextTablet() {
 function TagsTablet() {
   return (
     <div className="content-center flex flex-wrap gap-[4px_12px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I2024:16370;26:121583">
+      <div className="relative shrink-0" data-name="Tag">
+        <div className="flex flex-row items-center size-full">
+          <div className="content-stretch flex gap-[3px] items-center relative size-full">
+            <IconHashtag className="relative shrink-0 size-[16px]" />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#ffffffb8] text-[14px] text-center whitespace-nowrap">
+              New Project
+            </p>
+          </div>
+        </div>
+      </div>
       <div className="relative shrink-0" data-name="Tag" data-node-id="I2024:16370;65:865417">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[3px] items-center relative size-full">
@@ -769,10 +827,10 @@ function HeaderTablet() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I2024:16377;67:1270184;172:65869">
       <h2 className="block leading-[27px] relative shrink-0 text-[var(--session-color)] text-[17px] w-full" data-node-id="I2024:16377;67:1270184;50:48282">
-        Giving back
+        How I can help
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I2024:16377;67:1270184;50:48283">
-        Helping others with the <Highlight color="var(--session-color)">support</Highlight> I once needed
+        Over 20 years helping teams and designers build <Highlight color="var(--session-color)">better</Highlight> products
       </h3>
     </div>
   );
@@ -1122,6 +1180,7 @@ function MarqueeTablet() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[24px] items-center pb-[24px] pt-[8px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16377;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16377;87:148971">
+        <Client who="andre" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16377;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet />
@@ -1138,6 +1197,7 @@ function MarqueeTablet() {
             </p>
           </div>
         </div>
+        <Client who="patrick" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet2 />
@@ -1156,6 +1216,7 @@ function MarqueeTablet() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[24px] pl-[24px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16377;87:149109">
+        <Client who="tiago" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16377;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet4 />
@@ -1170,6 +1231,7 @@ function MarqueeTablet() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[21px] relative shrink-0 text-[#ffffffe0] text-[14px] w-full" data-node-id="I2024:16377;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
+        <Client who="antonio" size="tablet" />
         <div className="bg-[var(--session-card)] max-w-[392px] relative rounded-lg shrink-0 w-[392px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16377;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[24px] relative size-full">
             <MenteeTablet6 />
@@ -1202,9 +1264,9 @@ function DetailOutcomesTablet() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[var(--site-margin)] relative size-full">
                 <HeaderTablet />
                 <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16377;67:1270184;172:65781">
-                  <p className="leading-[32px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
+                  <p className="leading-[32px] mb-0">{`Founders and product teams bring me a new brand, a design system, or a product that has outgrown its design. Designers bring me a portfolio to review, career advice, or a freelance rate to sanity check. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
                   <p className="leading-[32px] mb-0">​</p>
-                  <p className="leading-[32px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
+                  <p className="leading-[32px]">{`The first conversation is free. For mentoring, it's my way of giving back.`}</p>
                 </div>
               </div>
             </div>
@@ -1279,7 +1341,7 @@ function TextLaptop() {
         Book a Session
       </h2>
       <h1 className="block leading-[72px] max-w-[860px] relative shrink-0 text-[#ffffffe0] text-[68px] w-full" data-node-id="I2024:16359;24:82919">
-        Free 1:1 session with Rafael Matos da Silva
+        Let’s talk about your project, product, or career
       </h1>
     </div>
   );
@@ -1288,6 +1350,16 @@ function TextLaptop() {
 function TagsLaptop() {
   return (
     <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I2024:16359;26:121583">
+      <div className="relative shrink-0" data-name="Tag">
+        <div className="flex flex-row items-center size-full">
+          <div className="content-stretch flex gap-[3px] items-center relative size-full">
+            <IconHashtag className="relative shrink-0 size-[16px]" />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap">
+              New Project
+            </p>
+          </div>
+        </div>
+      </div>
       <div className="relative shrink-0" data-name="Tag" data-node-id="I2024:16359;65:865417">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[3px] items-center relative size-full">
@@ -1362,10 +1434,10 @@ function HeaderLaptop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I2024:16366;67:1270184;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16366;67:1270184;50:48282">
-        Giving back
+        How I can help
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I2024:16366;67:1270184;50:48283">
-        Helping others with the <Highlight color="var(--session-color)">support</Highlight> I once needed
+        Over 20 years helping teams and designers build <Highlight color="var(--session-color)">better</Highlight> products
       </h3>
     </div>
   );
@@ -1715,6 +1787,7 @@ function MarqueeLaptop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16366;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16366;87:148971">
+        <Client who="andre" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16366;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop />
@@ -1731,6 +1804,7 @@ function MarqueeLaptop() {
             </p>
           </div>
         </div>
+        <Client who="patrick" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop2 />
@@ -1749,6 +1823,7 @@ function MarqueeLaptop() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16366;87:149109">
+        <Client who="tiago" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16366;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop4 />
@@ -1763,6 +1838,7 @@ function MarqueeLaptop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16366;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
+        <Client who="antonio" size="laptop" />
         <div className="bg-[var(--session-card)] max-w-[448px] relative rounded-lg shrink-0 w-[448px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16366;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeLaptop6 />
@@ -1795,9 +1871,9 @@ function DetailOutcomesLaptop() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pt-[144px] px-[40px] relative size-full">
                 <HeaderLaptop />
                 <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16366;67:1270184;172:65781">
-                  <p className="leading-[33px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
+                  <p className="leading-[33px] mb-0">{`Founders and product teams bring me a new brand, a design system, or a product that has outgrown its design. Designers bring me a portfolio to review, career advice, or a freelance rate to sanity check. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
                   <p className="leading-[33px] mb-0">​</p>
-                  <p className="leading-[33px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
+                  <p className="leading-[33px]">{`The first conversation is free. For mentoring, it's my way of giving back.`}</p>
                 </div>
               </div>
             </div>
@@ -1872,7 +1948,7 @@ function TextDesktop() {
         Book a Session
       </h2>
       <h1 className="block leading-[89px] max-w-[1080px] relative shrink-0 text-[#ffffffe0] text-[84px] w-full" data-node-id="I2024:16348;24:82919">
-        Free 1:1 session with Rafael Matos da Silva
+        Let’s talk about your project, product, or career
       </h1>
     </div>
   );
@@ -1881,6 +1957,16 @@ function TextDesktop() {
 function TagsDesktop() {
   return (
     <div className="content-center flex flex-wrap gap-[4px_16px] items-center justify-center relative shrink-0 w-full" data-name="Tags" data-node-id="I2024:16348;26:121583">
+      <div className="relative shrink-0" data-name="Tag">
+        <div className="flex flex-row items-center size-full">
+          <div className="content-stretch flex gap-[4px] items-center relative size-full">
+            <IconHashtag className="relative shrink-0 size-[16px]" />
+            <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#ffffffb8] text-[16px] text-center whitespace-nowrap">
+              New Project
+            </p>
+          </div>
+        </div>
+      </div>
       <div className="relative shrink-0" data-name="Tag" data-node-id="I2024:16348;65:865417">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[4px] items-center relative size-full">
@@ -1955,10 +2041,10 @@ function HeaderDesktop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I2024:16355;67:1270184;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[var(--session-color)] text-[18px] w-full" data-node-id="I2024:16355;67:1270184;50:48282">
-        Giving back
+        How I can help
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I2024:16355;67:1270184;50:48283">
-        Helping others with the <Highlight color="var(--session-color)">support</Highlight> I once needed
+        Over 20 years helping teams and designers build <Highlight color="var(--session-color)">better</Highlight> products
       </h3>
     </div>
   );
@@ -2308,6 +2394,7 @@ function MarqueeDesktop() {
   return (
     <ProjectMarquee className="content-stretch flex flex-col gap-[32px] items-center py-[32px] relative shrink-0 w-full z-[3]" data-name="Marquee" data-node-id="I2024:16355;87:149163">
       <MarqueeRow direction="left" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 1" data-node-id="I2024:16355;87:148971">
+        <Client who="andre" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Sónia Gomes  🇵🇹" data-node-id="I2024:16355;87:148971;2065:16985">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop />
@@ -2324,6 +2411,7 @@ function MarqueeDesktop() {
             </p>
           </div>
         </div>
+        <Client who="patrick" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:148971;2141:8378">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop2 />
@@ -2342,6 +2430,7 @@ function MarqueeDesktop() {
         </div>
       </MarqueeRow>
       <MarqueeRow direction="right" itemClassName="gap-[32px] pl-[32px]" data-name="MarqueeTestimonial 2" data-node-id="I2024:16355;87:149109">
+        <Client who="tiago" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="João Fonseca 🇵🇹" data-node-id="I2024:16355;87:149109;2082:17079">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop4 />
@@ -2356,6 +2445,7 @@ function MarqueeDesktop() {
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[24px] relative shrink-0 text-[#ffffffe0] text-[16px] w-full" data-node-id="I2024:16355;87:149109;2067:16809;2018:19238">{`His approach was thought-driven and inductive, helping me think through my positioning. Rafael is filled with positive energy, and he motivated me in several ways. `}</p>
           </div>
         </div>
+        <Client who="antonio" size="desktop" />
         <div className="bg-[var(--session-card)] max-w-[482px] relative rounded-lg shrink-0 w-[482px]" data-name="Shashank Sharma  🇩🇪" data-node-id="I2024:16355;87:149109;2141:8333">
           <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[inherit] p-[32px] relative size-full">
             <MenteeDesktop6 />
@@ -2388,9 +2478,9 @@ function DetailOutcomesDesktop() {
               <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pt-[160px] px-[48px] relative size-full">
                 <HeaderDesktop />
                 <div className="font-['Manrope:Regular',sans-serif] font-[550] leading-[0] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full whitespace-pre-wrap" data-node-id="I2024:16355;67:1270184;172:65781">
-                  <p className="leading-[35px] mb-0">{`I still remember what it was like to figure things out alone. Over the past 20+ years, I've been fortunate to help entrepreneurs and product teams build better products. These free sessions are my way of giving back.`}</p>
+                  <p className="leading-[35px] mb-0">{`Founders and product teams bring me a new brand, a design system, or a product that has outgrown its design. Designers bring me a portfolio to review, career advice, or a freelance rate to sanity check. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
                   <p className="leading-[35px] mb-0">​</p>
-                  <p className="leading-[35px]">{`People usually bring me a portfolio to review, product design or UX career advice, a freelance rate to sanity check, or a design system question they're stuck on. If it's something else entirely, that's fine too, I'm happy to listen and help however I can.`}</p>
+                  <p className="leading-[35px]">{`The first conversation is free. For mentoring, it's my way of giving back.`}</p>
                 </div>
               </div>
             </div>
