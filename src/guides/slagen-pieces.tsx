@@ -5,13 +5,17 @@ import { icons } from './slagen-icons'
 const [green, yellow, red, deep, blue] = ['#04a653', '#f1b219', '#d33c21', '#193f97', '#5295ff']
 const [grey, light, raised, black] = ['#969da3', '#cccfd1', '#131820', '#090c10']
 
-/** An icon of the brand, in the same lines as above. */
+/** Every line is as thick, of icons of any size and of outlines. */
+const thick = 1.8
+/** An icon of the brand. */
 const Icon = ({ name, x, y, size, color = light }: { name: string; x: number; y: number; size: number; color?: string }) => (
-  <path d={icons.find(icon => icon.name === name)?.path} transform={`translate(${x} ${y}) scale(${size / 48})`} fill="none" stroke={color} strokeWidth="2.4" />
+  <path d={icons.find(icon => icon.name === name)?.path} transform={`translate(${x} ${y}) scale(${size / 48})`} fill="none" stroke={color} strokeWidth={thick * 48 / size} />
 )
 const Frame = ({ x = 0, width = 272, color = grey }: { x?: number; width?: number; color?: string }) => (
-  <rect x={x + .75} y=".75" width={width - 1.5} height="62.5" fill="none" stroke={color} strokeWidth="1.5" />
+  <rect x={x + thick / 2} y={thick / 2} width={width - thick} height={64 - thick} fill="none" stroke={color} strokeWidth={thick} />
 )
+/** A field of the shop has only a line below it. */
+const Field = () => <path d={`M0 ${64 - thick / 2}H272`} stroke={grey} strokeWidth={thick} />
 
 /** A square of fabric, with the width of its stripes. */
 const Fabric = ({ id, x, color, line }: { id: string; x: number; color: string; line: number }) => (
@@ -27,7 +31,7 @@ const fabrics: [string, number][] = [[deep, 8], [green, 2.5], [red, 8], [yellow,
 const pieces: Omit<Piece, 'box'>[] = [
   { name: 'a voucher', art: () => <>
     <rect width="272" height="64" fill={raised} />
-    <path d="M64 0V64" stroke={red} strokeWidth="1.5" strokeDasharray="6 5" />
+    <path d="M64 0V64" stroke={red} strokeWidth={thick} strokeDasharray="6 5" />
     <Icon name="voucher" x={15} y={15} size={34} color={red} />
     <Words x={80} y={28}>VOUCHER</Words>
     <Words x={80} y={49} size="small" fill={grey}>FOR THIS CHRISTMAS</Words>
@@ -49,23 +53,23 @@ const pieces: Omit<Piece, 'box'>[] = [
     <path d="M110 32L134 0H272V64H134Z" fill={red} />
     <Words x={200} y={38} fill={black} anchor="middle">ADD TO CART</Words>
   </> },
-  { name: 'a choice', art: () => <>
-    <rect width="272" height="64" fill={raised} />
-    <rect width="136" height="64" fill={yellow} />
-    <Words x={68} y={38} fill={black} anchor="middle">FOR MYSELF</Words>
-    <Words x={204} y={38} fill={grey} anchor="middle">AS A GIFT</Words>
-  </> },
   { name: 'a filter', art: () => <>
-    <Frame />
-    <Words x={20} y={26} size="small" fill={grey}>STYLE</Words>
-    <Words x={20} y={48}>CLASSIC</Words>
-    <path d="M231 28L240 37L249 28" fill="none" stroke={red} strokeWidth="2.5" />
+    <Field />
+    <Words x={0} y={11} size="small" fill={grey}>STYLE</Words>
+    <Words x={0} y={49} size="large" fill={red}>CLASSIC</Words>
+    <path d="M254 32L263 41L272 32" fill="none" stroke={red} strokeWidth={thick} />
   </> },
-  { name: 'a monogram', art: () => <>
-    <Frame />
-    <Words x={20} y={46} size="large" fill={green}>S&amp;Z</Words>
-    <path d="M98 15V49" stroke={green} strokeWidth="2" />
-    <Words x={252} y={37} size="small" fill={grey} anchor="end">MAX 8</Words>
+  { name: 'a choice', art: () => [{ label: 'FOR MYSELF', x: 0 }, { label: 'AS A GIFT', x: 156 }].map(({ label, x }, index) => <g key={label} transform={`translate(${x} 0)`}>
+    <rect x={thick / 2} y={20 + thick / 2} width={24 - thick} height={24 - thick} fill="none" stroke={index ? grey : yellow} strokeWidth={thick} />
+    {!index && <rect x="7" y="27" width="10" height="10" fill={yellow} />}
+    <Words x={36} y={38} fill={index ? grey : light}>{label}</Words>
+  </g>) },
+  { name: 'the number of shirts', art: () => <>
+    <Frame width={64} color={blue} />
+    <path d="M22 32H42" stroke={blue} strokeWidth={thick} />
+    <Words x={136} y={46} size="large" anchor="middle">2</Words>
+    <Frame x={208} width={64} color={blue} />
+    <path d="M230 32H250M240 22V42" stroke={blue} strokeWidth={thick} />
   </> },
   { name: 'the steps of a shirt', art: () => <>
     <rect width="272" height="64" fill={raised} />
@@ -80,7 +84,7 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Fabric id={`${id}chosen`} x={0} color={deep} line={8} />
     <Words x={80} y={28}>CLASSIC BLUE</Words>
     <Words x={80} y={49} size="small" fill={grey}>RAMSES</Words>
-    <path d="M230 31L238 40L250 24" fill="none" stroke={blue} strokeWidth="2.5" />
+    <path d="M230 31L238 40L250 24" fill="none" stroke={blue} strokeWidth={thick} />
   </> },
   { name: 'the parts of a shirt', art: () => <>
     <rect width="272" height="64" fill={raised} />
@@ -92,12 +96,12 @@ const pieces: Omit<Piece, 'box'>[] = [
     <Icon name="mannequin" x={15} y={15} size={34} color={black} />
     <Words x={162} y={38} fill={black} anchor="middle">SCHEDULE A FITTING</Words>
   </> },
-  { name: 'the number of shirts', art: () => <>
-    <Frame width={64} color={blue} />
-    <path d="M22 32H42" stroke={blue} strokeWidth="2.5" />
-    <Words x={136} y={46} size="large" anchor="middle">2</Words>
-    <Frame x={208} width={64} color={blue} />
-    <path d="M230 32H250M240 22V42" stroke={blue} strokeWidth="2.5" />
+  { name: 'a monogram', art: () => <>
+    <Field />
+    <Words x={0} y={11} size="small" fill={grey}>TEXT</Words>
+    <Words x={0} y={49} size="large" fill={green}>S&amp;Z</Words>
+    <path d="M80 20V52" stroke={green} strokeWidth={thick} />
+    <Words x={272} y={49} size="small" fill={grey} anchor="end">MAX 8</Words>
   </> },
 ]
 
