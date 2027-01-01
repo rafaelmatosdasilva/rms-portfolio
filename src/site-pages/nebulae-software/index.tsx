@@ -549,7 +549,7 @@ function ButtonMaskMobile() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c10] text-[15px] text-center whitespace-nowrap" data-node-id="I195:315764;13:7671;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -1152,7 +1152,7 @@ function ButtonMaskTablet() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c10] text-[17px] text-center whitespace-nowrap" data-node-id="I195:315763;13:7671;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -1764,7 +1764,7 @@ function ButtonMaskLaptop() {
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <div className="absolute bg-[#5597fc] inset-0 rounded-button" data-name="Background" data-node-id="I195:315762;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#131820] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315762;6:661;52:155568">
-              Discover the vision
+              Meet the brand
             </p>
             <ButtonArrow color="#131820" />
           </div>
@@ -2356,7 +2356,7 @@ function ButtonMaskDesktop() {
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <div className="absolute bg-[#5597fc] inset-0 rounded-button" data-name="Background" data-node-id="I195:315761;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#131820] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315761;6:661;52:155568">
-              Discover the vision
+              Meet the brand
             </p>
             <ButtonArrow color="#131820" />
           </div>

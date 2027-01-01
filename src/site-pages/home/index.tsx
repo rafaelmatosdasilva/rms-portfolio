@@ -1025,7 +1025,7 @@ function ButtonMaskMobile4() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I61:771519;13:7671;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -1105,7 +1105,7 @@ function ButtonMaskMobile5() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c10] text-[15px] text-center whitespace-nowrap" data-node-id="I159:24187;13:7671;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -1183,7 +1183,7 @@ function WisecropButtonMaskMobile() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#09100c] text-[15px] text-center whitespace-nowrap">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>
@@ -2299,7 +2299,7 @@ function ButtonMaskTablet4() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I61:771520;13:7671;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -2379,7 +2379,7 @@ function ButtonMaskTablet5() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c10] text-[17px] text-center whitespace-nowrap" data-node-id="I159:24186;13:7671;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -2457,7 +2457,7 @@ function WisecropButtonMaskTablet() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#09100c] text-[17px] text-center whitespace-nowrap">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>
@@ -3529,7 +3529,7 @@ function ButtonMaskLaptop4() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771521;6:661;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -3584,7 +3584,7 @@ function ButtonMaskLaptop5() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24185;432:79524;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -3661,7 +3661,7 @@ function WisecropButtonMaskLaptop() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>
@@ -4719,7 +4719,7 @@ function ButtonMaskDesktop4() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771518;6:661;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -4774,7 +4774,7 @@ function ButtonMaskDesktop5() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24184;432:79524;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -4851,7 +4851,7 @@ function WisecropButtonMaskDesktop() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>

@@ -574,7 +574,7 @@ function ButtonMaskMobile() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#09100c] text-[15px] text-center whitespace-nowrap" data-node-id="I486:6544;13:7671;52:155568">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>
@@ -1166,7 +1166,7 @@ function ButtonMaskTablet() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#09100c] text-[17px] text-center whitespace-nowrap" data-node-id="I486:6543;13:7671;52:155568">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>
@@ -1785,7 +1785,7 @@ function ButtonMaskLaptop() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6542;6:661;52:155568">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>
@@ -2384,7 +2384,7 @@ function ButtonMaskDesktop() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap" data-node-id="I486:6541;6:661;52:155568">
-              See the product
+              Open the platform
             </p>
             <ButtonArrow color="#09100c" />
           </div>

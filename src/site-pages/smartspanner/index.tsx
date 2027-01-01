@@ -784,7 +784,7 @@ function ButtonMaskMobile() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I195:315314;13:7671;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -1596,7 +1596,7 @@ function ButtonMaskTablet() {
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I195:315313;13:7671;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -2432,7 +2432,7 @@ function ButtonMaskLaptop() {
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <div className="absolute bg-[#f24341] inset-0 rounded-button" data-name="Background" data-node-id="I195:315312;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#1d1616] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315312;6:661;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#1D1616" />
           </div>
@@ -3252,7 +3252,7 @@ function ButtonMaskDesktop() {
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <div className="absolute bg-[#f24341] inset-0 rounded-button" data-name="Background" data-node-id="I195:315311;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#1d1616] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315311;6:661;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#1D1616" />
           </div>
