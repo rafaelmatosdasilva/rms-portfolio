@@ -1125,12 +1125,12 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .device-outline[data-drawn] path {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1400ms cubic-bezier(.5, 0, .1, 1);
+  transition: stroke-dashoffset 450ms cubic-bezier(.3, 0, .2, 1);
 }
 
 .device-outline[data-drawn] path:not(:first-child) {
-  transition-duration: 500ms;
-  transition-delay: 900ms;
+  transition-duration: 150ms;
+  transition-delay: 300ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1932,7 +1932,7 @@ nav[data-name='Navigation'] {
 
   &[data-drawn] path[pathLength] {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 600ms cubic-bezier(.5, 0, .1, 1);
+    transition: stroke-dashoffset 250ms cubic-bezier(.3, 0, .2, 1);
   }
 
   a:is(:hover, :focus-visible) {
