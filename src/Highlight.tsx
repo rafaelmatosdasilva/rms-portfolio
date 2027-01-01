@@ -1,6 +1,16 @@
-import type { CSSProperties } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 
-/** The word that sets a title apart, in the colour of the project. */
-export default function Highlight({ color, children }: { color: string; children: string }) {
-  return <em className="highlight" style={{ '--highlight': color } as CSSProperties}>{children}</em>
+/** Words of a title as an inspector shows them: in the colour of the project, in a fine box that says how large it is on this screen. */
+export default function Highlight({ color, children }: { color: string; children: ReactNode }) {
+  const box = useRef<HTMLElement>(null)
+  const size = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const element = box.current!
+    const measure = () => { size.current!.textContent = element.offsetWidth ? `${element.offsetWidth} × ${element.offsetHeight}` : '' }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  return <em ref={box} className="highlight" style={{ '--highlight': color } as CSSProperties}>{children}<small ref={size} aria-hidden /></em>
 }
