@@ -1,9 +1,10 @@
-import { badge, button, chart, count, number, price, priority, search, secret, select, tabs, week } from '../matrix-parts'
 import { BarChart } from '../BusinessKit'
 import { diagonals, specimen } from './smartspanner-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
+import { icons } from './smartspanner-icons'
+import { smartspannerPieces } from './smartspanner-pieces'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
 const yellow = '#ffb92e'
@@ -14,28 +15,6 @@ const bright = '#ffd900'
 const grey = '#808080'
 
 const font = 'Montserrat'
-
-/** The icons of the product, drawn again as lines over the original image. */
-const icons = [
-  { name: 'settings', path: 'M23.9 18.8a5.2 5.2 0 1 0 0 10.4a5.2 5.2 0 1 0 0 -10.4M20.9 9.1L26.9 9.2L28.1 13.6L30.7 15.2L35 13.4L38.6 19.8L35.1 22.4L35 25.5L38.6 28.3L35 34.6L30.8 32.9L28.2 34.4L27.6 38.9L20.2 38.9L19.7 34.4L17.1 32.9L12.9 34.7L9.2 28.3L12.8 25.5L12.8 22.5L9.2 19.8L12.9 13.4L17.1 15.2L19.7 13.6Z' },
-  { name: 'billing', path: 'M19.4 16.7a10.8 10.8 0 1 0 0 21.5a10.8 10.8 0 1 0 0 -21.5M18.1 9.6H40.6M18.1 15.2H40.6M27.7 20.9H40.6M30.7 26.6H40.6M29.7 32.4H40.6M19.9 38H40.6M21.4 25.7C22.7 23 16.4 22.6 16.7 25.3C16.4 27.7 22.9 26.9 21.9 30C21.2 32 15.5 32 16.7 28.7M19.2 20.9V22.6M19.2 32.7V34' },
-  { name: 'dashboard', path: 'M24 8.5a15.5 15.5 0 1 0 0 31.1a15.5 15.5 0 1 0 0 -31.1M24 22.3a1.7 1.7 0 1 0 0 3.4a1.7 1.7 0 1 0 0 -3.4M23.9 24.2L33.4 12.7M23.9 16L24.1 13.6M18.8 17.9L17.2 16M16 22.7L13.6 22.3M17 28.1L14.9 29.2M21.2 31.6L20.4 33.9M26.8 31.5L27.5 33.9M30.9 28.1L33 29.2M31.9 22.7L34.3 22.3M24 23.4a0.6 0.6 0 1 0 0 1.2a0.6 0.6 0 1 0 0 -1.2' },
-  { name: 'documents', path: 'M16.5 9.1V33.9H36V14.1L31.3 9.1ZM30.1 9.4V15H36M20.2 21.2H32.3M20.2 26.8H32.3M16.4 15.3H11.7V39H30.7V34.6' },
-  { name: 'history', path: 'M11.9 26.3V23.8A14.8 14.8 0 1 1 16.1 34.4M6.4 21.1L11.9 26.7L17.3 21.1M25.9 16.8V25.2L31.4 30.2' },
-  { name: 'stock', path: 'M10.2 9.4H17V32.2M16.2 32.2a3.3 3.3 0 1 0 0 6.5a3.3 3.3 0 1 0 0 -6.5M20.1 34.6H32.6L36.7 38.8M21.8 20.4H30.8V29.4H21.8ZM22.1 12.8H25.2V15.9H22.1ZM29.3 16.2H32' },
-  { name: 'assets', path: 'M10.4 12.2C13.1 8.6 15.9 8.7 18.2 11.4C20.6 15.6 24.6 15.4 26.7 11.6C29.5 8.2 32.5 9 34.6 12.3M11 38.6V21.5L22.1 26.5V21.4L31.5 25.3V15.7H37.5V38.6ZM15 33.4H18M20.6 33.4H23.6' },
-  { name: 'procedures', path: 'M20 12.1H11V39.5H37V12.1H28M20.7 8.6H27.3V14H20.8ZM16.9 21H31.1M16.9 26.1H31.1M16.9 31.3H31.1' },
-  { name: 'contractors', path: 'M8.7 15.6H39.2V37.8H8.7ZM8.7 25H39.3M18.6 15.6A5.4 5.1 0 0 1 29.4 14.9M20.3 25V30.1H27.7V25' },
-  { name: 'spare-parts', path: 'M24.9 17.2A6.3 6.3 0 1 1 29.2 21.6L21.4 29.9A6.3 6.3 0 1 1 17.2 25.6ZM29.4 17L34.6 11.6M11.3 35.8L16.9 30.1M10.7 10.4L21.2 21.1M26.4 26.2L30.9 30.8M32.5 28.8L38.6 34.9L35 38.4L29 32.3Z' },
-  { name: 'inspection', path: 'M4.9 23C10.8 15.8 17.4 11.2 23.9 11.1C31 11.1 37.6 15.8 43.7 23.9C37.6 33.5 31.5 36.9 24 36.9C15.6 37 9.7 32 4.7 24.5ZM24 15.4a8.6 8.6 0 1 0 0 17.2a8.6 8.6 0 1 0 0 -17.2M27.7 23a3.3 3.3 0 1 0 0 6.6a3.3 3.3 0 1 0 0 -6.6' },
-  { name: 'support', path: 'M24.1 8.5a15.5 15.5 0 1 0 0 31a15.5 15.5 0 1 0 0 -31M24.1 18.3a5.7 5.7 0 1 0 0 11.5a5.7 5.7 0 1 0 0 -11.5M20.5 10.1L22.3 17.8M27.8 9.8L25.8 18.7M20.4 38.2L22.3 30.4M27.7 38L25.9 30.1M9.5 20.2L19 22.6M9.5 27.8L19.1 25.4M38.5 20.2L29 22.6M38.6 27.8L28.9 25.4' },
-  { name: 'tasks', path: 'M24 13.2a13.2 13.2 0 1 0 0 26.4a13.2 13.2 0 1 0 0 -26.4M18 8.4H30M24 8.4V13.2M33.33 17.07L35.88 14.52M24 20.4V26.4L28.8 31.2' },
-  { name: 'reporting', path: 'M22.3 12.6H10.7V39.1H37.3V12.6H25.7M17.9 12.6V17H30.2V12.6M20.1 11.4H21.1V11.7A2.9 2.9 0 0 1 26.9 11.7V12.6H27.9M18.3 26.4L22.6 30.7L31.6 21.6' },
-  { name: 'work-orders', path: 'M11.5 6.3V41.9M11.6 10.6H24.5V15.2H35.9L31.6 22.8L35.9 30.4H21.9V25.9H11.6' },
-  { name: 'breakdown', path: 'M23.9 10.2L8.6 39.3H39.3ZM23.9 20.9V29.9M23.9 32.1V34.4' },
-  { name: 'weight', path: 'M13.6 14H34.4L38.7 39.3H9.3ZM20 12.8A3.7 4.1 0 0 1 28 13.5M19 21.1V32.2M23.7 21.1V32.2M26.8 25a3.1 3.1 0 1 0 0 6.1a3.1 3.1 0 1 0 0 -6.1' },
-  { name: 'readings', path: 'M12 9.2H17.9V19.3H12ZM15 19.6V40M23.9 8V23.9M21 25.1H26.9V35.1H21ZM23.9 36.2V40M32.9 8V11.8M30 12.9H35.9V22.9H30ZM32.9 24.1V40' },
-]
 
 /** Hours stopped in a year, as in the statistics of the product. */
 const downtime = [11, 8.7, 18, 11, 9, 7.8, 6.2, 6.2, 5, 3.4, 8.3, 9].map((value, index) => ({ label: ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'][index], value }))
@@ -115,12 +94,7 @@ export const smartspannerGuide: Guide = {
       '/assets/textures/smartspanner-gauge.webp',
     ],
   },
-  matrix: [
-    badge('tasks', 'TASKS'), count('tasks', '23', 'TASKS'), priority('Breakdown', 'Urgent', '#fa0201'),
-    button('START TRIAL', true), week(['1', '2', '3', '4', '5', '6', '7'], 3), chart([8, 22, 48, 44, 32, 24, 38], 4, 'Tasks: 46', [5, 15, 11, 14, 7, 10, 25]),
-    number('1690'), price('£20', 'per month'), secret(8),
-    select('Task type'), search('20/12/2018', 'history'), tabs('Day', 'Month'),
-  ],
+  matrix: smartspannerPieces,
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-cut', path: 'M0 12L24 0H72L96 12V52L72 64H24L0 52Z' }, { name: 'corner-round', radius: '99px' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-action', shadow: '0 14px 28px #000000b3' }],
