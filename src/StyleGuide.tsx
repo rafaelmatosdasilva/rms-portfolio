@@ -100,6 +100,10 @@ function contrast(a: string, b: string) {
   return (high + .05) / (low + .05)
 }
 
+/** How large the icon is over its construction, where 1 fills the frame. Its grid and its callouts follow. */
+const drawn = .9
+const shrink = (value: number) => 24 + (value - 24) * drawn
+
 /** From the circle around a detail, slanted to the height of the label and then level to where that starts. */
 const reach = 2.4
 function leader({ at: [x, y], to: [labelX, labelY] }: Detail) {
@@ -184,13 +188,16 @@ function Icons({ icons, ring }: { icons: Icon[]; ring: string }) {
 export default function StyleGuide({ guide }: { guide: Guide }) {
   const { project, look, colors, others, type, icon, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, matrix, components: { corners, shadows, kit }, layouts } = guide
   const { title, text } = type
-  const { traits, callouts } = guide
+  const { traits } = guide
+  const point = ([x, y]: [number, number]): [number, number] => [shrink(x), shrink(y)]
+  const detail = ({ at, to }: Detail): Detail => ({ at: point(at), to: point(to) })
+  const callouts = { stroke: { ...guide.callouts.stroke, at: guide.callouts.stroke.at.map(point) }, ends: detail(guide.callouts.ends), corners: guide.callouts.corners && detail(guide.callouts.corners) }
   const details = ([['ends', callouts.ends], ['corners', callouts.corners]] as const).flatMap(([name, detail]) => detail ? [{ ...detail, label: `${traits[name]} ${name}` }] : [])
   const frame = useId()
   const large = icons.find(({ name }) => name === icon)!
   const [main, , third] = colors
   const { neutral = third.light } = guide
-  const square = strokeWidth[traits.stroke] / iconLines.squares
+  const square = strokeWidth[traits.stroke] * drawn / iconLines.squares
   /** A stroke of one square has its middle in the middle of a square, and one of two squares has it on a line. */
   const squares = 2 * Math.round(24 / square) + iconLines.squares % 2
   const half = iconLines.squares / 2
@@ -272,9 +279,11 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
               {iconLines.circles.flatMap(([x, y, radius]) => [radius - half, radius + half].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
             </g>
             <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
-            <path d={ring + large.path} />
-            {large.accent && <path className="guide-accent" d={large.accent} />}
-            <path className="guide-center" d={ring + large.path + (large.accent ?? '')} />
+            <g transform={`translate(${shrink(0)} ${shrink(0)}) scale(${drawn})`}>
+              <path d={ring + large.path} />
+              {large.accent && <path className="guide-accent" d={large.accent} />}
+              <path className="guide-center" d={ring + large.path + (large.accent ?? '')} />
+            </g>
             <g className="guide-callouts">
               <path d={callouts.stroke.at.map(([x, y], index) => `M${x} ${y}V${top - .8}M${x} ${top}${index ? 'h1.6' : 'h-1.2'}`).join('')} />
               {callouts.stroke.at.length < 2 && <circle cx={callouts.stroke.at[0][0]} cy={callouts.stroke.at[0][1]} r=".6" />}
