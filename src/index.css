@@ -4407,12 +4407,9 @@ nav[data-name='Navigation'] {
   svg {
     display: block;
     width: 100%;
-    height: 20vw;
-
-    @media (min-width: 1140px) { height: clamp(360px, 32vw, 620px); }
+    aspect-ratio: 1;
   }
 
-  @media (max-width: 719px) {
-    svg { height: 44vw; }
-  }
+  /* Two by two, so together they are a square as well. */
+  @media (max-width: 719px) { grid-template-columns: 1fr 1fr; }
 }

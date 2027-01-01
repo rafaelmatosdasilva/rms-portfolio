@@ -50,8 +50,11 @@ export const specimen: Drawn = {
   ],
 }
 
-/** The three open rings of the symbol, as large as on the pictures of the product. */
-const rings = (x: number, y: number) => <g key={x} fill="none" stroke="currentColor" strokeWidth="52">{[70, 170, 270, 370].map(size => <circle key={size} cx={x} cy={y} r={size} />)}</g>
-export const pattern = <>{rings(0, 560)}{rings(960, 0)}{rings(1920, 560)}</>
-/** A title and its text before they are read, on bars of colour. */
-export const bars = <g fill="currentColor">{[[60, 90, .5], [110, 360, 1], [160, 330, 1], [210, 372, 1], [260, 210, 1], [330, 340, .3], [356, 352, .3], [382, 318, .3], [408, 346, .3], [434, 180, .3]].map(([y, w, opacity]) => <rect key={y} x="54" y={y} width={w} height={opacity === 1 ? 42 : 16} rx="3" opacity={opacity} />)}</g>
+/** The rings of the symbol, like an echo, as large as on the pictures of the product. They come in from the corners, some of them alone. */
+const rings = (x: number, y: number, ...sizes: number[]) => <g fill="none" stroke="currentColor" strokeWidth="58">{sizes.map(size => <circle key={size} cx={x} cy={y} r={size} />)}</g>
+export const echoes = {
+  four: rings(0, 480, 60, 170, 280, 390),
+  two: rings(480, 0, 210, 330),
+  one: <>{rings(480, 480, 330)}{rings(0, 0, 90)}</>,
+  three: rings(480, 250, 90, 200, 310),
+}

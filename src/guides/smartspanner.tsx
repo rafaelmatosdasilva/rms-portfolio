@@ -1,6 +1,6 @@
 import { badge, button, chart, count, number, price, priority, search, secret, select, tabs, week } from '../matrix-parts'
 import { BarChart } from '../BusinessKit'
-import { hatch, pattern, plate, specimen } from './smartspanner-specimen'
+import { diagonals, specimen } from './smartspanner-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -107,7 +107,15 @@ export const smartspannerGuide: Guide = {
   callouts: { stroke: { is: 'closed', at: [[16.5, 15.54]] }, ends: { at: [35.88, 14.52], to: [39.5, 11.5] } },
   icons,
   specimen,
-  textures: { label: 'The symbol in every direction, a steel plate and the days out of range', pattern, textures: [{ fill: raised, ink: `${light}1a` }, { fill: yellow, ink: '#f4a500' }, { fill: black, ink: '#8080804d', pattern: plate }, { fill: black, ink: yellow, pattern: hatch }] },
+  textures: {
+    label: 'Wide diagonals in the yellows and the greys of the brand',
+    textures: [
+      { fill: yellow, ink: '#f5af00', pattern: diagonals([96, yellow], [96, '#f5af00']) },
+      { fill: black, ink: yellow, pattern: diagonals([64, black], [64, yellow]) },
+      { fill: raised, ink: grey, pattern: diagonals([160, raised], [80, '#80808029'], [80, grey]) },
+      { fill: light, ink: yellow, pattern: diagonals([120, light], [40, yellow], [40, light], [120, '#f4a500']) },
+    ],
+  },
   matrix: {
     icon: 'tasks',
     rows: [

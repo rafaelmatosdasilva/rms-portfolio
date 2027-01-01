@@ -311,6 +311,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
 
+      <Textures {...textures} />
+
       <div className="guide-tile guide-iconography" data-joined="" style={{
         '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': strokeWidth[traits.stroke], '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
         '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
@@ -359,7 +361,6 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
 
       {'states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />}
 
-      <Textures {...textures} />
 
       {layouts && <div className="guide-tile guide-layouts" style={{ background: iconBackground }}>{layouts}</div>}
     </div>

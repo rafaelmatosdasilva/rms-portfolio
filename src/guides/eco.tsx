@@ -1,7 +1,7 @@
 import { button, chart, headline, link, nav, player, ranges, reactions, row, search, share, topic } from '../matrix-parts'
 import { BarChart } from '../BusinessKit'
 import ModularLayouts from '../ModularLayouts'
-import { bars, pattern, specimen } from './eco-specimen'
+import { echoes, specimen } from './eco-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -106,7 +106,7 @@ export const ecoGuide: Guide = {
   callouts: { stroke: { is: 'closed', at: [[24, 6]] }, ends: { at: [24, 27.6], to: [38, 38] }, corners: { at: [24, 42], to: [30, 46] } },
   icons,
   specimen,
-  textures: { label: 'The rings of the symbol, and a title on bars of colour', pattern, textures: [{ fill: '#012702', ink: green }, { fill: green, ink: '#00ab00' }, { fill: raised, ink: green, pattern: bars }, { fill: black, ink: '#012702' }] },
+  textures: { label: 'The rings of the symbol, like an echo, from one to four of them out of a corner', textures: [{ fill: '#012702', ink: green, pattern: echoes.four }, { fill: light, ink: '#0d0d0d1a', pattern: echoes.two }, { fill: green, ink: '#00ab00', pattern: echoes.one }, { fill: black, ink: '#012702', pattern: echoes.three }] },
   matrix: {
     icon: 'comment',
     rows: [

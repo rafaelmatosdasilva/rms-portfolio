@@ -60,9 +60,13 @@ export const specimen: Drawn = {
   ],
 }
 
-/** The symbol in every direction, as on the back of the cards. */
-const symbol = 'M899.4 731.9V803L960.6 826.5L1021.1 802.8V778.4L1074.6 798.8V837.2L961.2 882L845.9 837.2V711.5L899.4 731.9ZM1074.6 693.2V746.8L845.9 659.7V604.9L1074.6 693.2ZM1143.1 282.4V527L1074.6 553.8V640.2L1013.7 617.1V504.7L1074.5 480.3V328.5L1013.7 304.6V433.1L960.6 451.8L906.9 431.8V303.4L846 328.5V480.3L906.9 502.9V576.2L777.4 526.3V282.4L960.6 213L1143.1 282.4Z'
-export const pattern = <g fill="currentColor">{Array.from({ length: 60 }, (_, index) => [index % 15, Math.floor(index / 15)]).map(([x, y]) => <path key={`${x} ${y}`} d={symbol} transform={`translate(${x * 137 + (y % 2) * 68} ${y * 150 + 55}) rotate(${(x + y * 2) % 4 * 90 + 30}) scale(.2) translate(-960 -548)`} />)}</g>
-/** The steel plate on the cover of the folder, and the days that are out of the range on the calendar. */
-export const plate = <g fill="currentColor">{Array.from({ length: 80 }, (_, index) => [index % 8, Math.floor(index / 8)]).map(([x, y]) => <path key={`${x} ${y}`} d="M-27 0Q0 -9 27 0Q0 9 -27 0Z" transform={`translate(${x * 62 + 24} ${y * 62 + 4}) rotate(${(x + y) % 2 ? 45 : -45})`} />)}</g>
-export const hatch = <path d={Array.from({ length: 40 }, (_, index) => `M${index * 28 - 560} 560L${index * 28} 0`).join('')} stroke="currentColor" strokeWidth="9" />
+/** Wide diagonals, as on the calendar, the website and the cards: each band has its width and its colour, and they start again until the square is full. */
+export const diagonals = (...bands: [width: number, color: string][]) => {
+  const all = []
+  for (let at = 0, index = 0; at < 960; index++) {
+    const [width, color] = bands[index % bands.length]
+    all.push(<path key={at} d={`M${at} 0H${at + width}l-480 480H${at - 480}Z`} fill={color} />)
+    at += width
+  }
+  return <g shapeRendering="geometricPrecision">{all}</g>
+}
