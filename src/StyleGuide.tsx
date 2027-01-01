@@ -291,7 +291,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
       {/* Next to a component of its own it is on the same colour as that one. */}
       <div className="guide-tile guide-matrix" data-joined="" style={{ background: third.dark, '--ink': neutral } as CSSProperties}>
         <ComponentMatrix
-          label={`The colour, type, corner and icon of ${project} growing into its components, such as a button, a field, a menu and a chart`}
+          label={`The colour, type, corner and icon of ${project} next to components made with them, such as a button, a field, a menu and a chart`}
           matrix={matrix}
           paths={paths}
           look={{

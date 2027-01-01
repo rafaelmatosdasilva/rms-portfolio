@@ -37,7 +37,7 @@ export type Shape = {
 }
 export type Mark = { x: number; y?: number; size: number; color: string } & (
   | { kind: 'text'; text: string; anchor: 'start' | 'middle' | 'end'; weight: number }
-  | { kind: 'path'; d: string; width: number; /** Icons are drawn on a 48px grid. */ icon?: string; /** Filled and without a line. */ solid?: boolean; /** Draws itself. */ draw?: boolean; /** Below the boxes. */ behind?: boolean }
+  | { kind: 'path'; d: string; width: number; /** Icons are drawn on a 48px grid. */ icon?: string; /** Filled and without a line. */ solid?: boolean; /** Its ends are cut straight. */ flat?: boolean; /** Below the boxes. */ behind?: boolean }
 )
 export type Cell = { shapes: Shape[]; marks: Mark[] }
 
@@ -86,7 +86,7 @@ export const scale = (colors: string[], at: number): Part => ({ shape, sign, ink
 /** A round gauge over its value. */
 export const dial = (value: string, part: number): Part => ({ sign, text, track, main }) => {
   const arc = (to: number) => `M-46 24A46 46 0 0 1 ${(-46 * Math.cos(to * Math.PI)).toFixed(2)} ${(24 - 46 * Math.sin(to * Math.PI)).toFixed(2)}`
-  const thick = { width: 9, draw: true }
+  const thick = { width: 9, flat: true }
   return { shapes: [], marks: [sign(arc(1), 0, track, thick), sign(arc(part), 0, main, thick), text(0, value, undefined, { size: 30, y: 12 })] }
 }
 
@@ -112,8 +112,8 @@ export const chart = (values: number[], picked: number, tip: string, other?: num
     shapes: [shape('main', x + side * (w / 2 + 12), w, 22, Math.max(y - 4, 11 - half))],
     marks: [
       sign(area(points), 0, track, { solid: true, behind: true }),
-      ...(other ? [sign(path(place(other)), 0, track, { draw: true, width: 2.2, behind: true })] : []),
-      sign(path(points), 0, main, { draw: true, width: 2.2, behind: true }),
+      ...(other ? [sign(path(place(other)), 0, track, { flat: true, width: 2.2, behind: true })] : []),
+      sign(path(points), 0, main, { flat: true, width: 2.2, behind: true }),
       sign(`M${x} ${y - 5}a5 5 0 1 0 0 10a5 5 0 1 0 0 -10`, 0, ink, { solid: true }),
       text(x + side * (w / 2 + 12), tip, onMain, { size: 12, y: Math.max(y - 4, 11 - half) }),
     ],
@@ -133,7 +133,7 @@ export const week = (days: string[], picked: number): Part => ({ shape, text, in
 /** Colours to choose from, with a ring around one. */
 export const swatches = (colors: string[], picked: number): Part => ({ shape, sign, ink }) => {
   const x = (index: number) => half - edge + index * (width - height) / (colors.length - 1)
-  return { shapes: colors.map((fill, index) => shape('main', x(index), 34, 34, 0, { fill, r: 17 })), marks: [sign('M0 -24a24 24 0 1 0 0 48a24 24 0 1 0 0 -48', x(picked), ink, { draw: true })] }
+  return { shapes: colors.map((fill, index) => shape('main', x(index), 34, 34, 0, { fill, r: 17 })), marks: [sign('M0 -24a24 24 0 1 0 0 48a24 24 0 1 0 0 -48', x(picked), ink, { flat: true })] }
 }
 
 /** A day of the calendar with what is on. */
@@ -145,7 +145,7 @@ export const day = (date: string, name: string, note: string): Part => ({ box, s
 /** Two sides of a printed card. */
 export const cards = (fill: string): Part => ({ shape, sign, onMain, main }) => {
   const rings = [7, 14, 22, 31].map(size => `M${-size * 1.2} 0C${-size * 1.2} ${-size} ${size * .3} ${-size * .9} ${size * .9} ${-size * .45}S${size} ${size * .8} 0 ${size * .75}S${-size * 1.2} ${size * .7} ${-size * 1.2} 0`).filter((_, index) => index < 3).join('')
-  return { shapes: [shape('main', -edge / 2 - 2, edge - 4), shape('card', edge / 2 + 2, edge - 4, height, 0, { fill })], marks: [sign(rings, -edge / 2 - 2, onMain, { draw: true, width: 1.2 }), sign(rings, edge / 2 + 2, main, { draw: true, width: 1.2 })] }
+  return { shapes: [shape('main', -edge / 2 - 2, edge - 4), shape('card', edge / 2 + 2, edge - 4, height, 0, { fill })], marks: [sign(rings, -edge / 2 - 2, onMain, { flat: true, width: 1.2 }), sign(rings, edge / 2 + 2, main, { flat: true, width: 1.2 })] }
 }
 
 /** The tones of one colour, side by side. */
@@ -170,7 +170,7 @@ export const fabrics = (colors: string[], picked: number): Part => ({ shape, sig
   const threads = [-3, -1, 1, 3, 5].map(at => { const [from, to] = [Math.max(at * 9 - 26, -w / 2), Math.min(at * 9 + 26, w / 2)]; return from < to ? `M${from} ${at * 9 - from}L${to} ${at * 9 - to}` : '' }).join('')
   return {
     shapes: colors.map((fill, index) => shape('main', x(index), w, height, 0, { fill })),
-    marks: [...colors.map((_, index) => sign(threads, x(index), ink, { width: index % 2 ? 2 : 5 })), sign(`M${-w / 2 + 1} 25H${w / 2 - 1}V-25H${-w / 2 + 1}Z`, x(picked), ink, { draw: true, width: 3 })],
+    marks: [...colors.map((_, index) => sign(threads, x(index), ink, { width: index % 2 ? 2 : 5 })), sign(`M${-w / 2 + 1} 25H${w / 2 - 1}V-25H${-w / 2 + 1}Z`, x(picked), ink, { flat: true, width: 3 })],
   }
 }
 
@@ -230,7 +230,7 @@ export const choices = (names: string[], picked: number): Part => ({ shape, text
 export const command = (value: string): Part => ({ box, text, sign, main, wide }) => ({ shapes: [box('card')], marks: [sign('M-4 -6L2 0L-4 6', start + 2, main), text(start + 18, value, undefined, { anchor: 'start' }), sign('M0 8H11', start + 24 + wide(value), main)] })
 
 /** An address, with its line. */
-export const address = (value: string): Part => ({ text, sign, main, wide }) => { const w = Math.min(width, wide(value, 22)); return { shapes: [], marks: [text(0, value, undefined, { size: 22, y: -3, room: width }), sign(`M${-w / 2} 18H${w / 2}`, 0, main, { draw: true, width: 3 })] } }
+export const address = (value: string): Part => ({ text, sign, main, wide }) => { const w = Math.min(width, wide(value, 22)); return { shapes: [], marks: [text(0, value, undefined, { size: 22, y: -3, room: width }), sign(`M${-w / 2} 18H${w / 2}`, 0, main, { flat: true, width: 3 })] } }
 
 /** A measuring tape. */
 export const tape = (from: number): Part => ({ box, text, sign, onMain }) => ({
@@ -278,14 +278,14 @@ export const checks = (on: string, off: string): Part => ({ shape, text, sign, o
 /** A card on the sheet that it is cut from. */
 export const sheet = (): Part => ({ shape, sign, ink, main }) => ({
   shapes: [shape('line', 0, 92, height)],
-  marks: [sign(['', '-'].flatMap(h => ['', '-'].map(v => `M${h}56 ${v}26h${h}12M${h}46 ${v}32v${v}10`)).join(''), 0, ink, { width: 1.5 }), sign('M-32 -10H6M-32 0H-6M-32 10H-14', 0, main, { draw: true, width: 3 })],
+  marks: [sign(['', '-'].flatMap(h => ['', '-'].map(v => `M${h}56 ${v}26h${h}12M${h}46 ${v}32v${v}10`)).join(''), 0, ink, { width: 1.5 }), sign('M-32 -10H6M-32 0H-6M-32 10H-14', 0, main, { flat: true, width: 3 })],
 })
 
 /** An envelope, closed. */
-export const envelope = (): Part => ({ shape, sign, ink, main }) => ({ shapes: [shape('line', 0, 120, height)], marks: [sign('M-59 -25L0 8L59 -25', 0, ink, { draw: true, width: 1.5 }), sign('M0 1a7 7 0 1 0 0 14a7 7 0 1 0 0 -14', 0, main, { solid: true })] })
+export const envelope = (): Part => ({ shape, sign, ink, main }) => ({ shapes: [shape('line', 0, 120, height)], marks: [sign('M-59 -25L0 8L59 -25', 0, ink, { flat: true, width: 1.5 }), sign('M0 1a7 7 0 1 0 0 14a7 7 0 1 0 0 -14', 0, main, { solid: true })] })
 
 /** A notebook with its band. */
-export const notebook = (): Part => ({ shape, sign, track }) => ({ shapes: [shape('line', 0, width), shape('main', edge - 30, 10)], marks: [sign('M-88 -12H52M-88 0H52M-88 12H10', 0, track, { draw: true, width: 3 })] })
+export const notebook = (): Part => ({ shape, sign, track }) => ({ shapes: [shape('line', 0, width), shape('main', edge - 30, 10)], marks: [sign('M-88 -12H52M-88 0H52M-88 12H10', 0, track, { flat: true, width: 3 })] })
 
 /** Icon. */
 export const badge = (name: string, label: string): Part => ({ box, shape, text, icon, onMain }) => ({ shapes: [box('card'), shape('main', half - edge, height)], marks: [icon(name, half - edge, onMain), text(height - edge + 16, label, undefined, { anchor: 'start', room: width - height - 30 })] })
@@ -322,7 +322,7 @@ export const waiting = (names: string[], amount: string): Part => ({ shape, icon
 /** Services that are linked to each other. */
 export const nodes = (...names: string[]): Part => ({ shape, icon, sign, onMain, track }) => {
   const x = (index: number) => half - edge + index * (width - height) / (names.length - 1)
-  return { shapes: names.map((_, index) => shape(index ? 'line' : 'main', x(index), height - 4, height - 4)), marks: [sign(names.slice(1).map((_, index) => `M${x(index) + 25} 0H${x(index + 1) - 25}`).join(''), 0, track, { draw: true, width: 3 }), ...names.map((name, index) => icon(name, x(index), index ? undefined : onMain))] }
+  return { shapes: names.map((_, index) => shape(index ? 'line' : 'main', x(index), height - 4, height - 4)), marks: [sign(names.slice(1).map((_, index) => `M${x(index) + 25} 0H${x(index + 1) - 25}`).join(''), 0, track, { flat: true, width: 3 }), ...names.map((name, index) => icon(name, x(index), index ? undefined : onMain))] }
 }
 
 /** The four foundations that the rows start from. */
