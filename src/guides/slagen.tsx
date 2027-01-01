@@ -1,6 +1,6 @@
 import { badge, banner, checks, choices, fabrics, field, nav, number, select, tabs, tag, tape } from '../matrix-parts'
 import { Fabrics } from '../BusinessKit'
-import { fabrics as cloths, specimen } from './slagen-specimen'
+import { posters, specimen } from './slagen-specimen'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
@@ -113,7 +113,7 @@ export const slagenGuide: Guide = {
   callouts: { stroke: { is: 'closed', at: [[33.6, 7.2]] }, ends: { at: [14.4, 40.8], to: [20.4, 45.8] } },
   icons,
   specimen,
-  textures: { label: 'Four fabrics of the shirts, with stripes, a check and a twill', textures: [{ fill: light, ink: blue, pattern: cloths.candy }, { fill: '#ffffff', ink: blue, pattern: cloths.summer }, { fill: light, ink: blue, pattern: cloths.check }, { fill: '#193f97', ink: light, pattern: cloths.twill }] },
+  textures: { label: 'Letters of the logo, so large that only their diagonals are left, as on the posters', textures: [{ fill: raised, ink: orange, pattern: posters.n }, { fill: raised, ink: '#193f97', pattern: posters.a }, { fill: raised, ink: green, pattern: posters.z }, { fill: raised, ink: yellow, pattern: posters.corner }] },
   matrix: {
     icon: 'shirt',
     rows: [

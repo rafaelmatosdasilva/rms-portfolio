@@ -1,3 +1,4 @@
+import { name } from '../logos/Slagen'
 import type { Drawn, Dress } from '../SpecimenCard'
 import { blend, between, pixel, presence } from '../drawing'
 
@@ -47,14 +48,13 @@ export const specimen: Drawn = {
   ],
 }
 
-/** Threads across a fabric, each with its place, its width and its colour. */
-const stripes = (every: number, threads: [number, number, string, number?][], angle = 0) => (
-  <g transform={`rotate(${angle} 240 280)`}>{threads.map(([x, width, color, opacity = 1]) => <path key={`${x} ${color}`} d={Array.from({ length: Math.ceil(900 / every) }, (_, index) => `M${index * every + x - 200} -300V900`).join('')} stroke={color} strokeWidth={width} strokeOpacity={opacity} />)}</g>
+/** A letter of the logo, so large that only its diagonals and stems are left, as on the posters. `at` is the point of the logo in the middle of the square. */
+const letter = (starts: string[], [x, y]: [number, number], scale: number) => (
+  <path d={name.split(/(?=M)/).filter(contour => starts.some(start => contour.startsWith(start))).join('')} fill="currentColor" fillRule="evenodd" transform={`translate(240 240) scale(${scale}) translate(${-x} ${-y})`} />
 )
-/** Four shirts of the shop: the wide blue stripes, the thin summer ones, a check and a twill. */
-export const fabrics = {
-  candy: stripes(64, [[16, 32, '#193f97']]),
-  summer: stripes(72, [[12, 14, '#193f97', .85], [34, 4, '#5295ff'], [46, 4, '#f1b219'], [58, 6, '#193f97', .5]], 35),
-  check: <>{[0, 90].map(angle => <g key={angle}>{stripes(96, [[20, 40, '#d33c21', .55], [58, 4, '#193f97', .8]], angle)}</g>)}</>,
-  twill: stripes(14, [[4, 5, '#cccfd1', .5]], 45),
+export const posters = {
+  n: letter(['M1460.5 690'], [1424, 606], 5.2),
+  a: letter(['M905.8 483.8', 'M895.5 405'], [902, 384], 5.4),
+  z: letter(['M756.8 690.6'], [682, 612], 5.2),
+  corner: letter(['M1459.9 483.1'], [1372, 360], 5),
 }
