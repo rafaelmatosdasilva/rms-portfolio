@@ -1009,6 +1009,125 @@ a:is(:hover, :focus-visible) .system-type svg {
   to { r: var(--to); opacity: var(--faded); }
 }
 
+/* The icons of the ideas behind a brand have about the same line as the smaller ones in its icon grid. */
+.concept-icon {
+  --line: 2.2;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--smartspanner-primary);
+  stroke-width: var(--line);
+
+  @media (min-width: 720px) { --line: 1.5; }
+
+  &[data-project='osm'] {
+    --line: 1.9;
+
+    stroke: var(--osm-vital-red);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    @media (min-width: 720px) { --line: 1.35; }
+  }
+
+  &[data-project='cpr'] {
+    stroke: var(--cpr-circulation-red);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .concept-accent { stroke: var(--cpr-oxygen-blue); }
+
+  &[data-project='nebulae'] {
+    --line: 2.4;
+
+    stroke: var(--nebulae-electric-pink);
+
+    @media (min-width: 720px) { --line: 1.8; }
+  }
+}
+
+/* The ideas behind OSM and CPR, with the sizes that Nebulae and Smartspanner have in Figma. */
+.concept {
+  --icon: 56px;
+  --plus: 10px;
+
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 24px var(--site-margin) 48px;
+  text-align: center;
+
+  > div {
+    flex: 1 0 0;
+    min-width: 1px;
+    max-width: 170px;
+  }
+
+  .concept-icon {
+    width: var(--icon);
+    height: var(--icon);
+    margin: 0 auto 12px;
+  }
+
+  p {
+    font: 700 min(22px, 5.5vw) / 25px 'Manrope:Bold', sans-serif;
+    color: #ffffffe0;
+  }
+
+  p + p {
+    max-width: 105px;
+    margin: 4px auto 0;
+    font: 650 min(14px, 4vw) / 20px 'Manrope:Regular', sans-serif;
+    color: #ffffffb8;
+  }
+
+  @media (min-width: 720px) {
+    --icon: 104px;
+    --plus: 24px;
+
+    padding-block: 36px 64px;
+
+    > div { max-width: 164px; }
+    .concept-icon { margin-bottom: 24px; }
+    p { font-size: 25px; line-height: 32px; }
+    p + p { max-width: 112px; line-height: 21px; }
+  }
+
+  @media (min-width: 1140px) {
+    --icon: 184px;
+    --plus: 32px;
+
+    padding-block: 84px 104px;
+
+    > div { max-width: 292px; }
+    p { font-size: 33px; line-height: 51px; }
+    p + p { max-width: 220px; font-size: 16px; line-height: 24px; }
+  }
+
+  @media (min-width: 1680px) {
+    --icon: 208px;
+    --plus: 40px;
+
+    > div { max-width: 356px; }
+    .concept-icon { margin-bottom: 32px; }
+    p { font-size: 35px; line-height: 1.35; }
+    p + p { font-size: 16px; line-height: 24px; }
+  }
+}
+
+.concept-plus {
+  flex-shrink: 0;
+  width: var(--plus);
+  height: var(--icon);
+  fill: none;
+  stroke: #ffffff36;
+  stroke-width: 2.1;
+}
+
 /* The photo of the ECO quote is the centre of the symbol. Scrolling down sends its rings out, and scrolling up takes them back. */
 .quote-echo {
   position: relative;

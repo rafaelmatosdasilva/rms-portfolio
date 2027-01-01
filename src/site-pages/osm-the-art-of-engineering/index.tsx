@@ -1,5 +1,6 @@
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
+import Concept from "../../Concept";
 import StyleGuide from "../../StyleGuide";
 import { osmGuide } from "../../guides/osm";
 import { OsmLogoConstruction, OsmLogoFinished } from "../../logos/Osm";
@@ -36,6 +37,9 @@ const imgImg23 = "/assets/ef307c46c29481dccb80aba732545cca81ac01f7.png";
 const imgImg24 = "/assets/eb4b310bfebaae7e4157e7b110cba1fd4c40cd73.png";
 const imgAuthorPicture = "/assets/83bd98d8dbaba4ae5c0b2034b19605f137a72d13.png";
 const imgHeroImage1 = "/assets/679e88de2b6be1f95a58ee3b5c92f20de338d86d.png";
+
+/** The ideas behind the brand, as its texts tell them. */
+const ideas: [string, string][] = [['Metal', 'Solid and structural'], ['Motion', 'Pneumatic and powerful'], ['Precision', 'Exact and industrial']]
 
 function NavigationMobile() {
   return (
@@ -269,7 +273,7 @@ function BrandMobile() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[6]" data-name="Brand" data-node-id="51:215696">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="50:48296">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I50:48296;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
@@ -277,6 +281,7 @@ function BrandMobile() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.4}
         action="Go from the construction of the logo to the finished logo"
@@ -1075,7 +1080,7 @@ function BrandTablet() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[6]" data-name="Brand" data-node-id="51:215697">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="50:48295">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[var(--site-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48295;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
@@ -1083,6 +1088,7 @@ function BrandTablet() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.4}
         action="Go from the construction of the logo to the finished logo"
@@ -1861,7 +1867,7 @@ function BrandLaptop() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[6]" data-name="Brand" data-node-id="51:215699">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="50:48294">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48294;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
@@ -1869,6 +1875,7 @@ function BrandLaptop() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.4}
         action="Go from the construction of the logo to the finished logo"
@@ -2655,7 +2662,7 @@ function BrandDesktop() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full z-[6]" data-name="Brand" data-node-id="51:215698">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="50:48293">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I50:48293;172:65781">
               Inspired by metal structures and the vibration of pneumatic hammers, the design reflects strength and motion translating naturally into metal fabrication. Red signals critical information throughout product documentation, while black conveys structural power and hierarchy across all applications and touchpoints.
@@ -2663,6 +2670,7 @@ function BrandDesktop() {
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.4}
         action="Go from the construction of the logo to the finished logo"

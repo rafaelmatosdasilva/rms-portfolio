@@ -2,6 +2,7 @@ import StyleGuide from "../../StyleGuide";
 import { cprGuide } from "../../guides/cpr";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
+import Concept from "../../Concept";
 import { CprLogoConstruction, CprLogoFinished } from "../../logos/Cpr";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
@@ -35,6 +36,9 @@ const imgImg21 = "/assets/a8423edb4a9611209a6e034442ad16d22c71f8fb.png";
 const imgImg22 = "/assets/3e2d609dbe404f43ba92f84e95576ab486ee5ca8.png";
 const imgAuthorPicture = "/assets/a3c5744ac0e04f206f2e0dd4b32a1067a1d16482.png";
 const imgHeroImage1 = "/assets/92473e7d6da16195ba34a43a0e373942df150ee3.png";
+
+/** The ideas behind the brand, as its texts tell them. */
+const ideas: [string, string][] = [['Breath', 'Steady and oxygenated'], ['Heart', 'Vital and circulating'], ['Care', 'Human and approachable']]
 
 function NavigationMobile() {
   return (
@@ -268,12 +272,13 @@ function IdentityMobile() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770286">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770287">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770287;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"
@@ -908,12 +913,13 @@ function IdentityTablet() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770255">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770256">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[var(--site-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770256;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"
@@ -1528,12 +1534,13 @@ function IdentityLaptop() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770224">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770225">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770225;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"
@@ -2152,12 +2159,13 @@ function IdentityDesktop() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770193">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770194">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770194;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"

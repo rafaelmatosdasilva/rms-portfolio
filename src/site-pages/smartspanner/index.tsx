@@ -1,3 +1,4 @@
+import ConceptIcon from "../../ConceptIcon";
 import StyleGuide from "../../StyleGuide";
 import { smartspannerGuide } from "../../guides/smartspanner";
 import ButtonArrow from '../../ButtonArrow'
@@ -253,13 +254,7 @@ function ItemMobile() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center max-w-[170px] min-w-px relative" data-name="Item" data-node-id="I80:63095;80:63006">
       <div className="relative shrink-0 size-[56px]" data-name="Img" data-node-id="I80:63095;80:63007">
-        <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63095;80:63007;82:83939">
-          <div className="absolute inset-[-2.95%_-3.8%]">
-            <svg className="block size-full" fill="none" height="53.9179" preserveAspectRatio="none" viewBox="0 0 42.5177 53.9179" width="42.5177">
-              <path d="M26.5826 52.4179H15.8477M28.2151 45.6771H14.2152M26.5826 23.6401H15.8477M21.1942 38.3141V23.6401M21.2589 1.5C10.3471 1.5 1.5 10.3564 1.5 21.2795C1.5 28.5778 5.50823 34.883 11.3794 38.3141H31.1383C37.0256 34.883 41.0177 28.5778 41.0177 21.2795C41.0177 10.3564 32.1706 1.5 21.2589 1.5Z" stroke="#FFB92E" strokeWidth="3" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="bright" />
       </div>
       <ContainerMobile1 />
     </div>
@@ -295,13 +290,7 @@ function ItemMobile1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center max-w-[170px] min-w-px relative" data-name="Item" data-node-id="I80:63095;80:63013">
       <div className="relative shrink-0 size-[56px]" data-name="Img" data-node-id="I80:63095;80:63014">
-        <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63095;80:63014;82:83944">
-          <div className="absolute inset-[-6.44%_-4.83%_-3.22%_-4.83%]">
-            <svg className="block size-full" fill="none" height="51.0765" preserveAspectRatio="none" viewBox="0 0 58.9781 51.0765" width="58.9781">
-              <path d="M29.2187 32.5108V19.976M29.2187 41.4245V37.6162M29.489 3L56.38 49.5765H2.59808L29.489 3Z" stroke="#FFB92E" strokeWidth="3" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="alert" />
       </div>
       <ContainerMobile2 />
     </div>
@@ -337,13 +326,7 @@ function ItemMobile2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-center max-w-[170px] min-w-px relative" data-name="Item" data-node-id="I80:63095;80:63020">
       <div className="relative shrink-0 size-[56px]" data-name="Img" data-node-id="I80:63095;80:63021">
-        <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63095;80:63021;82:83949">
-          <div className="absolute inset-[-4.56%_-6.25%_-3.85%_-6.25%]">
-            <svg className="block size-full" fill="none" height="52.6739" preserveAspectRatio="none" viewBox="0 0 26.9819 52.6739" width="26.9819">
-              <path d="M18.7335 24.1313V46.8864L13.4915 50.8016L8.24952 46.8864V24.1313M1.5 13.3541C1.5 8.3026 4.62369 3.98065 9.04485 2.21448V12.9516L13.4918 16.2173L17.9387 12.9516V2.21514C22.359 3.98172 25.4819 8.30323 25.4819 13.3541C25.4819 19.9765 20.1134 25.3451 13.4909 25.3451C6.86853 25.3451 1.5 19.9765 1.5 13.3541Z" stroke="#FFB92E" strokeWidth="3" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="technical" />
       </div>
       <ContainerMobile3 />
     </div>
@@ -1103,13 +1086,7 @@ function ItemTablet() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-center max-w-[164px] min-w-px relative" data-name="Item" data-node-id="I80:63094;80:63006">
       <div className="relative shrink-0 size-[104px]" data-name="Img" data-node-id="I80:63094;80:63007">
-        <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63094;80:63007;82:83939">
-          <div className="absolute inset-[-2.64%_-3.41%]">
-            <svg className="block size-full" fill="none" height="99.5617" preserveAspectRatio="none" viewBox="0 0 78.3901 99.5617" width="78.3901">
-              <path d="M49.0819 97.0617H29.1457M52.1138 84.5432H26.1139M49.0819 43.6173H29.1457M39.075 70.8691V43.6173M39.1951 2.5C18.9304 2.5 2.5 18.9476 2.5 39.2334C2.5 52.7873 9.94385 64.497 20.8475 70.8691H57.5426C68.4762 64.497 75.8901 52.7873 75.8901 39.2334C75.8901 18.9476 59.4597 2.5 39.1951 2.5Z" stroke="#FFB92E" strokeWidth="5" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="bright" />
       </div>
       <ContainerTablet1 />
     </div>
@@ -1145,13 +1122,7 @@ function ItemTablet1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-center max-w-[164px] min-w-px relative" data-name="Item" data-node-id="I80:63094;80:63013">
       <div className="relative shrink-0 size-[104px]" data-name="Img" data-node-id="I80:63094;80:63014">
-        <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63094;80:63014;82:83944">
-          <div className="absolute inset-[-5.78%_-4.34%_-2.89%_-4.34%]">
-            <svg className="block size-full" fill="none" height="93.9992" preserveAspectRatio="none" viewBox="0 0 108.541 93.9992" width="108.541">
-              <path d="M53.7685 59.8057V36.5268M53.7685 76.3597V69.2871M54.2705 5L104.211 91.4992H4.33013L54.2705 5Z" stroke="#FFB92E" strokeWidth="5" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="alert" />
       </div>
       <ContainerTablet2 />
     </div>
@@ -1187,13 +1158,7 @@ function ItemTablet2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-center max-w-[164px] min-w-px relative" data-name="Item" data-node-id="I80:63094;80:63020">
       <div className="relative shrink-0 size-[104px]" data-name="Img" data-node-id="I80:63094;80:63021">
-        <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63094;80:63021;82:83949">
-          <div className="absolute inset-[-4.09%_-5.61%_-3.46%_-5.61%]">
-            <svg className="block size-full" fill="none" height="97.0445" preserveAspectRatio="none" viewBox="0 0 49.5378 97.0445" width="49.5378">
-              <path d="M34.5051 44.3934V86.653L24.7699 93.9241L15.0348 86.653V44.3934M2.5 24.3787C2.5 14.9973 8.30113 6.97082 16.5119 3.6908V23.6311L24.7704 29.696L33.029 23.6311V3.69203C41.2381 6.97282 47.0378 14.9985 47.0378 24.3787C47.0378 36.6775 37.0677 46.6476 24.7689 46.6476C12.4701 46.6476 2.5 36.6775 2.5 24.3787Z" stroke="#FFB92E" strokeWidth="5" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="technical" />
       </div>
       <ContainerTablet3 />
     </div>
@@ -1929,13 +1894,7 @@ function ItemLaptop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-center max-w-[292px] min-w-px relative" data-name="Item" data-node-id="I80:63093;80:63006">
       <div className="relative shrink-0 size-[184px]" data-name="Img" data-node-id="I80:63093;80:63007">
-        <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63093;80:63007;82:83939">
-          <div className="absolute inset-[-2.09%_-2.7%]">
-            <svg className="block size-full" fill="none" height="174.302" preserveAspectRatio="none" viewBox="0 0 136.844 174.302" width="136.844">
-              <path d="M85.9142 170.802H50.6425M91.2782 148.653H45.2784M85.9142 76.246H50.6425M68.2097 124.461V76.246M68.422 3.5C32.5692 3.5 3.5 32.5995 3.5 68.4899C3.5 92.4698 16.6699 113.187 35.961 124.461H100.883C120.227 113.187 133.344 92.4698 133.344 68.4899C133.344 32.5995 104.275 3.5 68.422 3.5Z" stroke="#FFB92E" strokeWidth="7" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="bright" />
       </div>
       <ContainerLaptop1 />
     </div>
@@ -1971,13 +1930,7 @@ function ItemLaptop1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-center max-w-[292px] min-w-px relative" data-name="Item" data-node-id="I80:63093;80:63013">
       <div className="relative shrink-0 size-[184px]" data-name="Img" data-node-id="I80:63093;80:63014">
-        <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63093;80:63014;82:83944">
-          <div className="absolute inset-[-4.57%_-3.43%_-2.29%_-3.43%]">
-            <svg className="block size-full" fill="none" height="163.537" preserveAspectRatio="none" viewBox="0 0 188.836 163.537" width="188.836">
-              <path d="M93.5301 103.964V62.7783M93.5301 133.252V120.739M94.4182 7L182.774 160.037H6.06218L94.4182 7Z" stroke="#FFB92E" strokeWidth="7" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="alert" />
       </div>
       <ContainerLaptop2 />
     </div>
@@ -2013,13 +1966,7 @@ function ItemLaptop2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-center max-w-[292px] min-w-px relative" data-name="Item" data-node-id="I80:63093;80:63020">
       <div className="relative shrink-0 size-[184px]" data-name="Img" data-node-id="I80:63093;80:63021">
-        <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63093;80:63021;82:83949">
-          <div className="absolute inset-[-3.24%_-4.44%_-2.74%_-4.44%]">
-            <svg className="block size-full" fill="none" height="169.179" preserveAspectRatio="none" viewBox="0 0 85.7977 169.179" width="85.7977">
-              <path d="M60.1244 77.1794V151.946L42.9007 164.811L25.677 151.946V77.1794M3.5 41.7688C3.5 25.1709 13.7635 10.9702 28.2902 5.16712V40.4462L42.9015 51.1763L57.5129 40.4462V5.16929C72.0367 10.9738 82.2977 25.173 82.2977 41.7688C82.2977 63.5282 64.6582 81.1676 42.8988 81.1676C21.1395 81.1676 3.5 63.5282 3.5 41.7688Z" stroke="#FFB92E" strokeWidth="7" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="technical" />
       </div>
       <ContainerLaptop3 />
     </div>
@@ -2767,13 +2714,7 @@ function ItemDesktop() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-center max-w-[356px] min-w-px relative" data-name="Item" data-node-id="I80:63092;80:63006">
       <div className="relative shrink-0 size-[208px]" data-name="Img" data-node-id="I80:63092;80:63007">
-        <div className="absolute inset-[3.42%_14.64%_5.65%_14.79%]" data-name="Icon" data-node-id="I80:63092;80:63007;82:83939">
-          <div className="absolute inset-[-2.12%_-2.73%]">
-            <svg className="block size-full" fill="none" height="197.123" preserveAspectRatio="none" viewBox="0 0 154.78 197.123" width="154.78">
-              <path d="M97.1639 193.123H57.2915M103.228 168.086H51.2278M97.1639 86.2346H57.2915M77.1501 140.738V86.2346M77.3901 4C36.8608 4 4 36.8951 4 77.4668C4 104.575 18.8877 127.994 40.6951 140.738H114.085C135.952 127.994 150.78 104.575 150.78 77.4668C150.78 36.8951 117.919 4 77.3901 4Z" stroke="#FFB92E" strokeWidth="8" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="bright" />
       </div>
       <ContainerDesktop1 />
     </div>
@@ -2809,13 +2750,7 @@ function ItemDesktop1() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-center max-w-[356px] min-w-px relative" data-name="Item" data-node-id="I80:63092;80:63013">
       <div className="relative shrink-0 size-[208px]" data-name="Img" data-node-id="I80:63092;80:63014">
-        <div className="absolute inset-[7.03%_1.54%_9.8%_2.43%]" data-name="Icon" data-node-id="I80:63092;80:63014;82:83944">
-          <div className="absolute inset-[-4.62%_-3.47%_-2.31%_-3.47%]">
-            <svg className="block size-full" fill="none" height="184.998" preserveAspectRatio="none" viewBox="0 0 213.618 184.998" width="213.618">
-              <path d="M105.805 117.611V71.0537M105.805 150.719V136.574M106.809 8L206.69 180.998H6.9282L106.809 8Z" stroke="#FFB92E" strokeWidth="8" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="alert" />
       </div>
       <ContainerDesktop2 />
     </div>
@@ -2851,13 +2786,7 @@ function ItemDesktop2() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-center max-w-[356px] min-w-px relative" data-name="Item" data-node-id="I80:63092;80:63020">
       <div className="relative shrink-0 size-[208px]" data-name="Img" data-node-id="I80:63092;80:63021">
-        <div className="absolute inset-[6.62%_28.65%_6.62%_28.53%]" data-name="Icon" data-node-id="I80:63092;80:63021;82:83949">
-          <div className="absolute inset-[-3.27%_-4.49%_-2.77%_-4.49%]">
-            <svg className="block size-full" fill="none" height="191.364" preserveAspectRatio="none" viewBox="0 0 97.0756 191.364" width="97.0756">
-              <path d="M68.0102 87.3104V171.83L48.5399 186.372L29.0696 171.83V87.3104M4 47.2811C4 28.5183 15.6023 12.4653 32.0237 5.90528V45.786L48.5409 57.9156L65.058 45.786V5.90773C81.4762 12.4693 93.0756 28.5206 93.0756 47.2811C93.0756 71.8786 73.1354 91.8189 48.5378 91.8189C23.9403 91.8189 4 71.8786 4 47.2811Z" stroke="#FFB92E" strokeWidth="8" />
-            </svg>
-          </div>
-        </div>
+        <ConceptIcon name="technical" />
       </div>
       <ContainerDesktop3 />
     </div>
