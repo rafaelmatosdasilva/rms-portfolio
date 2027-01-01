@@ -1,4 +1,4 @@
-import { cloneElement, useRef, type CSSProperties, type ReactElement } from 'react'
+import { cloneElement, useEffect, useRef, type CSSProperties, type ReactElement } from 'react'
 import { useOffscreen } from './offscreen'
 
 type Tile = readonly [x: number, y: number, width: number, height: number]
@@ -47,6 +47,14 @@ export default function AnimatedGrid({ grid, children }: { grid: keyof typeof gr
   const { hover, tiles } = grids[grid]
   const frame = useRef<HTMLDivElement>(null)
   useOffscreen(frame)
+
+  // Once the page itself has loaded, the grids further down load too, so that they are there before the visitor is.
+  useEffect(() => {
+    const load = () => frame.current?.querySelectorAll('img').forEach(image => { image.loading = 'eager' })
+    if (document.readyState === 'complete') return load()
+    addEventListener('load', load, { once: true })
+    return () => removeEventListener('load', load)
+  }, [])
 
   return (
     <div ref={frame} role="img" aria-label={children.props.alt} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ containerType: 'size' }}>

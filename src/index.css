@@ -4398,33 +4398,43 @@ nav[data-name='Navigation'] {
 }
 
 
-/* IconSheet.tsx: the moving icons of Wisecrop next to still ones, on the grid of the icons above. */
+/* IconSheet.tsx: the moving icons of Wisecrop, and more still ones in the columns of the icons above. */
 .icon-sheet {
   --frame: .88;
-  --frame-top: 0;
 
-  position: relative;
-  width: 100%;
   aspect-ratio: auto;
-  align-items: center;
-  padding-block: var(--ruler-end);
-}
+  row-gap: var(--ruler-end);
+  padding-block: 0 var(--ruler-end);
 
-.icon-sheet .guide-icons {
-  align-self: center;
-  margin-top: 0;
+  .guide-icons {
+    justify-self: center;
+    margin-top: 0;
+  }
 }
 
 .icon-sheet-moving {
-  position: relative;
-  aspect-ratio: 1401 / 456;
-  width: 100%;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 1.5vw;
+
+  > div {
+    position: relative;
+    aspect-ratio: 1;
+  }
 }
 
-.icon-sheet:not(:has(.guide-icons)) {
-  grid-template-columns: calc(var(--column) + var(--more));
-}
+@media (max-width: 719px) {
+  .icon-sheet {
+    row-gap: 48px;
+    padding-block: 24px 56px;
+  }
 
+  .icon-sheet-moving {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
 
 /* Lettering.tsx: a text drawn as outlines. It stands on the line of the text, as high as a capital. */
 .lettering {

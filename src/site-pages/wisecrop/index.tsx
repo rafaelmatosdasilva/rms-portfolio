@@ -2,13 +2,8 @@ import AnimatedGrid from "../../AnimatedGrid";
 import ButtonArrow from "../../ButtonArrow";
 import { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
-import IconSheet from "../../IconSheet";
 import StyleGuide from "../../StyleGuide";
 import { wisecropGuide } from "../../guides/wisecrop";
-import { cropsIcons, monitoringIcons } from "../../guides/wisecrop-icons";
-import weather from "../../motion/wisecrop-weather.svg?raw";
-import monitoring from "../../motion/wisecrop-monitoring.svg?raw";
-import crops from "../../motion/wisecrop-crops.svg?raw";
 import QuoteEcho from "../../QuoteEcho";
 import CountUp from "../../CountUp";
 import PartnerCredits from "../../PartnerCredits";
@@ -309,7 +304,6 @@ function WeatherMobile() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10976">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7487">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -384,7 +378,6 @@ function MonitoringMobile() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6102">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <IconSheet moving={monitoring} label="Three moving icons: water filtering into the ground, the sun crossing a field, and a fan over water." icons={monitoringIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163262">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
@@ -454,7 +447,6 @@ function NutritionalMobile() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15237">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
-      <IconSheet moving={crops} label="Three moving icons: olives, corn and cherries." icons={cropsIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15240">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -1098,7 +1090,6 @@ function WeatherTablet() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10975">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7486">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -1153,7 +1144,6 @@ function MonitoringTablet() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6101">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <IconSheet moving={monitoring} label="Three moving icons: water filtering into the ground, the sun crossing a field, and a fan over water." icons={monitoringIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163237">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
@@ -1203,7 +1193,6 @@ function NutritionalTablet() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15229">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
-      <IconSheet moving={crops} label="Three moving icons: olives, corn and cherries." icons={cropsIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15232">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -1847,7 +1836,6 @@ function WeatherLaptop() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10974">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7485">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -1921,7 +1909,6 @@ function MonitoringLaptop() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6100">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <IconSheet moving={monitoring} label="Three moving icons: water filtering into the ground, the sun crossing a field, and a fan over water." icons={monitoringIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163212">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
@@ -1990,7 +1977,6 @@ function NutritionalLaptop() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15221">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
-      <IconSheet moving={crops} label="Three moving icons: olives, corn and cherries." icons={cropsIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15224">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
@@ -2622,7 +2608,6 @@ function WeatherDesktop() {
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:10973">
         <img alt="Weather app interface showing current conditions, weekly forecast, and 'Parcela Kiwi.'" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg} />
       </div>
-      <IconSheet moving={weather} label="Three moving weather icons: sun with rain, a thunderstorm, and sun behind a passing cloud." />
       <div className="aspect-[1920/1920.0042724609375] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="181:7484">
         <img alt="Four smartphone screens showing the WiseCrop app with weather data, maps, and graphs." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg2} />
       </div>
@@ -2696,7 +2681,6 @@ function MonitoringDesktop() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="384:6098">
         <img alt="Dashboard displaying environmental data, including temperature, humidity, and irrigation controls." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg6} />
       </div>
-      <IconSheet moving={monitoring} label="Three moving icons: water filtering into the ground, the sun crossing a field, and a fan over water." icons={monitoringIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="172:163187">
         <img alt="Watering schedule interface for tomatoes with timers, sectors, and duration options." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg8} />
       </div>
@@ -2765,7 +2749,6 @@ function NutritionalDesktop() {
       <div className="aspect-[1920/1920] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15213">
         <img alt="Agricultural data showing crop analysis, fertilization plan, and nutritional balance." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg11} />
       </div>
-      <IconSheet moving={crops} label="Three moving icons: olives, corn and cherries." icons={cropsIcons} />
       <div className="aspect-[1920/1080] opacity-88 relative shrink-0 w-full" data-name="Img" data-node-id="396:15216">
         <img alt="Data analysis interface showing soil nutrients (Boron, Zinc, Nitrogen) for Kiwi parcel." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg13} />
       </div>
