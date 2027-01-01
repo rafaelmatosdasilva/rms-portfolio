@@ -35,9 +35,9 @@ const icons: Record<string, { project: string; path: string; accent?: string }> 
     project: 'slagen',
     path: 'M17 6H39M22 6L24.5 16H31.5L34 6M24.5 16L19 42L28 51L37 42L31.5 16M22 28L35.5 35.5M20.2 36.5L33.8 45',
   },
-  color: {
+  elegance: {
     project: 'slagen',
-    path: 'M4 9H52M9 9V47H21V9M5 47H25M21 38H35V9M35 29H47V9M21 23L35 9M21 38L35 23',
+    path: 'M12 7H44M16 7L18 42M40 7L38 42M17.4 32H38.6M4 42H52M8 42V48H48V42',
   },
   space: {
     project: 'nebulae',

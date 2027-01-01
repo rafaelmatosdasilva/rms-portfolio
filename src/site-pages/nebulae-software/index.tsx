@@ -238,7 +238,7 @@ function ContainerMobile1() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I120:317868;80:63009">
         Space
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I120:317868;80:63010">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(13px,3.8vw)] w-full" data-node-id="I120:317868;80:63010">
         Scientific and expansible
       </p>
     </div>
@@ -274,7 +274,7 @@ function ContainerMobile2() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I120:317868;80:63016">
         Coding
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I120:317868;80:63017">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(13px,3.8vw)] w-full" data-node-id="I120:317868;80:63017">
         Logical and mechanical
       </p>
     </div>
@@ -310,7 +310,7 @@ function ContainerMobile3() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[25px] relative shrink-0 text-[#ffffffe0] text-[min(22px,5.5vw)] w-full" data-node-id="I120:317868;80:63023">
         Digital
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(14px,4vw)] w-full" data-node-id="I120:317868;80:63024">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] max-w-[105px] relative shrink-0 text-[#ffffffb8] text-[min(13px,3.8vw)] w-full" data-node-id="I120:317868;80:63024">
         Artificial and technological
       </p>
     </div>
@@ -841,7 +841,7 @@ function ContainerTablet1() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I120:317867;80:63009">
         Space
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] max-w-[112px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I120:317867;80:63010">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] max-w-[112px] relative shrink-0 text-[#ffffffb8] text-[13px] w-full" data-node-id="I120:317867;80:63010">
         Scientific and expansible
       </p>
     </div>
@@ -877,7 +877,7 @@ function ContainerTablet2() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I120:317867;80:63016">
         Coding
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] max-w-[112px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I120:317867;80:63017">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] max-w-[112px] relative shrink-0 text-[#ffffffb8] text-[13px] w-full" data-node-id="I120:317867;80:63017">
         Logical and mechanical
       </p>
     </div>
@@ -913,7 +913,7 @@ function ContainerTablet3() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[32px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I120:317867;80:63023">
         Digital
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] max-w-[112px] relative shrink-0 text-[#ffffffb8] text-[14px] w-full" data-node-id="I120:317867;80:63024">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] max-w-[112px] relative shrink-0 text-[#ffffffb8] text-[13px] w-full" data-node-id="I120:317867;80:63024">
         Artificial and technological
       </p>
     </div>
@@ -1444,7 +1444,7 @@ function ContainerLaptop1() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] relative shrink-0 text-[#ffffffe0] text-[33px] w-full" data-node-id="I120:317866;80:63009">
         Space
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[16px] w-full" data-node-id="I120:317866;80:63010">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[15px] w-full" data-node-id="I120:317866;80:63010">
         Scientific and expansible
       </p>
     </div>
@@ -1480,7 +1480,7 @@ function ContainerLaptop2() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] relative shrink-0 text-[#ffffffe0] text-[33px] w-full" data-node-id="I120:317866;80:63016">
         Coding
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[16px] w-full" data-node-id="I120:317866;80:63017">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[15px] w-full" data-node-id="I120:317866;80:63017">
         Logical and mechanical
       </p>
     </div>
@@ -1516,7 +1516,7 @@ function ContainerLaptop3() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[51px] relative shrink-0 text-[#ffffffe0] text-[33px] w-full" data-node-id="I120:317866;80:63023">
         Digital
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[16px] w-full" data-node-id="I120:317866;80:63024">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[15px] w-full" data-node-id="I120:317866;80:63024">
         Artificial and technological
       </p>
     </div>
@@ -2036,7 +2036,7 @@ function ContainerDesktop1() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] relative shrink-0 text-[#ffffffe0] text-[35px] w-full" data-node-id="I120:317862;80:63009">
         Space
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[16px] w-full" data-node-id="I120:317862;80:63010">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[15px] w-full" data-node-id="I120:317862;80:63010">
         Scientific and expansible
       </p>
     </div>
@@ -2072,7 +2072,7 @@ function ContainerDesktop2() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] relative shrink-0 text-[#ffffffe0] text-[35px] w-full" data-node-id="I120:317862;80:63016">
         Coding
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[16px] w-full" data-node-id="I120:317862;80:63017">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[15px] w-full" data-node-id="I120:317862;80:63017">
         Logical and mechanical
       </p>
     </div>
@@ -2108,7 +2108,7 @@ function ContainerDesktop3() {
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] relative shrink-0 text-[#ffffffe0] text-[35px] w-full" data-node-id="I120:317862;80:63023">
         Digital
       </p>
-      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[16px] w-full" data-node-id="I120:317862;80:63024">
+      <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] max-w-[220px] relative shrink-0 text-[#ffffffb8] text-[15px] w-full" data-node-id="I120:317862;80:63024">
         Artificial and technological
       </p>
     </div>

@@ -36,7 +36,7 @@ const imgAuthorPicture = "/assets/b275c2ac03b7c101b79e7e13caf578383ebebcaf.png";
 const imgHeroImage1 = "/assets/655c71f55c406937bb0c6247cf65677753e521db.png";
 
 /** The ideas behind the brand, as its texts tell them. */
-const ideas: [string, string][] = [['Tailoring', 'Bespoke and personal'], ['Strength', 'Masculine and confident'], ['Color', 'Vivid and contrasting']]
+const ideas: [string, string][] = [['Tailoring', 'Bespoke and personal'], ['Strength', 'Masculine and confident'], ['Elegance', 'Refined and contemporary']]
 
 function NavigationMobile() {
   return (

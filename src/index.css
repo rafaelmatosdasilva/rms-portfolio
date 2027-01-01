@@ -1083,7 +1083,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   p + p {
     max-width: 105px;
     margin: 4px auto 0;
-    font: 650 min(14px, 4vw) / 20px 'Manrope:Regular', sans-serif;
+    font: 650 min(13px, 3.8vw) / 20px 'Manrope:Regular', sans-serif;
     color: #ffffffb8;
   }
 
@@ -1096,7 +1096,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     > div { max-width: 164px; }
     .concept-icon { margin-bottom: 24px; }
     p { font-size: 25px; line-height: 32px; }
-    p + p { max-width: 112px; line-height: 21px; }
+    p + p { max-width: 112px; font-size: 13px; line-height: 21px; }
   }
 
   @media (min-width: 1140px) {
@@ -1107,7 +1107,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
     > div { max-width: 292px; }
     p { font-size: 33px; line-height: 51px; }
-    p + p { max-width: 220px; font-size: 16px; line-height: 24px; }
+    p + p { max-width: 220px; font-size: 15px; line-height: 24px; }
   }
 
   @media (min-width: 1680px) {
@@ -1117,7 +1117,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     > div { max-width: 356px; }
     .concept-icon { margin-bottom: 32px; }
     p { font-size: 35px; line-height: 1.35; }
-    p + p { font-size: 16px; line-height: 24px; }
+    p + p { font-size: 15px; line-height: 24px; }
   }
 }
 
