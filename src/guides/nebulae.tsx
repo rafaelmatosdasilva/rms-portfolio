@@ -98,7 +98,7 @@ export const nebulaeGuide: Guide = {
     mosaic,
     sizes: { xxl: 68, xl: 48, l: 30, m: 22, s: 16 },
     weights: { bold: 700 },
-    word: { text: 'founder', width: 4.14 },
+    word: { text: 'cloud', width: 2.96 },
     styles: [
       { size: 'xxl', weight: 'bold' },
       { size: 'xl', weight: 'bold' },
