@@ -34,9 +34,9 @@ const sun = `M32 24A8 8 0 0 1 16 24A8 8 0 0 1 32 24Z${Array.from({ length: 8 }, 
 export const wisecropGuide: Guide = {
   project: 'Wisecrop',
   look: { radius: 4 },
-  // The light colours are measured on the screens of the product, so there is no Pantone or CMYK.
+  // The light green is measured on the photos of the results and the others on the screens, so there is no Pantone or CMYK.
   colors: [
-    { token: '--wisecrop-primary', light: '#2f9155', dark: green },
+    { token: '--wisecrop-primary', light: '#21a257', dark: green },
     { token: '--wisecrop-secondary', light: '#001100', dark: raised },
     { token: '--wisecrop-tertiary', light, dark: black },
   ],
