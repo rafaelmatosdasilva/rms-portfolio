@@ -681,9 +681,15 @@ a:is(:hover, :focus-visible) .system-type svg {
   position: relative;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
+  border-radius: var(--gap);
 }
 
-/* The compositions of a layout lie on top of each other, and take turns. */
+.module b {
+  font-weight: inherit;
+}
+
+/* The compositions of a layout take turns. The next one comes up from below and pushes the last one out, as on a page that scrolls. */
 .module-state {
   position: absolute;
   inset: 0;
@@ -691,6 +697,7 @@ a:is(:hover, :focus-visible) .system-type svg {
   grid-auto-rows: minmax(0, 1fr);
   grid-auto-columns: minmax(0, 1fr);
   gap: var(--gap);
+  animation: module-turn 12s calc(var(--state) * 4s + var(--module) * 300ms - 14.4s) infinite paused both;
 }
 
 .module-block {
@@ -699,16 +706,16 @@ a:is(:hover, :focus-visible) .system-type svg {
   place-items: center;
   overflow: hidden;
   border-radius: var(--gap);
-  animation: module-turn 12s calc(var(--state) * 4s + var(--module) * 300ms + var(--block) * 60ms - 14.4s) infinite paused both;
 }
 
-.modules[data-moving] .module-block {
+.modules[data-moving] .module-state {
   animation-play-state: running;
 }
 
 @keyframes module-turn {
-  0%, 32%, 100% { opacity: 0; }
-  2%, 30% { opacity: 1; }
+  0% { transform: translateY(calc(100% + var(--gap))); animation-timing-function: cubic-bezier(.65, 0, .2, 1); }
+  9%, 33.333% { transform: none; animation-timing-function: cubic-bezier(.65, 0, .2, 1); }
+  42.333%, 100% { transform: translateY(calc(-100% - var(--gap))); }
 }
 
 .module-green { background: var(--eco-primary); }
@@ -852,10 +859,9 @@ a:is(:hover, :focus-visible) .system-type svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--gap);
 }
 
-.module-cards:first-child {
+.module:has(> .module-cards) {
   background: radial-gradient(circle at 0 20%, #0000 9em, #525252 0 16em, #0000 0) #3d3d3d;
 }
 
@@ -875,7 +881,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .module-block { animation: none; }
+  .module-state { animation: none; }
   .module-state:not(:first-child) { display: none; }
 }
 

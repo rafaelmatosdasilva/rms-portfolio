@@ -230,7 +230,7 @@ function HeaderMobile() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58465;172:65869">
       <h2 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I335:58465;50:48282">
-        Design System
+        Visual Language
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I335:58465;50:48283">
         One identity for every <Highlight color="var(--eco-primary)">story</Highlight>
@@ -247,7 +247,7 @@ function ArquitectureMobile() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I335:58465;172:65781">
-              Inspired by the rings of the symbol, the visual language expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
+              Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
         </div>
@@ -921,7 +921,7 @@ function HeaderTablet() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:59091;172:65869">
       <h2 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I335:59091;50:48282">
-        Design System
+        Visual Language
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I335:59091;50:48283">
         One identity for every <Highlight color="var(--eco-primary)">story</Highlight>
@@ -938,7 +938,7 @@ function ArquitectureTablet() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:59091;172:65781">
-              Inspired by the rings of the symbol, the visual language expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
+              Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
         </div>
@@ -1592,7 +1592,7 @@ function HeaderLaptop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58342;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] w-full" data-node-id="I335:58342;50:48282">
-        Design System
+        Visual Language
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I335:58342;50:48283">
         One identity for every <Highlight color="var(--eco-primary)">story</Highlight>
@@ -1609,7 +1609,7 @@ function ArquitectureLaptop() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58342;172:65781">
-              Inspired by the rings of the symbol, the visual language expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
+              Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
         </div>
@@ -2272,7 +2272,7 @@ function HeaderDesktop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I335:58588;172:65869">
       <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] w-full" data-node-id="I335:58588;50:48282">
-        Design System
+        Visual Language
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I335:58588;50:48283">
         One identity for every <Highlight color="var(--eco-primary)">story</Highlight>
@@ -2289,7 +2289,7 @@ function ArquitectureDesktop() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[650] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I335:58588;172:65781">
-              Inspired by the rings of the symbol, the visual language expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
+              Inspired by the rings of the symbol, the design expresses how news travels. Green signals gains while red marks losses, helping readers follow the markets at a glance. Humanist typography and modular layouts carry the same voice across articles, charts, and mobile screens.
             </p>
           </div>
         </div>

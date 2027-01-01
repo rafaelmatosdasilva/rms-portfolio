@@ -39,15 +39,15 @@ const layouts: Record<string, string[]> = {
 }
 
 function Composition({ cells, state }: { cells: string; state: number }) {
-  const at = (index: number) => ({ '--state': state, '--block': index }) as CSSProperties
-  if (/^\d$/.test(cells)) return <div className="module-state module-cards">{Array.from({ length: Number(cells) }, (_, index) => <div key={index} className="module-block module-card" style={at(index)}><b>{index + 1}</b></div>)}</div>
+  const turn = { '--state': state } as CSSProperties
+  if (/^\d$/.test(cells)) return <div className="module-state module-cards" style={turn}>{Array.from({ length: Number(cells) }, (_, index) => <div key={index} className="module-block module-card"><b>{index + 1}</b></div>)}</div>
 
   const rows = cells.split(' ').flatMap(row => Array<string>(Number(row[0])).fill(row.slice(1)))
   const letters = [...new Set(rows.join(''))]
   const numbered = letters.filter(letter => letter in looks || letter === 'S')
   return (
-    <div className="module-state" style={{ gridTemplateAreas: rows.map(row => `"${[...row].join(' ')}"`).join(' ') }}>
-      {letters.map((letter, index) => <Block key={letter} letter={letter} number={numbered.indexOf(letter) + 1} rows={rows.filter(row => row.includes(letter)).length} style={{ gridArea: letter, ...at(index) }} />)}
+    <div className="module-state" style={{ ...turn, gridTemplateAreas: rows.map(row => `"${[...row].join(' ')}"`).join(' ') }}>
+      {letters.map(letter => <Block key={letter} letter={letter} number={numbered.indexOf(letter) + 1} rows={rows.filter(row => row.includes(letter)).length} style={{ gridArea: letter }} />)}
     </div>
   )
 }
