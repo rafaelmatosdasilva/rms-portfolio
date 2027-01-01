@@ -18,7 +18,7 @@ const durationOf = (months: number) =>
 
 type Project = keyof typeof projects
 
-/** Role and duration under the title of a project, on top of a line in the main colour of the project. */
+/** Role and duration under the title of a project, below a line in the main colour of the project. */
 export default function ProjectFacts({ project }: { project: Project }) {
   const { color, role, months }: Facts = projects[project]
   const facts = [['Role', role], ['Duration', durationOf(months)]]

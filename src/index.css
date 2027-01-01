@@ -2417,13 +2417,11 @@ nav[data-name='Navigation'] {
   bottom: calc(var(--line) / 2 - 3px);
 }
 
+/* The line on top, in the colour of the project. */
 .project-ruler {
-  position: relative;
+  position: absolute;
+  inset: 0 0 auto;
   height: var(--line);
-}
-
-.project-facts .project-ruler {
-  margin-top: calc(-1 * var(--line));
 }
 
 /* On narrow screens the facts are a list, with each name on the left and its value on the right. */
