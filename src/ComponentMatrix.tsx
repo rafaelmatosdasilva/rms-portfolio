@@ -46,7 +46,7 @@ const [width, height, base] = [208, 52, 64]
 const inset = 22
 
 /** Milliseconds: how long a component takes to come out of the one before, when the next column starts, and when all go back. */
-const [move, column, back, loop] = [1250, 1750, 7300, 9400]
+const [move, column, back, loop] = [800, 1050, 5400, 6900]
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
@@ -133,8 +133,8 @@ function origin(part: Shape, before: Cell | undefined, column: number, row: numb
 
 /** The places of the columns and rows for the room there is. Phones have one component per row, which changes in place. */
 function layout(room: number) {
-  if (room < 720) return { box: [390, 580], x: [-137, 65, 65, 65], y: [-186, -62, 62, 186], vertical: [], horizontal: [-124, 0, 124], single: true }
-  const rest = { y: [-180, -60, 60, 180], horizontal: [-120, 0, 120], single: false }
+  if (room < 720) return { box: [390, 580], x: [-137, 65, 65, 65], y: [-186, -62, 62, 186], vertical: [], horizontal: [-248, -124, 0, 124, 248], single: true }
+  const rest = { y: [-180, -60, 60, 180], horizontal: [-240, -120, 0, 120, 240], single: false }
   if (room < 1000) return { ...rest, box: [960, 600], x: [-408, -208, 64, 336], vertical: [-344, -72, 200] }
   return { ...rest, box: [1240, 600], x: [-468, -228, 84, 396], vertical: [-384, -72, 240] }
 }
@@ -178,15 +178,15 @@ function draw(container: HTMLElement, words: MatrixWords, look: MatrixStyle, pat
     return {
       group, bodies, drawn, row: rowIndex, column: columnIndex, last: -1,
       from: columnIndex ? x[columnIndex - 1] : x[0],
-      enter: 900 + (columnIndex - 1) * column + rowIndex * 110,
-      leave: back + (3 - columnIndex) * 260 + rowIndex * 50,
+      enter: 500 + (columnIndex - 1) * column + rowIndex * 80,
+      leave: back + (3 - columnIndex) * 180 + rowIndex * 40,
     }
   }))
   // A component comes out from under the one before.
   ;[...parts].sort((a, b) => b.column - a.column).forEach(({ group }) => svg.append(group))
   container.replaceChildren(svg)
 
-  const progress = (part: typeof parts[number], time: number) => !part.column ? 1 : time < part.leave ? clamp((time - part.enter) / move) : 1 - clamp((time - part.leave) / 900)
+  const progress = (part: typeof parts[number], time: number) => !part.column ? 1 : time < part.leave ? clamp((time - part.enter) / move) : 1 - clamp((time - part.leave) / 600)
   return (time: number) => parts.forEach(part => {
     const done = progress(part, time)
     const next = single && part.column && part.column < 3 ? progress(parts[part.row * 4 + part.column + 1], time) : 0
