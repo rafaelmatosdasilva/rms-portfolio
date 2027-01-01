@@ -2,6 +2,7 @@ import { Dial } from '../AtomReels'
 import { Temperature } from '../BusinessKit'
 import type { Mosaic } from '../TypeMosaic'
 import type { Kit } from '../ComponentKit'
+import type { State } from '../StateCard'
 import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
@@ -51,6 +52,20 @@ const icons = [
 ]
 
 /** The pills and the font are from the site. The shadows, the lines below the fields and the readings are from the app for the machines. */
+/** The scales of the app, by mode. The red on them is the one of the brand. */
+const scaleOf = (colors: string[]) => ({ light: colors.map(color => color === red ? '#f50000' : color), dark: colors })
+const warmth = scaleOf(heat)
+const wear = scaleOf([red, '#fa6c00', '#ffd700', '#80cb00', '#00be00'])
+const board = { label: ['Electric board', 'temperature'], unit: 'ºC', scale: warmth, action: 'Stop', icon: 'heat', title: 'High Temperature', message: ['Please let your machine cool down', 'to 50ºC before restart.'] } satisfies Partial<State>
+const filter = { label: ['Filter', 'condition'], unit: '%', scale: wear, action: 'Test filter', icon: 'filter', title: 'Low Filter Condition', message: ['Please replace your filter', 'before restart.'] } satisfies Partial<State>
+/** The card of the remote control app that reads a machine, as it is in the pictures of the project. */
+const states: State[] = [
+  { ...board, name: 'Temperature', value: 12, at: 1 },
+  { ...board, name: 'Too high', value: 130, at: 4, alert: true },
+  { ...filter, name: 'Filter', value: 50, at: 2 },
+  { ...filter, name: 'Too low', value: 1, at: 0, alert: true },
+]
+
 const kit: Kit = {
   style: {
     title, text, strong: 500, uppercase: true, background: raised, surface: black, ink: light, muted: `${light}b8`, line: `${light}4d`,
@@ -106,6 +121,7 @@ export const osmGuide: Guide = {
   callouts: { stroke: { is: 'open', at: [[32.29, 6.35], [40.88, 14.24]] }, ends: { at: [24, 12], to: [12.6, 1.8] }, corners: { at: [24, 36], to: [33.6, 45] } },
   icons,
   reels: { brand: 'osm', words: { title: 'Speed', value: '43', action: 'Automatic', option: 'Power', count: 28, list: ['Manual', 'Statistics', 'Discovery'], chart: <Dial /> } },
+  specimen: { states },
   matrix: { action: 'Automatic', other: 'Manual', label: 'Speed', option: 'Power', item: 'Session', value: '43', detail: '17:43', icons: ['manual', 'play', 'statistics'] },
   components: {
     corners: [{ name: 'corner-card', radius: '3px' }, { name: 'corner-flag', radius: '10px' }, { name: 'corner-round', radius: '99px' }],

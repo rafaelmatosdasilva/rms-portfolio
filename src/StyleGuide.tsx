@@ -3,6 +3,7 @@ import AtomReels, { type ReelWords } from './AtomReels'
 import type { Brand } from './atoms'
 import ComponentKit, { type Kit } from './ComponentKit'
 import ComponentMatrix, { type MatrixWords } from './ComponentMatrix'
+import StateCard, { type Specimen } from './StateCard'
 import { Characters, Outline, type Mosaic } from './TypeMosaic'
 
 type Detail = { at: [number, number]; to: [number, number] }
@@ -69,6 +70,8 @@ export type Guide = {
   icons: Icon[]
   /** The foundations on reels, next to the components they make. Left out until the project has them. */
   reels?: { brand: Brand; words: ReelWords }
+  /** One real component with its states. It takes the place of the reels, the matrix and the components. */
+  specimen?: Specimen
   /** What the components say that grow out of the foundations. */
   matrix: MatrixWords
   /** The components, on one background. */
@@ -213,7 +216,7 @@ function useFit() {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, matrix, components: { corners, shadows, kit }, layouts } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconColor, iconAccent, icons, reels, specimen, matrix, components: { corners, shadows, kit }, layouts } = guide
   const { title, text } = type
   const { traits } = guide
   const drawn = drawnSize / iconSize
@@ -243,6 +246,7 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
   const [largest, ...steps] = type.styles
   /** The name of a size token, with its values. The part that all of them share is on its own line where there is little room. */
   const step = ({ size, weight }: typeof largest) => <p className="guide-step"><span>{prefix}-</span><b>font-size-{size}</b><span>{type.sizes[size]}px / {type.weights[weight]}</span></p>
+  const spec = ({ size, weight }: typeof largest, font: { name: string }) => ({ token: `${prefix}-font-size-${size}`, value: `${font.name} ${type.sizes[size]}px / ${type.weights[weight]}` })
   const sample = ({ size, weight, font }: typeof largest) => ({ '--part': type.sizes[size] / type.sizes[largest.size], fontFamily: font === 'text' && text ? text.family : title.family, fontWeight: type.weights[weight] }) as CSSProperties
   /** The values of a token in one of the modes. Its name is only there once, at the top of Mode Light, with Mode Dark right below. */
   const info = ({ token, light, dark, pantone, cmyk }: Color, mode: 'light' | 'dark') => <>
@@ -329,6 +333,16 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <Icons icons={icons} ring={ring} />
       </div>
 
+      {specimen ? <StateCard
+        {...specimen}
+        label={`A component of ${project} in its states, in light and dark mode`}
+        icons={Object.fromEntries(icons.map(({ name, path, accent = '' }) => [name, ring + path + accent]))}
+        main={main}
+        ground={third}
+        display={spec(type.styles[1], text ?? title)}
+        body={spec(type.styles[4], text ?? title)}
+        corner={{ token: corners[0].name, value: corners[0].radius ?? '' }}
+      /> : <>
       {reels && <div className="guide-reels"><AtomReels project={project} {...reels} /></div>}
 
       <div className="guide-tile guide-matrix" style={{ background: type.background, '--ink': neutral } as CSSProperties}>
@@ -353,6 +367,8 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
           {shadows.map(({ name, shadow }) => <li key={name} data-shadow><i style={{ boxShadow: shadow }} /><span>{name}</span></li>)}
         </ul>
       </div>
+
+      </>}
 
       {layouts && <div className="guide-tile guide-layouts" style={{ background: iconBackground }}>{layouts}</div>}
     </div>

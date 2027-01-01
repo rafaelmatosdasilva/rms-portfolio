@@ -1,12 +1,14 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import Ruler, { stepAt } from './Ruler'
 
 type CompareProps = {
   /** What it starts from. The drawing of a logo has two steps in it, first the grid and then the outline. */
   before: ReactNode
   /** What it ends as. */
   after: ReactNode
-  /** The name of each step. With three, `before` is a drawing from LogoArtwork.tsx. With two, both sides can be anything that fills the frame. */
-  steps?: [string, string] | [string, string, string]
+  /** The names on the ruler. Without them `before` is the drawing of a logo, and the ruler goes through its steps. With two they are for
+      two pictures, which can be anything that fills the frame. */
+  steps?: [string, string]
   /** What the handle does, read out by screen readers. */
   action: string
   /** One description for all steps together. Leave it out when the content has its own, such as an image with alt text. */
@@ -94,18 +96,20 @@ function plotter(grid: Element, outline: Element) {
   }
 }
 
-/** The same thing from its construction to its finished form. Every comparison has the same handle, on an upright line. Between two
-    pictures it is the line that cuts them. Below a logo it is a short one that goes through the steps, from the left end of the logo to
-    the right one. Both move with the scroll until someone takes them. */
-export default function Compare({ before, after, steps = ['grid', 'outline', 'colour'], action, label, zoom, className = '' }: CompareProps) {
+/** The same thing from its construction to its finished form, with a ruler below it. Two pictures are cut at an upright line, which can be
+    dragged too. Everything moves with the scroll until someone takes it. */
+export default function Compare({ before, after, steps, action, label, zoom, className = '' }: CompareProps) {
   const frame = useRef<HTMLDivElement>(null)
-  const drawing = steps.length === 3
-  const names = steps.join()
+  const drawing = !steps
+  const list = steps ?? ['Start', 'Grid', 'Outline', 'Colour']
+  const names = list.join()
 
   useEffect(() => {
     const element = frame.current!
     const find = (name: string) => element.querySelector<HTMLElement>(`.compare-${name}`)!
-    const [layers, grid, finished, slider, handle] = [find('layers'), find('before'), find('after'), find('slider'), find('handle')]
+    const [layers, grid, finished, slider, handle] = [find('layers'), find('before'), find('after'), find('slider'), element.querySelector<HTMLElement>('.ruler > i')!]
+    const ruler = element.querySelector('.ruler')!
+    const labels = [...ruler.querySelectorAll('span')]
     const outline = drawing ? find('outline') : undefined
     const plot = outline && plotter(grid, outline)
     const maskOf = (layer?: HTMLElement) => changing((mask: string) => { if (layer) layer.style.mask = `linear-gradient(to right,${mask})` })
@@ -146,13 +150,15 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
     const draw = (next: number) => {
       value = clamp(next, 100)
       const read = Math.round(value)
-      // Two pictures are cut at the line, so there the frame has to know. With a logo only the handle does.
-      ;(drawing ? slider : element).style.setProperty('--at', String(value))
+      // Two pictures are cut at the line, so there the frame has to know. With a logo only the ruler does.
+      if (!drawing) element.style.setProperty('--at', String(value))
+      const place = value / 100 * (list.length - 1)
+      slider.style.setProperty('--place', String(place))
       slider.setAttribute('aria-valuenow', String(read))
-      if (!drawing) return slider.setAttribute('aria-valuetext', `${read}% ${list[0]}, ${100 - read}% ${list[1]}`)
-      colour()
-      const step = Math.min(Math.floor(value / 100 * list.length + .001), list.length - 1)
-      slider.setAttribute('aria-valuetext', `${list[step]}, ${read}`)
+      // Between two pictures it is never on just one of them.
+      if (drawing) labels.forEach((name, index) => name.toggleAttribute('data-current', index === Math.round(place)))
+      slider.setAttribute('aria-valuetext', drawing ? `${list[Math.round(place)]}, ${read}` : `${100 - read}% ${list[0]}, ${read}% ${list[1]}`)
+      if (drawing) colour()
     }
 
     const measure = () => {
@@ -169,9 +175,6 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       })
       left = clamp((Math.min(...shapes.map(shape => shape.left)) - box.left) / box.width * 100 - 1, 100)
       right = clamp((Math.max(...shapes.map(shape => shape.right)) - box.left) / box.width * 100 + 1, 100)
-      // The handle goes from one end of the logo to the other, and stays whole on a narrow screen.
-      const edge = 36 / box.width * 100
-      slider.style.inset = `0 ${Math.max(100 - right, edge)}% 0 ${Math.max(left, edge)}%`
       if (value >= 0) draw(value)
     }
 
@@ -210,10 +213,12 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       cancelAnimationFrame(frameId)
       frameId = 0
     }
+    let onRuler = true
     const follow = (event: PointerEvent) => {
-      const { left, width } = (drawing ? slider : element).getBoundingClientRect()
+      const { left, width } = element.getBoundingClientRect()
+      const x = event.clientX + offset
       taken = true
-      target = clamp((event.clientX + offset - left) / width * 100, 100)
+      target = onRuler ? stepAt(ruler, x, list.length) / (list.length - 1) * 100 : clamp((x - left) / width * 100, 100)
       if (held || still) return draw(target)
       if (frameId) return
       last = performance.now()
@@ -226,6 +231,8 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
       if (event.button) return
       stop()
       start = event.clientX
+      // On a picture the line goes to the pointer, and anywhere else the point of the ruler does.
+      onRuler = drawing || slider.contains(event.target as Node)
       held = handle.contains(event.target as Node)
       const box = handle.getBoundingClientRect()
       offset = held ? box.left + box.width / 2 - event.clientX : 0
@@ -286,10 +293,9 @@ export default function Compare({ before, after, steps = ['grid', 'outline', 'co
         {drawing && <div className="compare-outline"><div style={enlarged}>{before}</div></div>}
         <div className="compare-after"><div style={enlarged}>{after}</div></div>
       </div>
-      <div className="compare-slider" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={drawing ? 100 : 50}>
-        <span className="compare-handle" data-name="Button/Secondary">
-          <svg aria-hidden width="2" height="16" stroke="currentColor" style={{ strokeWidth: 'var(--line)' }}><path d="M1 0V16" /></svg>
-        </span>
+      {!drawing && <i className="compare-line" />}
+      <div className="compare-slider" role="slider" tabIndex={0} aria-label={action} aria-valuemin={0} aria-valuemax={100} aria-valuenow={drawing ? 100 : 50} style={{ '--place': drawing ? list.length - 1 : .5 } as CSSProperties}>
+        <Ruler count={list.length}>{list.map(name => <span key={name}>{name}</span>)}</Ruler>
       </div>
     </div>
   )

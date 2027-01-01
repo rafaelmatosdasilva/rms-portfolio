@@ -1689,14 +1689,12 @@ nav[data-name='Navigation'] {
   transition: background-color 200ms ease-out, scale 300ms cubic-bezier(.215, .61, .355, 1);
 
   @media (hover: hover) {
-    &:hover,
-    .compare-slider:hover & {
+    &:hover {
       background-color: #3a3a3ae6;
     }
   }
 
-  &:active,
-  .compare-slider:active & {
+  &:active {
     scale: .95;
   }
 }
@@ -1797,14 +1795,14 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* Compare.tsx: the same thing in two forms, with a handle on an upright line to drag from one to the other. */
+/* Compare.tsx: the same thing in two forms, with a ruler below them to drag from one to the other. */
 .compare {
-  /* Below a logo there is room for the handle, and then up to what comes next on the page. */
-  --handle-end: 64px;
-  --handle-space: calc(88px + var(--handle-end));
+  /* Below a logo there is room for the ruler, and then up to what comes next on the page. */
+  --ruler-end: 64px;
+  --ruler-space: calc(88px + var(--ruler-end));
 
   @media (min-width: 720px) {
-    --handle-end: 112px;
+    --ruler-end: 112px;
   }
 
   overflow: clip;
@@ -1824,7 +1822,7 @@ nav[data-name='Navigation'] {
 }
 
 .compare-layers {
-  bottom: var(--handle-space);
+  bottom: var(--ruler-space);
 }
 
 /* On phones the logos are small, so they are drawn with finer lines than the rest of the page. */
@@ -1867,28 +1865,26 @@ nav[data-name='Navigation'] {
   min-width: 0;
   min-height: 0;
   max-height: 90svh;
-  /* Half of the room below the handle is added to that height, so it takes nothing from the logo. */
+  /* Half of the room below the ruler is added to that height, so it takes nothing from the logo. */
   box-sizing: content-box;
-  padding-bottom: calc(var(--handle-end) / 2);
+  padding-bottom: calc(var(--ruler-end) / 2);
 
   @media (max-width: 719px) {
     padding-bottom: 0;
     aspect-ratio: auto;
-    height: calc(64vw + var(--handle-space));
+    height: calc(64vw + var(--ruler-space));
   }
 }
 
 .compare-pictures {
-  max-height: 90svh;
-
-  .compare-layers {
-    bottom: 0;
-  }
+  max-height: calc(90svh - var(--ruler-space) / 2);
+  box-sizing: content-box;
+  padding-bottom: var(--ruler-space);
 }
 
-/* Two pictures are cut at the line. */
+/* Two pictures are cut at the line, with the second one on the left, as the line brings it in from there. */
 .compare-pictures .compare-after {
-  clip-path: inset(0 0 0 calc(var(--at, 50) * 1%));
+  clip-path: inset(0 calc(100% - var(--at, 50) * 1%) 0 0);
 }
 
 /* The grey is on the grid as a whole, or the lines would get lighter where they cross. */
@@ -1903,69 +1899,87 @@ nav[data-name='Navigation'] {
   vector-effect: non-scaling-stroke;
 }
 
-.compare-slider {
-  /* From the bottom of the frame to the middle of the handle. */
-  --handle-at: 56px;
-
+/* The line that cuts two pictures, or the two modes of a component. */
+.compare-line {
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 calc(var(--at, 50) * 1% - var(--line) / 2);
+  width: var(--line);
+  background: var(--text-title);
   cursor: ew-resize;
 
-  .compare-logo & {
-    --at: 100;
-    --handle-at: calc(var(--handle-end) + 40px);
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 calc(var(--at, 50) * 1% - var(--line) / 2);
-    width: var(--line);
-    background: var(--text-title);
-  }
-
-  /* Below a logo the line is only as high as the room there, so it never crosses the drawing. */
-  .compare-logo &::before {
-    top: auto;
-    bottom: var(--handle-at);
-    height: 64px;
-  }
-
-  /* The focus ring goes around the handle. */
-  &:focus-visible {
-    outline: none;
-    animation: none;
-
-    .compare-handle {
-      outline: var(--line) solid var(--focus-ring-color);
-      outline-offset: var(--focus-ring-gap);
-    }
-  }
+  .compare-pictures & { bottom: var(--ruler-space); }
 }
 
-.compare-handle {
+.compare-slider {
   position: absolute;
-  bottom: var(--handle-at);
-  /* Between two pictures it stays whole at both ends. */
-  left: clamp(36px, var(--at, 50) * 1%, 100% - 36px);
+  bottom: var(--ruler-end);
+  left: 50%;
+  width: min(722px, 100vw - 16px);
+  translate: -50% 0;
+  outline-offset: 4px;
+}
 
-  .compare-logo & {
-    left: calc(var(--at) * 1%);
+/* Ruler.tsx: a line with a mark for each step, filled up to the point that is dragged. What is around it can set its colours. */
+.ruler {
+  /* Half of the room of a step, as its mark is in the middle of it. */
+  --half: calc(50% / var(--count));
+
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  font: 500 12px / 18px 'Martian Mono', monospace;
+  letter-spacing: -.02em;
+  text-align: center;
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    --tick: #000 0 var(--line), #0000 0;
+
+    content: '';
+    position: absolute;
+    inset: 8px var(--half) auto;
+    height: 10px;
+    background: var(--ruler-rest, var(--line-mark));
+    /* One shape. Drawn as separate lines, they would get lighter where they cross. */
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% var(--line) no-repeat,
+      repeating-linear-gradient(90deg, var(--tick) calc((100% - var(--line)) / (var(--count) - 1)));
   }
 
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  translate: -50% 50%;
-  border-radius: var(--radius-button);
-  color: var(--text-title);
-  background-color: #242424cc;
-  backdrop-filter: blur(12px);
+  &::after {
+    background: var(--ruler-on, var(--text-title));
+    clip-path: inset(0 calc(100% - var(--place, 0) / (var(--count) - 1) * 100% - var(--line) / 2) 0 0);
+  }
 
-  @media (min-width: 1140px) {
-    width: 48px;
-    height: 48px;
+  > i {
+    position: absolute;
+    z-index: 1;
+    top: calc(8px + var(--line) / 2);
+    left: calc(var(--half) + var(--place, 0) * 2 * var(--half));
+    width: 16px;
+    height: 16px;
+    translate: -50% -50%;
+    border-radius: 99px;
+    background: var(--ruler-point, #fafafa);
+    cursor: ew-resize;
+
+    /* Easier to take with a finger. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+    }
+  }
+
+  > :is(span, button) {
+    padding: 30px 0 12px;
+    color: var(--ruler-name, var(--text-muted));
+    cursor: pointer;
+    transition: color 400ms;
+
+    &[data-current] { color: var(--ruler-on, var(--text-title)); }
   }
 }
 
@@ -2242,6 +2256,13 @@ nav[data-name='Navigation'] {
 @font-face {
   font-family: 'M PLUS Rounded 1c';
   src: url('/assets/fonts/MPlusRounded-300.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/assets/fonts/Roboto-Light.woff2') format('woff2');
   font-weight: 300;
   font-display: swap;
 }
@@ -3814,3 +3835,422 @@ nav[data-name='Navigation'] {
   }
 }
 
+
+/* StateCard.tsx: one component of the project, with its states on a ruler and both modes on either side of a line. */
+.state {
+  /* All of it fits in the screen, so the ruler is always next to the card. */
+  --height: clamp(500px, 86svh, 860px);
+  --row: max(84px, var(--height) * .15);
+  --ease: cubic-bezier(.65, 0, .2, 1);
+
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+.state-layer {
+  --card: #fff;
+  --ink: #120d0d;
+  --soft: #4a4a4a;
+  --on-main: #fff;
+  --button: var(--ground);
+  --quiet: #6f6868;
+  --lead: #8f8888;
+  --ruler-on: var(--ink);
+  --ruler-point: var(--ink);
+  --ruler-name: var(--quiet);
+  --ruler-rest: color-mix(in srgb, var(--quiet) 55%, var(--ground));
+
+  isolation: isolate;
+  background: var(--ground);
+  color: var(--ink);
+  font: 500 12px / 18px 'Martian Mono', monospace;
+  letter-spacing: -.02em;
+}
+
+.state-layer[data-mode='dark'] {
+  --card: var(--osm-metal-black);
+  --ink: #fafafa;
+  --soft: #fafafacc;
+  --on-main: #120d0d;
+  --quiet: #a39c9c;
+
+  position: absolute;
+  inset: 0 0 -1px;
+  clip-path: inset(0 0 0 calc(var(--at, 50) * 1%));
+}
+
+.state-stage {
+  display: grid;
+  place-items: center;
+  height: calc(var(--height) * .85);
+  padding-bottom: 8px;
+  cursor: ew-resize;
+}
+
+/* Every size is in units of the original drawing, which is 557 wide. */
+.state-card {
+  --unit: calc(var(--height) * .6 / 552);
+
+  position: relative;
+  width: calc(557 * var(--unit));
+  height: calc(552 * var(--unit));
+}
+
+.state-box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(3 * var(--unit));
+  background: var(--card);
+  box-shadow: 0 2px 8px #00000080;
+  font-family: 'Roboto', sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  transition: box-shadow 700ms var(--ease);
+
+  > * {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+}
+
+.state-card[data-alert] .state-box {
+  box-shadow: 0 calc(28 * var(--unit)) calc(56 * var(--unit)) #000000b3;
+}
+
+.state-head {
+  top: 0;
+  height: calc(182 * var(--unit));
+  background: var(--main);
+  color: var(--on-main);
+  translate: 0 -104%;
+  transition: translate 700ms var(--ease);
+
+  svg {
+    position: absolute;
+    top: calc(45 * var(--unit));
+    left: calc(50% - 26 * var(--unit));
+    width: calc(52 * var(--unit));
+    height: calc(52 * var(--unit));
+  }
+
+  circle { fill: currentColor; }
+
+  path {
+    fill: none;
+    stroke: var(--main);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  strong {
+    position: absolute;
+    inset: calc(112 * var(--unit)) 0 auto;
+    font: 500 calc(30 * var(--unit)) / 1.2 'Roboto', sans-serif;
+  }
+}
+
+.state-name {
+  top: calc(58 * var(--unit));
+  font-size: calc(25 * var(--unit));
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.state-value {
+  top: calc(168 * var(--unit));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: calc(14 * var(--unit));
+  font-size: calc(118 * var(--unit));
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  transition: translate 700ms var(--ease);
+}
+
+/* The part of a callout inside the card. */
+.state-value i,
+.state-message i {
+  height: var(--line);
+  background: var(--lead);
+}
+
+.state-value i {
+  align-self: center;
+  translate: 0 calc(2 * var(--unit));
+}
+
+.state-message i {
+  position: absolute;
+  top: calc(29 * var(--unit) - var(--line) / 2);
+  right: 0;
+  width: calc(100 * var(--unit));
+}
+
+.state-scale {
+  top: calc(312 * var(--unit));
+  height: calc(24 * var(--unit));
+  transition: translate 700ms var(--ease);
+
+  p {
+    display: flex;
+    width: calc(265 * var(--unit));
+    height: 100%;
+    margin: auto;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  i { flex: 1; }
+
+  svg {
+    position: absolute;
+    top: calc(29 * var(--unit));
+    left: calc(133 * var(--unit));
+    width: calc(26 * var(--unit));
+    height: calc(13 * var(--unit));
+    fill: currentColor;
+    translate: calc((var(--mark) + .5) * 53 * var(--unit)) 0;
+    transition: translate 700ms var(--ease);
+  }
+}
+
+.state-card[data-alert] {
+  .state-head { translate: none; }
+  .state-value { translate: 0 calc(52 * var(--unit)); }
+  .state-scale { translate: 0 calc(36 * var(--unit)); }
+}
+
+.state-action {
+  top: calc(410 * var(--unit));
+
+  b {
+    display: inline-block;
+    padding: calc(17 * var(--unit)) calc(38 * var(--unit));
+    border-radius: calc(3 * var(--unit));
+    background: var(--button);
+    box-shadow: 0 1px 4px #0000004d;
+    font-size: calc(23 * var(--unit));
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+}
+
+.state-message {
+  top: calc(412 * var(--unit));
+  font-size: calc(22 * var(--unit));
+  font-weight: 400;
+  line-height: calc(29 * var(--unit));
+}
+
+.state-done {
+  top: calc(492 * var(--unit));
+  padding-right: calc(48 * var(--unit));
+  font-size: calc(24 * var(--unit));
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+:is(.state-name, .state-action, .state-message, .state-done, .state-note) {
+  transition: opacity 350ms;
+}
+
+.state-card[data-alert] :is(.state-name, .state-action),
+.state-card:not([data-alert]) :is(.state-message, .state-done, .state-note:is([data-for^='main'], [data-for='icon'], [data-for='message'])) {
+  opacity: 0;
+}
+
+.state-card[data-alert] :is(.state-message, .state-done, .state-note) {
+  transition-delay: 350ms;
+}
+
+/* The callouts: a token at the end of a line from the part that it is for. */
+.state-note {
+  --out: clamp(56px, 7vw, 130px);
+
+  position: absolute;
+  top: calc(var(--y) * var(--unit) - 9px);
+  white-space: nowrap;
+
+  small {
+    display: block;
+    font-size: inherit;
+    font-weight: 400;
+    color: var(--quiet);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(9px - var(--line) / 2);
+    width: var(--out);
+    height: var(--line);
+    background: var(--lead);
+  }
+
+  &[data-side='left'] {
+    right: calc(100% + var(--out) + 14px);
+    text-align: right;
+  }
+
+  &[data-side='left']::before { left: calc(100% + 14px); }
+  &[data-side='right'] { left: calc(100% + var(--out) + 14px); }
+  &[data-side='right']::before { right: calc(100% + 14px); }
+
+  &[data-for='main'] { --y: 91; }
+  &[data-for='ground'] { --y: 420; }
+  &:is([data-for='corner'], [data-for='shadow']) { --y: 551; }
+  &[data-for='icon'] { --y: 71; }
+  &[data-for='main-right'] { --y: 158; }
+  &[data-for='message'] { --y: 441; }
+
+  &[data-for='value'] {
+    --y: 229;
+
+    transition: top 700ms var(--ease);
+  }
+
+  /* This one is for the background, so it does not go up to the card. */
+  &[data-for='ground']::before { width: calc(var(--out) * .45); }
+
+  /* From the icon to the edge of the card, over the head. */
+  &[data-for='icon']::after {
+    content: '';
+    position: absolute;
+    top: calc(9px - var(--line) / 2);
+    right: calc(100% + 14px + var(--out));
+    width: calc(251 * var(--unit));
+    height: var(--line);
+    background: var(--on-main);
+  }
+}
+
+.state-card[data-alert] .state-note[data-for='value'] { --y: 281; }
+
+/* The states on one ruler, and next to it the modes on another. */
+.state-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  height: var(--row);
+  width: min(1040px, 100% - 2 * var(--site-margin));
+  margin: auto;
+}
+
+.state-steps {
+  --place: var(--step, 0);
+
+  .ruler::after, .ruler > i { transition: clip-path 600ms var(--ease), left 600ms var(--ease); }
+  .state[data-held] & .ruler::after, .state[data-held] & .ruler > i { transition: none; }
+}
+
+.state-modes {
+  --place: var(--mode, .5);
+
+  outline: none;
+}
+
+/* The line cuts the ring as well, so both of them have one. */
+.state:has(.state-modes:focus-visible) .state-modes {
+  outline: var(--line) solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* On narrow screens the callouts go above and below the card, and only the ones that fit. */
+@media (max-width: 960px) {
+  .state-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    padding: 0 8px 20px;
+  }
+
+  /* As far apart as the marks of the other one. */
+  .state-modes { padding-inline: 12.5%; }
+
+  .state-stage {
+    height: auto;
+    padding: 84px 0 104px;
+  }
+
+  .state-card { --unit: min(var(--height) * .4 / 552, .136vw); }
+
+  .state-note {
+    top: calc(100% + 30px);
+
+    &:is([data-for='ground'], [data-for='corner'], [data-for='main-right'], [data-for='message']) { display: none; }
+
+    &::before {
+      top: -30px;
+      width: var(--line);
+      height: 24px;
+    }
+
+    &[data-side='left'] {
+      right: auto;
+      left: 0;
+      text-align: left;
+    }
+
+    &[data-side='right'] {
+      right: 0;
+      left: auto;
+      text-align: right;
+    }
+
+    &[data-side='left']::before { left: 0; }
+    &[data-side='right']::before { right: 0; }
+
+    &:is([data-for='main'], [data-for='icon']) {
+      top: auto;
+      bottom: calc(100% + 30px);
+
+      &::before { top: calc(100% + 6px); }
+    }
+
+    /* Down the edge of the card, and then to the icon. */
+    &[data-for='icon']::after {
+      top: calc(100% + 30px);
+      right: 0;
+      height: calc(71 * var(--unit));
+      border: solid var(--on-main);
+      border-width: 0 var(--line) var(--line) 0;
+      background: none;
+    }
+
+    &[data-for='value']::before { left: calc(40 * var(--unit)); }
+  }
+
+  .state-message i { display: none; }
+
+  .state-value i:first-child {
+    margin-left: calc(40 * var(--unit));
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: var(--line);
+      height: calc(400 * var(--unit));
+      background: inherit;
+    }
+  }
+}
