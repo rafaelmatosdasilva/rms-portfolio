@@ -1,5 +1,5 @@
 import { icons } from './slagen-icons'
-import { pieces } from './slagen-pieces'
+import { slagenPieces } from './slagen-pieces'
 import { Fabrics } from '../BusinessKit'
 import { posters, specimen } from './slagen-specimen'
 import type { Mosaic } from '../TypeMosaic'
@@ -107,7 +107,7 @@ export const slagenGuide: Guide = {
       { fill: '#623c08', ink: yellow, pattern: posters.corner },
     ],
   },
-  matrix: pieces,
+  matrix: slagenPieces,
   components: {
     corners: [{ name: 'corner-none', radius: '0' }, { name: 'corner-arrow', path: 'M20 0H96V64H20L0 32Z' }, { name: 'corner-diagonal', path: 'M0 0H96L56 64H0Z' }],
     shadows: [{ name: 'shadow-none', shadow: 'none' }, { name: 'shadow-tip', shadow: '0 2px 8px #00000080' }, { name: 'shadow-paper', shadow: '0 14px 28px #000000b3' }],

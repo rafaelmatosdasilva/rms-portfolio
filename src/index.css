@@ -3373,8 +3373,6 @@ nav[data-name='Navigation'] {
   margin-inline: auto;
   padding-inline: var(--site-margin);
 
-  > svg { position: absolute; }
-
   &,
   > div { position: relative; }
 
