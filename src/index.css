@@ -3170,12 +3170,15 @@ nav[data-name='Navigation'] {
 }
 
 .matrix-grid,
-.matrix-line {
+.matrix-line,
+.matrix-corner {
   fill: none;
   stroke: var(--ink);
 }
 
 .matrix-grid { stroke-opacity: .07; }
+
+.matrix-corner { stroke-width: 3px; }
 
 .matrix-line {
   stroke-width: 1.5px;

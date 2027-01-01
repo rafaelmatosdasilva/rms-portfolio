@@ -164,6 +164,14 @@ function draw(container: HTMLElement, words: MatrixWords, look: MatrixStyle, pat
       const element = group.appendChild(svgElement('path')) as SVGPathElement
       if (to.layer === 'line') element.setAttribute('class', 'matrix-line')
       else element.style.fill = look[to.layer]
+      // The foundation of the corner: one of them is drawn in full, and the rest of the shape is dotted.
+      if (to.layer === 'line' && !before) {
+        element.style.strokeDasharray = '2 4'
+        const corner = group.appendChild(svgElement('path'))
+        const [half, round] = [to.w / 2, Math.min(to.r, to.w / 2)]
+        corner.setAttribute('d', `M0 ${-half}H${half - round}${round ? `a${round} ${round} 0 0 1 ${round} ${round}` : ''}V0`)
+        corner.setAttribute('class', 'matrix-corner')
+      }
       return { element, to, ...origin(to, before, columnIndex, rowIndex) }
     })
     const drawn = marks.map(mark => {
