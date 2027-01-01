@@ -33,9 +33,9 @@ const noise = (index: number, seed: number) => {
 
 const pool = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabdefghkrwy0123456789ÁÃÇÉÑØÆŒÜßæçêõ&@§%±½¼€£?!#¶©{}«»']
 const columns = 4
-const cells = 11 * columns
+const cells = 12 * columns
 /** Smaller screens show only this many rows, so no large character goes over the end of them. */
-const shorter = [5, 7, 9]
+const shorter = [5, 7, 10]
 
 /** Whether the cells are all taken, without holes, when the large characters are at these places in the order. */
 const fills = (large: number[]) => {
