@@ -1641,8 +1641,9 @@ a:is(:hover, :focus-visible) .system-type svg {
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
     /* The button keeps this distance to the edges, and the corners of the card run parallel to those of the button. */
-    --button-space: 32px;
-    --card-corner: calc(var(--radius-button) + var(--button-space));
+    --button-space: 24px;
+    --button-corner: 12px;
+    --card-corner: calc(var(--button-corner) + var(--button-space));
 
     border-radius: var(--card-corner);
 
@@ -1661,6 +1662,10 @@ a:is(:hover, :focus-visible) .system-type svg {
     /* The card already has 16px of its own. */
     [data-name='ButtonMask'] {
       padding-inline: calc(var(--button-space) - 16px);
+    }
+
+    [data-name='Button/Primary'] {
+      border-radius: var(--button-corner);
     }
 
     .system-row {
@@ -1738,7 +1743,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     [data-name='ButtonMask'] {
       z-index: 5;
       order: 2;
-      margin-top: -104px;
+      margin-top: calc(-72px - var(--button-space));
       padding-bottom: var(--button-space);
     }
   }
