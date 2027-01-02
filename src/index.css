@@ -2030,7 +2030,7 @@ nav[data-name='Navigation'] {
     justify-content: center;
     gap: 10px;
     font: 700 16px / 24px 'Manrope:Bold', sans-serif;
-    color: #ffffffe0;
+    color: var(--project-main, #ffffffe0);
   }
 
   span {
@@ -2060,8 +2060,6 @@ nav[data-name='Navigation'] {
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 250ms 400ms cubic-bezier(.3, 0, .2, 1);
   }
-
-  a strong { color: var(--project-main, #ffffffe0); }
 
   a:is(:hover, :focus-visible) {
     strong {

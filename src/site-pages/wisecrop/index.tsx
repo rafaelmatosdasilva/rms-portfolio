@@ -473,7 +473,7 @@ function HeaderMobile3() {
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I172:163270;67:1270184;50:48283">
-        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
+        One platform built for every farm <Highlight color="var(--wisecrop-primary)">application</Highlight>
       </h3>
     </div>
   );
@@ -1222,7 +1222,7 @@ function HeaderTablet3() {
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I172:163245;67:1270184;50:48283">
-        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
+        One platform built for every farm <Highlight color="var(--wisecrop-primary)">application</Highlight>
       </h3>
     </div>
   );
@@ -2009,7 +2009,7 @@ function HeaderLaptop3() {
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I172:163220;67:1270184;50:48283">
-        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
+        One platform built for every farm <Highlight color="var(--wisecrop-primary)">application</Highlight>
       </h3>
     </div>
   );
@@ -2784,7 +2784,7 @@ function HeaderDesktop3() {
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I172:163195;67:1270184;50:48283">
-        One <Highlight color="var(--wisecrop-primary)">platform</Highlight> built for every farm application
+        One platform built for every farm <Highlight color="var(--wisecrop-primary)">application</Highlight>
       </h3>
     </div>
   );

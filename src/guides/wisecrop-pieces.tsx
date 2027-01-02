@@ -9,6 +9,13 @@ const icons = [...weatherIcons, ...monitoringIcons, ...cropsIcons]
 const Icon = ({ name, x, y = 8, size = 48 }: { name: string; x: number; y?: number; size?: number }) => (
   <g transform={`translate(${x} ${y}) scale(${size / 48})`}><DrawnIcon shapes={icons.find(icon => icon.name === name)!.shapes} /></g>
 )
+/** The sun without clouds, in the line of the other icons. */
+const Sun = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`} fill={color('sun-fill')} stroke={color('sun')} strokeWidth="1.2" strokeLinecap="round">
+    <circle r="6.5" />
+    {Array.from({ length: 8 }, (_, index) => <path key={index} d="M0 -10V-13" transform={`rotate(${index * 45})`} />)}
+  </g>
+)
 const thick = 2
 /** Buttons and cards have a small corner, and chips and switches are fully round. */
 const Box = ({ x = 0, width = 272, height = 64, fill = 'none', line, round }: { x?: number; width?: number; height?: number; fill?: string; line?: string; round?: boolean }) => {
@@ -52,7 +59,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the boron in the soil on a scale', art: () => <>
     <Words x={0} y={18}>Boro</Words>
-    <Words x={272} y={18} fill={grey} anchor="end">2,27%</Words>
+    <Words x={272} y={18} fill={grey} anchor="end">2.27%</Words>
     {scale.map((token, index) => <rect key={index} x={index * 18.2 + 1} y="35" width="15.2" height="28" rx="2" fill={color(`${token}-fill`)} stroke={color(token)} strokeWidth={thick} />)}
     <circle cx={11.5 * 18.2 - 1} cy="49" r="6" fill={light} />
   </> },
@@ -87,7 +94,7 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the range of a scale', art: () => <>
     <Words x={0} y={18}>Escala</Words>
-    <Words x={272} y={18} fill={grey} anchor="end">-100 a 50</Words>
+    <Words x={272} y={18} fill={grey} anchor="end">-100 &gt; 50</Words>
     <Line d="M1 48H271" stroke={faint} width={4} />
     <Line d="M40 48H196" stroke={green} width={4} />
     <circle cx="40" cy="48" r="12" fill={light} />
@@ -95,8 +102,8 @@ const pieces: Omit<Piece, 'box'>[] = [
   </> },
   { name: 'the forecast for the week', art: () => <>
     <Box width={62} fill={color('steel-fill')} />
-    {['sun overcast', 'sun rain', 'downpour', 'clouds'].map((name, index) => <g key={name}>
-      <Icon name={name} x={index * 70 + 13} y={4} size={36} />
+    {['sun overcast', 'sun', 'clouds', 'sun rain'].map((name, index) => <g key={name}>
+      {name === 'sun' ? <Sun x={index * 70 + 31} y={22} /> : <Icon name={name} x={index * 70 + 13} y={4} size={36} />}
       <Words x={index * 70 + 31} y={56} size="small" fill={index ? grey : light} anchor="middle">{['Hoje', 'Ter', 'Qua', 'Qui'][index]}</Words>
     </g>)}
   </> },
