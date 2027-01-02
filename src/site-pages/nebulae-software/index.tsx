@@ -798,7 +798,7 @@ function ContainerTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316179;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--site-margin)] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316179;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. I led the brand and art direction that made that trust visible without losing technical edge.
           </p>
@@ -1401,7 +1401,7 @@ function ContainerLaptop() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I118:316143;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I118:316143;51:86342">
             Technical credibility is hard to communicate, and Nebulae Software is changing that for the startup world. This Microsoft-focused partner helps startups and growing companies build future-ready cloud solutions with speed and confidence. I led the brand and art direction that made that trust visible without losing technical edge.
           </p>
