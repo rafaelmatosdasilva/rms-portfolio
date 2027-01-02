@@ -215,7 +215,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770285;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
+        <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770285;51:86342">
             Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. I led the brand and UX that gave them visual consistency as a national reference.
           </p>

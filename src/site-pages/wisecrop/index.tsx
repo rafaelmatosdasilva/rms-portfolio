@@ -214,7 +214,7 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I172:163250;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
+        <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I172:163250;51:86342">
             Farm operations run on scattered tools and gut instinct, and Wisecrop is changing that. This agtech company is developing the Agricultural Operating System for ambitious farm operations across weather, irrigation, nutrition, and field management. I led the design system and UX that got those tools to behave as one system.
           </p>
