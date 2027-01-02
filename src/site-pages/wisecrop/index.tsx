@@ -110,7 +110,7 @@ function HeadlinesMobile() {
 
 function TopMobile() {
   return (
-    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[112px] pt-[176px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I172:163250;58:565118">
+    <div className="content-stretch flex flex-col gap-[48px] items-center pb-[80px] pt-[176px] relative shrink-0 w-full z-[2]" data-name="Top" data-node-id="I172:163250;58:565118">
       <BackgroundImageMobile />
       <HeadlinesMobile />
     </div>
@@ -375,7 +375,7 @@ function MonitoringMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="172:163266">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] pb-[48px] pt-[80px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] pb-[40px] pt-[72px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -445,7 +445,7 @@ function NutritionalMobile() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="396:15236">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] pb-[48px] pt-[80px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] pb-[40px] pt-[72px] relative size-full">
             <ImgMobile1 />
             <VideoMobile1 />
           </div>
@@ -2687,7 +2687,7 @@ function MonitoringDesktop() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="172:163191">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[48px] pb-[120px] pt-[168px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[48px] pb-[96px] pt-[144px] relative size-full">
             <ImgDesktop />
             <VideoDesktop />
           </div>
@@ -2756,7 +2756,7 @@ function NutritionalDesktop() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="396:15212">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[48px] pb-[120px] pt-[168px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[48px] pb-[96px] pt-[144px] relative size-full">
             <ImgDesktop1 />
             <VideoDesktop1 />
           </div>
