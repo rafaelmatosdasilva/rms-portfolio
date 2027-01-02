@@ -31,7 +31,7 @@ function Share({ at, main, ground, ink, display, heading, body }: { at: number }
       <path d={`${line}V${floor}H0Z`} fill={color} fillOpacity=".18" />
       <path d={line} fill="none" stroke={color} strokeWidth="4" strokeLinejoin="round" />
       <circle cx={points[10][0]} cy={points[10][1]} r="9" fill={ground} stroke={ink} strokeWidth="4" />
-      <rect x={left + 4 * 80 - 10} y="462" width="66" height="46" rx="8" fill="none" stroke={ink} strokeOpacity=".5" strokeWidth="2" />
+      <rect x={left + 4 * 80 - 10} y="462" width="66" height="46" rx="23" fill="none" stroke={ink} strokeOpacity=".5" strokeWidth="2" />
       {periods.map((name, index) => <text key={name} x={left + 23 + index * 80} y="493" textAnchor="middle" fill={ink} fillOpacity={index === 4 ? 1 : .6} fontSize={body.size * pixel} fontWeight={body.weight}>{name}</text>)}
     </>
   )

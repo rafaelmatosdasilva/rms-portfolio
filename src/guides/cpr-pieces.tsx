@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './cpr-icons'
 
-const [red, blue, raised, black, light, grey] = ['#ff4747', '#00a0ff', '#1d1616', '#120d0d', '#f7f7f7', '#f7f7f799']
+const [red, blue, raised, black, light, grey] = ['#f24341', '#26a2fa', '#1d1616', '#120d0d', '#f7f7f7', '#f7f7f799']
 
 /** Every line is as thick, of icons of any size and of outlines. */
 const thick = 2.2

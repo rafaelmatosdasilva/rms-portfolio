@@ -9,8 +9,9 @@ const projects: Record<string, string[]> = {
   '/osm-the-art-of-engineering': ['--osm-vital-red', '--osm-metal-black'],
   '/smartspanner': ['--smartspanner-primary', '--smartspanner-secondary'],
   '/nebulae-software': ['--nebulae-electric-pink', '--nebulae-deep-black'],
-  '/cpr-portuguese-resuscitation-council': ['--cpr-circulation-red', '--cpr-oxygen-blue'],
+  '/cpr-portuguese-resuscitation-council': ['--cpr-circulation-red', '--cpr-black'],
   '/slagen-and-zonen': ['--slagen-zonen-primary', '--slagen-zonen-secondary'],
+  '/wisecrop': ['--wisecrop-primary', '--wisecrop-secondary'],
 }
 
 /** The full name shown in the corner of each project page. */

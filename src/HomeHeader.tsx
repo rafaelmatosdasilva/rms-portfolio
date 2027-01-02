@@ -1,6 +1,7 @@
 import ButtonArrow from './ButtonArrow'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Highlight from './Highlight'
+import { useOffscreen } from './offscreen'
 import { homepagePortrait, homepagePortraitSet, homepagePortraitSizes } from '../homepage-images'
 
 /** Colour tokens from index.css. The first variant keeps the colours changing by themselves. */
@@ -51,7 +52,7 @@ function fadeIn(photo: HTMLImageElement | null) {
 /** The compact Home button (Button/Secondary with only its icon), for the profiles beside the primary button. */
 function IconButton({ href, label, path }: { href: string; label: string; path: string }) {
   return (
-    <a className="backdrop-blur-[12px] bg-[#242424cc] flex items-center justify-center relative rounded-button size-[40px] text-[#ffffffe0] min-[1140px]:size-[48px]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
+    <a className="backdrop-blur-[12px] bg-[#242424cc] flex items-center justify-center relative rounded-button-secondary size-[48px] text-[#ffffffe0]" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} data-name="Button/Secondary">
       <svg aria-hidden className="relative size-[16px] min-[1140px]:size-[18px]" fill="currentColor" viewBox="0 0 16 16" data-name="Icon">
         <path d={path} />
       </svg>
@@ -72,12 +73,13 @@ export default function HomeHeader() {
   const colorBefore = useRef('')
   const [variant, setVariant] = useState(0)
   const color = variants[variant]
+  useOffscreen(header)
 
   useEffect(() => {
     const element = header.current
     if (!element || !colorBefore.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     // Blend from the colour on screen, which may be halfway through its own animation.
-    const after = color ? getComputedStyle(element).getPropertyValue('--header-color') : '#ff4747'
+    const after = color ? getComputedStyle(element).getPropertyValue('--header-color') : '#f24341'
     element.animate({ '--header-color': [colorBefore.current, after] } as PropertyIndexedKeyframes, { duration: 400, easing: 'ease-out' })
   }, [color])
 
@@ -104,8 +106,8 @@ export default function HomeHeader() {
         </div>
         <div className="home-header-actions">
           <IconButton href="https://www.linkedin.com/in/rafaelmatosdasilva" label="LinkedIn" path={linkedInIcon} />
-          <a className="bg-[var(--header-color)] flex gap-[8px] h-[40px] items-center justify-center px-[32px] rounded-button text-[#050505] min-[1140px]:gap-[12px] min-[1140px]:h-[48px]" href="/book-a-session" data-name="Button/Primary">
-            <ButtonLabel>Book a Session</ButtonLabel>
+          <a className="bg-[var(--header-color)] flex gap-[8px] h-[48px] items-center justify-center px-[32px] rounded-button text-[#050505] min-[1140px]:gap-[12px]" href="/book-a-session" data-name="Button/Primary">
+            <ButtonLabel>Book a Meeting</ButtonLabel>
             <ButtonArrow />
           </a>
           <IconButton href="https://github.com/rafaelmatosdasilva" label="GitHub" path={gitHubIcon} />

@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './nebulae-icons'
 
-const [white, pink, raised, black, plum, grey] = ['#ffffff', '#f02da1', '#131320', '#0a0b10', '#520047', '#ffffff99']
+const [white, pink, raised, black, plum, grey] = ['#ffffff', '#e54397', '#131320', '#0a0b10', '#520047', '#ffffff99']
 
 /** Every line is as thick: of icons of any size, of boxes and between steps. */
 const thick = 2.2

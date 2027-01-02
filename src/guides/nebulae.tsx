@@ -8,7 +8,7 @@ import type { Kit } from '../ComponentKit'
 import type { Guide } from '../StyleGuide'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
-const magenta = '#f02da1'
+const magenta = '#e54397'
 const raised = '#131320'
 const black = '#0a0b10'
 const light = '#ffffff'

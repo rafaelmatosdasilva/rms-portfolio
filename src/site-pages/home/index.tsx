@@ -11,6 +11,7 @@ const imgHeroImage2 = "/assets/optimized/679e88de2b6be1f95a58ee3b5c92f20de338d86
 const imgHeroImage3 = "/assets/optimized/92473e7d6da16195ba34a43a0e373942df150ee3.webp";
 const imgHeroImage4 = "/assets/optimized/dd86fd4a84476903cc2bbd746f5172637a001661.webp";
 const imgHeroImage5 = "/assets/optimized/16f26df0308041e2bb2414b4f8f6a16c117bf1bf.webp";
+const imgHeroImage6 = "/assets/7bc876d099ab41a6ac6a7e918be73fb0d96c1028.png";
 
 type TimelineCategorySymbolProps = {
   className?: string;
@@ -23,7 +24,7 @@ function TimelineCategorySymbol({ className, type = "product" }: TimelineCategor
   const isDesignSystems = type === "Design Systems";
   const isUiUx = type === "UI-UX";
   return (
-    <div className={className || `h-[12px] relative rounded-xs w-[27px] ${isAi ? "bg-[#f6c23d]" : isDesignSystems ? "bg-[#29cf29]" : isUiUx ? "bg-[#e342ff]" : isBranding ? "bg-[#5295ff]" : "bg-[#fc7146]"}`} data-node-id={isAi ? "2188:17523" : isDesignSystems ? "2188:17517" : isUiUx ? "2188:17515" : isBranding ? "2188:17512" : "2188:17510"}>
+    <div className={className || `h-[12px] relative rounded-xs w-[27px] ${isAi ? "bg-[#f6c23d]" : isDesignSystems ? "bg-[#29cf29]" : isUiUx ? "bg-[#e342ff]" : isBranding ? "bg-[#5597fc]" : "bg-[#fc7146]"}`} data-node-id={isAi ? "2188:17523" : isDesignSystems ? "2188:17517" : isUiUx ? "2188:17515" : isBranding ? "2188:17512" : "2188:17510"}>
       <div className={`flex items-center justify-center overflow-clip rounded-[inherit] size-full ${isUiUx ? "flex-col" : "flex-row"}`}>
         <div className={`content-stretch flex items-center justify-center relative size-full ${isUiUx ? "flex-col" : ""}`} />
       </div>
@@ -80,17 +81,17 @@ function Frame31Mobile() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2188:17613">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -103,16 +104,16 @@ function Frame31Mobile() {
       </div>
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[9px] items-center justify-center relative shrink-0 w-[20px]" data-node-id="I2190:81186;2190:95143">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-72 relative text-[#ffffffe0] text-[14px] text-center whitespace-nowrap">2</p>
@@ -120,18 +121,18 @@ function Frame31Mobile() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2188:17929">
+      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
+      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2188:17929">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -155,7 +156,7 @@ function Frame31Mobile() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -170,7 +171,7 @@ function Frame31Mobile() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -213,11 +214,11 @@ function Frame38Mobile() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -225,36 +226,36 @@ function Frame38Mobile() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[20px]" data-node-id="I2190:81186;2190:95142">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-72 relative text-[#ffffffe0] text-[14px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -267,7 +268,7 @@ function Frame38Mobile() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -293,13 +294,13 @@ function Frame38Mobile() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -310,16 +311,16 @@ function Frame38Mobile() {
 function Frame37Mobile() {
   return (
     <div className="content-stretch flex gap-px items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="I2190:81186;2188:44323">
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -343,31 +344,31 @@ function Frame37Mobile() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[20px]" data-node-id="I2190:81186;2190:95144">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-72 relative text-[#ffffffe0] text-[14px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -384,7 +385,7 @@ function Frame37Mobile() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -393,11 +394,11 @@ function Frame37Mobile() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -412,13 +413,13 @@ function Frame37Mobile() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -451,11 +452,11 @@ function Frame39Mobile() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -463,8 +464,8 @@ function Frame39Mobile() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2190:90365">
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2190:90365">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -475,16 +476,16 @@ function Frame39Mobile() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[9px] items-center justify-center relative shrink-0 w-[20px]" data-node-id="I2190:81186;2190:95145">
         <div className="flex-none rotate-90">
@@ -493,8 +494,8 @@ function Frame39Mobile() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -503,7 +504,7 @@ function Frame39Mobile() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2190:90393">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -535,7 +536,7 @@ function Frame39Mobile() {
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[9px] items-center justify-center relative shrink-0 w-[20px]" data-node-id="I2190:81186;2190:95225">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] opacity-72 relative text-[#ffffffe0] text-[14px] whitespace-nowrap">6</p>
@@ -547,13 +548,13 @@ function Frame39Mobile() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -593,7 +594,7 @@ function LegendMobile() {
       <div className="relative shrink-0" data-name="timeline/category/full" data-node-id="I2190:81186;2188:21459">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[8px] items-center relative size-full">
-            <div className="bg-[#5295ff] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2188:21459;2188:21384">
+            <div className="bg-[#5597fc] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81186;2188:21459;2188:21384">
               <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
                 <div className="content-stretch flex items-center justify-center relative size-full" />
               </div>
@@ -668,7 +669,7 @@ function TimelineDefaultMobile() {
 function TitleMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47407;187:99040">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#18d818] text-[15px] w-full" data-node-id="I97:47407;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#31bd32] text-[15px] w-full" data-node-id="I97:47407;13:7656">
         ECO - Economia Online
       </h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47407;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
@@ -692,7 +693,7 @@ function HeaderMobile() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47407;201:19996">
-      <div className="bg-[#18d818] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47407;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c09] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47407;13:7671;52:155568">
@@ -738,7 +739,7 @@ function CardMobile() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47407;231:27304">
       <ContainerMobile />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47407;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#31bd32] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47407;111:255026" />
     </div>
@@ -748,7 +749,7 @@ function CardMobile() {
 function TitleMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47853;187:99040">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I97:47853;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f24341] text-[15px] w-full" data-node-id="I97:47853;13:7656">
         OSM - The Art of Engineering
       </h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I97:47853;13:7657">
@@ -774,7 +775,7 @@ function HeaderMobile1() {
 function ButtonMaskMobile1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47853;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47853;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I97:47853;13:7671;52:155568">
@@ -820,7 +821,7 @@ function CardMobile1() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47853;231:27304">
       <ContainerMobile1 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47853;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f24341] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47853;111:255026" />
     </div>
@@ -830,7 +831,7 @@ function CardMobile1() {
 function TitleMobile2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I59:583287;187:99040">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#ffb92e] text-[15px] w-full" data-node-id="I59:583287;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f0ac27] text-[15px] w-full" data-node-id="I59:583287;13:7656">
         Smartspanner
       </h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I59:583287;13:7657">
@@ -856,7 +857,7 @@ function HeaderMobile2() {
 function ButtonMaskMobile2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583287;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
+      <div className="bg-[#f0ac27] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583287;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0e0d0b] text-[15px] text-center whitespace-nowrap" data-node-id="I59:583287;13:7671;52:155568">
@@ -902,7 +903,7 @@ function CardMobile2() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I59:583287;231:27304">
       <ContainerMobile2 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I59:583287;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f0ac27] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#171512] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I59:583287;111:255026" />
     </div>
@@ -912,7 +913,7 @@ function CardMobile2() {
 function TitleMobile3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I120:317799;187:99040">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#f02da1] text-[15px] w-full" data-node-id="I120:317799;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#e54397] text-[15px] w-full" data-node-id="I120:317799;13:7656">
         Nebulae Software
       </h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I120:317799;13:7657">
@@ -938,7 +939,7 @@ function HeaderMobile3() {
 function ButtonMaskMobile3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317799;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317799;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0a0b10] text-[15px] text-center whitespace-nowrap" data-node-id="I120:317799;13:7671;52:155568">
@@ -984,7 +985,7 @@ function CardMobile3() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I120:317799;231:27304">
       <ContainerMobile3 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I120:317799;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#e54397] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131320] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I120:317799;111:255026" />
     </div>
@@ -994,7 +995,7 @@ function CardMobile3() {
 function TitleMobile4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I61:771519;187:99040">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I61:771519;13:7656">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f24341] text-[15px] w-full" data-node-id="I61:771519;13:7656">
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I61:771519;13:7657">
@@ -1020,11 +1021,11 @@ function HeaderMobile4() {
 function ButtonMaskMobile4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771519;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771519;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#120d0d] text-[15px] text-center whitespace-nowrap" data-node-id="I61:771519;13:7671;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -1066,7 +1067,7 @@ function CardMobile4() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I61:771519;231:27304">
       <ContainerMobile4 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I61:771519;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f24341] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I61:771519;111:255026" />
     </div>
@@ -1076,7 +1077,7 @@ function CardMobile4() {
 function TitleMobile5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I159:24187;187:99040">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#5295ff] text-[15px] w-full" data-node-id="I159:24187;13:7656">{`Slägen & Zonen`}</h2>
+      <h2 className="block leading-[22px] relative shrink-0 text-[#5597fc] text-[15px] w-full" data-node-id="I159:24187;13:7656">{`Slägen & Zonen`}</h2>
       <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I159:24187;13:7657">
         Bespoke tailoring reborn as modern executive menswear
       </h3>
@@ -1100,11 +1101,11 @@ function HeaderMobile5() {
 function ButtonMaskMobile5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24187;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
+      <div className="bg-[#5597fc] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24187;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#090c10] text-[15px] text-center whitespace-nowrap" data-node-id="I159:24187;13:7671;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -1146,9 +1147,87 @@ function CardMobile5() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I159:24187;231:27304">
       <ContainerMobile5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I159:24187;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#5597fc] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131820] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I159:24187;111:255026" />
+    </div>
+  );
+}
+
+function WisecropTitleMobile() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#27bb70] text-[15px] w-full">Wisecrop</h2>
+      <h3 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderMobile() {
+  return (
+    <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header">
+      <div className="flex flex-col items-center max-w-[inherit] size-full">
+        <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
+          <WisecropTitleMobile />
+          <ProjectScope project="wisecrop" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropButtonMaskMobile() {
+  return (
+    <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask">
+      <div className="bg-[#27bb70] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#09100c] text-[15px] text-center whitespace-nowrap">
+              Open the platform
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropImageContainerMobile() {
+  return (
+    <div className="h-[212px] relative shrink-0 w-full" data-name="Image Container">
+      <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
+        <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
+          <div className="absolute bg-[#09100c] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image">
+            <AnimatedGrid grid="wisecrop">
+              <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+            </AnimatedGrid>
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#09100c] to-[90%]" data-name="gradient" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContainerMobile() {
+  return (
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container">
+      <WisecropImageContainerMobile />
+      <WisecropHeaderMobile />
+      <WisecropButtonMaskMobile />
+    </div>
+  );
+}
+
+function WisecropCardMobile() {
+  return (
+    <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card">
+      <WisecropContainerMobile />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke">
+        <div aria-hidden className="absolute border-(length:--line) border-[#27bb70] border-solid inset-0 pointer-events-none rounded-xl" />
+      </div>
+      <div className="absolute bg-[#0f1a14] inset-0 rounded-xl z-[1]" data-name="Background" />
     </div>
   );
 }
@@ -1195,6 +1274,13 @@ function ListMobile() {
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
             <CardMobile5 />
+          </div>
+        </div>
+      </a>
+      <a className="max-w-[800px] relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--page-margin)] relative size-full">
+            <WisecropCardMobile />
           </div>
         </div>
       </a>
@@ -1269,17 +1355,17 @@ function Frame31Tablet() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2188:17613">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -1292,16 +1378,16 @@ function Frame31Tablet() {
       </div>
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[9px] items-center justify-center relative shrink-0 w-[21px]" data-node-id="I2190:81185;2190:95143">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-72 relative text-[#ffffffe0] text-[14px] text-center whitespace-nowrap">2</p>
@@ -1309,18 +1395,18 @@ function Frame31Tablet() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2188:17929">
+      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
+      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2188:17929">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -1344,7 +1430,7 @@ function Frame31Tablet() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -1359,7 +1445,7 @@ function Frame31Tablet() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -1402,11 +1488,11 @@ function Frame38Tablet() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -1414,36 +1500,36 @@ function Frame38Tablet() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[21px]" data-node-id="I2190:81185;2190:95142">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-72 relative text-[#ffffffe0] text-[14px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -1456,7 +1542,7 @@ function Frame38Tablet() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -1482,13 +1568,13 @@ function Frame38Tablet() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -1499,16 +1585,16 @@ function Frame38Tablet() {
 function Frame37Tablet() {
   return (
     <div className="content-stretch flex gap-px items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="I2190:81185;2188:44323">
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -1532,31 +1618,31 @@ function Frame37Tablet() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[21px]" data-node-id="I2190:81185;2190:95144">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-72 relative text-[#ffffffe0] text-[14px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -1573,7 +1659,7 @@ function Frame37Tablet() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -1582,11 +1668,11 @@ function Frame37Tablet() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -1601,13 +1687,13 @@ function Frame37Tablet() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -1640,11 +1726,11 @@ function Frame39Tablet() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -1652,8 +1738,8 @@ function Frame39Tablet() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2190:90365">
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2190:90365">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -1664,16 +1750,16 @@ function Frame39Tablet() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[9px] items-center justify-center relative shrink-0 w-[21px]" data-node-id="I2190:81185;2190:95145">
         <div className="flex-none rotate-90">
@@ -1682,8 +1768,8 @@ function Frame39Tablet() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -1692,7 +1778,7 @@ function Frame39Tablet() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2190:90393">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -1724,7 +1810,7 @@ function Frame39Tablet() {
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[9px] items-center justify-center relative shrink-0 w-[21px]" data-node-id="I2190:81185;2190:95225">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] opacity-72 relative text-[#ffffffe0] text-[14px] whitespace-nowrap">6</p>
@@ -1736,13 +1822,13 @@ function Frame39Tablet() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -1782,7 +1868,7 @@ function LegendTablet() {
       <div className="relative shrink-0" data-name="timeline/category/full" data-node-id="I2190:81185;2188:21459">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[8px] items-center relative size-full">
-            <div className="bg-[#5295ff] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2188:21459;2188:21384">
+            <div className="bg-[#5597fc] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81185;2188:21459;2188:21384">
               <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
                 <div className="content-stretch flex items-center justify-center relative size-full" />
               </div>
@@ -1857,7 +1943,7 @@ function TimelineDefaultTablet() {
 function TitleTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47406;187:99040">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#18d818] text-[17px] w-full" data-node-id="I97:47406;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#31bd32] text-[17px] w-full" data-node-id="I97:47406;13:7656">
         ECO - Economia Online
       </h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47406;13:7657">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
@@ -1881,7 +1967,7 @@ function HeaderTablet() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47406;201:19996">
-      <div className="bg-[#18d818] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47406;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c09] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47406;13:7671;52:155568">
@@ -1927,7 +2013,7 @@ function CardTablet() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47406;231:27304">
       <ContainerTablet />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47406;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#18d818] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#31bd32] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#0f150f] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47406;111:255026" />
     </div>
@@ -1937,7 +2023,7 @@ function CardTablet() {
 function TitleTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I97:47852;187:99040">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I97:47852;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#f24341] text-[17px] w-full" data-node-id="I97:47852;13:7656">
         OSM - The Art of Engineering
       </h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I97:47852;13:7657">
@@ -1963,7 +2049,7 @@ function HeaderTablet1() {
 function ButtonMaskTablet1() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I97:47852;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I97:47852;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I97:47852;13:7671;52:155568">
@@ -2009,7 +2095,7 @@ function CardTablet1() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I97:47852;231:27304">
       <ContainerTablet1 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I97:47852;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f24341] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I97:47852;111:255026" />
     </div>
@@ -2019,7 +2105,7 @@ function CardTablet1() {
 function TitleTablet2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I59:583286;187:99040">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#ffb92e] text-[17px] w-full" data-node-id="I59:583286;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#f0ac27] text-[17px] w-full" data-node-id="I59:583286;13:7656">
         Smartspanner
       </h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I59:583286;13:7657">
@@ -2045,7 +2131,7 @@ function HeaderTablet2() {
 function ButtonMaskTablet2() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I59:583286;201:19996">
-      <div className="bg-[#ffb92e] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
+      <div className="bg-[#f0ac27] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I59:583286;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0e0d0b] text-[17px] text-center whitespace-nowrap" data-node-id="I59:583286;13:7671;52:155568">
@@ -2091,7 +2177,7 @@ function CardTablet2() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I59:583286;231:27304">
       <ContainerTablet2 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I59:583286;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#ffb92e] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f0ac27] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#171512] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I59:583286;111:255026" />
     </div>
@@ -2101,7 +2187,7 @@ function CardTablet2() {
 function TitleTablet3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I120:317798;187:99040">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#f02da1] text-[17px] w-full" data-node-id="I120:317798;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#e54397] text-[17px] w-full" data-node-id="I120:317798;13:7656">
         Nebulae Software
       </h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I120:317798;13:7657">
@@ -2127,7 +2213,7 @@ function HeaderTablet3() {
 function ButtonMaskTablet3() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I120:317798;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I120:317798;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0a0b10] text-[17px] text-center whitespace-nowrap" data-node-id="I120:317798;13:7671;52:155568">
@@ -2173,7 +2259,7 @@ function CardTablet3() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I120:317798;231:27304">
       <ContainerTablet3 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I120:317798;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#e54397] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131320] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I120:317798;111:255026" />
     </div>
@@ -2183,7 +2269,7 @@ function CardTablet3() {
 function TitleTablet4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I61:771520;187:99040">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I61:771520;13:7656">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#f24341] text-[17px] w-full" data-node-id="I61:771520;13:7656">
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I61:771520;13:7657">
@@ -2209,11 +2295,11 @@ function HeaderTablet4() {
 function ButtonMaskTablet4() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I61:771520;201:19996">
-      <div className="bg-[#ff4747] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I61:771520;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#120d0d] text-[17px] text-center whitespace-nowrap" data-node-id="I61:771520;13:7671;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -2255,7 +2341,7 @@ function CardTablet4() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I61:771520;231:27304">
       <ContainerTablet4 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I61:771520;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#ff4747] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#f24341] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#1d1616] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I61:771520;111:255026" />
     </div>
@@ -2265,7 +2351,7 @@ function CardTablet4() {
 function TitleTablet5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I159:24186;187:99040">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#5295ff] text-[17px] w-full" data-node-id="I159:24186;13:7656">{`Slägen & Zonen`}</h2>
+      <h2 className="block leading-[27px] relative shrink-0 text-[#5597fc] text-[17px] w-full" data-node-id="I159:24186;13:7656">{`Slägen & Zonen`}</h2>
       <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I159:24186;13:7657">
         Bespoke tailoring reborn as modern executive menswear
       </h3>
@@ -2289,11 +2375,11 @@ function HeaderTablet5() {
 function ButtonMaskTablet5() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I159:24186;201:19996">
-      <div className="bg-[#5295ff] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
+      <div className="bg-[#5597fc] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I159:24186;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#090c10] text-[17px] text-center whitespace-nowrap" data-node-id="I159:24186;13:7671;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -2335,9 +2421,87 @@ function CardTablet5() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I159:24186;231:27304">
       <ContainerTablet5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I159:24186;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#5295ff] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#5597fc] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131820] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I159:24186;111:255026" />
+    </div>
+  );
+}
+
+function WisecropTitleTablet() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#27bb70] text-[17px] w-full">Wisecrop</h2>
+      <h3 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderTablet() {
+  return (
+    <div className="max-w-[624px] relative shrink-0 w-full" data-name="Header">
+      <div className="flex flex-col items-center max-w-[inherit] size-full">
+        <div className="content-stretch flex flex-col gap-[16px] items-center max-w-[inherit] pt-[16px] px-[16px] relative size-full">
+          <WisecropTitleTablet />
+          <ProjectScope project="wisecrop" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropButtonMaskTablet() {
+  return (
+    <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask">
+      <div className="bg-[#27bb70] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#09100c] text-[17px] text-center whitespace-nowrap">
+              Open the platform
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropImageContainerTablet() {
+  return (
+    <div className="h-[300px] relative shrink-0 w-full" data-name="Image Container">
+      <div className="flex flex-col items-center justify-end overflow-clip rounded-[inherit] size-full">
+        <div className="content-stretch flex flex-col isolate items-center justify-end p-[16px] relative size-full">
+          <div className="absolute bg-[#09100c] inset-0 opacity-88 overflow-clip z-[1]" data-name="Hero Image">
+            <AnimatedGrid grid="wisecrop">
+              <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+            </AnimatedGrid>
+            <div className="absolute bg-gradient-to-b from-[#05050500] from-[24%] inset-0 to-[#09100c] to-[90%]" data-name="gradient" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContainerTablet() {
+  return (
+    <div className="content-stretch flex flex-col gap-[32px] items-center justify-center overflow-clip relative rounded-xl shrink-0 w-full z-[3]" data-name="Container">
+      <WisecropImageContainerTablet />
+      <WisecropHeaderTablet />
+      <WisecropButtonMaskTablet />
+    </div>
+  );
+}
+
+function WisecropCardTablet() {
+  return (
+    <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card">
+      <WisecropContainerTablet />
+      <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke">
+        <div aria-hidden className="absolute border-(length:--line) border-[#27bb70] border-solid inset-0 pointer-events-none rounded-xl" />
+      </div>
+      <div className="absolute bg-[#0f1a14] inset-0 rounded-xl z-[1]" data-name="Background" />
     </div>
   );
 }
@@ -2347,43 +2511,50 @@ function ListTablet() {
     <main id="main-content" className="bg-[#050505] content-stretch cursor-pointer flex flex-col items-center relative shrink-0 w-full z-[2] outline-none" tabIndex={-1} data-name="List" data-node-id="17:47372">
       <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/eco-economia-online" target="_self" data-name="Case Study Card" data-node-id="97:47406">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
             <CardTablet />
           </div>
         </div>
       </a>
       <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/osm-the-art-of-engineering" target="_self" data-name="Case Study Card" data-node-id="97:47852">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
             <CardTablet1 />
           </div>
         </div>
       </a>
       <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/smartspanner" target="_self" data-name="Case Study Card" data-node-id="59:583286">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
             <CardTablet2 />
           </div>
         </div>
       </a>
       <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="120:317798">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
             <CardTablet3 />
           </div>
         </div>
       </a>
       <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/cpr-portuguese-resuscitation-council" target="_self" data-name="Case Study Card" data-node-id="61:771520">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
             <CardTablet4 />
           </div>
         </div>
       </a>
       <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/slagen-and-zonen" target="_self" data-name="Case Study Card" data-node-id="159:24186">
         <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
             <CardTablet5 />
+          </div>
+        </div>
+      </a>
+      <a className="max-w-[1000px] relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
+          <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
+            <WisecropCardTablet />
           </div>
         </div>
       </a>
@@ -2458,17 +2629,17 @@ function Frame31Laptop() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2188:17613">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -2481,16 +2652,16 @@ function Frame31Laptop() {
       </div>
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81184;2190:95143">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] text-center whitespace-nowrap">2</p>
@@ -2498,18 +2669,18 @@ function Frame31Laptop() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2188:17929">
+      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
+      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2188:17929">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -2533,7 +2704,7 @@ function Frame31Laptop() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -2548,7 +2719,7 @@ function Frame31Laptop() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -2591,11 +2762,11 @@ function Frame38Laptop() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -2603,36 +2774,36 @@ function Frame38Laptop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[11px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81184;2190:95142">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -2645,7 +2816,7 @@ function Frame38Laptop() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -2671,13 +2842,13 @@ function Frame38Laptop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -2688,16 +2859,16 @@ function Frame38Laptop() {
 function Frame37Laptop() {
   return (
     <div className="content-stretch flex gap-px items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="I2190:81184;2188:44323">
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -2721,31 +2892,31 @@ function Frame37Laptop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[11px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81184;2190:95144">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -2762,7 +2933,7 @@ function Frame37Laptop() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -2771,11 +2942,11 @@ function Frame37Laptop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -2790,13 +2961,13 @@ function Frame37Laptop() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -2829,11 +3000,11 @@ function Frame39Laptop() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -2841,8 +3012,8 @@ function Frame39Laptop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2190:90365">
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2190:90365">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -2853,16 +3024,16 @@ function Frame39Laptop() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81184;2190:95145">
         <div className="flex-none rotate-90">
@@ -2871,8 +3042,8 @@ function Frame39Laptop() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -2881,7 +3052,7 @@ function Frame39Laptop() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2190:90393">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -2913,7 +3084,7 @@ function Frame39Laptop() {
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81184;2190:95225">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] whitespace-nowrap">6</p>
@@ -2925,13 +3096,13 @@ function Frame39Laptop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -2971,7 +3142,7 @@ function LegendLaptop() {
       <div className="relative shrink-0" data-name="timeline/category/full" data-node-id="I2190:81184;2188:21459">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[8px] items-center relative size-full">
-            <div className="bg-[#5295ff] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2188:21459;2188:21384">
+            <div className="bg-[#5597fc] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81184;2188:21459;2188:21384">
               <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
                 <div className="content-stretch flex items-center justify-center relative size-full" />
               </div>
@@ -3058,7 +3229,7 @@ function ImageContainerLaptop() {
 function TitleLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47405;187:98994">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47405;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#31bd32] text-[18px] whitespace-nowrap" data-node-id="I97:47405;23:3011">
         ECO - Economia Online
       </h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47405;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
@@ -3078,7 +3249,7 @@ function HeaderLaptop() {
 function ButtonMaskLaptop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47405;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47405;6:661">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47405;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47405;6:661;52:155568">
@@ -3113,7 +3284,7 @@ function ContainerLaptop() {
 function TitleLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47851;432:79515">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I97:47851;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] whitespace-nowrap" data-node-id="I97:47851;432:79516">
         OSM - The Art of Engineering
       </h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I97:47851;432:79517">
@@ -3135,7 +3306,7 @@ function HeaderLaptop1() {
 function ButtonMaskLaptop1() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47851;432:79523">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47851;432:79524">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47851;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47851;432:79524;52:155568">
@@ -3194,7 +3365,7 @@ function ImageContainerLaptop2() {
 function TitleLaptop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I59:583285;187:98994">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ffb92e] text-[18px] whitespace-nowrap" data-node-id="I59:583285;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f0ac27] text-[18px] whitespace-nowrap" data-node-id="I59:583285;23:3011">
         Smartspanner
       </h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I59:583285;1:61">
@@ -3216,7 +3387,7 @@ function HeaderLaptop2() {
 function ButtonMaskLaptop2() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I59:583285;163:51263">
-      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I59:583285;6:661">
+      <div className="bg-[#f0ac27] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I59:583285;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0e0d0b] text-[18px] text-center whitespace-nowrap" data-node-id="I59:583285;6:661;52:155568">
@@ -3251,7 +3422,7 @@ function ContainerLaptop2() {
 function TitleLaptop3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I120:317797;432:79515">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I120:317797;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#e54397] text-[18px] whitespace-nowrap" data-node-id="I120:317797;432:79516">
         Nebulae Software
       </h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I120:317797;432:79517">
@@ -3273,7 +3444,7 @@ function HeaderLaptop3() {
 function ButtonMaskLaptop3() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I120:317797;432:79523">
-      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I120:317797;432:79524">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I120:317797;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0a0b10] text-[18px] text-center whitespace-nowrap" data-node-id="I120:317797;432:79524;52:155568">
@@ -3332,7 +3503,7 @@ function ImageContainerLaptop4() {
 function TitleLaptop4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I61:771521;187:98994">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I61:771521;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] whitespace-nowrap" data-node-id="I61:771521;23:3011">
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I61:771521;1:61">
@@ -3354,11 +3525,11 @@ function HeaderLaptop4() {
 function ButtonMaskLaptop4() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I61:771521;163:51263">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I61:771521;6:661">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I61:771521;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771521;6:661;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -3389,7 +3560,7 @@ function ContainerLaptop4() {
 function TitleLaptop5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I159:24185;432:79515">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#5295ff] text-[18px] whitespace-nowrap" data-node-id="I159:24185;432:79516">{`Slägen & Zonen`}</h2>
+      <h2 className="block leading-[26px] relative shrink-0 text-[#5597fc] text-[18px] whitespace-nowrap" data-node-id="I159:24185;432:79516">{`Slägen & Zonen`}</h2>
       <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I159:24185;432:79517">
         Bespoke tailoring reborn as modern executive menswear
       </h3>
@@ -3409,11 +3580,11 @@ function HeaderLaptop5() {
 function ButtonMaskLaptop5() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I159:24185;432:79523">
-      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I159:24185;432:79524">
+      <div className="bg-[#5597fc] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I159:24185;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24185;432:79524;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -3449,6 +3620,71 @@ function ContainerLaptop5() {
     <div className="content-stretch flex flex-[1_0_0] gap-[72px] items-center justify-center max-w-[1200px] min-w-px relative z-[2]" data-name="Container" data-node-id="I159:24185;432:79510">
       <ContentLaptop6 />
       <ImageContainerLaptop5 />
+    </div>
+  );
+}
+
+function WisecropImageContainerLaptop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[408px] items-start min-w-px overflow-hidden pb-[72px] relative rounded-button" data-name="Image Container">
+      <div className="absolute bg-[#09100c] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image">
+        <AnimatedGrid grid="wisecrop">
+          <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+        </AnimatedGrid>
+      </div>
+    </div>
+  );
+}
+
+function WisecropTitleLaptop() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#27bb70] text-[18px] whitespace-nowrap">Wisecrop</h2>
+      <h3 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderLaptop() {
+  return (
+    <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[820px] relative shrink-0 w-full" data-name="Header">
+      <WisecropTitleLaptop />
+      <ProjectScope project="wisecrop" />
+    </div>
+  );
+}
+
+function WisecropButtonMaskLaptop() {
+  return (
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask">
+      <div className="bg-[#27bb70] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap">
+              Open the platform
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContentLaptop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[408px] min-w-[640px] relative" data-name="Content">
+      <WisecropHeaderLaptop />
+      <WisecropButtonMaskLaptop />
+    </div>
+  );
+}
+
+function WisecropContainerLaptop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] gap-[72px] items-center justify-center max-w-[1200px] min-w-px relative z-[2]" data-name="Container">
+      <WisecropImageContainerLaptop />
+      <WisecropContentLaptop />
     </div>
   );
 }
@@ -3501,6 +3737,14 @@ function ListLaptop() {
           <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
             <ContainerLaptop5 />
             <div className="absolute bg-[#131820] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I159:24185;432:79525" />
+          </div>
+        </div>
+      </a>
+      <a className="relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-row justify-center size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[64px] py-[var(--section-space)] relative size-full">
+            <WisecropContainerLaptop />
+            <div className="absolute bg-[#0f1a14] inset-0 opacity-0 z-[1]" data-name="Background" />
           </div>
         </div>
       </a>
@@ -3575,17 +3819,17 @@ function Frame31Desktop() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2188:17613">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -3598,16 +3842,16 @@ function Frame31Desktop() {
       </div>
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81183;2190:95143">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] text-center whitespace-nowrap">2</p>
@@ -3615,18 +3859,18 @@ function Frame31Desktop() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2188:17929">
+      <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
+      <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-xs rounded-tl-xs rounded-tr-md shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2188:17929">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -3650,7 +3894,7 @@ function Frame31Desktop() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -3665,7 +3909,7 @@ function Frame31Desktop() {
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -3708,11 +3952,11 @@ function Frame38Desktop() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -3720,36 +3964,36 @@ function Frame38Desktop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[11px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81183;2190:95142">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -3762,7 +4006,7 @@ function Frame38Desktop() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -3788,13 +4032,13 @@ function Frame38Desktop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -3805,16 +4049,16 @@ function Frame38Desktop() {
 function Frame37Desktop() {
   return (
     <div className="content-stretch flex gap-px items-center justify-center overflow-clip relative shrink-0 w-full" data-node-id="I2190:81183;2188:44323">
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -3838,31 +4082,31 @@ function Frame37Desktop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[11px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81183;2190:95144">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] whitespace-nowrap">0</p>
         </div>
       </div>
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -3879,7 +4123,7 @@ function Frame37Desktop() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -3888,11 +4132,11 @@ function Frame37Desktop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -3907,13 +4151,13 @@ function Frame37Desktop() {
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
@@ -3946,11 +4190,11 @@ function Frame39Desktop() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
@@ -3958,8 +4202,8 @@ function Frame39Desktop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <div className="bg-[#5295ff] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2190:90365">
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <div className="bg-[#5597fc] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2190:90365">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
         </div>
@@ -3970,16 +4214,16 @@ function Frame39Desktop() {
         </div>
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81183;2190:95145">
         <div className="flex-none rotate-90">
@@ -3988,8 +4232,8 @@ function Frame39Desktop() {
       </div>
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
@@ -3998,7 +4242,7 @@ function Frame39Desktop() {
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="bg-[#fc7146] h-[12px] relative rounded-bl-xs rounded-br-md rounded-tl-xs rounded-tr-xs shrink-0 w-[27px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2190:90393">
         <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
           <div className="content-stretch flex items-center justify-center relative size-full" />
@@ -4030,7 +4274,7 @@ function Frame39Desktop() {
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <div className="flex h-[10px] items-center justify-center relative shrink-0 w-[24px]" data-node-id="I2190:81183;2190:95225">
         <div className="flex-none rotate-90">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] opacity-72 relative text-[#ffffffe0] text-[16px] whitespace-nowrap">6</p>
@@ -4042,13 +4286,13 @@ function Frame39Desktop() {
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#fc7146] h-[12px] relative rounded-xs shrink-0 w-[27px]" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="AI" />
-      <TimelineCategorySymbol className="bg-[#5295ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
+      <TimelineCategorySymbol className="bg-[#5597fc] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="Branding" />
       <TimelineCategorySymbol className="bg-[#29cf29] h-[12px] opacity-0 relative rounded-xs shrink-0 w-[27px]" type="Design Systems" />
       <TimelineCategorySymbol className="bg-[#e342ff] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="UI-UX" />
       <TimelineCategorySymbol className="bg-[#f6c23d] h-[12px] relative rounded-xs shrink-0 w-[27px]" type="AI" />
@@ -4088,7 +4332,7 @@ function LegendDesktop() {
       <div className="relative shrink-0" data-name="timeline/category/full" data-node-id="I2190:81183;2188:21459">
         <div className="flex flex-row items-center size-full">
           <div className="content-stretch flex gap-[8px] items-center relative size-full">
-            <div className="bg-[#5295ff] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2188:21459;2188:21384">
+            <div className="bg-[#5597fc] relative rounded-xs shrink-0 size-[10px]" data-name="timeline/category/symbol" data-node-id="I2190:81183;2188:21459;2188:21384">
               <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
                 <div className="content-stretch flex items-center justify-center relative size-full" />
               </div>
@@ -4175,7 +4419,7 @@ function ImageContainerDesktop() {
 function TitleDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47404;187:98994">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#18d818] text-[18px] whitespace-nowrap" data-node-id="I97:47404;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#31bd32] text-[18px] whitespace-nowrap" data-node-id="I97:47404;23:3011">
         ECO - Economia Online
       </h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47404;1:61">{`Portugal's first mobile‑native platform reshaping financial news`}</h3>
@@ -4195,7 +4439,7 @@ function HeaderDesktop() {
 function ButtonMaskDesktop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47404;163:51263">
-      <div className="bg-[#18d818] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47404;6:661">
+      <div className="bg-[#31bd32] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47404;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c09] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47404;6:661;52:155568">
@@ -4230,7 +4474,7 @@ function ContainerDesktop() {
 function TitleDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I97:47850;432:79515">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I97:47850;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] whitespace-nowrap" data-node-id="I97:47850;432:79516">
         OSM - The Art of Engineering
       </h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I97:47850;432:79517">
@@ -4252,7 +4496,7 @@ function HeaderDesktop1() {
 function ButtonMaskDesktop1() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I97:47850;432:79523">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47850;432:79524">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I97:47850;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I97:47850;432:79524;52:155568">
@@ -4311,7 +4555,7 @@ function ImageContainerDesktop2() {
 function TitleDesktop2() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I59:583284;187:98994">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ffb92e] text-[18px] whitespace-nowrap" data-node-id="I59:583284;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f0ac27] text-[18px] whitespace-nowrap" data-node-id="I59:583284;23:3011">
         Smartspanner
       </h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I59:583284;1:61">
@@ -4333,7 +4577,7 @@ function HeaderDesktop2() {
 function ButtonMaskDesktop2() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I59:583284;163:51263">
-      <div className="bg-[#ffb92e] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I59:583284;6:661">
+      <div className="bg-[#f0ac27] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I59:583284;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0e0d0b] text-[18px] text-center whitespace-nowrap" data-node-id="I59:583284;6:661;52:155568">
@@ -4368,7 +4612,7 @@ function ContainerDesktop2() {
 function TitleDesktop3() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I120:317796;432:79515">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I120:317796;432:79516">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#e54397] text-[18px] whitespace-nowrap" data-node-id="I120:317796;432:79516">
         Nebulae Software
       </h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I120:317796;432:79517">
@@ -4390,7 +4634,7 @@ function HeaderDesktop3() {
 function ButtonMaskDesktop3() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I120:317796;432:79523">
-      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I120:317796;432:79524">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I120:317796;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#0a0b10] text-[18px] text-center whitespace-nowrap" data-node-id="I120:317796;432:79524;52:155568">
@@ -4449,7 +4693,7 @@ function ImageContainerDesktop4() {
 function TitleDesktop4() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I61:771518;187:98994">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] whitespace-nowrap" data-node-id="I61:771518;23:3011">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] whitespace-nowrap" data-node-id="I61:771518;23:3011">
         Portuguese Resuscitation Council
       </h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I61:771518;1:61">
@@ -4471,11 +4715,11 @@ function HeaderDesktop4() {
 function ButtonMaskDesktop4() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I61:771518;163:51263">
-      <div className="bg-[#ff4747] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I61:771518;6:661">
+      <div className="bg-[#f24341] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I61:771518;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#120d0d] text-[18px] text-center whitespace-nowrap" data-node-id="I61:771518;6:661;52:155568">
-              See the impact
+              Feel the impact
             </p>
             <ButtonArrow color="#120D0D" />
           </div>
@@ -4506,7 +4750,7 @@ function ContainerDesktop4() {
 function TitleDesktop5() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I159:24184;432:79515">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#5295ff] text-[18px] whitespace-nowrap" data-node-id="I159:24184;432:79516">{`Slägen & Zonen`}</h2>
+      <h2 className="block leading-[26px] relative shrink-0 text-[#5597fc] text-[18px] whitespace-nowrap" data-node-id="I159:24184;432:79516">{`Slägen & Zonen`}</h2>
       <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I159:24184;432:79517">
         Bespoke tailoring reborn as modern executive menswear
       </h3>
@@ -4526,11 +4770,11 @@ function HeaderDesktop5() {
 function ButtonMaskDesktop5() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I159:24184;432:79523">
-      <div className="bg-[#5295ff] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I159:24184;432:79524">
+      <div className="bg-[#5597fc] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I159:24184;432:79524">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#090c10] text-[18px] text-center whitespace-nowrap" data-node-id="I159:24184;432:79524;52:155568">
-              Explore the brand
+              Meet the brand
             </p>
             <ButtonArrow color="#090C10" />
           </div>
@@ -4566,6 +4810,71 @@ function ContainerDesktop5() {
     <div className="content-stretch flex flex-[1_0_0] gap-[80px] items-center justify-center max-w-[1440px] min-w-px relative z-[2]" data-name="Container" data-node-id="I159:24184;432:79510">
       <ContentDesktop6 />
       <ImageContainerDesktop5 />
+    </div>
+  );
+}
+
+function WisecropImageContainerDesktop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col h-[464px] items-start min-w-px overflow-hidden pb-[96px] relative rounded-button" data-name="Image Container">
+      <div className="absolute bg-[#09100c] inset-[-1.81%_-30.33%_-9.48%_-30.33%] overflow-clip" data-name="Hero Image">
+        <AnimatedGrid grid="wisecrop">
+          <img loading="lazy" decoding="async" alt="Wisecrop sensors, maps and controls in the field and on the phone" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgHeroImage6} />
+        </AnimatedGrid>
+      </div>
+    </div>
+  );
+}
+
+function WisecropTitleDesktop() {
+  return (
+    <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#27bb70] text-[18px] whitespace-nowrap">Wisecrop</h2>
+      <h3 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]">Scattered farm tools rebuilt into one operating system</h3>
+    </div>
+  );
+}
+
+function WisecropHeaderDesktop() {
+  return (
+    <div className="content-stretch flex flex-col gap-[16px] items-start max-w-[764px] relative shrink-0 w-full" data-name="Header">
+      <WisecropTitleDesktop />
+      <ProjectScope project="wisecrop" />
+    </div>
+  );
+}
+
+function WisecropButtonMaskDesktop() {
+  return (
+    <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask">
+      <div className="bg-[#27bb70] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary">
+        <div className="flex flex-row items-center justify-center size-full">
+          <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
+            <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#09100c] text-[18px] text-center whitespace-nowrap">
+              Open the platform
+            </p>
+            <ButtonArrow color="#09100c" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WisecropContentDesktop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-[456px] min-w-[764px] relative" data-name="Content">
+      <WisecropHeaderDesktop />
+      <WisecropButtonMaskDesktop />
+    </div>
+  );
+}
+
+function WisecropContainerDesktop() {
+  return (
+    <div className="content-stretch flex flex-[1_0_0] gap-[80px] items-center justify-center max-w-[1440px] min-w-px relative z-[2]" data-name="Container">
+      <WisecropImageContainerDesktop />
+      <WisecropContentDesktop />
     </div>
   );
 }
@@ -4618,6 +4927,14 @@ function ListDesktop() {
           <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
             <ContainerDesktop5 />
             <div className="absolute bg-[#131820] inset-0 opacity-0 z-[1]" data-name="Background" data-node-id="I159:24184;432:79525" />
+          </div>
+        </div>
+      </a>
+      <a className="relative rounded-xl shrink-0 w-full" href="/wisecrop" target="_self" data-name="Case Study Card">
+        <div className="flex flex-row justify-center size-full">
+          <div className="content-stretch flex isolate items-start justify-center px-[72px] py-[var(--section-space)] relative size-full">
+            <WisecropContainerDesktop />
+            <div className="absolute bg-[#0f1a14] inset-0 opacity-0 z-[1]" data-name="Background" />
           </div>
         </div>
       </a>

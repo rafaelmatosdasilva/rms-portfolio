@@ -1,7 +1,7 @@
 import { Words, type Piece, type PieceSet } from '../Pieces'
 import { osmIcons } from './osm-icons'
 
-const [red, raised, black, light, grey, green] = ['#ff4747', '#1d1616', '#120d0d', '#fafafa', '#fafafa99', '#00be00']
+const [red, raised, black, light, grey, green] = ['#f24341', '#1d1616', '#120d0d', '#fafafa', '#fafafa99', '#00be00']
 
 /** The signs of the app, drawn like the other icons of the brand and added to its library. The page shows sixteen others above. */
 const icons = [

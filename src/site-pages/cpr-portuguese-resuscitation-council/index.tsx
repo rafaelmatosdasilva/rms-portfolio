@@ -1,7 +1,9 @@
+import QuoteEcho from "../../QuoteEcho";
 import StyleGuide from "../../StyleGuide";
 import { cprGuide } from "../../guides/cpr";
 import ButtonArrow from '../../ButtonArrow'
 import Compare from "../../Compare";
+import Concept from "../../Concept";
 import { CprLogoConstruction, CprLogoFinished } from "../../logos/Cpr";
 import ProjectFacts, { ProjectScope } from "../../ProjectFacts";
 import Highlight from "../../Highlight";
@@ -36,11 +38,14 @@ const imgImg22 = "/assets/3e2d609dbe404f43ba92f84e95576ab486ee5ca8.png";
 const imgAuthorPicture = "/assets/a3c5744ac0e04f206f2e0dd4b32a1067a1d16482.png";
 const imgHeroImage1 = "/assets/92473e7d6da16195ba34a43a0e373942df150ee3.png";
 
+/** The ideas behind the brand, as its texts tell them. */
+const ideas: [string, string][] = [['Breath', 'Steady and oxygenated'], ['Heart', 'Vital and circulating'], ['Care', 'Human and approachable']]
+
 function NavigationMobile() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:53976">
-      <div className="content-stretch flex items-start p-[16px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53976;51:175550">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button-secondary shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53976;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[12px]" data-name="Icon" data-node-id="I454:53976;51:175550;29:284185">
@@ -81,7 +86,7 @@ function BackgroundImageMobile() {
 function TextMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[6px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I61:770285;49:15034">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[16px] w-full" data-node-id="I61:770285;24:82920">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f24341] text-[16px] w-full" data-node-id="I61:770285;24:82920">
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[33px] max-w-[600px] relative shrink-0 text-[#ffffffe0] text-[30px] w-full" data-node-id="I61:770285;24:82919">
@@ -115,7 +120,7 @@ function TopMobile() {
 
 function NumberMobile() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I61:770285;67:1284753;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I61:770285;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I61:770285;67:1284753;68:6578">
         1
       </p>
@@ -136,7 +141,7 @@ function ContentMobile() {
 
 function NumberMobile1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I61:770285;67:1284822;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I61:770285;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I61:770285;67:1284822;68:6578">
         2
       </p>
@@ -157,7 +162,7 @@ function ContentMobile1() {
 
 function NumberMobile2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I61:770285;67:1284870;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[27px]" data-name="Number" data-node-id="I61:770285;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[20px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I61:770285;67:1284870;68:6578">
         3
       </p>
@@ -210,9 +215,9 @@ function ContainerMobile() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770285;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--page-margin)] relative size-full">
+        <div className="content-stretch flex flex-col gap-[8px] items-center px-[var(--page-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770285;51:86342">
-            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. I led the brand and UX that gave them visual consistency as a national reference.
           </p>
           <ListMobile />
         </div>
@@ -237,7 +242,7 @@ function DetailHeaderMobile() {
 function HeaderMobile() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770287;172:65869">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I61:770287;50:48282">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f24341] text-[15px] w-full" data-node-id="I61:770287;50:48282">
         Identity
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I61:770287;50:48283">
@@ -268,12 +273,13 @@ function IdentityMobile() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770286">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770287">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[48px] pt-[88px] px-[var(--page-margin)] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-center justify-center pb-[32px] pt-[88px] px-[var(--page-margin)] relative size-full">
             <HeaderMobile />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[27px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[15px] w-full" data-node-id="I61:770287;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"
@@ -300,7 +306,7 @@ function IdentityMobile() {
 function HeaderMobile1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770299;172:65869">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I61:770299;50:48282">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f24341] text-[15px] w-full" data-node-id="I61:770299;50:48282">
         Website
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I61:770299;50:48283">
@@ -344,8 +350,8 @@ function ContainerMobile2() {
 
 function ImgMobile() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.63px)]" data-name="Img" data-node-id="I61:770305;52:173446">
-      <div className="blur-[1.25px] h-[231.5px] opacity-88 relative shrink-0 w-[411.56px]" data-name="Img" data-node-id="I61:770305;52:172372">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+15.37px)]" data-name="Img" data-node-id="I61:770305;52:173446">
+      <div className="blur-[1.25px] h-[347.99px] opacity-88 relative shrink-0 w-[618.65px]" data-name="Img" data-node-id="I61:770305;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -356,7 +362,7 @@ function VideoMobile() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I61:770305;57:536647">
       <div className="absolute bg-[#120d0d] inset-0 rounded-md shadow-[0px_0px_32px_4px_#00000052]" data-name="Shadow" data-node-id="I61:770305;69:33922" />
-      <div className="h-[264.65px] opacity-88 relative rounded-md shrink-0 w-[148.99px]" data-name="Video" data-node-id="I61:770305;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+      <div className="h-[397.89px] opacity-88 relative rounded-md shrink-0 w-[224px]" data-name="Video" data-node-id="I61:770305;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
@@ -366,7 +372,7 @@ function Frame2Mobile() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="69:33895">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770305">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] py-[48px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--page-margin)] pb-[48px] pt-[80px] relative size-full">
             <ImgMobile />
             <VideoMobile />
           </div>
@@ -407,7 +413,7 @@ function WebsiteMobile() {
 function HeaderMobile2() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[312px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I67:1267747;67:1270184;172:65869">
-      <h2 className="block leading-[22px] relative shrink-0 text-[#ff4747] text-[15px] w-full" data-node-id="I67:1267747;67:1270184;50:48282">
+      <h2 className="block leading-[22px] relative shrink-0 text-[#f24341] text-[15px] w-full" data-node-id="I67:1267747;67:1270184;50:48282">
         Results
       </h2>
       <h3 className="block leading-[29px] relative shrink-0 text-[#ffffffe0] text-[25px] w-full" data-node-id="I67:1267747;67:1270184;50:48283">
@@ -475,7 +481,7 @@ function TextMobile1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[1030px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267747;67:1270106;48:42580">
       <div aria-hidden className="h-[11px] relative shrink-0 w-[16px]" data-name="Symbol" data-node-id="I67:1267747;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="11" preserveAspectRatio="none" viewBox="0 0 16 11" width="16">
-          <path d="M7.24933 0L3.86059 4.97895C4.7471 5.05614 5.47632 5.37778 6.04826 5.94386C6.6202 6.50994 6.90616 7.19181 6.90616 7.98947C6.90616 8.86433 6.5773 9.5848 5.91957 10.1509C5.26184 10.717 4.46113 11 3.51743 11C2.51653 11 1.67292 10.717 0.986596 10.1509C0.328866 9.5848 0 8.82573 0 7.87368C0 7.02456 0.343163 6.07252 1.02949 5.01754C1.71582 3.93684 2.8454 2.39298 4.41823 0.385964L4.76139 0H7.24933ZM16 0L12.6113 4.97895C13.4978 5.05614 14.227 5.37778 14.7989 5.94386C15.3995 6.50994 15.6997 7.19181 15.6997 7.98947C15.6997 8.86433 15.3709 9.5848 14.7131 10.1509C14.0554 10.717 13.2404 11 12.2681 11C11.2958 11 10.4665 10.717 9.78016 10.1509C9.09383 9.5848 8.75067 8.82573 8.75067 7.87368C8.75067 7.02456 9.09383 6.07252 9.78016 5.01754C10.4951 3.93684 11.639 2.39298 13.2118 0.385964L13.5121 0H16Z" fill="#FF4747" />
+          <path d="M7.24933 0L3.86059 4.97895C4.7471 5.05614 5.47632 5.37778 6.04826 5.94386C6.6202 6.50994 6.90616 7.19181 6.90616 7.98947C6.90616 8.86433 6.5773 9.5848 5.91957 10.1509C5.26184 10.717 4.46113 11 3.51743 11C2.51653 11 1.67292 10.717 0.986596 10.1509C0.328866 9.5848 0 8.82573 0 7.87368C0 7.02456 0.343163 6.07252 1.02949 5.01754C1.71582 3.93684 2.8454 2.39298 4.41823 0.385964L4.76139 0H7.24933ZM16 0L12.6113 4.97895C13.4978 5.05614 14.227 5.37778 14.7989 5.94386C15.3995 6.50994 15.6997 7.19181 15.6997 7.98947C15.6997 8.86433 15.3709 9.5848 14.7131 10.1509C14.0554 10.717 13.2404 11 12.2681 11C11.2958 11 10.4665 10.717 9.78016 10.1509C9.09383 9.5848 8.75067 8.82573 8.75067 7.87368C8.75067 7.02456 9.09383 6.07252 9.78016 5.01754C10.4951 3.93684 11.639 2.39298 13.2118 0.385964L13.5121 0H16Z" fill="#f24341" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[33px] min-w-full relative shrink-0 text-[#ffffffe0] text-[28px] text-center w-[min-content]" data-node-id="I67:1267747;67:1270106;48:42585">
@@ -487,7 +493,7 @@ function TextMobile1() {
 
 function AuthorPictureMobile() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I67:1267747;67:1270106;48:43384">
+    <div className="bg-[#f24341] overflow-clip relative rounded-full shrink-0 size-[88px]" data-name="Author Picture" data-node-id="I67:1267747;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -496,8 +502,8 @@ function AuthorPictureMobile() {
 function ProfileMobile() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267747;67:1270106;48:42587">
-      <AuthorPictureMobile />
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[25px] min-w-full relative shrink-0 text-[#ff4747] text-[22px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267747;67:1270106;48:42589">
+      <QuoteEcho><AuthorPictureMobile /></QuoteEcho>
+      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[25px] min-w-full relative shrink-0 text-[#f24341] text-[22px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267747;67:1270106;48:42589">
         Micaela Monteiro
       </p>
     </div>
@@ -518,7 +524,7 @@ function AuthorMobile() {
 function FinalMarkerMobile() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267747;201:22803">
-      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267747;201:22774" />
+      <div className="bg-[#f24341] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267747;201:22774" />
     </div>
   );
 }
@@ -570,7 +576,7 @@ function DetailOutcomesMobile() {
 function TitleMobile() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I195:315459;187:99040">
-      <h3 className="block leading-[22px] relative shrink-0 text-[#f02da1] text-[15px] w-full" data-node-id="I195:315459;13:7656">
+      <h3 className="block leading-[22px] relative shrink-0 text-[#e54397] text-[15px] w-full" data-node-id="I195:315459;13:7656">
         Nebulae Software
       </h3>
       <h4 className="block leading-[33px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[28px] w-full" data-node-id="I195:315459;13:7657">
@@ -596,7 +602,7 @@ function HeaderMobile3() {
 function ButtonMaskMobile() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315459;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315459;13:7671">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315459;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[8px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[22px] relative shrink-0 text-[#0a0b10] text-[15px] text-center whitespace-nowrap" data-node-id="I195:315459;13:7671;52:155568">
@@ -642,7 +648,7 @@ function CardMobile() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I195:315459;231:27304">
       <ContainerMobile5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I195:315459;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#e54397] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131320] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I195:315459;111:255026" />
     </div>
@@ -679,8 +685,8 @@ function MobileMobile() {
 function NavigationTablet() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:53975">
-      <div className="content-stretch flex items-start p-[32px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[40px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53975;51:175550">
+      <div className="content-stretch flex items-start p-[var(--site-margin)] relative size-full">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button-secondary shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53975;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[14px]" data-name="Icon" data-node-id="I454:53975;51:175550;29:284185">
@@ -721,7 +727,7 @@ function BackgroundImageTablet() {
 function TextTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I61:770254;49:15034">
-      <h2 className="block leading-[28px] relative shrink-0 text-[#ff4747] text-[19px] w-full" data-node-id="I61:770254;24:82920">
+      <h2 className="block leading-[28px] relative shrink-0 text-[#f24341] text-[19px] w-full" data-node-id="I61:770254;24:82920">
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[60px] max-w-[792px] relative shrink-0 text-[#ffffffe0] text-[57px] w-full" data-node-id="I61:770254;24:82919">
@@ -735,7 +741,7 @@ function HeadlinesTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Headlines" data-node-id="I61:770254;24:82739">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[24px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[24px] items-center px-[var(--site-margin)] relative size-full">
           <TextTablet />
           <ProjectFacts project="cpr" />
         </div>
@@ -755,7 +761,7 @@ function TopTablet() {
 
 function NumberTablet() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I61:770254;67:1284753;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I61:770254;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I61:770254;67:1284753;68:6578">
         1
       </p>
@@ -776,7 +782,7 @@ function ContentTablet() {
 
 function NumberTablet1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I61:770254;67:1284822;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I61:770254;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I61:770254;67:1284822;68:6578">
         2
       </p>
@@ -797,7 +803,7 @@ function ContentTablet1() {
 
 function NumberTablet2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I61:770254;67:1284870;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[29px]" data-name="Number" data-node-id="I61:770254;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[21px] relative shrink-0 text-[#120d0d] text-[14px] whitespace-nowrap" data-node-id="I61:770254;67:1284870;68:6578">
         3
       </p>
@@ -850,9 +856,9 @@ function ContainerTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770254;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[8px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770254;51:86342">
-            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. I led the brand and UX that gave them visual consistency as a national reference.
           </p>
           <ListTablet />
         </div>
@@ -877,7 +883,7 @@ function DetailHeaderTablet() {
 function HeaderTablet() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770256;172:65869">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I61:770256;50:48282">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#f24341] text-[17px] w-full" data-node-id="I61:770256;50:48282">
         Identity
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I61:770256;50:48283">
@@ -908,12 +914,13 @@ function IdentityTablet() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770255">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770256">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[64px] pt-[104px] px-[32px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770256;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"
@@ -940,7 +947,7 @@ function IdentityTablet() {
 function HeaderTablet1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770268;172:65869">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I61:770268;50:48282">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#f24341] text-[17px] w-full" data-node-id="I61:770268;50:48282">
         Website
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I61:770268;50:48283">
@@ -959,7 +966,7 @@ function ContainerTablet2() {
     <div className="bg-[#0a171f] content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="69:22493">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770268">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[32px] relative size-full">
+          <div className="content-stretch flex flex-col gap-[48px] items-center justify-center pb-[32px] pt-[104px] px-[var(--site-margin)] relative size-full">
             <HeaderTablet1 />
             <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770268;172:65781">
               The website prioritizes training discovery through clean navigation guiding visitors from awareness to courses and membership. E‑commerce for materials integrates with registration, eliminating friction between learning and participation. Rounded design reinforces approachability while transforming visitors into members.
@@ -969,7 +976,7 @@ function ContainerTablet2() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770269">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] py-[72px] relative size-full">
             <div className="h-[427.5px] opacity-88 relative rounded-md shrink-0 w-[570px]" data-name="Video" data-node-id="I61:770269;52:165087"><PortfolioVideo assetId="6a8e9e0b2e231dd71a9df0eeb8ca463c02937185" /></div>
           </div>
         </div>
@@ -987,8 +994,8 @@ function Frame2Tablet() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="69:33896">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770274">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[32px] py-[72px] relative size-full">
-            <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I61:770274;52:165087"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+          <div className="content-stretch flex flex-col items-center justify-center px-[var(--site-margin)] pb-[72px] pt-[120px] relative size-full">
+            <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I61:770274;52:165087"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
           </div>
         </div>
       </div>
@@ -1027,7 +1034,7 @@ function WebsiteTablet() {
 function HeaderTablet2() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[496px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I67:1267746;67:1270184;172:65869">
-      <h2 className="block leading-[27px] relative shrink-0 text-[#ff4747] text-[17px] w-full" data-node-id="I67:1267746;67:1270184;50:48282">
+      <h2 className="block leading-[27px] relative shrink-0 text-[#f24341] text-[17px] w-full" data-node-id="I67:1267746;67:1270184;50:48282">
         Results
       </h2>
       <h3 className="block leading-[40px] relative shrink-0 text-[#ffffffe0] text-[36px] w-full" data-node-id="I67:1267746;67:1270184;50:48283">
@@ -1041,7 +1048,7 @@ function ImageCaptionTablet() {
   return (
     <div className="relative shrink-0 w-full" data-name="Image Caption" data-node-id="I67:1267746;130:11701">
       <div className="flex flex-col items-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[32px] relative size-full text-[14px]">
+        <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Regular',sans-serif] font-[650] gap-[4px] items-center leading-[21px] px-[var(--site-margin)] relative size-full text-[14px]">
           <p className="max-w-[640px] relative shrink-0 text-[#ffffffb8] w-full" data-node-id="I67:1267746;130:10390">
             From learning to lifesaving
           </p>
@@ -1095,7 +1102,7 @@ function TextTablet1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[1030px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267746;67:1270106;48:42580">
       <div aria-hidden className="h-[19px] relative shrink-0 w-[24px]" data-name="Symbol" data-node-id="I67:1267746;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="19" preserveAspectRatio="none" viewBox="0 0 24 19" width="24">
-          <path d="M10.874 0L5.79088 8.6C7.12064 8.73333 8.21448 9.28889 9.07239 10.2667C9.93029 11.2444 10.3592 12.4222 10.3592 13.8C10.3592 15.3111 9.86595 16.5556 8.87935 17.5333C7.89276 18.5111 6.69169 19 5.27614 19C3.7748 19 2.50938 18.5111 1.47989 17.5333C0.493298 16.5556 0 15.2444 0 13.6C0 12.1333 0.514745 10.4889 1.54424 8.66667C2.57373 6.8 4.2681 4.13333 6.62735 0.666666L7.14209 0H10.874ZM24 0L18.9169 8.6C20.2466 8.73333 21.3405 9.28889 22.1984 10.2667C23.0992 11.2444 23.5496 12.4222 23.5496 13.8C23.5496 15.3111 23.0563 16.5556 22.0697 17.5333C21.0831 18.5111 19.8606 19 18.4021 19C16.9437 19 15.6997 18.5111 14.6702 17.5333C13.6407 16.5556 13.126 15.2444 13.126 13.6C13.126 12.1333 13.6407 10.4889 14.6702 8.66667C15.7426 6.8 17.4584 4.13333 19.8177 0.666666L20.2681 0H24Z" fill="#FF4747" />
+          <path d="M10.874 0L5.79088 8.6C7.12064 8.73333 8.21448 9.28889 9.07239 10.2667C9.93029 11.2444 10.3592 12.4222 10.3592 13.8C10.3592 15.3111 9.86595 16.5556 8.87935 17.5333C7.89276 18.5111 6.69169 19 5.27614 19C3.7748 19 2.50938 18.5111 1.47989 17.5333C0.493298 16.5556 0 15.2444 0 13.6C0 12.1333 0.514745 10.4889 1.54424 8.66667C2.57373 6.8 4.2681 4.13333 6.62735 0.666666L7.14209 0H10.874ZM24 0L18.9169 8.6C20.2466 8.73333 21.3405 9.28889 22.1984 10.2667C23.0992 11.2444 23.5496 12.4222 23.5496 13.8C23.5496 15.3111 23.0563 16.5556 22.0697 17.5333C21.0831 18.5111 19.8606 19 18.4021 19C16.9437 19 15.6997 18.5111 14.6702 17.5333C13.6407 16.5556 13.126 15.2444 13.126 13.6C13.126 12.1333 13.6407 10.4889 14.6702 8.66667C15.7426 6.8 17.4584 4.13333 19.8177 0.666666L20.2681 0H24Z" fill="#f24341" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[52px] min-w-full relative shrink-0 text-[#ffffffe0] text-[48px] text-center w-[min-content]" data-node-id="I67:1267746;67:1270106;48:42585">
@@ -1107,7 +1114,7 @@ function TextTablet1() {
 
 function AuthorPictureTablet() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I67:1267746;67:1270106;48:43384">
+    <div className="bg-[#f24341] overflow-clip relative rounded-full shrink-0 size-[96px]" data-name="Author Picture" data-node-id="I67:1267746;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -1116,8 +1123,8 @@ function AuthorPictureTablet() {
 function ProfileTablet() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267746;67:1270106;48:42587">
-      <AuthorPictureTablet />
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[32px] min-w-full relative shrink-0 text-[#ff4747] text-[25px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267746;67:1270106;48:42589">
+      <QuoteEcho><AuthorPictureTablet /></QuoteEcho>
+      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[32px] min-w-full relative shrink-0 text-[#f24341] text-[25px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267746;67:1270106;48:42589">
         Micaela Monteiro
       </p>
     </div>
@@ -1138,7 +1145,7 @@ function AuthorTablet() {
 function FinalMarkerTablet() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[640px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267746;201:22803">
-      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267746;201:22774" />
+      <div className="bg-[#f24341] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267746;201:22774" />
     </div>
   );
 }
@@ -1147,7 +1154,7 @@ function EndTablet() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="End" data-node-id="I67:1267746;231:39188">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-center px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[32px] items-center px-[var(--site-margin)] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267746;70:83132">
             Beyond design, this work supports people who step forward when clarity and action are needed most. By strengthening how knowledge is shared and applied, it enables communities to respond together with confidence, care, and purpose.
           </p>
@@ -1165,7 +1172,7 @@ function DetailOutcomesTablet() {
         <div className="content-stretch flex flex-col gap-[32px] isolate items-center pb-[104px] relative size-full">
           <div className="relative shrink-0 w-full z-[5]" data-name="Section Header" data-node-id="I67:1267746;67:1270184">
             <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[32px] relative size-full">
+              <div className="[word-break:break-word] content-stretch flex flex-col gap-[48px] items-center justify-center pt-[104px] px-[var(--site-margin)] relative size-full">
                 <HeaderTablet2 />
                 <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[32px] max-w-[640px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I67:1267746;67:1270184;172:65781">{`The identity strengthened CPR's role in resuscitation training, improving recognition and engagement across institutional and community contexts. By establishing clearer visual presence across healthcare settings, training platforms, and educational materials, the brand directly supports CPR's mission to train people who save lives.`}</p>
               </div>
@@ -1174,7 +1181,7 @@ function DetailOutcomesTablet() {
           <MarqueeTablet />
           <div className="relative shrink-0 w-full z-[2]" data-name="Citation" data-node-id="I67:1267746;67:1270106">
             <div className="flex flex-col items-center justify-center size-full">
-              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[32px] py-[16px] relative size-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[var(--site-margin)] py-[16px] relative size-full">
                 <TextTablet1 />
                 <AuthorTablet />
               </div>
@@ -1190,7 +1197,7 @@ function DetailOutcomesTablet() {
 function TitleTablet() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[4px] items-center relative shrink-0 text-center w-full" data-name="Title" data-node-id="I195:315458;187:99040">
-      <h3 className="block leading-[27px] relative shrink-0 text-[#f02da1] text-[17px] w-full" data-node-id="I195:315458;13:7656">
+      <h3 className="block leading-[27px] relative shrink-0 text-[#e54397] text-[17px] w-full" data-node-id="I195:315458;13:7656">
         Nebulae Software
       </h3>
       <h4 className="block leading-[52px] max-w-[624px] relative shrink-0 text-[#ffffffe0] text-[48px] w-full" data-node-id="I195:315458;13:7657">
@@ -1216,7 +1223,7 @@ function HeaderTablet3() {
 function ButtonMaskTablet() {
   return (
     <div className="content-stretch flex flex-col items-center relative shrink-0 w-full z-[2]" data-name="ButtonMask" data-node-id="I195:315458;201:19996">
-      <div className="bg-[#f02da1] h-[40px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315458;13:7671">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0 w-full" data-name="Button/Primary" data-node-id="I195:315458;13:7671">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[27px] relative shrink-0 text-[#0a0b10] text-[17px] text-center whitespace-nowrap" data-node-id="I195:315458;13:7671;52:155568">
@@ -1262,7 +1269,7 @@ function CardTablet() {
     <div className="content-stretch flex flex-col isolate items-start pt-[16px] relative shrink-0 w-full z-[1]" data-name="Card" data-node-id="I195:315458;231:27304">
       <ContainerTablet5 />
       <div className="absolute inset-0 opacity-8 rounded-xl z-[2]" data-name="Stroke" data-node-id="I195:315458;111:255027">
-        <div aria-hidden className="absolute border-(length:--line) border-[#f02da1] border-solid inset-0 pointer-events-none rounded-xl" />
+        <div aria-hidden className="absolute border-(length:--line) border-[#e54397] border-solid inset-0 pointer-events-none rounded-xl" />
       </div>
       <div className="absolute bg-[#131320] inset-0 rounded-xl z-[1]" data-name="Background" data-node-id="I195:315458;111:255026" />
     </div>
@@ -1273,7 +1280,7 @@ function CaseStudyCardTablet() {
   return (
     <a className="cursor-pointer max-w-[1000px] relative rounded-xl shrink-0 w-full z-[1]" href="/nebulae-software" target="_self" data-name="Case Study Card" data-node-id="195:315458">
       <div className="flex flex-col items-center max-w-[inherit] overflow-clip rounded-[inherit] size-full">
-        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[32px] relative size-full">
+        <div className="content-stretch flex flex-col isolate items-center max-w-[inherit] pb-[32px] px-[var(--site-margin)] relative size-full">
           <CardTablet />
         </div>
       </div>
@@ -1300,7 +1307,7 @@ function NavigationLaptop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:53974">
       <div className="content-stretch flex items-start p-[40px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53974;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button-secondary shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53974;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:53974;51:175550;29:284185">
@@ -1341,7 +1348,7 @@ function BackgroundImageLaptop() {
 function TextLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I61:770223;49:15034">
-      <h2 className="block leading-[31px] relative shrink-0 text-[#ff4747] text-[23px] w-full" data-node-id="I61:770223;24:82920">
+      <h2 className="block leading-[31px] relative shrink-0 text-[#f24341] text-[23px] w-full" data-node-id="I61:770223;24:82920">
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[72px] max-w-[860px] relative shrink-0 text-[#ffffffe0] text-[68px] w-full" data-node-id="I61:770223;24:82919">
@@ -1375,7 +1382,7 @@ function TopLaptop() {
 
 function NumberLaptop() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770223;67:1284753;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770223;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I61:770223;67:1284753;68:6578">
         1
       </p>
@@ -1396,7 +1403,7 @@ function ContentLaptop() {
 
 function NumberLaptop1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770223;67:1284822;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770223;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I61:770223;67:1284822;68:6578">
         2
       </p>
@@ -1417,7 +1424,7 @@ function ContentLaptop1() {
 
 function NumberLaptop2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770223;67:1284870;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770223;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I61:770223;67:1284870;68:6578">
         3
       </p>
@@ -1470,9 +1477,9 @@ function ContainerLaptop() {
   return (
     <div className="relative shrink-0 w-full z-[1]" data-name="Container" data-node-id="I61:770223;68:6790">
       <div className="flex flex-col items-center size-full">
-        <div className="content-stretch flex flex-col gap-[8px] items-center px-[40px] relative size-full">
+        <div className="content-stretch flex flex-col gap-[12px] items-center px-[40px] relative size-full">
           <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770223;51:86342">
-            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+            Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. I led the brand and UX that gave them visual consistency as a national reference.
           </p>
           <ListLaptop />
         </div>
@@ -1497,7 +1504,7 @@ function DetailHeaderLaptop() {
 function HeaderLaptop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770225;172:65869">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] w-full" data-node-id="I61:770225;50:48282">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] w-full" data-node-id="I61:770225;50:48282">
         Identity
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I61:770225;50:48283">
@@ -1528,12 +1535,13 @@ function IdentityLaptop() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770224">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770225">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[104px] pt-[144px] px-[40px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[56px] items-center justify-center pb-[48px] pt-[144px] px-[40px] relative size-full">
             <HeaderLaptop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[33px] max-w-[720px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770225;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"
@@ -1560,7 +1568,7 @@ function IdentityLaptop() {
 function HeaderLaptop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770237;172:65869">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] w-full" data-node-id="I61:770237;50:48282">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] w-full" data-node-id="I61:770237;50:48282">
         Website
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I61:770237;50:48283">
@@ -1604,8 +1612,8 @@ function MainContainerLaptop() {
 
 function ImgLaptop() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.71px)]" data-name="Img" data-node-id="I61:770243;52:173446">
-      <div className="blur-[0px] h-[558.42px] opacity-92 relative shrink-0 w-[992.75px]" data-name="Img" data-node-id="I61:770243;52:172372">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+23.29px)]" data-name="Img" data-node-id="I61:770243;52:173446">
+      <div className="blur-[0px] h-[707.26px] opacity-92 relative shrink-0 w-[1257.36px]" data-name="Img" data-node-id="I61:770243;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -1615,7 +1623,7 @@ function ImgLaptop() {
 function VideoLaptop() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I61:770243;57:536647">
-      <div className="h-[448.81px] opacity-88 relative rounded-md shrink-0 w-[252.66px]" data-name="Video" data-node-id="I61:770243;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+      <div className="h-[568.42px] opacity-88 relative rounded-md shrink-0 w-[320px]" data-name="Video" data-node-id="I61:770243;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
@@ -1625,7 +1633,7 @@ function Frame2Laptop() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="69:33897">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770243">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[40px] py-[96px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[40px] pb-[96px] pt-[144px] relative size-full">
             <ImgLaptop />
             <VideoLaptop />
           </div>
@@ -1666,7 +1674,7 @@ function WebsiteLaptop() {
 function HeaderLaptop2() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[608px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I67:1267745;67:1270184;172:65869">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] w-full" data-node-id="I67:1267745;67:1270184;50:48282">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] w-full" data-node-id="I67:1267745;67:1270184;50:48282">
         Results
       </h2>
       <h3 className="block leading-[50px] relative shrink-0 text-[#ffffffe0] text-[45px] w-full" data-node-id="I67:1267745;67:1270184;50:48283">
@@ -1734,7 +1742,7 @@ function TextLaptop1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[894px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267745;67:1270106;48:42580">
       <div aria-hidden className="h-[30px] relative shrink-0 w-[40px]" data-name="Symbol" data-node-id="I67:1267745;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="30" preserveAspectRatio="none" viewBox="0 0 40 30" width="40">
-          <path d="M18.1233 0L9.65147 13.5789C11.8677 13.7895 13.6908 14.6667 15.1206 16.2105C16.5505 17.7544 17.2654 19.614 17.2654 21.7895C17.2654 24.1754 16.4433 26.1404 14.7989 27.6842C13.1546 29.2281 11.1528 30 8.79357 30C6.29133 30 4.18231 29.2281 2.46649 27.6842C0.822164 26.1404 0 24.0702 0 21.4737C0 19.1579 0.857908 16.5614 2.57373 13.6842C4.28954 10.7368 7.11349 6.52632 11.0456 1.05263L11.9035 0H18.1233ZM40 0L31.5281 13.5789C33.7444 13.7895 35.5675 14.6667 36.9973 16.2105C38.4987 17.7544 39.2493 19.614 39.2493 21.7895C39.2493 24.1754 38.4272 26.1404 36.7828 27.6842C35.1385 29.2281 33.101 30 30.6702 30C28.2395 30 26.1662 29.2281 24.4504 27.6842C22.7346 26.1404 21.8767 24.0702 21.8767 21.4737C21.8767 19.1579 22.7346 16.5614 24.4504 13.6842C26.2377 10.7368 29.0974 6.52632 33.0295 1.05263L33.7802 0H40Z" fill="#FF4747" />
+          <path d="M18.1233 0L9.65147 13.5789C11.8677 13.7895 13.6908 14.6667 15.1206 16.2105C16.5505 17.7544 17.2654 19.614 17.2654 21.7895C17.2654 24.1754 16.4433 26.1404 14.7989 27.6842C13.1546 29.2281 11.1528 30 8.79357 30C6.29133 30 4.18231 29.2281 2.46649 27.6842C0.822164 26.1404 0 24.0702 0 21.4737C0 19.1579 0.857908 16.5614 2.57373 13.6842C4.28954 10.7368 7.11349 6.52632 11.0456 1.05263L11.9035 0H18.1233ZM40 0L31.5281 13.5789C33.7444 13.7895 35.5675 14.6667 36.9973 16.2105C38.4987 17.7544 39.2493 19.614 39.2493 21.7895C39.2493 24.1754 38.4272 26.1404 36.7828 27.6842C35.1385 29.2281 33.101 30 30.6702 30C28.2395 30 26.1662 29.2281 24.4504 27.6842C22.7346 26.1404 21.8767 24.0702 21.8767 21.4737C21.8767 19.1579 22.7346 16.5614 24.4504 13.6842C26.2377 10.7368 29.0974 6.52632 33.0295 1.05263L33.7802 0H40Z" fill="#f24341" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[64px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] text-center w-[min-content]" data-node-id="I67:1267745;67:1270106;48:42585">
@@ -1746,7 +1754,7 @@ function TextLaptop1() {
 
 function AuthorPictureLaptop() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I67:1267745;67:1270106;48:43384">
+    <div className="bg-[#f24341] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I67:1267745;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -1755,8 +1763,8 @@ function AuthorPictureLaptop() {
 function ProfileLaptop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center mb-[-3px] relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267745;67:1270106;48:42587">
-      <AuthorPictureLaptop />
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[51px] min-w-full relative shrink-0 text-[#ff4747] text-[33px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267745;67:1270106;48:42589">
+      <QuoteEcho><AuthorPictureLaptop /></QuoteEcho>
+      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[51px] min-w-full relative shrink-0 text-[#f24341] text-[33px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267745;67:1270106;48:42589">
         Micaela Monteiro
       </p>
     </div>
@@ -1777,7 +1785,7 @@ function AuthorLaptop() {
 function FinalMarkerLaptop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[720px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267745;201:22803">
-      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267745;201:22774" />
+      <div className="bg-[#f24341] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267745;201:22774" />
     </div>
   );
 }
@@ -1841,7 +1849,7 @@ function ImageContainerLaptop() {
 function TitleLaptop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I195:315457;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I195:315457;23:3011">
+      <h3 className="block leading-[26px] relative shrink-0 text-[#e54397] text-[18px] whitespace-nowrap" data-node-id="I195:315457;23:3011">
         Nebulae Software
       </h3>
       <h4 className="block leading-[64px] max-w-[820px] min-w-full relative shrink-0 text-[#ffffffe0] text-[55px] w-[min-content]" data-node-id="I195:315457;1:61">
@@ -1863,10 +1871,10 @@ function HeaderLaptop3() {
 function ButtonMaskLaptop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I195:315457;163:51263">
-      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315457;6:661">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315457;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-button" data-name="Background" data-node-id="I195:315457;6:661;203:30074" />
+            <div className="absolute bg-[#e54397] inset-0 rounded-button" data-name="Background" data-node-id="I195:315457;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#131320] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315457;6:661;52:155568">
               Discover the vision
             </p>
@@ -1928,7 +1936,7 @@ function NavigationDesktop() {
   return (
     <nav className="fixed left-0 top-0 z-[6]" data-name="Navigation" data-node-id="454:53973">
       <div className="content-stretch flex items-start p-[48px] relative size-full">
-        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53973;51:175550">
+        <a className="backdrop-blur-[12px] bg-[#242424cc] cursor-pointer h-[48px] min-w-[48px] relative rounded-button-secondary shrink-0" href="/" target="_self" data-name="Button/Secondary" data-node-id="I454:53973;51:175550">
           <div className="flex flex-row items-center justify-center min-w-[inherit] size-full">
             <div className="content-stretch flex gap-[12px] items-center justify-center min-w-[inherit] px-[16px] relative size-full">
               <div className="relative shrink-0 size-[16px]" data-name="Icon" data-node-id="I454:53973;51:175550;29:284185">
@@ -1969,7 +1977,7 @@ function BackgroundImageDesktop() {
 function TextDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-center relative shrink-0 text-center w-full" data-name="Text" data-node-id="I61:770192;49:15034">
-      <h2 className="block leading-[34px] relative shrink-0 text-[#ff4747] text-[23px] w-full" data-node-id="I61:770192;24:82920">
+      <h2 className="block leading-[34px] relative shrink-0 text-[#f24341] text-[23px] w-full" data-node-id="I61:770192;24:82920">
         Portuguese Resuscitation Council
       </h2>
       <h1 className="block leading-[89px] max-w-[1080px] relative shrink-0 text-[#ffffffe0] text-[84px] w-full" data-node-id="I61:770192;24:82919">
@@ -2003,7 +2011,7 @@ function TopDesktop() {
 
 function NumberDesktop() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770192;67:1284753;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770192;67:1284753;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I61:770192;67:1284753;68:6578">
         1
       </p>
@@ -2024,7 +2032,7 @@ function ContentDesktop() {
 
 function NumberDesktop1() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770192;67:1284822;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770192;67:1284822;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I61:770192;67:1284822;68:6578">
         2
       </p>
@@ -2045,7 +2053,7 @@ function ContentDesktop1() {
 
 function NumberDesktop2() {
   return (
-    <div className="bg-[#ff4747] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770192;67:1284870;68:6632">
+    <div className="bg-[#f24341] content-stretch flex items-center justify-center relative rounded-xl shrink-0 size-[32px]" data-name="Number" data-node-id="I61:770192;67:1284870;68:6632">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[650] leading-[24px] relative shrink-0 text-[#120d0d] text-[16px] whitespace-nowrap" data-node-id="I61:770192;67:1284870;68:6578">
         3
       </p>
@@ -2098,7 +2106,7 @@ function ContainerDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center px-[48px] relative shrink-0 w-[1568px] z-[1]" data-name="Container" data-node-id="I61:770192;68:6790">
       <p className="[word-break:break-word] font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770192;51:86342">
-        Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. Without visual consistency, their authority as a national reference was quietly fragmenting.
+        Resuscitation training only works when people trust the institution behind it, and CPR was losing that ground. CPR - Conselho Português de Ressuscitação plays a vital role in training people to act with confidence and care in life‑saving support. I led the brand and UX that gave them visual consistency as a national reference.
       </p>
       <ListDesktop />
     </div>
@@ -2121,7 +2129,7 @@ function DetailHeaderDesktop() {
 function HeaderDesktop() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770194;172:65869">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] w-full" data-node-id="I61:770194;50:48282">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] w-full" data-node-id="I61:770194;50:48282">
         Identity
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I61:770194;50:48283">
@@ -2152,12 +2160,13 @@ function IdentityDesktop() {
     <section className="bg-[#1d1616] content-stretch flex flex-col items-center justify-center relative shrink-0 w-full z-[4]" data-name="Identity" data-node-id="61:770193">
       <div className="relative shrink-0 w-full" data-name="Section Header" data-node-id="61:770194">
         <div className="flex flex-col items-center justify-center overflow-clip rounded-[inherit] size-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[112px] pt-[160px] px-[48px] relative size-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[64px] items-center justify-center pb-[48px] pt-[160px] px-[48px] relative size-full">
             <HeaderDesktop />
             <p className="font-['Manrope:Regular',sans-serif] font-[550] leading-[35px] max-w-[764px] relative shrink-0 text-[#ffffffe0] text-[18px] w-full" data-node-id="I61:770194;172:65781">{`The heart-lung symbol creates immediate recognition across medical contexts. By uniting both organs in symbiotic form, it signals CPR's expertise. Red represents circulation, blue oxygenation. The symbol was tested across scales to ensure legibility from cards to signage, making the organization identifiable to healthcare professionals.`}</p>
           </div>
         </div>
       </div>
+      <Concept ideas={ideas} />
       <Compare
         zoom={1.2}
         action="Go from the construction of the logo to the finished logo"
@@ -2184,7 +2193,7 @@ function IdentityDesktop() {
 function HeaderDesktop1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I61:770206;172:65869">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] w-full" data-node-id="I61:770206;50:48282">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] w-full" data-node-id="I61:770206;50:48282">
         Website
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I61:770206;50:48283">
@@ -2228,8 +2237,8 @@ function ContainerDesktop2() {
 
 function ImgDesktop() {
   return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%-0.37px)]" data-name="Img" data-node-id="I61:770212;52:173446">
-      <div className="blur-[0px] h-[801.02px] opacity-92 relative shrink-0 w-[1424.04px]" data-name="Img" data-node-id="I61:770212;52:172372">
+    <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%-0.5px)] opacity-88 top-[calc(50%+23.63px)]" data-name="Img" data-node-id="I61:770212;52:173446">
+      <div className="blur-[0px] h-[878.65px] opacity-92 relative shrink-0 w-[1562.05px]" data-name="Img" data-node-id="I61:770212;52:172372">
         <img alt="Mobile app interface with heart logo, products for sale, and CPR course offerings." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImg10} />
       </div>
     </div>
@@ -2239,7 +2248,7 @@ function ImgDesktop() {
 function VideoDesktop() {
   return (
     <div className="bg-[#1d1616] content-stretch flex items-center relative rounded-md shrink-0" data-name="Video" data-node-id="I61:770212;57:536647">
-      <div className="h-[680.13px] opacity-88 relative rounded-md shrink-0 w-[382.89px]" data-name="Video" data-node-id="I61:770212;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
+      <div className="h-[746.05px] opacity-88 relative rounded-md shrink-0 w-[420px]" data-name="Video" data-node-id="I61:770212;52:172352"><PortfolioVideo assetId="3e097a4d86b158ab9c35c1d92a3602e0ecac4174" /></div>
     </div>
   );
 }
@@ -2249,7 +2258,7 @@ function Frame2Desktop() {
     <div className="bg-[#1d1616] content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="69:33898">
       <div className="relative shrink-0 w-full" data-name="Video" data-node-id="61:770212">
         <div className="flex flex-col items-center justify-center size-full">
-          <div className="content-stretch flex flex-col items-center justify-center px-[48px] py-[120px] relative size-full">
+          <div className="content-stretch flex flex-col items-center justify-center px-[48px] pb-[120px] pt-[168px] relative size-full">
             <ImgDesktop />
             <VideoDesktop />
           </div>
@@ -2290,7 +2299,7 @@ function WebsiteDesktop() {
 function HeaderDesktop2() {
   return (
     <div className="content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[2px] items-center max-w-[640px] relative shrink-0 text-center w-full" data-name="Header" data-node-id="I67:1267744;67:1270184;172:65869">
-      <h2 className="block leading-[26px] relative shrink-0 text-[#ff4747] text-[18px] w-full" data-node-id="I67:1267744;67:1270184;50:48282">
+      <h2 className="block leading-[26px] relative shrink-0 text-[#f24341] text-[18px] w-full" data-node-id="I67:1267744;67:1270184;50:48282">
         Results
       </h2>
       <h3 className="block leading-[53px] relative shrink-0 text-[#ffffffe0] text-[47px] w-full" data-node-id="I67:1267744;67:1270184;50:48283">
@@ -2358,7 +2367,7 @@ function TextDesktop1() {
     <div className="content-stretch flex flex-col gap-[8px] items-center max-w-[920px] relative shrink-0 w-full" data-name="Text" data-node-id="I67:1267744;67:1270106;48:42580">
       <div aria-hidden className="h-[31px] relative shrink-0 w-[40px]" data-name="Symbol" data-node-id="I67:1267744;67:1270106;48:42582">
         <svg className="absolute block inset-0 size-full" fill="none" height="31" preserveAspectRatio="none" viewBox="0 0 40 31" width="40">
-          <path d="M18.1233 0L9.65147 14.0316C11.8677 14.2491 13.6908 15.1556 15.1206 16.7509C16.5505 18.3462 17.2654 20.2678 17.2654 22.5158C17.2654 24.9813 16.4433 27.0117 14.7989 28.607C13.1546 30.2023 11.1528 31 8.79357 31C6.29133 31 4.18231 30.2023 2.46649 28.607C0.822164 27.0117 0 24.8725 0 22.1895C0 19.7965 0.857908 17.1135 2.57373 14.1404C4.28954 11.0947 7.11349 6.74386 11.0456 1.08772L11.9035 0H18.1233ZM40 0L31.5281 14.0316C33.7444 14.2491 35.5675 15.1556 36.9973 16.7509C38.4987 18.3462 39.2493 20.2678 39.2493 22.5158C39.2493 24.9813 38.4272 27.0117 36.7828 28.607C35.1385 30.2023 33.101 31 30.6702 31C28.2395 31 26.1662 30.2023 24.4504 28.607C22.7346 27.0117 21.8767 24.8725 21.8767 22.1895C21.8767 19.7965 22.7346 17.1135 24.4504 14.1404C26.2377 11.0947 29.0974 6.74386 33.0295 1.08772L33.7802 0H40Z" fill="#FF4747" />
+          <path d="M18.1233 0L9.65147 14.0316C11.8677 14.2491 13.6908 15.1556 15.1206 16.7509C16.5505 18.3462 17.2654 20.2678 17.2654 22.5158C17.2654 24.9813 16.4433 27.0117 14.7989 28.607C13.1546 30.2023 11.1528 31 8.79357 31C6.29133 31 4.18231 30.2023 2.46649 28.607C0.822164 27.0117 0 24.8725 0 22.1895C0 19.7965 0.857908 17.1135 2.57373 14.1404C4.28954 11.0947 7.11349 6.74386 11.0456 1.08772L11.9035 0H18.1233ZM40 0L31.5281 14.0316C33.7444 14.2491 35.5675 15.1556 36.9973 16.7509C38.4987 18.3462 39.2493 20.2678 39.2493 22.5158C39.2493 24.9813 38.4272 27.0117 36.7828 28.607C35.1385 30.2023 33.101 31 30.6702 31C28.2395 31 26.1662 30.2023 24.4504 28.607C22.7346 27.0117 21.8767 24.8725 21.8767 22.1895C21.8767 19.7965 22.7346 17.1135 24.4504 14.1404C26.2377 11.0947 29.0974 6.74386 33.0295 1.08772L33.7802 0H40Z" fill="#f24341" />
         </svg>
       </div>
       <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[70px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] text-center w-[min-content]" data-node-id="I67:1267744;67:1270106;48:42585">
@@ -2370,7 +2379,7 @@ function TextDesktop1() {
 
 function AuthorPictureDesktop() {
   return (
-    <div className="bg-[#ff4747] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I67:1267744;67:1270106;48:43384">
+    <div className="bg-[#f24341] overflow-clip relative rounded-full shrink-0 size-[120px]" data-name="Author Picture" data-node-id="I67:1267744;67:1270106;48:43384">
       <img alt="Micaela Monteiro profile picture." className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgAuthorPicture} />
     </div>
   );
@@ -2379,8 +2388,8 @@ function AuthorPictureDesktop() {
 function ProfileDesktop() {
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-center justify-center relative shrink-0 w-full" data-name="Profile" data-node-id="I67:1267744;67:1270106;48:42587">
-      <AuthorPictureDesktop />
-      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] min-w-full relative shrink-0 text-[#ff4747] text-[35px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267744;67:1270106;48:42589">
+      <QuoteEcho><AuthorPictureDesktop /></QuoteEcho>
+      <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[1.35] min-w-full relative shrink-0 text-[#f24341] text-[35px] text-center w-[min-content]" role="presentation" data-node-id="I67:1267744;67:1270106;48:42589">
         Micaela Monteiro
       </p>
     </div>
@@ -2401,7 +2410,7 @@ function AuthorDesktop() {
 function FinalMarkerDesktop() {
   return (
     <div className="content-stretch flex flex-col items-start max-w-[764px] relative shrink-0 w-full" data-name="FinalMarker" data-node-id="I67:1267744;201:22803">
-      <div className="bg-[#ff4747] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267744;201:22774" />
+      <div className="bg-[#f24341] h-(--line) relative rounded-xs shrink-0 w-[24px]" data-name="Divider" data-node-id="I67:1267744;201:22774" />
     </div>
   );
 }
@@ -2465,7 +2474,7 @@ function ImageContainerDesktop() {
 function TitleDesktop() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Manrope:Bold',sans-serif] font-bold gap-[8px] items-start relative shrink-0 text-left w-full" data-name="Title" data-node-id="I195:315456;187:98994">
-      <h3 className="block leading-[26px] relative shrink-0 text-[#f02da1] text-[18px] whitespace-nowrap" data-node-id="I195:315456;23:3011">
+      <h3 className="block leading-[26px] relative shrink-0 text-[#e54397] text-[18px] whitespace-nowrap" data-node-id="I195:315456;23:3011">
         Nebulae Software
       </h3>
       <h4 className="block leading-[70px] max-w-[764px] min-w-full relative shrink-0 text-[#ffffffe0] text-[61px] w-[min-content]" data-node-id="I195:315456;1:61">
@@ -2487,10 +2496,10 @@ function HeaderDesktop3() {
 function ButtonMaskDesktop() {
   return (
     <div className="content-stretch flex flex-col h-px items-start opacity-0 overflow-hidden relative rounded-button shrink-0" data-name="ButtonMask" data-node-id="I195:315456;163:51263">
-      <div className="bg-[#f02da1] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315456;6:661">
+      <div className="bg-[#e54397] h-[48px] relative rounded-button shrink-0" data-name="Button/Primary" data-node-id="I195:315456;6:661">
         <div className="flex flex-row items-center justify-center size-full">
           <div className="content-stretch flex gap-[12px] items-center justify-center px-[32px] relative size-full">
-            <div className="absolute bg-[#f02da1] inset-0 rounded-button" data-name="Background" data-node-id="I195:315456;6:661;203:30074" />
+            <div className="absolute bg-[#e54397] inset-0 rounded-button" data-name="Background" data-node-id="I195:315456;6:661;203:30074" />
             <p className="[word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[26px] relative shrink-0 text-[#131320] text-[18px] text-center whitespace-nowrap" data-node-id="I195:315456;6:661;52:155568">
               Discover the vision
             </p>

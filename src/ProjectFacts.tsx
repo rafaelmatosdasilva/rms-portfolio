@@ -1,18 +1,14 @@
-import type { CSSProperties } from 'react'
-
-type Facts = { colors: [main: string, second: string]; role: string; scope: string; months: number }
+type Facts = { color: string; role: string; scope: string; months: number }
 
 const projects = {
-  eco: { colors: ['--eco-primary', '--eco-secondary'], role: 'Design System and Product UX Lead', scope: 'Design System and Product UX', months: 12 },
-  osm: { colors: ['--osm-vital-red', '--osm-metal-black'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 30 },
-  smartspanner: { colors: ['--smartspanner-primary', '--smartspanner-secondary'], role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 31 },
-  nebulae: { colors: ['--nebulae-electric-pink', '--nebulae-deep-black'], role: 'Identity and Art Direction Lead', scope: 'Identity System and Art Direction', months: 6 },
-  cpr: { colors: ['--cpr-circulation-red', '--cpr-oxygen-blue'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 9 },
-  slagen: { colors: ['--slagen-zonen-primary', '--slagen-zonen-secondary'], role: 'Brand and Web UX Lead', scope: 'Branding and Web UX', months: 6 },
+  eco: { color: '--eco-primary', role: 'Design System and UX Lead', scope: 'Design System and UX', months: 12 },
+  osm: { color: '--osm-vital-red', role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 30 },
+  smartspanner: { color: '--smartspanner-primary', role: 'Design System and Brand Lead', scope: 'Design System and Branding', months: 31 },
+  nebulae: { color: '--nebulae-electric-pink', role: 'Brand and Art Direction Lead', scope: 'Branding and Art Direction', months: 6 },
+  cpr: { color: '--cpr-circulation-red', role: 'Brand and UX Lead', scope: 'Branding and UX', months: 9 },
+  slagen: { color: '--slagen-zonen-primary', role: 'Brand and UX Lead', scope: 'Branding and UX', months: 6 },
+  wisecrop: { color: '--wisecrop-primary', role: 'Design System and UX Lead', scope: 'Design System and UX', months: 8 },
 } satisfies Record<string, Facts>
-
-/** Every ruler covers the same three years, so the lengths compare between projects. */
-const scale = 36
 
 const plural = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`
 
@@ -22,9 +18,9 @@ const durationOf = (months: number) =>
 
 type Project = keyof typeof projects
 
-/** Role and duration under the title of a project, on top of a ruler in the project colours that is filled up to the duration. */
+/** Role and duration under the title of a project, below a line in the main colour of the project. */
 export default function ProjectFacts({ project }: { project: Project }) {
-  const { colors, role, months }: Facts = projects[project]
+  const { color, role, months }: Facts = projects[project]
   const facts = [['Role', role], ['Duration', durationOf(months)]]
   return (
     <div className="project-room">
@@ -32,7 +28,7 @@ export default function ProjectFacts({ project }: { project: Project }) {
         <dl>
           {facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
         </dl>
-        <div aria-hidden className="project-ruler" style={{ '--project': `var(${colors[0]})`, '--track': `var(${colors[1]})`, '--filled': months / scale } as CSSProperties} />
+        <div aria-hidden className="project-ruler" style={{ background: `var(${color})` }} />
       </div>
     </div>
   )

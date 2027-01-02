@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1401 456" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+    .wisecrop-weather-turn { animation: wisecrop-weather-turn 3.2s linear infinite; }
+    .wisecrop-weather-fall { animation: wisecrop-weather-fall 1.6s linear infinite; }
+    .wisecrop-weather-swell { animation: wisecrop-weather-swell 1.6s ease-in-out infinite; transform-origin: 686px 160px; }
+    .wisecrop-weather-flash { animation: wisecrop-weather-flash 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+    .wisecrop-weather-drift { animation: wisecrop-weather-drift 1.6s ease-in-out infinite alternate; }
+    @keyframes wisecrop-weather-turn { to { transform: rotate(90deg); } }
+    @keyframes wisecrop-weather-fall { from { transform: translate(0, -60px); } to { transform: translate(-54px, 175px); } }
+    @keyframes wisecrop-weather-swell { 0%, 70%, 100% { transform: scale(.92); } 12%, 55% { transform: none; } }
+    @keyframes wisecrop-weather-flash { 0%, 4% { transform: scale(0); opacity: 0; } 18%, 52% { transform: none; opacity: 1; } 64%, 100% { transform: none; opacity: 0; } }
+    @keyframes wisecrop-weather-drift { from { transform: translateX(8px); } to { transform: translateX(-10px); } }
+    }
+  </style>
+  <g transform="translate(197 154)" stroke="var(--wisecrop-sun)"><circle r="51" fill="var(--wisecrop-sun-fill)"/><g class="wisecrop-weather-turn"><path transform="rotate(0)" d="M0 -76V-101"/><path transform="rotate(45)" d="M0 -77V-83"/><path transform="rotate(90)" d="M0 -76V-101"/><path transform="rotate(135)" d="M0 -77V-83"/><path transform="rotate(180)" d="M0 -76V-101"/><path transform="rotate(225)" d="M0 -77V-83"/><path transform="rotate(270)" d="M0 -76V-101"/><path transform="rotate(315)" d="M0 -77V-83"/></g></g>
+  <g stroke="var(--wisecrop-water)">
+    <path class="wisecrop-weather-fall" d="M215 296L206 335"/>
+    <path class="wisecrop-weather-fall" style="animation-delay: -.45s" d="M271 296L262 335"/>
+    <path class="wisecrop-weather-fall" style="animation-delay: -.9s" d="M331 296L322 335"/>
+    <path transform="translate(-380.7 48) scale(.963)" d="M612 246A49 49 0 0 1 596 150.6A42 42 0 0 1 661 107A64 64 0 0 1 776 148A50 50 0 0 1 760 246Z" fill="var(--wisecrop-water-fill)"/>
+  </g>
+  <g stroke="var(--wisecrop-sun)" stroke-width="7" fill="var(--wisecrop-sun-fill)">
+    <g transform="translate(212 107.5) scale(.6)" stroke-width="10"><path class="wisecrop-weather-flash" d="M687 273L633 336H652L641 385L694 320H674Z"/></g>
+    <g transform="translate(339 107.5) scale(.6)" stroke-width="10"><path class="wisecrop-weather-flash" d="M687 273L633 336H652L641 385L694 320H674Z"/></g>
+    <path class="wisecrop-weather-flash" style="animation-delay: .1s" d="M687 273L633 336H652L641 385L694 320H674Z"/>
+  </g>
+  <path class="wisecrop-weather-swell" d="M612 246A49 49 0 0 1 596 150.6A42 42 0 0 1 661 107A64 64 0 0 1 776 148A50 50 0 0 1 760 246Z" fill="var(--wisecrop-steel-fill)" stroke="var(--wisecrop-steel)" stroke-width="10"/>
+  <g transform="translate(1095 202)" stroke="var(--wisecrop-sun)"><circle r="70" fill="var(--wisecrop-sun-fill)"/><g class="wisecrop-weather-turn"><path transform="rotate(0)" d="M0 -99V-133"/><path transform="rotate(45)" d="M0 -100V-111"/><path transform="rotate(90)" d="M0 -99V-133"/><path transform="rotate(135)" d="M0 -100V-111"/><path transform="rotate(180)" d="M0 -99V-133"/><path transform="rotate(225)" d="M0 -100V-111"/><path transform="rotate(270)" d="M0 -99V-133"/><path transform="rotate(315)" d="M0 -100V-111"/></g></g>
+  <g class="wisecrop-weather-drift"><path transform="translate(479 113)" d="M612 246A49 49 0 0 1 596 150.6A42 42 0 0 1 661 107A64 64 0 0 1 776 148A50 50 0 0 1 760 246Z" fill="var(--wisecrop-cloud-fill)" stroke="var(--wisecrop-cloud)" stroke-width="10"/></g>
+</svg>

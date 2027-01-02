@@ -2,7 +2,7 @@ import { Words, type Piece, type PieceSet } from '../Pieces'
 import { icons } from './slagen-icons'
 
 /** The colours of the areas of the shop, shared out over the components, with the two blues of the brand. */
-const [green, yellow, red, deep, blue] = ['#04a653', '#f1b219', '#d33c21', '#193f97', '#5295ff']
+const [green, yellow, red, deep, blue] = ['#04a653', '#f1b219', '#d33c21', '#193f97', '#5597fc']
 const [grey, light, raised, black] = ['#969da3', '#cccfd1', '#131820', '#090c10']
 
 /** Every line is as thick, of icons of any size and of outlines. */

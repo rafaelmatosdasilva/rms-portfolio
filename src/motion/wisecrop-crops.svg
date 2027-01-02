@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1401 456" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+    .wisecrop-crops-open-left, .wisecrop-crops-open-right, .wisecrop-crops-olive-left, .wisecrop-crops-olive-right, .wisecrop-crops-olive-leaf, .wisecrop-crops-cob, .wisecrop-crops-cherry-left, .wisecrop-crops-cherry-right, .wisecrop-crops-cherry-leaf { animation: 1.6s ease-in-out infinite alternate; }
+    .wisecrop-crops-olive-left, .wisecrop-crops-olive-right, .wisecrop-crops-olive-leaf { transform-origin: 258px 172px; }
+    .wisecrop-crops-open-left, .wisecrop-crops-open-right { transform-origin: 671px 400px; }
+    .wisecrop-crops-cherry-left, .wisecrop-crops-cherry-right, .wisecrop-crops-cherry-leaf { transform-origin: 1164px 159px; }
+    .wisecrop-crops-olive-left { animation-name: wisecrop-crops-olive-left; }
+    .wisecrop-crops-olive-right { animation-name: wisecrop-crops-olive-right; }
+    .wisecrop-crops-olive-leaf { animation-name: wisecrop-crops-olive-leaf; }
+    .wisecrop-crops-cob { animation-name: wisecrop-crops-cob; }
+    .wisecrop-crops-open-left { animation-name: wisecrop-crops-open-left; }
+    .wisecrop-crops-open-right { animation-name: wisecrop-crops-open-right; }
+    .wisecrop-crops-cherry-left { animation-name: wisecrop-crops-cherry-left; }
+    .wisecrop-crops-cherry-right { animation-name: wisecrop-crops-cherry-right; }
+    .wisecrop-crops-cherry-leaf { animation-name: wisecrop-crops-cherry-leaf; }
+    @keyframes wisecrop-crops-olive-left { to { transform: rotate(7deg); } }
+    @keyframes wisecrop-crops-olive-right { to { transform: rotate(-9deg); } }
+    @keyframes wisecrop-crops-olive-leaf { to { transform: rotate(8deg); } }
+    @keyframes wisecrop-crops-cob { to { transform: translateY(11px); } }
+    @keyframes wisecrop-crops-open-left { to { transform: rotate(-12deg); } }
+    @keyframes wisecrop-crops-open-right { to { transform: rotate(12deg); } }
+    @keyframes wisecrop-crops-cherry-left { to { transform: rotate(-22deg); } }
+    @keyframes wisecrop-crops-cherry-right { to { transform: rotate(-29deg); } }
+    @keyframes wisecrop-crops-cherry-leaf { to { transform: rotate(10deg); } }
+    }
+  </style>
+  <defs><clipPath id="wisecrop-crops-cob"><path d="M615 215C615 130 643 76 671 76C699 76 727 130 727 215C727 270 700 330 671 340C642 330 615 270 615 215Z"/></clipPath></defs>
+  <g stroke="var(--wisecrop-primary)" stroke-width="8">
+    <path d="M258 172Q292 148 329 138"/>
+    <g class="wisecrop-crops-olive-left"><path d="M200 232Q225 198 258 172"/><g stroke="var(--wisecrop-olive)" stroke-width="9"><ellipse transform="translate(172 301) rotate(16)" rx="51" ry="71" fill="var(--wisecrop-olive-fill)"/><path d="M150 290Q155 268 174 260"/></g></g>
+    <g class="wisecrop-crops-olive-right" stroke="var(--wisecrop-olive)" stroke-width="9"><ellipse transform="translate(296 230) rotate(-25)" rx="44" ry="56" fill="var(--wisecrop-olive-fill)"/><path d="M288 197Q302 202 312 217"/></g>
+    <path class="wisecrop-crops-olive-leaf" d="M185 90C224 92 258 128 258 172C214 162 184 130 185 90Z" fill="var(--wisecrop-primary-fill)"/>
+  </g>
+  <g class="wisecrop-crops-cob" stroke="var(--wisecrop-sun)" stroke-width="8"><path d="M615 215C615 130 643 76 671 76C699 76 727 130 727 215C727 270 700 330 671 340C642 330 615 270 615 215Z" fill="var(--wisecrop-sun-fill)"/><path clip-path="url(#wisecrop-crops-cob)" d="M600 104H740M600 137H740M600 170H740M600 204H740M600 237H740M600 270H740M600 304H740"/><path d="M615 215C615 130 643 76 671 76C699 76 727 130 727 215C727 270 700 330 671 340C642 330 615 270 615 215Z"/></g>
+  <g stroke="var(--wisecrop-primary)" fill="var(--wisecrop-primary-fill)">
+    <g class="wisecrop-crops-open-right"><path transform="translate(1342) scale(-1 1)" d="M602 187C652 212 696 300 671 400C612 362 558 262 602 187Z"/></g>
+    <path class="wisecrop-crops-open-left" d="M602 187C652 212 696 300 671 400C612 362 558 262 602 187Z"/>
+  </g>
+  <g stroke="var(--wisecrop-primary)">
+    <g class="wisecrop-crops-cherry-right"><path d="M1164 159Q1138 205 1139 272"/><circle cx="1143" cy="325" r="51" fill="var(--wisecrop-red-fill)" stroke="var(--wisecrop-red)"/></g>
+    <g class="wisecrop-crops-cherry-left"><path d="M1164 159Q1115 205 1082 254"/><circle cx="1053" cy="300" r="51" fill="var(--wisecrop-red-fill)" stroke="var(--wisecrop-red)"/></g>
+    <path class="wisecrop-crops-cherry-leaf" d="M1102 90C1142 96 1168 122 1164 159C1124 150 1100 126 1102 90Z" fill="var(--wisecrop-primary-fill)"/>
+    <path d="M1168 158C1205 115 1255 115 1297 145C1250 190 1205 192 1168 158Z" fill="var(--wisecrop-primary-fill)"/>
+  </g>
+</svg>

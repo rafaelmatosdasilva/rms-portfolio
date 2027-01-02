@@ -2,13 +2,14 @@
 
 /* The six corners of the site. Marks and dividers, crop marks and small videos, grid tiles, larger images and testimonials,
    buttons, and cards. Only true circles are rounder. A shape inside another has a corner that is smaller by the
-   space between them, so a card of 36px with 16px of space holds a button or an image of 20px. */
+   space between them, unless there is enough space for both to stand alone. Every primary button has the same corner, and so has every secondary one. */
 @theme static {
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
-  --radius-button: 20px;
+  --radius-button: 12px;
+  --radius-button-secondary: 32px;
   --radius-xl: 36px;
 }
 
@@ -59,15 +60,15 @@
 @property --header-color {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ff4747;
+  initial-value: #f24341;
 }
 
 /* Each colour stays for 2.1 seconds and takes 2 to become the next. A lighter blue than the page backgrounds use, so that the highlighted words stay readable. */
 @keyframes header-color {
-  0%, 12.8%, 100% { --header-color: #ff4747; }
-  25%, 37.8% { --header-color: #18d818; }
-  50%, 62.8% { --header-color: #ffb92e; }
-  75%, 87.8% { --header-color: #5295ff; }
+  0%, 12.8%, 100% { --header-color: #f24341; }
+  25%, 37.8% { --header-color: #31bd32; }
+  50%, 62.8% { --header-color: #f0ac27; }
+  75%, 87.8% { --header-color: #5597fc; }
 }
 
 @keyframes project-marquee-scroll {
@@ -166,8 +167,9 @@
     z-index: 3;
   }
 
-  /* The header text sits on top of this video, so its own text is blurred. */
-  [data-name='Video Background'] video {
+  /* The header text sits on top of this video, so its own text is blurred. The optimized file and the
+     poster are blurred already, because blurring every frame here makes scrolling heavy. */
+  [data-name='Video Background'] video[src]:not([src*='/optimized/']) {
     filter: blur(3px);
   }
 
@@ -260,33 +262,33 @@
 
     @media (prefers-reduced-motion: no-preference) {
       /* On hover the columns slide apart, then keep swaying slowly. The sway pauses instead of ending, so leaving is smooth too. */
-      a[data-name='Case Study Card'] div:has(> [data-grid-tile]) {
+      a[data-name='Case Study Card'] div:has(> [data-grid-slide]) {
         --grid-hover: 0;
 
         transition: --grid-hover 900ms cubic-bezier(.22, 1, .36, 1);
         animation: grid-sway 4.5s ease-in-out infinite alternate paused;
       }
 
-      a[data-name='Case Study Card']:is(:hover, :focus-visible) div:has(> [data-grid-tile]) {
+      a[data-name='Case Study Card']:is(:hover, :focus-visible) div:has(> [data-grid-slide]) {
         --grid-hover: 1;
 
         animation-play-state: running;
       }
 
       /* While a grid flies back to its card, the card waits with its own movement (see page-transitions.ts). */
-      a[data-name='Case Study Card'] [data-landing] div:has(> [data-grid-tile]) {
+      a[data-name='Case Study Card'] [data-landing] div:has(> [data-grid-slide]) {
         --grid-hover: 0 !important;
 
         transition: none;
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile] {
+      a[data-name='Case Study Card'] [data-grid-slide] {
         --grid-slide: calc(var(--grid-hover) * (16px + var(--grid-sway) * 32px));
 
         translate: 0 var(--grid-slide);
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile='up'] {
+      a[data-name='Case Study Card'] [data-grid-slide='up'] {
         translate: 0 calc(-1 * var(--grid-slide));
       }
     }
@@ -299,13 +301,18 @@
         view-timeline: --project-card block;
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile] {
+      a[data-name='Case Study Card'] [data-grid-slide] {
         animation: grid-drift linear both;
         animation-timeline: --project-card;
       }
 
-      a[data-name='Case Study Card'] [data-grid-tile='down'] {
+      a[data-name='Case Study Card'] [data-grid-slide='down'] {
         animation-direction: reverse;
+      }
+
+      /* Only the grids near the screen move (see offscreen.ts). */
+      a[data-name='Case Study Card'] [data-offscreen] [data-grid-slide] {
+        animation-name: none;
       }
 
       /* Project headers start still, so the grid lands in place when a project opens. The columns keep
@@ -322,7 +329,7 @@
         animation-range: exit-crossing 12% exit-crossing calc(var(--gone) - 24px);
       }
 
-      [data-name='Detail Header'] [data-grid-tile] {
+      [data-name='Detail Header'] [data-grid-slide] {
         --header-drift: -16cqh;
 
         animation: header-drift linear both;
@@ -330,16 +337,16 @@
         animation-range: exit-crossing 0% exit-crossing var(--gone);
       }
 
-      [data-name='Detail Header'] [data-grid-tile='down'] {
+      [data-name='Detail Header'] [data-grid-slide='down'] {
         --header-drift: 16cqh;
       }
 
       @media (min-width: 1140px) {
-        [data-name='Detail Header'] [data-grid-tile] {
+        [data-name='Detail Header'] [data-grid-slide] {
           --header-drift: -36cqh;
         }
 
-        [data-name='Detail Header'] [data-grid-tile='down'] {
+        [data-name='Detail Header'] [data-grid-slide='down'] {
           --header-drift: 36cqh;
         }
       }
@@ -394,8 +401,8 @@
 /* Space above and below the content of the home header and, on desktop, of every project strip. */
 :root {
   --section-space: 48px;
-  /* Space at both sides of the content on phones. */
-  --page-margin: 20px;
+  /* Space at both sides of the content on phones and tablets. */
+  --page-margin: 16px;
   /* The side margin of the project pages, where the button back to the home page starts. */
   --site-margin: var(--page-margin);
 
@@ -412,8 +419,6 @@
 @media (min-width: 720px) {
   :root {
     --section-space: 64px;
-    --page-margin: 16px;
-    --site-margin: 32px;
   }
 }
 
@@ -434,22 +439,51 @@
 /* Project colours, matching the Figma variables of the same name (OSM/Vital Red is --osm-vital-red), in Mode Dark. */
 :root {
   --background: #050505;
-  --eco-primary: #18d818;
+  --eco-primary: #31bd32;
   --eco-secondary: #0f150f;
   --eco-tertiary: #090c09;
-  --osm-vital-red: #ff4747;
+  --osm-vital-red: #f24341;
   --osm-metal-black: #1d1616;
   --osm-tertiary: #120d0d;
-  --smartspanner-primary: #ffb92e;
+  --smartspanner-primary: #f0ac27;
   --smartspanner-secondary: #28251e;
   --smartspanner-tertiary: #0e0d0b;
-  --nebulae-electric-pink: #f02da1;
+  --nebulae-electric-pink: #e54397;
   --nebulae-deep-black: #131320;
   --nebulae-tertiary: #0a0b10;
   --cpr-circulation-red: var(--osm-vital-red);
-  --cpr-oxygen-blue: #00a0ff;
+  --cpr-oxygen-blue: #26a2fa;
   --cpr-black: var(--osm-tertiary);
-  --slagen-zonen-primary: #5295ff;
+  --wisecrop-primary: #27bb70;
+  --wisecrop-secondary: #0f1a14;
+  --wisecrop-tertiary: #09100c;
+  --wisecrop-sun: #ffbb00;
+  --wisecrop-orange: #ff8100;
+  --wisecrop-red: #ff5252;
+  --wisecrop-berry: #e62d96;
+  --wisecrop-soil: #c79a6b;
+  --wisecrop-olive: #beb203;
+  --wisecrop-mist: #a1d4ff;
+  --wisecrop-water: #63b1ff;
+  --wisecrop-rain: #0089f0;
+  --wisecrop-steel: #acacac;
+  --wisecrop-cloud: #dcdcdc;
+  --wisecrop-primary-fill: color-mix(in srgb, var(--wisecrop-primary) 16%, var(--wisecrop-secondary));
+  --wisecrop-sun-fill: color-mix(in srgb, var(--wisecrop-sun) 16%, var(--wisecrop-secondary));
+  --wisecrop-orange-fill: color-mix(in srgb, var(--wisecrop-orange) 16%, var(--wisecrop-secondary));
+  --wisecrop-red-fill: color-mix(in srgb, var(--wisecrop-red) 16%, var(--wisecrop-secondary));
+  --wisecrop-berry-fill: color-mix(in srgb, var(--wisecrop-berry) 16%, var(--wisecrop-secondary));
+  --wisecrop-soil-fill: color-mix(in srgb, var(--wisecrop-soil) 16%, var(--wisecrop-secondary));
+  --wisecrop-olive-fill: color-mix(in srgb, var(--wisecrop-olive) 16%, var(--wisecrop-secondary));
+  --wisecrop-mist-fill: color-mix(in srgb, var(--wisecrop-mist) 16%, var(--wisecrop-secondary));
+  --wisecrop-water-fill: color-mix(in srgb, var(--wisecrop-water) 16%, var(--wisecrop-secondary));
+  --wisecrop-rain-fill: color-mix(in srgb, var(--wisecrop-rain) 16%, var(--wisecrop-secondary));
+  --wisecrop-steel-fill: color-mix(in srgb, var(--wisecrop-steel) 16%, var(--wisecrop-secondary));
+  --wisecrop-cloud-fill: color-mix(in srgb, var(--wisecrop-cloud) 16%, var(--wisecrop-secondary));
+  --wisecrop-sun-shade: color-mix(in srgb, var(--wisecrop-sun) 28%, var(--wisecrop-secondary));
+  --wisecrop-soil-shade: color-mix(in srgb, var(--wisecrop-soil) 28%, var(--wisecrop-secondary));
+  --wisecrop-steel-shade: color-mix(in srgb, var(--wisecrop-steel) 28%, var(--wisecrop-secondary));
+  --slagen-zonen-primary: #5597fc;
   --slagen-zonen-secondary: #131820;
   --slagen-zonen-tertiary: #090c10;
 }
@@ -471,6 +505,9 @@
   --nebulae-electric-pink: #ec008c;
   --nebulae-deep-black: #0a0b10;
   --nebulae-tertiary: #ffffff;
+  --wisecrop-primary: #21a257;
+  --wisecrop-secondary: #001100;
+  --wisecrop-tertiary: #f5f5f5;
   --eco-primary: #00ab00;
   --eco-secondary: #090c09;
   --eco-tertiary: #f5f5f5;
@@ -758,7 +795,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 .module-green { background: var(--eco-primary); }
 .module-grey { background: #636363; }
 .module-white { background: #e8e8e8; }
-.module-red { background: #ff4747; }
+.module-red { background: #f24341; }
 .module-dark { color: #ffffffe0; background: radial-gradient(circle at 0 0, #0000 5em, #525252 0 9em, #0000 0) #3d3d3d; }
 
 .module-grey b {
@@ -787,7 +824,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 
   i:first-child {
     width: 28%;
-    background: #ff4747;
+    background: #f24341;
   }
 
   i:last-child { width: 35%; }
@@ -810,7 +847,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     width: 3em;
     height: .8em;
     margin-bottom: .6em;
-    background: #ff4747;
+    background: #f24341;
   }
 
   i:nth-child(3) { width: 60%; }
@@ -958,7 +995,7 @@ a:is(:hover, :focus-visible) .system-type svg {
 }
 
 .module-worst .module-tag {
-  background: #ff4747;
+  background: #f24341;
 }
 
 /* Topics on an image, which is as wide as they need. */
@@ -1010,6 +1047,154 @@ a:is(:hover, :focus-visible) .system-type svg {
   to { r: var(--to); opacity: var(--faded); }
 }
 
+/* The icons of the ideas behind a brand have about the same line as the smaller ones in its icon grid. */
+.concept-icon {
+  --line: 2.2;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--smartspanner-primary);
+  stroke-width: var(--line);
+
+  @media (min-width: 720px) { --line: 1.5; }
+
+  &[data-project='osm'] {
+    --line: 1.9;
+
+    stroke: var(--osm-vital-red);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    @media (min-width: 720px) { --line: 1.35; }
+  }
+
+  &[data-project='cpr'] {
+    stroke: var(--cpr-circulation-red);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &[data-project='slagen'] { stroke: var(--slagen-zonen-primary); }
+
+  .concept-accent { stroke: var(--cpr-oxygen-blue); }
+
+  &[data-project='nebulae'] {
+    --line: 2.4;
+
+    stroke: var(--nebulae-electric-pink);
+
+    @media (min-width: 720px) { --line: 1.8; }
+  }
+}
+
+/* The ideas behind OSM, CPR and Slägen & Zonen, with the sizes that Nebulae and Smartspanner have in Figma. */
+.concept {
+  --icon: 56px;
+  --plus: 10px;
+
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 24px var(--site-margin) 48px;
+  text-align: center;
+
+  > div {
+    flex: 1 0 0;
+    min-width: 1px;
+    max-width: 170px;
+  }
+
+  .concept-icon {
+    width: var(--icon);
+    height: var(--icon);
+    margin: 0 auto 12px;
+  }
+
+  p {
+    font: 700 min(22px, 5.5vw) / 25px 'Manrope:Bold', sans-serif;
+    color: #ffffffe0;
+  }
+
+  p + p {
+    max-width: 105px;
+    margin: 4px auto 0;
+    font: 650 min(13px, 3.8vw) / 20px 'Manrope:Regular', sans-serif;
+    color: #ffffffb8;
+  }
+
+  @media (min-width: 720px) {
+    --icon: 104px;
+    --plus: 24px;
+
+    padding-block: 36px 64px;
+
+    > div { max-width: 164px; }
+    .concept-icon { margin-bottom: 24px; }
+    p { font-size: 25px; line-height: 32px; }
+    p + p { max-width: 112px; font-size: 13px; line-height: 21px; }
+  }
+
+  @media (min-width: 1140px) {
+    --icon: 184px;
+    --plus: 32px;
+
+    padding-block: 84px 104px;
+
+    > div { max-width: 292px; }
+    p { font-size: 33px; line-height: 51px; }
+    p + p { max-width: 220px; font-size: 15px; line-height: 24px; }
+  }
+
+  @media (min-width: 1680px) {
+    --icon: 208px;
+    --plus: 40px;
+
+    > div { max-width: 356px; }
+    .concept-icon { margin-bottom: 32px; }
+    p { font-size: 35px; line-height: 1.35; }
+    p + p { font-size: 15px; line-height: 24px; }
+  }
+}
+
+.concept-plus {
+  flex-shrink: 0;
+  width: var(--plus);
+  height: var(--icon);
+  fill: none;
+  stroke: #ffffff36;
+  stroke-width: 2.1;
+}
+
+/* The photo of a quote sends out rings in the main colour of the project. Scrolling down sends them out, and scrolling up takes them back. */
+.quote-echo {
+  position: relative;
+  flex-shrink: 0;
+  view-timeline: --quote-echo block;
+
+  svg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: visible;
+    fill: none;
+    stroke: var(--project-main);
+    stroke-width: 33px;
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      circle {
+        animation: loading-logo-echo linear 3 both;
+        animation-timeline: --quote-echo;
+      }
+    }
+  }
+}
+
 .loading-logo path {
   transform-origin: 700px 415.3px;
   animation: loading-logo-turn 1260ms cubic-bezier(.4, .6, .3, .9) infinite;
@@ -1046,6 +1231,11 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 .home-header[data-portrait-color] {
   animation: none;
+}
+
+/* Away from the screen the colour waits (see offscreen.ts). */
+.home-header[data-offscreen] {
+  animation-play-state: paused;
 }
 
 /* On phones the header takes 85% of the screen, with the first project showing below. */
@@ -1178,14 +1368,11 @@ a:is(:hover, :focus-visible) .system-type svg {
 /* A quote only has its mark and the photo in colour. */
 [data-name='Citation'] [data-name='Profile'] p { color: #ffffffe0; }
 
-/* The one highlight for words in a title: a box as in an inspector, with its size in grey below the right corner. */
+/* The one highlight for words in a title: a fine box, as in an inspector. */
 .highlight {
-  --size: clamp(9px, .17em, 11px);
-
-  position: relative;
   display: inline-block;
-  /* Clear of the tails of the line above, with room for the size below. */
-  margin: .12em -.03em calc(var(--size) * 1.3);
+  /* Clear of the lines above and below. */
+  margin: .12em -.03em;
   padding: 0 .08em .21em;
   font-style: normal;
   /* As close to the letters above as below. */
@@ -1195,16 +1382,8 @@ a:is(:hover, :focus-visible) .system-type svg {
   background: color-mix(in srgb, currentColor 8%, transparent);
   outline: 1px solid;
   outline-offset: -1px;
-
-  small {
-    position: absolute;
-    right: 0;
-    top: calc(100% + var(--size) * .4);
-    font: 500 var(--size) / 1 'Martian Mono', monospace;
-    letter-spacing: -.03em;
-    color: #ffffff99;
-    user-select: none;
-  }
+  /* From the small corner of the site on phones to the medium one on large titles. */
+  border-radius: clamp(var(--radius-sm), .12em, var(--radius-md));
 }
 
 /* Project pages: lines where each section starts. */
@@ -1637,6 +1816,18 @@ a:is(:hover, :focus-visible) .system-type svg {
 
 @media (max-width: 1139px) {
   #main-content a[data-name='Case Study Card'] {
+    /* The button keeps this distance to the edges. */
+    --button-space: 24px;
+    --card-corner: var(--radius-lg);
+
+    border-radius: var(--card-corner);
+
+    [data-name='Background'],
+    [data-name='Stroke'],
+    [data-name='Stroke'] > div {
+      border-radius: var(--card-corner);
+    }
+
     > div:not(.system-small) > div {
       padding-bottom: 24px;
 
@@ -1646,7 +1837,16 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Card'] {
-      padding: 16px;
+      padding: 16px 16px var(--button-space);
+    }
+
+    /* The card already has 16px of its own. */
+    [data-name='ButtonMask'] {
+      padding-inline: calc(var(--button-space) - 16px);
+    }
+
+    .system-row {
+      padding-inline: var(--button-space);
     }
 
     [data-name='Container'] {
@@ -1657,9 +1857,8 @@ a:is(:hover, :focus-visible) .system-type svg {
 
     [data-name='Image Container'] {
       margin-bottom: 20px; /* Room for the row with the number and the colours. */
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       overflow: hidden;
-
     }
 
     [data-name='gradient'] {
@@ -1678,22 +1877,18 @@ a:is(:hover, :focus-visible) .system-type svg {
   }
 
   .system-edge-left {
-    left: 8px;
+    left: 0;
   }
 
   .system-edge-right {
-    right: 8px;
+    right: 0;
   }
 }
 
 /* Phones: the title comes first, and the button sits on the image, which fills the card to its edges. */
 @media (max-width: 719px) {
   .system-small {
-    --row-top: 16px;
-
-    .system-row {
-      padding-inline: 16px;
-    }
+    --row-top: 24px;
   }
 
   #main-content a[data-name='Case Study Card'] {
@@ -1702,7 +1897,7 @@ a:is(:hover, :focus-visible) .system-type svg {
     }
 
     [data-name='Container'] {
-      padding-top: 26px;
+      padding-top: 34px;
     }
 
     [data-name='Image Container'] {
@@ -1710,14 +1905,15 @@ a:is(:hover, :focus-visible) .system-type svg {
       width: calc(100% + 32px);
       height: 266px;
       margin: -4px -16px 0;
-      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      border-radius: 0 0 var(--card-corner) var(--card-corner);
 
       &::after {
         content: '';
         position: absolute;
-        inset: 0;
+        inset: auto 0 0;
         z-index: 4;
-        background: linear-gradient(#0000 60%, #000b);
+        height: 130px;
+        background: linear-gradient(#0000, #000b);
         pointer-events: none;
       }
     }
@@ -1725,8 +1921,8 @@ a:is(:hover, :focus-visible) .system-type svg {
     [data-name='ButtonMask'] {
       z-index: 5;
       order: 2;
-      margin-top: -80px;
-      padding-bottom: 16px;
+      margin-top: calc(-72px - var(--button-space));
+      padding-bottom: var(--button-space);
     }
   }
 
@@ -1799,13 +1995,17 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The main colour of each project, for the links to who built it. */
+/* In the header of a project page the scope stands in the middle, under the title. */
+[data-name='Headlines'] .project-scope { align-self: center; margin-inline: auto; }
+
+/* The main colour of each project, for the links to who built it and the rings behind the photo of its quote. */
 [data-project-page='/osm-the-art-of-engineering'] { --project-main: var(--osm-vital-red); }
 [data-project-page='/smartspanner'] { --project-main: var(--smartspanner-primary); }
 [data-project-page='/eco-economia-online'] { --project-main: var(--eco-primary); }
 [data-project-page='/cpr-portuguese-resuscitation-council'] { --project-main: var(--cpr-circulation-red); }
 [data-project-page='/slagen-and-zonen'] { --project-main: var(--slagen-zonen-primary); }
 [data-project-page='/nebulae-software'] { --project-main: var(--nebulae-electric-pink); }
+[data-project-page='/wisecrop'] { --project-main: var(--wisecrop-primary); }
 
 /* PartnerCredits.tsx: the name and role of each company, at the end of a line that leaves the device above. */
 .credits {
@@ -1830,7 +2030,7 @@ nav[data-name='Navigation'] {
     justify-content: center;
     gap: 10px;
     font: 700 16px / 24px 'Manrope:Bold', sans-serif;
-    color: #ffffffe0;
+    color: var(--project-main, #ffffffe0);
   }
 
   span {
@@ -1860,8 +2060,6 @@ nav[data-name='Navigation'] {
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 250ms 400ms cubic-bezier(.3, 0, .2, 1);
   }
-
-  a strong { color: var(--project-main, #ffffffe0); }
 
   a:is(:hover, :focus-visible) {
     strong {
@@ -2091,18 +2289,13 @@ nav[data-name='Navigation'] {
     z-index: 1;
     top: calc(24px + var(--line) / 2);
     left: calc(var(--half) + var(--place, 0) * 2 * var(--half));
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     translate: -50% -50%;
-    border-radius: var(--radius-button);
+    border-radius: var(--radius-button-secondary);
     background: #242424;
     cursor: ew-resize;
     transition: background-color 200ms ease-out;
-
-    @media (min-width: 1140px) {
-      width: 48px;
-      height: 48px;
-    }
 
     &::after {
       content: '';
@@ -2200,12 +2393,12 @@ nav[data-name='Navigation'] {
   inset-inline: auto 0;
 }
 
-/* The small crosses at the two top corners. */
-.project-facts dl > div:first-child::after {
+/* Two small crosses, at the top left and the bottom right. */
+.project-facts::before,
+.project-facts::after {
   content: '';
   position: absolute;
-  top: calc(var(--line) / 2 - 3px);
-  left: calc(var(--line) / 2 - 3px);
+  z-index: 1;
   width: 6px;
   height: 6px;
   background: var(--cross);
@@ -2213,24 +2406,20 @@ nav[data-name='Navigation'] {
 }
 
 .project-facts::before {
-  content: '';
-  position: absolute;
   top: calc(var(--line) / 2 - 3px);
+  left: calc(var(--line) / 2 - 3px);
+}
+
+.project-facts::after {
   right: calc(var(--line) / 2 - 3px);
-  width: 6px;
-  height: 6px;
-  background: var(--cross);
-  background-repeat: no-repeat;
+  bottom: calc(var(--line) / 2 - 3px);
 }
 
+/* The line on top, in the colour of the project. */
 .project-ruler {
-  position: relative;
+  position: absolute;
+  inset: 0 0 auto;
   height: var(--line);
-  background: linear-gradient(var(--project) 0 0) 0 / calc(var(--filled) * 100%) 100% no-repeat, var(--track);
-}
-
-.project-facts .project-ruler {
-  margin-top: calc(-1 * var(--line));
 }
 
 /* On narrow screens the facts are a list, with each name on the left and its value on the right. */
@@ -2309,7 +2498,7 @@ nav[data-name='Navigation'] {
   }
 
   &::before,
-  dl > div:first-child::after,
+  &::after,
   dl::before,
   dl::after,
   dl > div:last-child::before {
@@ -2346,7 +2535,7 @@ nav[data-name='Navigation'] {
   }
 }
 
-/* The table draws itself once when the page opens. First the lines, then the facts, and last the time. */
+/* The table draws itself once when the page opens. First the lines, then the facts, and last the line in the colour of the project. */
 @media (prefers-reduced-motion: no-preference) {
   .project-facts dl::before {
     animation: facts-line .7s .2s cubic-bezier(.2, .7, .2, 1) backwards;
@@ -2364,9 +2553,7 @@ nav[data-name='Navigation'] {
   }
 
   .project-facts .project-ruler {
-    animation:
-      facts-line .7s .2s cubic-bezier(.2, .7, .2, 1) backwards,
-      facts-fill 1.1s .8s cubic-bezier(.3, .7, .1, 1) backwards;
+    animation: facts-line 1.1s .8s cubic-bezier(.3, .7, .1, 1) backwards;
   }
 }
 
@@ -2382,10 +2569,6 @@ nav[data-name='Navigation'] {
 
 @keyframes facts-appear {
   from { opacity: 0; translate: 0 4px; }
-}
-
-@keyframes facts-fill {
-  from { background-size: 0 100%, auto; }
 }
 
 /* The design system of a project as a grid of tiles, below its logo (see StyleGuide.tsx). */
@@ -2414,6 +2597,13 @@ nav[data-name='Navigation'] {
   font-family: 'M PLUS Rounded 1c';
   src: url('/assets/fonts/MPlusRounded-500.woff2') format('woff2');
   font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('/assets/fonts/Roboto-Light.woff2') format('woff2');
+  font-weight: 300;
   font-display: swap;
 }
 
@@ -2874,7 +3064,8 @@ nav[data-name='Navigation'] {
 }
 
 /* Iconography, on one colour. */
-.guide-iconography {
+.guide-iconography,
+.icon-sheet {
   grid-column: 1 / -1;
   display: grid;
   --size: calc(5vw - 6px);
@@ -3378,44 +3569,95 @@ nav[data-name='Navigation'] {
   }
 
   /* Larger in a small box. */
-  @media (max-width: 1139px) {
-    > div > svg { transform: scale(1.16); }
+  @media (max-width: 719px) {
+    > div > svg { scale: 1.16; }
   }
 
-  @media (max-width: 719px) {
-    /* Four rows of three that move sideways, so the words are large enough to read. */
+  /* Phones and tablets show six at a time, three by two or two by three. The other six lie in the same places, and each of them pushes
+     its neighbour out, one column up and the next one down, a little after each other. */
+  @media (max-width: 1139px) {
     --columns: 3;
 
-    grid-template-columns: repeat(var(--columns), 78vw);
-    grid-auto-rows: 120px;
-    /* As wide as the screen, with a part of the next column in sight. */
     width: 100vw;
+    max-width: none;
     margin-inline: calc(50% - 50vw);
     padding-inline: 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    border-bottom: 1px solid var(--line-color);
-
-    &::-webkit-scrollbar { display: none; }
-
-    &::after,
-    > div:nth-of-type(n)::before { display: none; }
 
     > div:nth-child(n) {
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border-top: 1px solid var(--line-color);
-      box-shadow: none;
-      scroll-snap-align: center;
+      --way: 1;
+
+      box-shadow: -1px 0 var(--line-color);
     }
 
-    > div:not(:nth-child(3n + 1)) { border-left: 1px solid var(--line-color); }
+    > div:nth-child(even) { --way: -1; }
+    > div:nth-child(3n + 1) { box-shadow: none; }
+    > div:nth-of-type(n)::before { display: none; }
+    > div:nth-of-type(3n + 1)::before { display: block; }
 
-    > div > svg { transform: none; }
+    @media (max-width: 519px) {
+      --columns: 2;
+
+      > div:nth-child(n) { box-shadow: -1px 0 var(--line-color); }
+      > div:nth-child(odd) { box-shadow: none; }
+      > div:nth-of-type(n)::before { display: none; }
+      > div:nth-of-type(odd)::before { display: block; }
+    }
+
+    /* Without movement all twelve stand below each other. */
+    @media (prefers-reduced-motion: no-preference) {
+      grid-template-rows: repeat(calc(6 / var(--columns)), auto);
+
+      > div:nth-child(n + 7) { box-shadow: none; }
+      > div:nth-of-type(n + 7)::before { display: none; }
+
+      > div > svg {
+        animation: piece-first 11s calc(var(--turn) * 280ms) cubic-bezier(.65, 0, .35, 1) infinite both;
+      }
+
+      > div:nth-child(n + 7) > svg { animation-name: piece-second; }
+
+      > div:nth-child(6n + 1) { --turn: 0; }
+      > div:nth-child(6n + 2) { --turn: 3; }
+      > div:nth-child(6n + 3) { --turn: 1; }
+      > div:nth-child(6n + 4) { --turn: 4; }
+      > div:nth-child(6n + 5) { --turn: 2; }
+      > div:nth-child(6n + 6) { --turn: 5; }
+
+      /* The line above a row goes over the whole screen, so only what moves is cut. */
+      > div { clip-path: inset(0 -100vw); }
+
+      @media (min-width: 520px) {
+        > div:nth-child(3n + 1) { grid-column: 1; }
+        > div:nth-child(3n + 2) { grid-column: 2; }
+        > div:nth-child(3n) { grid-column: 3; }
+        > div:is(:nth-child(-n + 3), :nth-child(n + 7):nth-child(-n + 9)) { grid-row: 1; }
+        > div:is(:nth-child(n + 4):nth-child(-n + 6), :nth-child(n + 10)) { grid-row: 2; }
+      }
+
+      @media (max-width: 519px) {
+        > div:nth-child(odd) { grid-column: 1; }
+        > div:nth-child(even) { grid-column: 2; }
+        > div:is(:nth-child(1), :nth-child(2), :nth-child(7), :nth-child(8)) { grid-row: 1; }
+        > div:is(:nth-child(3), :nth-child(4), :nth-child(9), :nth-child(10)) { grid-row: 2; }
+        > div:is(:nth-child(5), :nth-child(6), :nth-child(11), :nth-child(12)) { grid-row: 3; }
+      }
+    }
   }
+}
+
+@keyframes piece-first {
+  0%, 43% { translate: 0; visibility: visible; }
+  50% { translate: 0 calc(var(--way) * -100%); visibility: visible; }
+  50.01%, 92.99% { translate: 0 calc(var(--way) * 100%); visibility: hidden; }
+  93% { translate: 0 calc(var(--way) * 100%); visibility: visible; }
+  100% { translate: 0; visibility: visible; }
+}
+
+@keyframes piece-second {
+  0%, 42.99% { translate: 0 calc(var(--way) * 100%); visibility: hidden; }
+  43% { translate: 0 calc(var(--way) * 100%); visibility: visible; }
+  50%, 93% { translate: 0; visibility: visible; }
+  100% { translate: 0 calc(var(--way) * -100%); visibility: visible; }
 }
 
 /* With a component of its own, the icons, the matrix and that component share one background. Then the space between each of them is the
@@ -4107,21 +4349,22 @@ nav[data-name='Navigation'] {
   }
 
   .guide-icons {
-    /* As wide as the square around the construction. */
-    --inset: 0px;
-
+    /* A little wider than the square around the construction. */
     justify-self: center;
+    width: calc((100vw - 2 * var(--site-margin)) * .82);
+    gap: 0;
     margin-top: 0;
   }
 
-  .guide-iconography {
-    --size: 36px;
+  .guide-iconography,
+  .icon-sheet {
+    --size: clamp(40px, 12.8vw, 72px);
     --column: calc((100vw - 2 * var(--site-margin)) * .7);
 
     grid-template-columns: 1fr;
     gap: 24px;
     aspect-ratio: auto;
-    padding: 24px var(--site-margin) 24px;
+    padding: 56px var(--site-margin) 24px;
   }
 
   .guide-construction {
@@ -4130,6 +4373,173 @@ nav[data-name='Navigation'] {
   }
 }
 
+
+/* IconSheet.tsx: the moving icons of Wisecrop next to still ones, on the grid of the icons above. */
+.icon-sheet {
+  --frame: .88;
+  --frame-top: 0;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: auto;
+  align-items: center;
+  padding-block: var(--ruler-end);
+}
+
+.icon-sheet .guide-icons {
+  align-self: center;
+  margin-top: 0;
+}
+
+.icon-sheet-moving {
+  position: relative;
+  aspect-ratio: 1401 / 456;
+  width: 100%;
+}
+
+
+/* Inspect.tsx: a screen whose components come to the center one by one, in the box of the developer tools. */
+.inspect-stage {
+  aspect-ratio: 5 / 7;
+
+  @media (min-width: 720px) {
+    aspect-ratio: 1;
+  }
+
+  @media (min-width: 1140px) {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.inspect {
+  --inspect-move: 1.1s cubic-bezier(.65, 0, .2, 1);
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font: 400 12px/1 'Martian Mono', monospace;
+}
+
+.inspect-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  transform-origin: 0 0;
+  transition: transform var(--inspect-move);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    transition: opacity .7s;
+  }
+
+  /* Covers a card that the edge of the picture cuts. */
+  b {
+    position: absolute;
+    background: #0f1a14;
+    opacity: 0;
+    transition: opacity .5s;
+  }
+
+  .inspect-edges + & img {
+    opacity: 0;
+    transition-delay: .2s;
+  }
+
+  :is(img, b)[data-on] {
+    opacity: 1 !important;
+  }
+}
+
+[data-open] > .inspect-world:first-child img {
+  opacity: .2;
+}
+
+/* The cards around the chosen one fade into the page. */
+.inspect-edges {
+  --from: #0f1a14, #0f1a1400 22%, #0f1a1400 78%, #0f1a14;
+
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--from)), linear-gradient(var(--from));
+  opacity: 0;
+  transition: opacity .6s;
+
+  [data-open] > & {
+    opacity: 1;
+  }
+}
+
+.inspect-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid var(--wisecrop-primary);
+  opacity: 0;
+  transition: left var(--inspect-move), top var(--inspect-move), width var(--inspect-move), height var(--inspect-move), opacity .4s;
+
+  [data-open] > & {
+    opacity: 1;
+  }
+
+  /* The dashed guides, from edge to edge. */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border: 0 dashed color-mix(in srgb, var(--wisecrop-primary) 50%, transparent);
+  }
+
+  &::before {
+    inset: -100vh -1px;
+    border-inline-width: 1px;
+  }
+
+  &::after {
+    inset: -1px -100vw;
+    border-block-width: 1px;
+  }
+
+  i {
+    position: absolute;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--wisecrop-primary);
+    background: #0f1a14;
+  }
+
+  i:nth-child(-n + 2) { top: -4px; }
+  i:nth-child(n + 3) { bottom: -4px; }
+  i:nth-child(odd) { left: -4px; }
+  i:nth-child(even) { right: -4px; }
+
+  span,
+  em {
+    position: absolute;
+    font-style: normal;
+    white-space: nowrap;
+  }
+
+  span {
+    left: -1px;
+    bottom: calc(100% + 9px);
+    padding: 6px 8px;
+    background: var(--wisecrop-primary);
+    color: #09100c;
+  }
+
+  em {
+    right: 0;
+    top: calc(100% + 13px);
+    color: #a3a3a3;
+  }
+}
 
 /* Lettering.tsx: a text drawn as outlines. It stands on the line of the text, as high as a capital. */
 .lettering {

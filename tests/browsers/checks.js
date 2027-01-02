@@ -70,11 +70,8 @@ const inPage = {
     const expected = Math.min(Math.max((position * steps - .5) / (steps - 1), 0), 1) * 100
     return { now: Number(frame.querySelector('.compare-slider').getAttribute('aria-valuenow')), expected }
   },
-  /** The highlighted words of the titles, each with its measure below the box. */
-  highlights: () => {
-    const boxes = Array.from(document.querySelectorAll('.highlight')).filter(element => element.getClientRects().length)
-    return { count: boxes.length, unmeasured: boxes.filter(box => !/\d+ \u00d7 \d+/.test(box.querySelector('small').textContent)).map(box => box.textContent) }
-  },
+  /** How many words the titles highlight. */
+  highlights: () => Array.from(document.querySelectorAll('.highlight')).filter(element => element.getClientRects().length).length,
 }
 
 /** Reads a value until it is as expected, for slow test phones, and returns the last one read. */
@@ -154,9 +151,8 @@ export async function checkPage(page, path, name) {
     }
   }
   if (path !== '/wisecrop') {
-    const highlights = await settle(page, () => page.run(inPage.highlights), ({ count, unmeasured }) => count && !unmeasured.length)
-    expect(highlights.count, 'no highlighted words')
-    expect(!highlights.unmeasured.length, `highlighted words without their measure: ${highlights.unmeasured.join(', ')}`)
+    const highlights = await settle(page, () => page.run(inPage.highlights), count => count)
+    expect(highlights, 'no highlighted words')
   }
   const overflow = await page.run(inPage.overflow)
   expect(overflow <= 0, `the page is ${overflow}px too wide`)

@@ -29,7 +29,7 @@ export const atoms: Record<'plain' | Brand, Atoms> = {
     ],
   },
   osm: {
-    colors: ['#ff4747', '#120d0d', '#fafafa', '#120d0d', '#fafafa', '#f50000', '#fafafa'],
+    colors: ['#f24341', '#120d0d', '#fafafa', '#120d0d', '#fafafa', '#f50000', '#fafafa'],
     type: ["'M PLUS Rounded 1c', sans-serif", 300, 100],
     corner: 99,
     stroke: 1.8,
@@ -42,7 +42,7 @@ export const atoms: Record<'plain' | Brand, Atoms> = {
     ],
   },
   smartspanner: {
-    colors: ['#ffb92e', '#0e0d0b', '#fef9eb', '#0e0d0b', '#fef9eb', '#f5af00', '#16140d'],
+    colors: ['#f0ac27', '#0e0d0b', '#fef9eb', '#0e0d0b', '#fef9eb', '#f5af00', '#16140d'],
     type: ['Montserrat, sans-serif', 700, 700],
     corner: 0,
     stroke: 2.8,
@@ -55,7 +55,7 @@ export const atoms: Record<'plain' | Brand, Atoms> = {
     ],
   },
   eco: {
-    colors: ['#18d818', '#090c09', '#f5f5f5', '#090c09', '#f5f5f5', '#00ab00', '#0d0d0d'],
+    colors: ['#31bd32', '#090c09', '#f5f5f5', '#090c09', '#f5f5f5', '#00ab00', '#0d0d0d'],
     type: ["'Fira Sans', sans-serif", 500, 500],
     corner: 8,
     stroke: 2.4,
@@ -68,7 +68,7 @@ export const atoms: Record<'plain' | Brand, Atoms> = {
     ],
   },
   cpr: {
-    colors: ['#00a0ff', '#120d0d', '#f7f7f7', '#120d0d', '#f7f7f7', '#00a0ff', '#120d0d'],
+    colors: ['#26a2fa', '#120d0d', '#f7f7f7', '#120d0d', '#f7f7f7', '#26a2fa', '#120d0d'],
     type: ["'M PLUS Rounded 1c', sans-serif", 300, 300],
     corner: 99,
     stroke: 2.2,
@@ -81,7 +81,7 @@ export const atoms: Record<'plain' | Brand, Atoms> = {
     ],
   },
   nebulae: {
-    colors: ['#f02da1', '#0a0b10', '#ffffff', '#0a0b10', '#ffffff', '#ec008c', '#000023'],
+    colors: ['#e54397', '#0a0b10', '#ffffff', '#0a0b10', '#ffffff', '#ec008c', '#000023'],
     type: ["'Space Mono', monospace", 700, 700],
     corner: 0,
     stroke: 3.6,
@@ -94,7 +94,7 @@ export const atoms: Record<'plain' | Brand, Atoms> = {
     ],
   },
   slagen: {
-    colors: ['#5295ff', '#090c10', '#cccfd1', '#090c10', '#cccfd1', '#084d9b', '#ffffff'],
+    colors: ['#5597fc', '#090c10', '#cccfd1', '#090c10', '#cccfd1', '#084d9b', '#ffffff'],
     type: ["'Zilla Slab', serif", 500, 300],
     corner: 0,
     stroke: 2.2,

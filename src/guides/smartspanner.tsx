@@ -8,7 +8,7 @@ import { icons } from './smartspanner-icons'
 import { smartspannerPieces } from './smartspanner-pieces'
 
 /** The colours in Mode Dark, as on the rest of the site. Only the colours at the top show Mode Light too. */
-const yellow = '#ffb92e'
+const yellow = '#f0ac27'
 const raised = '#28251e'
 const black = '#0e0d0b'
 const light = '#fef9eb'

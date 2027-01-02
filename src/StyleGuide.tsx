@@ -3,6 +3,7 @@ import AtomReels, { type ReelWords } from './AtomReels'
 import type { Brand } from './atoms'
 import ComponentKit, { type Kit } from './ComponentKit'
 import ComponentMatrix, { type Matrix } from './ComponentMatrix'
+import DrawnIcon from './DrawnIcon'
 import { DrawnFont, Lettering, type Drawings } from './Lettering'
 import Pieces, { type PieceSet } from './Pieces'
 import StateCard, { type Specimen } from './StateCard'
@@ -15,7 +16,7 @@ type Detail = { at: [number, number]; to: [number, number] }
 /** A colour of the brand, by its token in index.css. It has one value in Mode Light and one in Mode Dark, the one this portfolio uses. */
 type Color = { token: string; light: string; dark: string; pantone?: string; cmyk?: string }
 
-type Icon = { name: string; path: string; /** Filled, without a line. */ solid?: boolean; /** How thick its line is. */ width?: number; /** Stands without the ring. */ bare?: boolean; /** Asks for attention, so it takes the main colour. */ signal?: boolean; /** The part of the icon in the second colour. */ accent?: string }
+type Icon = { name: string; path: string; /** Shapes in several colours, in place of the path. */ shapes?: [token: string, path: string][]; /** Filled, without a line. */ solid?: boolean; /** How thick its line is. */ width?: number; /** Stands without the ring. */ bare?: boolean; /** Asks for attention, so it takes the main colour. */ signal?: boolean; /** The part of the icon in the second colour. */ accent?: string }
 
 /** Everything a project has to give to fill the sheet. The layout is the same on every project; only this changes. */
 export type Guide = {
@@ -58,6 +59,10 @@ export type Guide = {
   ring?: string
   /** The colour behind the icons. */
   iconBackground: string
+  /** The colour of the large icon, when it is not the main one. */
+  iconColor?: string
+  /** What the large icon is filled with, when it is not only lines. */
+  iconFill?: string
   /** The second colour of icons with two. */
   iconAccent?: string
   /** What the icons are like. */
@@ -72,16 +77,16 @@ export type Guide = {
   }
   /** Icons on a 48px grid. */
   icons: Icon[]
-  /** The small icons, when they differ from the ones the components use. */
+  /** The small icons, when they differ from the ones the components use. Without any, the iconography is left out. */
   gridIcons?: Icon[]
   /** The foundations on reels, next to the components they make. Left out until the project has them. */
   reels?: { brand: Brand; words: ReelWords }
   /** One real component with its states. It takes the place of the reels, the matrix and the components. */
-  specimen: Specimen | Drawn
+  specimen?: Specimen | Drawn
   /** The patterns of the project, below that component. */
-  textures: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
+  textures?: { textures: (Texture | Photo)[]; pattern?: ReactNode; label: string }
   /** Twelve components of the project, with the ones that only its business needs. */
-  matrix: Matrix | PieceSet
+  matrix?: Matrix | PieceSet
   /** The components, on one background. */
   components: {
     /** The corners and the shadows of the brand, by the names of their tokens. A corner with a path has the shape of that path, on 96 by 64. */
@@ -131,9 +136,9 @@ const labelOn = (background: string) => contrast(background, light) >= 4.5 || co
 /** The icons, four columns of four, without the one that is drawn large next to them. The components can use more of them than there are here. */
 const Icons = ({ icons, large, ring }: { icons: Icon[]; large: string; ring: string }) => (
   <ul className="guide-icons">
-    {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, solid, width, signal, accent }) => (
+    {icons.filter(({ name }) => name !== large).slice(0, 16).map(({ name, path, shapes, solid, width, signal, accent }) => (
       <li key={name}>
-        <svg viewBox="0 0 48 48" aria-hidden data-signal={signal}><path className={solid ? 'guide-solid' : undefined} style={width ? { strokeWidth: width } : undefined} d={solid || width ? path : ring + path} />{accent && <path className="guide-accent" d={accent} />}</svg>
+        <svg viewBox={shapes ? '-3.6 -3.6 55.2 55.2' : '0 0 48 48'} aria-hidden data-signal={signal}>{shapes ? <DrawnIcon shapes={shapes} /> : <path className={solid ? 'guide-solid' : undefined} style={width ? { strokeWidth: width } : undefined} d={solid || width ? path : ring + path} />}{accent && <path className="guide-accent" d={accent} />}</svg>
         <span>{name}</span>
       </li>
     ))}
@@ -168,7 +173,7 @@ function useFit() {
 
 /** The design system of a project as one continuous sheet, drawn from its tokens: colour, typography, iconography and components. It goes below the logo. */
 export default function StyleGuide({ guide }: { guide: Guide }) {
-  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconAccent, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit } } = guide
+  const { project, look, colors, others, type, icon, iconSize, iconLines, ring = '', iconBackground, iconAccent, iconColor = colors[0].dark, icons, gridIcons = icons, specimen, textures, matrix, components: { corners, kit } } = guide
   const { title, text } = type
   const { traits } = guide
   const drawn = drawnSize / iconSize
@@ -260,55 +265,59 @@ export default function StyleGuide({ guide }: { guide: Guide }) {
         <div className="guide-others">{others.map(value => <div key={value} style={{ background: value }} />)}</div>
       </div>
 
-      {drafts && <Textures {...textures} />}
+      {drafts && textures && <Textures {...textures} />}
 
-      <div className="guide-tile guide-iconography" data-joined="" style={{
-        '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': main.dark, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
-        '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
-      } as CSSProperties}>
-        <div className="guide-construction">
-          <svg viewBox="-3 -7 54 58" role="img" aria-label={`The ${icon} icon over its construction, on a grid of ${squares} by ${squares} squares`}>
-            <clipPath id={frame}><rect x={start} y={start} width={end - start} height={end - start} rx={look.radius} /></clipPath>
-            <g clipPath={`url(#${frame})`}>
-              <path className="guide-fine" d={Array.from({ length: squares - 1 }, (_, index) => start + (index + 1) * square).map(line => `M${line} ${start}V${end}M${start} ${line}H${end}`).join('')} />
-              <path className="guide-keys" d={[...iconLines.x.flatMap(edges).map(x => `M${x} ${start}V${end}`), ...iconLines.y.flatMap(edges).map(y => `M${start} ${y}H${end}`)].join('')} />
-              {iconLines.circles.flatMap(([x, y, radius]) => [radius - half, radius + half].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
-            </g>
-            <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
-            <g transform={`translate(${shrink(0)} ${shrink(0)}) scale(${drawn})`}>
-              <path d={drawing} />
-              {large.accent && <path className="guide-accent" d={large.accent} />}
-              <path className="guide-center" d={drawing + (large.accent ?? '')} />
-            </g>
-            <g className="guide-callouts">
-              <path d={callouts.stroke.at.map(([x, y], index) => `M${x} ${y}V${top - .8}M${x} ${top}${index ? 'h1.6' : 'h-1.2'}`).join('')} />
-              {callouts.stroke.at.length < 2 && <circle cx={callouts.stroke.at[0][0]} cy={callouts.stroke.at[0][1]} r=".6" />}
-              {details.map(detail => <path key={detail.label} d={leader(detail)} />)}
-              {details.map(({ label, at: [x, y] }) => <circle key={label} cx={x} cy={y} r={reach} />)}
-            </g>
-          </svg>
-          {/* The details of the drawing, called out as on a technical one. */}
-          <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
-          {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
+      {gridIcons.length > 0 && (
+        <div className="guide-tile guide-iconography" data-joined="" style={{
+          '--signal': main.dark, '--behind': iconBackground, background: iconBackground, color: labelOn(iconBackground), '--icon': iconColor, '--accent': iconAccent, '--grid': neutral, '--weight': line, '--fine': guide.iconWeight ? guide.iconWeight.small ?? 1 : .9, '--trim': guide.iconWeight?.trim ?? 0, '--frame': (end - start) / 54, '--frame-top': (start + 7) / 54,
+          '--cap': traits.ends === 'round' ? 'round' : 'butt', '--join': traits.corners === 'round' ? 'round' : 'miter',
+        } as CSSProperties}>
+          <div className="guide-construction">
+            <svg viewBox="-3 -7 54 58" role="img" aria-label={`The ${icon} icon over its construction, on a grid of ${squares} by ${squares} squares`}>
+              <clipPath id={frame}><rect x={start} y={start} width={end - start} height={end - start} rx={look.radius} /></clipPath>
+              <g clipPath={`url(#${frame})`}>
+                <path className="guide-fine" d={Array.from({ length: squares - 1 }, (_, index) => start + (index + 1) * square).map(line => `M${line} ${start}V${end}M${start} ${line}H${end}`).join('')} />
+                <path className="guide-keys" d={[...iconLines.x.flatMap(edges).map(x => `M${x} ${start}V${end}`), ...iconLines.y.flatMap(edges).map(y => `M${start} ${y}H${end}`)].join('')} />
+                {iconLines.circles.flatMap(([x, y, radius]) => [radius - half, radius + half].map(edge => <circle key={`${x} ${edge}`} className="guide-keys" cx={24 + x * square} cy={24 + y * square} r={edge * square} />))}
+              </g>
+              <rect className="guide-keys" x={start} y={start} width={end - start} height={end - start} rx={look.radius} />
+              <g transform={`translate(${shrink(0)} ${shrink(0)}) scale(${drawn})`}>
+                <path d={drawing} style={guide.iconFill ? { fill: guide.iconFill } : undefined} />
+                {large.accent && <path className="guide-accent" d={large.accent} />}
+                <path className="guide-center" d={drawing + (large.accent ?? '')} />
+              </g>
+              <g className="guide-callouts">
+                <path d={callouts.stroke.at.map(([x, y], index) => `M${x} ${y}V${top - .8}M${x} ${top}${index ? 'h1.6' : 'h-1.2'}`).join('')} />
+                {callouts.stroke.at.length < 2 && <circle cx={callouts.stroke.at[0][0]} cy={callouts.stroke.at[0][1]} r=".6" />}
+                {details.map(detail => <path key={detail.label} d={leader(detail)} />)}
+                {details.map(({ label, at: [x, y] }) => <circle key={label} cx={x} cy={y} r={reach} />)}
+              </g>
+            </svg>
+            {/* The details of the drawing, called out as on a technical one. */}
+            <p style={place(callouts.stroke.at[0][0] - 1.6, top)} data-side="left">{callouts.stroke.is} stroke</p>
+            {details.map(({ label, at, to }) => <p key={label} style={place(...to)} data-side={to[0] < at[0] ? 'left' : undefined}>{label}</p>)}
+          </div>
+          <Icons large={icon} icons={gridIcons} ring={ring} />
         </div>
-        <Icons large={icon} icons={gridIcons} ring={ring} />
-      </div>
+      )}
 
       {/* Next to a component of its own it is on the same colour as that one. */}
-      <div className="guide-tile guide-matrix" data-joined="" style={{ background: third.dark, '--ink': neutral } as CSSProperties}>
-        {'pieces' in matrix ? <Pieces set={matrix} project={project} /> : <ComponentMatrix
-          label={`The colour, type, corner and icon of ${project} next to components made with them, such as a button, a field, a menu and a chart`}
-          matrix={matrix}
-          paths={paths}
-          look={{
-            main: main.dark, onMain: labelOn(main.dark), card: ('card' in specimen && specimen.card) || second.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${third.dark})`,
-            font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
-            stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
-          }}
-        />}
-      </div>
+      {matrix && (
+        <div className="guide-tile guide-matrix" data-joined="" style={{ background: third.dark, '--ink': neutral } as CSSProperties}>
+          {'pieces' in matrix ? <Pieces set={matrix} project={project} /> : <ComponentMatrix
+            label={`The colour, type, corner and icon of ${project} next to components made with them, such as a button, a field, a menu and a chart`}
+            matrix={matrix}
+            paths={paths}
+            look={{
+              main: main.dark, onMain: labelOn(main.dark), card: (specimen && 'card' in specimen && specimen.card) || second.dark, ink: neutral, track: `color-mix(in srgb, ${neutral} 16%, ${third.dark})`,
+              font: title.family, display: type.weights[largest.weight], weight: type.weights[type.styles[3].weight], corner: parseFloat(kit.style.corners.button),
+              stroke: strokeWidth[traits.stroke], cap: traits.ends === 'round' ? 'round' : 'butt', join: traits.corners === 'round' ? 'round' : 'miter',
+            }}
+          />}
+        </div>
+      )}
 
-      {drafts && ('states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />)}
+      {drafts && specimen && ('states' in specimen ? <StateCard {...specimen} {...dress} action={spec(type.styles[5] ?? type.styles[4])} /> : <SpecimenCard {...specimen} {...dress} />)}
     </div>
     </DrawnFont.Provider>
   )
